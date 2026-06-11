@@ -5240,6 +5240,16 @@ static void DisconnectClient(int clientNum)
 		return;
 	}
 
+	if (I_IsHCDEClientSetupInProgress(clientNum))
+	{
+		// A stale quit broadcast from the previous incarnation of this slot can
+		// arrive after a runtime rejoin has already been admitted into pregame
+		// setup. Do not let that old quit clear the new half-open connection.
+		DebugTrace::Warningf("net", "ignored stale disconnect for setup client=%d name=%s gametic=%d clienttic=%d room=%u",
+			clientNum, players[clientNum].userinfo.GetName(), gametic, ClientTic, unsigned(CurrentRoomID));
+		return;
+	}
+
 	const auto& state = ClientStates[clientNum];
 	Printf(PRINT_HIGH, "NetGame:: Disconnecting client %d '%s' at gametic=%d clienttic=%d room=%u map=%s seq=%d ack=%d consistency=%d remoteConsistency=%d\n",
 		clientNum, players[clientNum].userinfo.GetName(), gametic, ClientTic, unsigned(CurrentRoomID),
@@ -5718,6 +5728,12 @@ static void GetPackets()
 					break;
 				}
 				const int quitter = NetBuffer[curByte++];
+				if (quitter < 0 || quitter >= MAXPLAYERS || I_IsHCDEClientSetupInProgress(quitter))
+				{
+					DebugTrace::Warningf("net", "ignored stale/invalid authority quit broadcast client=%d from=%d gametic=%d clienttic=%d room=%u",
+						quitter, clientNum, gametic, ClientTic, unsigned(CurrentRoomID));
+					continue;
+				}
 				Printf(PRINT_HIGH, "NetGame:: Authority reported client %d quit at gametic=%d clienttic=%d room=%u\n",
 					quitter, gametic, ClientTic, unsigned(CurrentRoomID));
 				DebugTrace::Warningf("net", "authority quit broadcast client=%d from=%d gametic=%d clienttic=%d room=%u",

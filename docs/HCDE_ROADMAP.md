@@ -98,6 +98,7 @@ scaffold-only.
 | [#30](https://github.com/bokoxthexchocobo/HCDE/issues/30) | CVAR for SP dmflags usage in campaign | Add a CVAR to control how single-player campaign honors dmflags. |
 | [#31](https://github.com/bokoxthexchocobo/HCDE/issues/31) | Windows desktop OpenGL startup black screen | Desktop GL auto-routes to GL ES at startup; tracking residual cases. |
 | [#32](https://github.com/bokoxthexchocobo/HCDE/issues/32) | Bots don't respawn | Bots should respawn and currently do not. |
+| _(needs issue)_ | Eliminate legacy code paths | Remove the remaining pre-HCDE/legacy paths still carried for back-compat (legacy lockstep remnants, legacy gameplay-packet handling, dual quit/disconnect routes, legacy `PRE_USER_INFO` fallbacks, and other "older build" guards) now that there are no legacy servers/clients. These dual paths have been a recurring source of crashes and desync (e.g. duplicate quit broadcasts re-popping a rejoining slot). Audit, consolidate onto the HCDE-native path, and delete the dead branches. See `LEGACY_NETCODE_REMAINDER_AUDIT.md`. |
 
 ## Completion status (verified against source 2026-06-05)
 
@@ -164,6 +165,13 @@ picture; the per-feature `docs/HCDE_*_AUDIT.md` files hold the detail.
 - Keep actor registry compaction (#22) hardened before broadening replicated
   actor categories.
 - Treat RCON (#24) as admin tooling, not a gameplay packet extension.
+- **Eliminate legacy paths.** There are no legacy servers or clients to support,
+  so the dual "HCDE-native + legacy fallback" routing is pure liability. Drive the
+  remaining legacy remnants to zero: legacy gameplay-packet (`NCMD`) handling on
+  HCDE peers, the legacy `PRE_USER_INFO` join fallback, duplicate quit/disconnect
+  routes, and "the server may be running an older build" style guards. Consolidate
+  onto the HCDE service/live channel and delete dead branches once each is proven
+  unused. Track progress in `LEGACY_NETCODE_REMAINDER_AUDIT.md`.
 
 ### Rewind, observability, and determinism
 

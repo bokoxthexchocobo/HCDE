@@ -2408,6 +2408,19 @@ void FLevelLocals::DoReborn (int playernum, bool force)
 //
 void G_DoPlayerPop(int playernum)
 {
+	auto mo = players[playernum].mo;
+	if (mo == nullptr)
+	{
+		// Disconnect can be broadcast more than once while a runtime rejoin is
+		// already reusing the same slot. Treat a second pop as stale instead of
+		// dereferencing the already-cleared pawn.
+		playeringame[playernum] = false;
+		players[playernum].camera = nullptr;
+		players[playernum].DestroyPSprites();
+		DebugTrace::Warningf("player", "ignored stale player pop player=%d gametic=%d", playernum, gametic);
+		return;
+	}
+
 	playeringame[playernum] = false;
 
 	FString message = GStrings.GetString(deathmatch? "TXT_LEFTWITHFRAGS" : "TXT_LEFTTHEGAME");
@@ -2429,7 +2442,6 @@ void G_DoPlayerPop(int playernum)
 	}
 
 	// [RH] Make the player disappear
-	auto mo = players[playernum].mo;
 	mo->Level->Behaviors.StopMyScripts(mo);
 	// [ZZ] fire player disconnect hook
 	mo->Level->localEventManager->PlayerDisconnected(playernum);

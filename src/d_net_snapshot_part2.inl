@@ -844,6 +844,12 @@ static bool HCDETryApplyNativeServerSnapshotPayload(int clientNum, const uint8_t
 		for (int i = 0; i < numPlayers && size_t(i + 1) < quitterBytes; ++i)
 		{
 			const int quitter = quitters[i + 1];
+			if (quitter < 0 || quitter >= MAXPLAYERS || I_IsHCDEClientSetupInProgress(quitter))
+			{
+				DebugTrace::Warningf("net", "ignored stale/invalid authority quit broadcast client=%d from=%d gametic=%d clienttic=%d room=%u native=1",
+					quitter, clientNum, gametic, ClientTic, unsigned(CurrentRoomID));
+				continue;
+			}
 			Printf(PRINT_HIGH, "NetGame:: Authority reported client %d quit at gametic=%d clienttic=%d room=%u\n",
 				quitter, gametic, ClientTic, unsigned(CurrentRoomID));
 			DebugTrace::Warningf("net", "authority quit broadcast client=%d from=%d gametic=%d clienttic=%d room=%u native=1",
