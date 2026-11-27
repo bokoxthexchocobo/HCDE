@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 332622
+    "managedCSharpLoc": 332719
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 150804,
+    "convertedThisRunNative": 150964,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 189851,
+    "convertedThisRunManaged": 189944,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 338068,
+    "remainingNative": 337908,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 169331,
+    "convertedBehaviorNative": 169491,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 170018,
-    "convertedBehaviorManaged": 199522,
+    "combinedBehaviorNative": 170178,
+    "convertedBehaviorManaged": 199615,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -47764,6 +47764,57 @@
         "nativeLoc": 180,
         "managedLoc": 127,
         "conversionManagedCommit": "bf8183f8e42a524dae55440b63c6f097f1e50aad"
+      },
+      {
+        "name": "precision-palette-remap-chunk1395",
+        "bucket": "conversion",
+        "note": "Port PTM_BestColor, RGBtoHSV and MakeGoodRemap as executable palette operations.",
+        "auditSeams": "Three whole functions from palette.cpp. BestColor, SSE blending, HSVtoRGB, sorting helper declarations and InitPalette are excluded. Existing HSV-to-RGB helpers were found and are not duplicated or credited. Managed sorting supplies the uncredited sortforremap callee behavior.",
+        "auditRationale": "160 native LOC: PTM_BestColor 70-104 (35), RGBtoHSV 252-285 (34), MakeGoodRemap 414-504 (91). One translation unit; no declarations or inter-function comment bands.",
+        "auditUncreditedRangeCheck": "All three ranges passed uncredited_range_check.py before insertion.",
+        "auditPaddingReview": "PrecisionBestColor maps to palette.cpp 70-104, using the native power-distance metric, first/exclusive-end range, forward early exact match and reverse equal-distance tie handling. A call-local power table removes shared mutable cache races. RgbToHsv maps to palette.cpp 252-285, preserving grayscale and sector arithmetic. MakeGoodRemap maps to palette.cpp 414-504, preserving exact color-zero matches, last-colormap restrictions, descending duplicate-pair search, lower-index reuse, palette mutation and unresolved identity fallback. Equal-RGB sort ties use original index order for deterministic managed results; native qsort tie order is unspecified. No placeholder or padding methods.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmPalette1395Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/utility/palette.cpp",
+            "symbol": "PTM_BestColor",
+            "start": 70,
+            "end": 104,
+            "tests": [
+              "VmPalette1395SliceTests.GeneratedCasesMatchNativeReference",
+              "VmPalette1395SliceTests.PrecisionMatchingUsesExclusiveEndAndNativeTieDirection",
+              "VmPalette1395SliceTests.ConcurrentPrecisionCallsDoNotShareExponentState"
+            ]
+          },
+          {
+            "file": "src/common/utility/palette.cpp",
+            "symbol": "RGBtoHSV",
+            "start": 252,
+            "end": 285,
+            "tests": [
+              "VmPalette1395SliceTests.GeneratedCasesMatchNativeReference",
+              "VmPalette1395SliceTests.RgbToHsvHandlesSectorsAndGray"
+            ]
+          },
+          {
+            "file": "src/common/utility/palette.cpp",
+            "symbol": "MakeGoodRemap",
+            "start": 414,
+            "end": 504,
+            "tests": [
+              "VmPalette1395SliceTests.GeneratedCasesMatchNativeReference",
+              "VmPalette1395SliceTests.TransparentColorUsesExactDuplicateOnlyWhenColormapMatches",
+              "VmPalette1395SliceTests.OtherDuplicateFreesLowerIndexForColorZero",
+              "VmPalette1395SliceTests.DuplicateCandidatesRespectLastColormapAndNoDuplicateLeavesIdentity",
+              "VmPalette1395SliceTests.RemapValidatesAllBuffersBeforeMutation"
+            ]
+          }
+        ],
+        "nativeLoc": 160,
+        "managedLoc": 93,
+        "conversionManagedCommit": "b54bda9054a4645af90adf40b72152d87da6b41d"
       }
     ],
     "behaviorNativeChecksum": 508086,
