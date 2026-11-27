@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 151121,
+  "convertedThisRunNative": 151278,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 190036,
+  "convertedThisRunManaged": 190198,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 337751,
+  "remainingNative": 337594,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 169648,
+  "convertedBehaviorNative": 169805,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 170335,
-  "convertedBehaviorManaged": 199707,
+  "combinedBehaviorNative": 170492,
+  "convertedBehaviorManaged": 199869,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -47848,6 +47848,65 @@
       "nativeLoc": 157,
       "managedLoc": 92,
       "conversionManagedCommit": "108523f813c33f9fbbe32c838430486d2535823d"
+    },
+    {
+      "name": "special-colormaps-palette-loading-chunk1397",
+      "bucket": "conversion",
+      "note": "Port UpdateSpecialColormap, AddSpecialColormap, InitSpecialColormaps and ReadPalette; correct shared nearest-color RGB byte order.",
+      "auditSeams": "Four complete functions from palette.cpp. Native global state is represented by an instance; palette bytes are supplied by the host rather than read from the native filesystem. Declaration bands, SpecialColormapParms declarations, BestColor body and PNG/scanner helper bodies are not credited. Reuses VmPaletteBestColor and VmFScanner. Existing Playsim colormap startup hooks are outside this utility chunk.",
+      "auditRationale": "157 native LOC: UpdateSpecialColormap 808-850 (43), AddSpecialColormap 858-884 (27), InitSpecialColormaps 886-909 (24), ReadPalette 917-979 (63). One translation unit, complete function bodies only.",
+      "auditUncreditedRangeCheck": "All four ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "Update maps to palette.cpp 808-850, producing actual nearest-palette and grayscale tables. Add maps to 858-884, clamping endpoints, skipping reserved index zero and applying strict FLT_EPSILON matching. Initialize maps to 886-909, building six default maps and 31 desaturation tables. ReadPalette and its bounded PNG walk map to 917-979, handling negative indices, raw bytes, pre-IDAT PNG PLTE and JASC data with the existing scanner. Managed input checks reject nonfinite endpoints, invalid buffers, negative JASC counts and malformed PNGs explicitly. The shared nearest-color helper now decodes 0xAARRGGBB correctly; no additional BestColor native LOC are credited. No placeholders or padding methods.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSpecialColormap1397Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/utility/palette.cpp",
+          "symbol": "UpdateSpecialColormap",
+          "start": 808,
+          "end": 850,
+          "tests": [
+            "VmSpecialColormap1397SliceTests.TablesMatchCompiledNativeReference",
+            "VmSpecialColormap1397SliceTests.MissingPaletteStillBuildsGrayscaleAndInvalidInputDoesNotMutate"
+          ]
+        },
+        {
+          "file": "src/common/utility/palette.cpp",
+          "symbol": "AddSpecialColormap",
+          "start": 858,
+          "end": 884,
+          "tests": [
+            "VmSpecialColormap1397SliceTests.TablesMatchCompiledNativeReference",
+            "VmSpecialColormap1397SliceTests.AddClampsAndUsesStrictNativeFloatEpsilon"
+          ]
+        },
+        {
+          "file": "src/common/utility/palette.cpp",
+          "symbol": "InitSpecialColormaps",
+          "start": 886,
+          "end": 909,
+          "tests": [
+            "VmSpecialColormap1397SliceTests.TablesMatchCompiledNativeReference",
+            "VmSpecialColormap1397SliceTests.InitializationPreservesReservedInverseAndDefaultTables"
+          ]
+        },
+        {
+          "file": "src/common/utility/palette.cpp",
+          "symbol": "ReadPalette",
+          "start": 917,
+          "end": 979,
+          "tests": [
+            "VmSpecialColormap1397SliceTests.RawAndMissingPalettesPreserveNativeCountsAndBufferBoundaries",
+            "VmSpecialColormap1397SliceTests.JascUsesExistingScannerAndRejectsBadNumbers",
+            "VmSpecialColormap1397SliceTests.PngPaletteWalkSkipsAncillaryChunksAndCapsPaletteSize",
+            "VmSpecialColormap1397SliceTests.PngWithoutPreIdatPaletteAndTruncatedChunksFailExplicitly"
+          ]
+        }
+      ],
+      "nativeLoc": 157,
+      "managedLoc": 162,
+      "conversionManagedCommit": "280ffe5b52843bd891744464fc10b0994e149220"
     }
   ],
   "behaviorNativeChecksum": 508086,
