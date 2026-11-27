@@ -59,3 +59,14 @@ reports 20,739 passes and the same two sector-entry failures with
 `ceiling: false`. MigrationMatrix reports one generator-test failure in the
 full run, then passes all 11 tests on an isolated rerun; that intermittent
 failure is not claimed to be fixed. No push was performed.
+
+## Follow-up audit
+
+No functional defect was found in the blend or averaging methods. Alignment,
+vector bounds, in-place processing, scalar tails, alpha conventions, and wide
+average accumulators were checked against native behavior and the documented
+safety adaptations. Additional tests compare every alpha from 0 through 256
+against independent scalar arithmetic over 257 pixels, and check that empty
+input never touches the destination or loads a vector. All eight tests pass
+both normally and with hardware intrinsics disabled. Source, original port
+commit, and native credit are unchanged.

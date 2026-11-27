@@ -85,4 +85,33 @@ public class VmPaletteBlend1396SliceTests
         Array.Fill(pixels, 0xffffffff);
         Assert.Equal(0xffffffffu, S.AverageColor(pixels));
     }
+
+    [Fact]
+    public void EveryAlphaMatchesIndependentScalarArithmetic()
+    {
+        var source = Enumerable.Range(0, 257).Select(i =>
+            0x53000000u | ((uint)(i % 256) << 16) | ((uint)(255 - i % 256) << 8) | (uint)(i * 17 % 256)).ToArray();
+        for (int alpha = 0; alpha <= 256; alpha++)
+        {
+            uint[] destination = Enumerable.Repeat(0xa1000000u, source.Length).ToArray();
+            S.Blend(source, destination, 0, 127, 255, alpha);
+            for (int i = 0; i < source.Length; i++)
+            {
+                if (alpha == 0) { Assert.Equal(source[i], destination[i]); continue; }
+                int red = (int)((source[i] >> 16) & 255) * (256 - alpha) / 256;
+                int green = ((int)((source[i] >> 8) & 255) * (256 - alpha) + 127 * alpha) / 256;
+                int blue = ((int)(source[i] & 255) * (256 - alpha) + 255 * alpha) / 256;
+                uint high = alpha == 256 || (Sse2.IsSupported && i < 256) ? 0u : 0xa1000000u;
+                Assert.Equal(high | (uint)(red << 16 | green << 8 | blue), destination[i]);
+            }
+        }
+    }
+
+    [Fact]
+    public void EmptySourceNeverTouchesDestinationOrLoadsVectors()
+    {
+        uint[] destination = { 0x12345678 };
+        foreach (int alpha in new[] { 0, 128, 256 }) S.Blend([], destination, 1, 2, 3, alpha);
+        Assert.Equal(0x12345678u, destination[0]);
+    }
 }
