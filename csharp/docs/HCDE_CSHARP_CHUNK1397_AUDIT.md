@@ -14,7 +14,8 @@ Port commit: `280ffe5b52843bd891744464fc10b0994e149220`.
 Four complete functions total 157 physical native lines from one translation
 unit. Every range passed the uncredited-range check. Declarations, parameter
 tables, inter-function comments, BestColor's body, and helper bodies in other
-translation units are excluded. Managed source contains 162 lines.
+translation units are excluded. The original port introduced 162 managed
+lines; the follow-up audit records the current size.
 
 ## Behavior and integration boundaries
 

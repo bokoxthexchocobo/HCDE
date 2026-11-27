@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 151278,
+  "convertedThisRunNative": 151458,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 190200,
+  "convertedThisRunManaged": 190308,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 337594,
+  "remainingNative": 337414,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 169805,
+  "convertedBehaviorNative": 169985,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 170492,
-  "convertedBehaviorManaged": 199871,
+  "combinedBehaviorNative": 170672,
+  "convertedBehaviorManaged": 199979,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -47907,6 +47907,118 @@
       "nativeLoc": 157,
       "managedLoc": 164,
       "conversionManagedCommit": "280ffe5b52843bd891744464fc10b0994e149220"
+    },
+    {
+      "name": "cmdlib-filesystem-formatting-chunk1398",
+      "bucket": "conversion",
+      "note": "Port filesystem queries, recursive file lookup, platform directory creation, GUID formatting and local ASCII time.",
+      "auditSeams": "Complete functions from cmdlib.cpp only. Native Windows/POSIX mkdir alternatives share Directory.CreateDirectory, with POSIX mode 0755. Stat queries use managed metadata and link resolution; readability uses the matching OS access primitive. Native declaration bands and unrelated file-removal helpers are excluded. Existing file-search startup callback wiring remains outside this utility chunk.",
+      "auditRationale": "180 native LOC across complete functions and platform alternatives in one translation unit. No type declarations, comment-only bands or mixed translation units.",
+      "auditUncreditedRangeCheck": "Full tally scan showed every selected range uncredited before insertion.",
+      "auditPaddingReview": "FileExists maps to cmdlib.cpp 135-140; RecursiveFileExists to 151-172; FileReadable to 182-190; DirExists to 200-205; DirEntryExists to 215-232. Real filesystem operations preserve file/directory distinctions, readability and base-first recursive lookup. FormatGuid maps to 476-484 and AsciiTime to 494-511, including capacity-limited NUL termination and Unknown fallback. CreatePath maps to DoCreatePath 521-568 and Windows/POSIX public variants 570-584 and 586-614, using actual recursive OS directory creation. Expected lookup errors return explicit not-found results; creation failures propagate. Directory links are followed with a visited-target guard instead of native unbounded recursion. No placeholder or padding methods.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmCmdLibFileSystem1398Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "FileExists",
+          "start": 135,
+          "end": 140,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.QueriesDistinguishFilesDirectoriesMissingAndUnicodePaths"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "RecursiveFileExists",
+          "start": 151,
+          "end": 172,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchFindsNestedFilesAndPrefersTheBaseDirectory",
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchSkipsHiddenDirectoriesAndCreationErrorsPropagate"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "FileReadable",
+          "start": 182,
+          "end": 190,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.QueriesDistinguishFilesDirectoriesMissingAndUnicodePaths"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "DirExists",
+          "start": 200,
+          "end": 205,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.QueriesDistinguishFilesDirectoriesMissingAndUnicodePaths"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "DirEntryExists",
+          "start": 215,
+          "end": 232,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.QueriesDistinguishFilesDirectoriesMissingAndUnicodePaths"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "FormatGUID",
+          "start": 476,
+          "end": 484,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.GuidFormattingMatchesNativeCaseBracesTruncationAndTermination",
+            "VmCmdLibFileSystem1398SliceTests.GeneratedGuidBuffersMatchCompiledNativeReference"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "myasctime",
+          "start": 494,
+          "end": 511,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.AsciiTimeUsesInvariantGregorianFieldsAndNativeUnknownFallback"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "DoCreatePath",
+          "start": 521,
+          "end": 568,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchFindsNestedFilesAndPrefersTheBaseDirectory",
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchSkipsHiddenDirectoriesAndCreationErrorsPropagate"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "CreatePath (_WIN32)",
+          "start": 570,
+          "end": 584,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchFindsNestedFilesAndPrefersTheBaseDirectory",
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchSkipsHiddenDirectoriesAndCreationErrorsPropagate"
+          ]
+        },
+        {
+          "file": "src/common/utility/cmdlib.cpp",
+          "symbol": "CreatePath (POSIX)",
+          "start": 586,
+          "end": 614,
+          "tests": [
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchFindsNestedFilesAndPrefersTheBaseDirectory",
+            "VmCmdLibFileSystem1398SliceTests.RecursiveSearchSkipsHiddenDirectoriesAndCreationErrorsPropagate"
+          ]
+        }
+      ],
+      "nativeLoc": 180,
+      "managedLoc": 108,
+      "conversionManagedCommit": "ab4e859ef953a6703dde05b58ec9ddb996a1f22f"
     }
   ],
   "behaviorNativeChecksum": 508086,
