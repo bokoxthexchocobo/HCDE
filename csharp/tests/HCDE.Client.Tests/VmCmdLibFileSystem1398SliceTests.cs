@@ -113,6 +113,23 @@ public class VmCmdLibFileSystem1398SliceTests
     }
 
     [Fact]
+    public void EveryGuidCapacityPreservesTerminationAndSentinels()
+    {
+        Guid guid = Guid.Parse("01234567-89ab-cdef-0123-456789abcdef");
+        byte[] expected = Encoding.ASCII.GetBytes("{01234567-89ab-cdef-0123-456789abcdef}");
+        for (int size = 0; size <= 64; size++)
+        {
+            byte[] buffer = Enumerable.Repeat((byte)0xcc, 65).ToArray();
+            S.FormatGuid(guid, buffer.AsSpan(0, size));
+            if (size == 0) { Assert.All(buffer, value => Assert.Equal(0xcc, value)); continue; }
+            int length = Math.Min(38, size - 1);
+            Assert.Equal(expected[..length], buffer[..length]);
+            Assert.Equal(0, buffer[length]);
+            Assert.All(buffer[(length + 1)..], value => Assert.Equal(0xcc, value));
+        }
+    }
+
+    [Fact]
     public void AsciiTimeUsesInvariantGregorianFieldsAndNativeUnknownFallback()
     {
         CultureInfo previous = CultureInfo.CurrentCulture;

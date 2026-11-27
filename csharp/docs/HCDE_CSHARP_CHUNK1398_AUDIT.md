@@ -80,3 +80,17 @@ and the same two sector-entry failures with `ceiling: false`.
 MigrationMatrix passes 11/11 with the working temporary Python launcher.
 The final-source build has zero warnings/errors and the 15 targeted tests
 pass. No push was performed.
+
+## Follow-up audit
+
+No functional defect was found in the credited methods. A live Windows
+junction fixture exercised directory classification, traversal through a
+directory link, and termination when a child junction linked back to the
+search root. All checks passed; owned links and files were removed without
+recursive deletion. This closes the original Windows junction coverage gap;
+POSIX runtime behavior remains unexecuted here.
+
+A new regression covers every GUID output capacity from 0 through 64,
+checking prefix truncation, NUL termination, and untouched sentinel bytes.
+All seven filesystem/formatting tests pass, including the original compiled
+native checksum. Source, original port commit, and native credit are unchanged.
