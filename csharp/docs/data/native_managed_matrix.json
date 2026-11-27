@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 332355
+    "managedCSharpLoc": 332493
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 150453,
+    "convertedThisRunNative": 150624,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 189586,
+    "convertedThisRunManaged": 189722,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 338419,
+    "remainingNative": 338248,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 168980,
+    "convertedBehaviorNative": 169151,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 169667,
-    "convertedBehaviorManaged": 199257,
+    "combinedBehaviorNative": 169838,
+    "convertedBehaviorManaged": 199393,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -47683,6 +47683,46 @@
         "nativeLoc": 150,
         "managedLoc": 158,
         "conversionManagedCommit": "b6d6effcb2a71569e40474a6bac4e4dfdf1f37f8"
+      },
+      {
+        "name": "response-file-expansion-chunk1393",
+        "bucket": "conversion",
+        "note": "Port M_FindResponseFile and ParseCommandLine and expand response arguments in the client entry point.",
+        "auditSeams": "Two complete functions from m_misc.cpp only. Reuses the existing Uncomment port; does not credit comments between functions, global declarations, configuration writes or screenshot code. Managed allocation replaces the native two-pass buffer sizing. ReadFile is managed host I/O glue, not additional native credit.",
+        "auditRationale": "171 native LOC: whole M_FindResponseFile 156-244 (89) and ParseCommandLine 251-332 (82), one translation unit.",
+        "auditUncreditedRangeCheck": "Both ranges passed uncredited_range_check.py before insertion.",
+        "auditPaddingReview": "Expand maps to native m_misc.cpp 156-244. ParseCommandLine maps to native m_misc.cpp 251-332. Expansion mutates a copied argv in place, preserves argv[0], processes nested response files at the insertion point, counts only nonempty expansions, limits expansion to 100, removes remaining response references, and emits diagnostics. Parsing handles control-space separators, adjacent quoted tokens, escaped quotes within quoted text, empty and unterminated quotes, and C-string NUL termination. ReadFile and Program.Main are host integration only. No padding methods or declarations are credited.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmResponseFile1393Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/m_misc.cpp",
+            "symbol": "M_FindResponseFile",
+            "start": 156,
+            "end": 244,
+            "tests": [
+              "VmResponseFile1393SliceTests.ExpansionPreservesOrderAndReusesCommentRemoval",
+              "VmResponseFile1393SliceTests.EmptyAndMissingFilesAreRemovedWithoutCountingAsExpansions",
+              "VmResponseFile1393SliceTests.SelfReferenceHitsLimitAndDoesNotReadFurtherFiles",
+              "VmResponseFile1393SliceTests.ResponseArgumentsFeedTheExistingLauncher"
+            ]
+          },
+          {
+            "file": "src/m_misc.cpp",
+            "symbol": "ParseCommandLine",
+            "start": 251,
+            "end": 332,
+            "tests": [
+              "VmResponseFile1393SliceTests.ParserMatchesNativeReferenceForGeneratedCommandLines",
+              "VmResponseFile1393SliceTests.ParserKeepsNativeQuoteBoundariesAndEscapes",
+              "VmResponseFile1393SliceTests.ParserStopsAtNulAndPreservesLiteralUnquotedBackslashes"
+            ]
+          }
+        ],
+        "nativeLoc": 171,
+        "managedLoc": 136,
+        "conversionManagedCommit": "b7ab22977cec704f232bd7a88287eccb1dacf097"
       }
     ],
     "behaviorNativeChecksum": 508086,
