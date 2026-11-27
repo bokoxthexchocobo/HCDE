@@ -129,4 +129,24 @@ public class VmResponseFile1393SliceTests
         }
         Assert.Null(S.ReadFile(path));
     }
+
+    [Fact]
+    public void BareAtAndUnreadableFileWarnAndPreserveFollowingArguments()
+    {
+        string path = Path.GetTempFileName();
+        try
+        {
+            using var locked = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+            var logs = new List<string>();
+            var result = S.Expand(new[] { "hcde", "@", "@" + path, "--help" }, S.ReadFile, logs.Add);
+            Assert.Equal(new[] { "hcde", "--help" }, result);
+            Assert.Equal(new[] { "No such response file ()!", $"No such response file ({path})!" }, logs);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+        Assert.Null(S.ReadFile(Path.GetTempPath()));
+        Assert.Throws<ArgumentNullException>(() => S.ReadFile(null!));
+    }
 }

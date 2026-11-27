@@ -19,8 +19,8 @@ removes missing and empty files with the native diagnostics, counts only
 nonempty expansions, and stops reading after 100 successful expansions.
 It reuses `VmMiscResponseUncomment` with the native flags. Original argv
 is not mutated. File reading and client `Program.Main` wiring are host glue.
-Missing files produce the expansion warning; other unexpected I/O errors
-propagate. Managed strings and automatic allocation replace native byte
+File-open failures produce the expansion warning; exceptions from injected
+host callbacks propagate. Managed strings and automatic allocation replace native byte
 buffers and the two-pass allocation calculation.
 
 The parser preserves adjacent quoted-token boundaries, empty and unterminated
@@ -50,3 +50,19 @@ The full solution test gate remains unsuccessful. MigrationMatrix passes all
 Client reports a failure in `Collect_IncludesLinuxSharePaths` and its test
 host crashes; the suite is therefore incomplete for that assembly.
 No push was performed. This chunk does not claim to fix those broader gates.
+
+## Follow-up audit
+
+One error-path mismatch was fixed: bare `@` passed an empty filename to
+`File.ReadAllText` and threw rather than warning and continuing. The adapter
+also allowed denied or locked file opens to terminate startup. Native
+`FileReader::OpenFile` returns false for these open failures. `ReadFile` now
+returns null for empty paths, IO failures, and access denial; `Expand` emits
+the existing native warning and preserves subsequent arguments. Null API
+arguments still throw explicitly. Exceptions from custom callbacks still
+propagate, so programming errors are not swallowed.
+
+Regression tests cover bare `@`, an exclusively locked file, a directory,
+and null input. The existing native parser checksum still passes. All 11
+targeted response-file and comment-removal tests pass. The source now has
+138 managed lines; the original port commit and 171 native lines are unchanged.

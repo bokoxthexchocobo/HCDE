@@ -120,15 +120,17 @@ public static class VmResponseFile1393Slice
 
     public static string? ReadFile(string path)
     {
+        ArgumentNullException.ThrowIfNull(path);
+        if (path.Length == 0) return null;
         try
         {
             return File.ReadAllText(path);
         }
-        catch (FileNotFoundException)
+        catch (IOException)
         {
-            return null; // Expand emits the native missing-file warning.
+            return null; // Expand reports native file-open failures and continues.
         }
-        catch (DirectoryNotFoundException)
+        catch (UnauthorizedAccessException)
         {
             return null;
         }
