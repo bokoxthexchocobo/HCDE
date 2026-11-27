@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 150303,
+  "convertedThisRunNative": 150453,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 189428,
+  "convertedThisRunManaged": 189586,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 338569,
+  "remainingNative": 338419,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 168830,
+  "convertedBehaviorNative": 168980,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 169517,
-  "convertedBehaviorManaged": 199099,
+  "combinedBehaviorNative": 169667,
+  "convertedBehaviorManaged": 199257,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -47630,6 +47630,43 @@
       "nativeLoc": 182,
       "managedLoc": 136,
       "conversionManagedCommit": "e280769898e34b4ab3165ff958e5ad21c59656c7"
+    },
+    {
+      "name": "unicode-font-substitutions-chunk1392",
+      "bucket": "conversion",
+      "note": "Port complete stripaccent and getAlternative functions; connect native accent folding to the special-font default hook.",
+      "auditSeams": "Only complete function bodies are credited. UTF-8 decoding, encoding and case tables remain outside this chunk. No declarations or inter-function comments are credited.",
+      "auditRationale": "150 native LOC in two whole executable functions from one translation unit.",
+      "auditUncreditedRangeCheck": "Both 267-334 and 342-423 passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "StripAccent maps to native utf8.cpp 267-334. GetAlternative maps to native utf8.cpp 342-423. Both methods execute the original branches and tables without placeholder plans. Preserve native cedilla uppercase behavior, Hungarian substitutions, the 0x20f table entry and single-step fallback.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Playsim/VmUnicodeFont1392Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/utility/utf8.cpp",
+          "symbol": "stripaccent",
+          "start": 267,
+          "end": 334,
+          "tests": [
+            "VmUnicodeFont1392SliceTests.AccentMappingsPreserveNativeResults",
+            "VmUnicodeFont1392SliceTests.EntireExtendedLatinTableIsAddressable"
+          ]
+        },
+        {
+          "file": "src/common/utility/utf8.cpp",
+          "symbol": "getAlternative",
+          "start": 342,
+          "end": 423,
+          "tests": [
+            "VmUnicodeFont1392SliceTests.AlternativesAreSingleStepAndKeepUnknownCharacters",
+            "VmSpecialFont1192SliceTests.SpecialFontUsesNativeAccentMappingByDefault"
+          ]
+        }
+      ],
+      "nativeLoc": 150,
+      "managedLoc": 158,
+      "conversionManagedCommit": "b6d6effcb2a71569e40474a6bac4e4dfdf1f37f8"
     }
   ],
   "behaviorNativeChecksum": 508086,
