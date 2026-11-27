@@ -10,11 +10,11 @@ Generated: 2026-11-26. Machine-readable: [`data/native_managed_matrix.json`](dat
 
 ### Run tally
 
-- Converted this run (native behavior, tested): **150,624** native lines.
+- Converted this run (native behavior, tested): **150,804** native lines.
 - Recognition this run (already ported, tested): **-4,753** native lines.
-- Added this run (managed): **189,724** C# lines.
-- Cumulative conversion (native): **169,151**; recognition: **687**; combined: **169,838**.
-- Native engine remaining (scope): **338,248** lines.
+- Added this run (managed): **189,851** C# lines.
+- Cumulative conversion (native): **169,331**; recognition: **687**; combined: **170,018**.
+- Native engine remaining (scope): **338,068** lines.
 
 Native lines count toward conversion only when matching behavior is implemented and covered by regression tests.
 

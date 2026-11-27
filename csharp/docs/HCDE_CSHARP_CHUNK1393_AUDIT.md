@@ -12,7 +12,8 @@ Port commit: `b7ab22977cec704f232bd7a88287eccb1dacf097`.
 These are two complete functions totaling 171 physical native lines from
 one translation unit. Both ranges were uncredited before insertion.
 Inter-function comments, declarations, and other functions are excluded.
-The 136-line managed source is fully executable; no padding methods were added.
+The original port introduced 136 managed lines; the follow-up audit below
+records the current size. No padding methods were added.
 
 `Expand` preserves the executable argument, expands nested files in place,
 removes missing and empty files with the native diagnostics, counts only

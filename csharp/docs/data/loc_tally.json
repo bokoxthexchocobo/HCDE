@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 150624,
+  "convertedThisRunNative": 150804,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 189724,
+  "convertedThisRunManaged": 189851,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 338248,
+  "remainingNative": 338068,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 169151,
+  "convertedBehaviorNative": 169331,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 169838,
-  "convertedBehaviorManaged": 199395,
+  "combinedBehaviorNative": 170018,
+  "convertedBehaviorManaged": 199522,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -47707,6 +47707,47 @@
       "nativeLoc": 171,
       "managedLoc": 138,
       "conversionManagedCommit": "b7ab22977cec704f232bd7a88287eccb1dacf097"
+    },
+    {
+      "name": "screenshot-pcx-names-chunk1394",
+      "bucket": "conversion",
+      "note": "Port complete WritePCXfile and FindFreeName functions. Correct per-plane padding for odd-width truecolor images; validate managed input before writing.",
+      "auditSeams": "Only the two whole functions in m_misc.cpp are credited. pcx_t declarations, putc wrapper, WritePNGfile, M_ScreenShot dispatch and screenshot directory policy are excluded. Stream.WriteByte replaces putc. The native screenshot capture dispatcher is not integrated by this chunk.",
+      "auditRationale": "180 native LOC: WritePCXfile 448-585 (138) and FindFreeName 607-648 (42), one translation unit.",
+      "auditUncreditedRangeCheck": "Both ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "WritePcx maps to m_misc.cpp 448-585. It writes a real PCX header, deinterleaves RGB or BGRA data into planes, respects source pitch, encodes RLE runs with 63-byte limits and high-byte escapes, and writes the paletted trailer. Odd-width truecolor plane padding deliberately fixes the native single-pad-row defect. FindFreeName maps to m_misc.cpp 607-648. It checks existence for up to 10000 candidates, resamples local time each attempt, formats timestamp and numeric fallback suffixes, and preserves the original prefix on exhaustion. No declarations, placeholder functions or extra translation units are credited.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmScreenshot1394Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/m_misc.cpp",
+          "symbol": "WritePCXfile",
+          "start": 448,
+          "end": 585,
+          "tests": [
+            "VmScreenshot1394SliceTests.SupportedCasesMatchNativeReferenceBytes",
+            "VmScreenshot1394SliceTests.HeaderAndPaletteAreWrittenAndStreamRemainsOpen",
+            "VmScreenshot1394SliceTests.OddWidthColorRowsPadEveryPlaneAndHonorPitch",
+            "VmScreenshot1394SliceTests.RleSplitsLongRunsAndEscapesHighLiterals",
+            "VmScreenshot1394SliceTests.InvalidDimensionsPitchPaletteAndBufferFailBeforeWriting"
+          ]
+        },
+        {
+          "file": "src/m_misc.cpp",
+          "symbol": "FindFreeName",
+          "start": 607,
+          "end": 648,
+          "tests": [
+            "VmScreenshot1394SliceTests.FreeNameUsesTimestampThenCollisionSuffix",
+            "VmScreenshot1394SliceTests.UnavailableTimeUsesNumericNamesAndExhaustionPreservesPrefix",
+            "VmScreenshot1394SliceTests.NameSearchReadsTimeOnEveryAttemptAndPropagatesHostErrors"
+          ]
+        }
+      ],
+      "nativeLoc": 180,
+      "managedLoc": 127,
+      "conversionManagedCommit": "bf8183f8e42a524dae55440b63c6f097f1e50aad"
     }
   ],
   "behaviorNativeChecksum": 508086,
