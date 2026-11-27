@@ -55,3 +55,16 @@ after reporting 695 passes, so that assembly's coverage is incomplete.
 Playsim reports 20,739 passes and the same two sector-entry failures with
 `ceiling: false`. MigrationMatrix passes 11/11 with the temporary working
 Python launcher. No push is permitted until the full-suite gate passes.
+
+## Follow-up audit
+
+No functional defect was found in the three credited methods. Their branches,
+tie rules, exclusive ranges, alpha handling, colormap gating, and mutation
+boundaries were reviewed against native code. The shared cache removal and
+deterministic sort ties remain documented managed choices.
+
+Two extra regression tests cover all 4,913 colors in a 17-by-17-by-17 RGB
+grid round-tripped through the existing HSV-to-RGB helper, plus multi-entry
+duplicate ordering and untouched buffer tails. All 15 palette tests pass,
+including the compiled-native reference checksum. Source and native credit
+remain unchanged.

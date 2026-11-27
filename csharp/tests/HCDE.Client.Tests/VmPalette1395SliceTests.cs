@@ -128,5 +128,33 @@ public class VmPalette1395SliceTests
         Assert.All(remap, value => Assert.Equal(99, value));
     }
 
+    [Fact]
+    public void DenseRgbGridRoundTripsThroughExistingNativeHsvHelper()
+    {
+        for (int r = 0; r <= 16; r++)
+        for (int g = 0; g <= 16; g++)
+        for (int b = 0; b <= 16; b++)
+        {
+            var hsv = S.RgbToHsv(r / 16f, g / 16f, b / 16f);
+            var rgb = VmAmMapPlayerArrow1140Slice.HsvToRgb(hsv.H, hsv.S, hsv.V);
+            Assert.InRange(MathF.Abs(rgb.R - r / 16f), 0, 0.000001f);
+            Assert.InRange(MathF.Abs(rgb.G - g / 16f), 0, 0.000001f);
+            Assert.InRange(MathF.Abs(rgb.B - b / 16f), 0, 0.000001f);
+        }
+    }
+
+    [Fact]
+    public void DuplicateRunsUseDocumentedIndexOrderAndLeaveBufferTailsAlone()
+    {
+        uint[] palette = Grays().Concat(new[] { 0x12345678u }).ToArray();
+        palette[200] = palette[210] = palette[220];
+        var remap = Enumerable.Repeat((byte)99, 257).ToArray();
+        S.MakeGoodRemap(palette, remap);
+        Assert.Equal(210, remap[0]);
+        Assert.Equal(220, remap[210]);
+        Assert.Equal(0x12345678u, palette[256]);
+        Assert.Equal(99, remap[256]);
+    }
+
     static uint[] Grays() => Enumerable.Range(0, 256).Select(i => 0xff000000u | (uint)(i * 65793)).ToArray();
 }
