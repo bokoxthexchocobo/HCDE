@@ -3,7 +3,11 @@
 # Exits 1 if per-VM-file managed additions in port commit < 50% of chunk nativeLoc.
 set -euo pipefail
 NUM="$1"
-REPO=/workspace
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+# Native Python on Git Bash needs a Windows path inside its inline scripts.
+if command -v cygpath >/dev/null 2>&1; then
+  REPO="$(cygpath -m "$REPO")"
+fi
 SHA="${2:-$(git -C "$REPO" rev-parse HEAD)}"
 RETIRED=$(python3 -c "
 import json, sys
