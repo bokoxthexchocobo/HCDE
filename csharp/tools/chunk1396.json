@@ -1,0 +1,51 @@
+[
+  {
+    "name": "palette-blend-average-chunk1396",
+    "bucket": "conversion",
+    "note": "Port SSE2 palette blending, scalar dispatch/tails, and averageColor. Use wide average sums to prevent overflow on large textures.",
+    "auditSeams": "Three whole functions from palette.cpp only. Native aligned and unaligned SSE2 branches share managed unaligned-safe vector loads/stores. Color declarations, ISA includes, other palette functions and renderer call sites are outside credit.",
+    "auditRationale": "157 native LOC: DoBlending_SSE2 113-188 (76), DoBlending 191-239 (49), averageColor 512-543 (32). Single translation unit, complete functions only.",
+    "auditUncreditedRangeCheck": "All three ranges passed uncredited_range_check.py before tally insertion.",
+    "auditPaddingReview": "BlendSse2 maps to palette.cpp 113-188. It unpacks bytes, multiplies inverse alpha, performs saturating adds, shifts and repacks actual SIMD groups. Blend maps to palette.cpp 191-239: zero-alpha copy, full-alpha fill, SIMD prefix and scalar tail, preserving native SIMD alpha clearing versus scalar destination-alpha preservation. AverageColor maps to palette.cpp 512-543: empty white, byte-channel averaging, truncation and max-channel rescaling. Wide sums intentionally fix native accumulator overflow. Input validation and exact in-place/disjoint span support are managed safety adaptations. No placeholder or padding methods.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmPaletteBlend1396Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/utility/palette.cpp",
+        "symbol": "DoBlending_SSE2",
+        "start": 113,
+        "end": 188,
+        "tests": [
+          "VmPaletteBlend1396SliceTests.BlendAndAverageMatchCompiledNativeAcrossAlignmentAndCounts",
+          "VmPaletteBlend1396SliceTests.IntermediateBlendPreservesNativeSimdAndScalarAlphaRules"
+        ]
+      },
+      {
+        "file": "src/common/utility/palette.cpp",
+        "symbol": "DoBlending",
+        "start": 191,
+        "end": 239,
+        "tests": [
+          "VmPaletteBlend1396SliceTests.BlendAndAverageMatchCompiledNativeAcrossAlignmentAndCounts",
+          "VmPaletteBlend1396SliceTests.ZeroAlphaCopiesAndFullAlphaFillsWithoutTouchingTail",
+          "VmPaletteBlend1396SliceTests.InvalidArgumentsAndPartialOverlapFailBeforeMutation"
+        ]
+      },
+      {
+        "file": "src/common/utility/palette.cpp",
+        "symbol": "averageColor",
+        "start": 512,
+        "end": 543,
+        "tests": [
+          "VmPaletteBlend1396SliceTests.BlendAndAverageMatchCompiledNativeAcrossAlignmentAndCounts",
+          "VmPaletteBlend1396SliceTests.AverageColorTruncatesAndRescalesWithNativeAlphaConventions",
+          "VmPaletteBlend1396SliceTests.LargeWhiteTextureDoesNotOverflowNative32BitAccumulators"
+        ]
+      }
+    ],
+    "nativeLoc": 157,
+    "managedLoc": 92,
+    "conversionManagedCommit": "108523f813c33f9fbbe32c838430486d2535823d"
+  }
+]
