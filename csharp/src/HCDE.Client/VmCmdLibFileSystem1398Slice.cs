@@ -97,9 +97,9 @@ public static class VmCmdLibFileSystem1398Slice
         return time?.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? "Unknown\n";
     }
 
-    [DllImport("msvcrt.dll", EntryPoint = "_waccess", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    [DllImport("msvcrt.dll", EntryPoint = "_waccess", CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
     private static extern int WindowsAccess(string path, int mode);
 
-    [DllImport("libc", EntryPoint = "access", ExactSpelling = true)]
+    [DllImport("libc", EntryPoint = "access", ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
     private static extern int UnixAccess([MarshalAs(UnmanagedType.LPUTF8Str)] string path, int mode);
 }
