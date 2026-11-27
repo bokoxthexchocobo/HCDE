@@ -225,4 +225,10 @@ public class VmSpecialFont1192SliceTests
         tex.Left[1] = left1;
         return tex;
     }
+    [Fact]
+    public void SpecialFontUsesNativeAccentMappingByDefault()
+    {
+        VmSpecialFont1192Slice.Clear();
+        Assert.Equal((int)'e', VmSpecialFont1192Slice.StripAccent(0xe9));
+    }
 }

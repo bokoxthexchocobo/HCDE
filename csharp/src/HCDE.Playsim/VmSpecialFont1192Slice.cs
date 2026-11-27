@@ -22,7 +22,7 @@ public static class VmSpecialFont1192Slice
     public static Action<GameTexture, GameTexture>? FontCharCreated;
     public static Func<int, int> UpperForLower = code => code;
     public static Func<int, bool> IsLower = _ => false;
-    public static Func<int, int> StripAccent = code => code;
+    public static Func<int, int> StripAccent = VmUnicodeFont1392Slice.StripAccent;
     public static Func<Pal, int> Pick = _ => 0;
 
     static readonly Dictionary<int, List<RemapTable>> Slots = new();
@@ -260,7 +260,7 @@ public static class VmSpecialFont1192Slice
         FontCharCreated = null;
         UpperForLower = code => code;
         IsLower = _ => false;
-        StripAccent = code => code;
+        StripAccent = VmUnicodeFont1392Slice.StripAccent;
         Pick = _ => 0;
         var identity = new RemapTable();
         for (var i = 0; i < 256; i++)
