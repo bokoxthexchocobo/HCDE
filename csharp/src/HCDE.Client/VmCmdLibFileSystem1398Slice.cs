@@ -22,9 +22,12 @@ public static class VmCmdLibFileSystem1398Slice
             {
                 FileSystemInfo info = (attributes & FileAttributes.Directory) != 0
                     ? new DirectoryInfo(path) : new FileInfo(path);
-                FileSystemInfo? target = info.ResolveLinkTarget(returnFinalTarget: true);
-                if (target is null) return false;
-                attributes = File.GetAttributes(target.FullName);
+                if (info.LinkTarget is not null)
+                {
+                    FileSystemInfo? target = info.ResolveLinkTarget(returnFinalTarget: true);
+                    if (target is null) return false;
+                    attributes = File.GetAttributes(target.FullName);
+                }
             }
             directory = (attributes & FileAttributes.Directory) != 0;
             return true;
@@ -58,7 +61,7 @@ public static class VmCmdLibFileSystem1398Slice
             try
             {
                 var info = new DirectoryInfo(current);
-                string? resolved = (info.Attributes & FileAttributes.ReparsePoint) != 0
+                string? resolved = info.LinkTarget is not null
                     ? info.ResolveLinkTarget(returnFinalTarget: true)?.FullName : info.FullName;
                 if (resolved is null || !visited.Add(Path.TrimEndingDirectorySeparator(resolved))) continue;
                 string candidate = current + "/" + file;
