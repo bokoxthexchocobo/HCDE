@@ -11,9 +11,9 @@ public static class VmPaletteBestColor
         {
             var co = indexMap.Length > 0 ? indexMap[color] : color;
             var entry = palette[co];
-            var pr = (entry >> 0) & 0xFF;
+            var pr = (entry >> 16) & 0xFF;
             var pg = (entry >> 8) & 0xFF;
-            var pb = (entry >> 16) & 0xFF;
+            var pb = entry & 0xFF;
             var x = r - pr;
             var y = g - pg;
             var z = b - pb;
