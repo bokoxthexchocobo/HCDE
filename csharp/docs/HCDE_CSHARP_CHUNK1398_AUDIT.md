@@ -55,8 +55,8 @@ native Unknown-newline fallback when the host cannot provide local time.
 The methods are callable utilities. Existing startup/file-search callback
 wiring remains outside this chunk. Runtime filesystem tests were executed
 on Windows x64; POSIX APIs/mode handling and x86 runtime behavior were not
-executed here. Link resolution/cycle handling is implemented but not exercised
-by privileged Windows symlink/junction fixtures in this run.
+executed here. The original validation did not exercise Windows links;
+the follow-up audit below adds live junction/cycle coverage.
 
 ## Validation
 

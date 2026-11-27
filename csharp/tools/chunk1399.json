@@ -1,0 +1,61 @@
+[
+  {
+    "name": "misc-screenshot-config-dispatch-chunk1399",
+    "bucket": "conversion",
+    "note": "Port screenshot dispatch, screenshot/WAD directory opening and SaveDefaults; restore original config path after filename overrides.",
+    "auditSeams": "Four whole functions from m_misc.cpp. Reuses PCX encoding/free-name search, filesystem creation/existence, extension rules and VmConfigFile. Capture, PNG encoder, path normalization, folder launch and configuration archive/write callees remain required host boundaries. Native PNG codec, path policy functions and command registration are not credited.",
+    "auditRationale": "150 native LOC: M_SaveDefaults 339-361 (23), M_ScreenShot 650-732 (83), openscreenshots 742-769 (28), M_OpenWadDir 782-797 (16). One translation unit; no declaration or comment-only bands.",
+    "auditUncreditedRangeCheck": "All four ranges passed uncredited_range_check.py before insertion.",
+    "auditPaddingReview": "SaveDefaults maps to m_misc.cpp 339-361, preserving archive order, empty-game skip, absent-config success and writer result. It intentionally fixes native restoration of filename instead of oldpath and restores state on exceptions. ScreenShot maps to 650-732, performing real directory/name selection, capture, output opening, PCX encoding or PNG dispatch, stream disposal and native logging rules. OpenScreenshots maps to 742-769 and OpenWadDirectory to 782-797, executing normalization, creation and host folder opening in order. Shared helpers consolidate repeated directory selection/preparation. Required host callees execute effects; no fake plans or padding methods are added.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmMiscHost1399Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/m_misc.cpp",
+        "symbol": "M_SaveDefaults",
+        "start": 339,
+        "end": 361,
+        "tests": [
+          "VmMiscHost1399SliceTests.SaveDefaultsArchivesAndWritesRealConfigThenRestoresOriginalPath",
+          "VmMiscHost1399SliceTests.SaveDefaultsHandlesAbsentConfigEmptyGameFailureAndExceptions"
+        ]
+      },
+      {
+        "file": "src/m_misc.cpp",
+        "symbol": "M_ScreenShot",
+        "start": 650,
+        "end": 732,
+        "tests": [
+          "VmMiscHost1399SliceTests.RealFrameWritesPcxWithNativeAutomaticNameAndMessage",
+          "VmMiscHost1399SliceTests.ExplicitFilenameKeepsExistingExtensionAndDoesNotCreateDirectory",
+          "VmMiscHost1399SliceTests.NonPcxUsesRequiredPngEncoderAndOwnsTheOutputStream",
+          "VmMiscHost1399SliceTests.EmptyCaptureAndFailedOpenRespectNativeQuietRules",
+          "VmMiscHost1399SliceTests.RealOutputOpenFailureReportsTheAttemptedPath",
+          "VmMiscHost1399SliceTests.NameExhaustionDoesNotCaptureAndWriterFailureClosesWithoutSuccessLog"
+        ]
+      },
+      {
+        "file": "src/m_misc.cpp",
+        "symbol": "openscreenshots",
+        "start": 742,
+        "end": 769,
+        "tests": [
+          "VmMiscHost1399SliceTests.DirectoryPriorityAndFolderCommandsNormalizeCreateThenOpen"
+        ]
+      },
+      {
+        "file": "src/m_misc.cpp",
+        "symbol": "M_OpenWadDir",
+        "start": 782,
+        "end": 797,
+        "tests": [
+          "VmMiscHost1399SliceTests.DirectoryPriorityAndFolderCommandsNormalizeCreateThenOpen"
+        ]
+      }
+    ],
+    "nativeLoc": 150,
+    "managedLoc": 148,
+    "conversionManagedCommit": "fb750984000cf19cde9399b6b97009363a483ac4"
+  }
+]
