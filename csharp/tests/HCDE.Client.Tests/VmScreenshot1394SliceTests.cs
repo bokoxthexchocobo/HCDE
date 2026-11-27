@@ -73,6 +73,22 @@ public class VmScreenshot1394SliceTests
         Assert.Equal(pixels, DecodeRows(encoded));
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void WrittenColorImagesRoundTripThroughManagedTextureDecoder(int width)
+    {
+        // Equal components force a single RLE run to cross the plane boundaries.
+        byte[] pixels = Enumerable.Repeat((byte)7, width * 3)
+            .Concat(Enumerable.Repeat((byte)42, width * 3)).ToArray();
+        using var output = new MemoryStream();
+        S.WritePcx(output, pixels, [], S.PixelFormat.Rgb, width, 2, width * 3);
+        byte[] encoded = output.ToArray();
+        Assert.True(VmPcxTextureImage.TryCreate(encoded, out var header, out _, out _));
+        Assert.Equal(Enumerable.Repeat((byte)7, width).Concat(Enumerable.Repeat((byte)42, width)),
+            VmPcxTextureImage.CreatePalettedPixels(encoded, header, luminanceConversion: true));
+    }
+
     [Fact]
     public void InvalidDimensionsPitchPaletteAndBufferFailBeforeWriting()
     {

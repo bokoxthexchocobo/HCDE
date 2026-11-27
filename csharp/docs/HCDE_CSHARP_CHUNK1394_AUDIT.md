@@ -57,3 +57,17 @@ Linux-share-path test failure and its test host crashes after 2,722 passes.
 Playsim reports 20,739 passes and the same two sector-entry failures with
 `ceiling: false`. MigrationMatrix passes 11/11 using the temporary working
 Windows Python launcher. No push is allowed until the full solution gate passes.
+
+## Follow-up audit
+
+The PCX writer's native byte checks and filename-search tests still pass.
+An integration defect was reproduced in the existing managed PCX reader:
+truecolor RLE state was reset at each plane, and scanline padding was written
+into the RGB pixel array. Round-trip tests failed for both widths 1 and 2.
+
+`ReadPcx24Bits` now carries RLE state across the planes within each row and
+discards padding after the visible width. Odd-width images no longer write
+past the RGB array, and equal-color runs crossing plane boundaries decode
+correctly. The writer and its original native ranges are unchanged; no new
+native credit is claimed for this consumer repair. All 14 screenshot and
+existing PCX reader tests pass, including both new round trips.

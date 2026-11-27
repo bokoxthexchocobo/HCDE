@@ -216,13 +216,14 @@ public static class VmPcxTextureImage
         for (var y = 0; y < height; y++)
         {
             var rowBase = y * width * planes;
+            // A PCX run may span color planes within the same scanline.
+            var rleCount = 0;
+            var rleValue = 0;
             for (var plane = 0; plane < planes; plane++)
             {
                 var pointer = rowBase + plane;
                 var bytes = header.BytesPerScanLine;
-                var rleCount = 0;
-                var rleValue = 0;
-                while (bytes-- > 0)
+                for (var column = 0; column < bytes; column++)
                 {
                     if (rleCount == 0)
                     {
@@ -237,8 +238,11 @@ public static class VmPcxTextureImage
                     }
 
                     rleCount--;
-                    pixels[pointer] = (byte)rleValue;
-                    pointer += planes;
+                    if (column < width)
+                    {
+                        pixels[pointer] = (byte)rleValue;
+                        pointer += planes;
+                    }
                 }
             }
         }
