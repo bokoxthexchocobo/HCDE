@@ -95,6 +95,8 @@ public sealed class VmSpecialColormap1397Slice
     {
         if (lumpNumber < 0) return 0;
         if (buffer.Length < 768) throw new ArgumentException("768 palette bytes required.", nameof(buffer));
+        // Host spans may alias; preserve the input before zero-filling the output.
+        if (data.Overlaps(buffer[..768])) data = data.ToArray();
         buffer[..768].Clear();
         if (data.Length >= 8 && data[0] == 137 && data[1..8].SequenceEqual("PNG\r\n\x1a\n"u8))
             return ReadPngPalette(data, buffer);

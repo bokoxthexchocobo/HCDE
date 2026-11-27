@@ -93,6 +93,25 @@ public class VmSpecialColormap1397SliceTests
     }
 
     [Fact]
+    public void PaletteLoadingSupportsOverlappingInputAndOutput()
+    {
+        byte[] raw = Enumerable.Range(0, 768).Select(i => (byte)i).ToArray();
+        byte[] expected = raw.ToArray();
+        Assert.Equal(256, S.ReadPalette(0, raw, raw));
+        Assert.Equal(expected, raw);
+
+        byte[] png = Png(expected);
+        Assert.Equal(256, S.ReadPalette(0, png, png.AsSpan(0, 768)));
+        Assert.Equal(expected, png[..768]);
+
+        var jasc = new byte[768];
+        byte[] text = System.Text.Encoding.ASCII.GetBytes("JASC-PAL 0100 1 1 2 3");
+        text.CopyTo(jasc, 0);
+        Assert.Equal(1, S.ReadPalette(0, jasc.AsSpan(0, text.Length), jasc));
+        Assert.Equal(new byte[] { 1, 2, 3, 0 }, jasc[..4]);
+    }
+
+    [Fact]
     public void JascUsesExistingScannerAndRejectsBadNumbers()
     {
         var target = new byte[768];

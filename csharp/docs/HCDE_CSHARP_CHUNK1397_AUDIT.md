@@ -64,3 +64,16 @@ Linux-share-path failure and its host crashes after 3,290 passes, leaving
 the assembly incomplete. Playsim reports 20,739 passes and the same two
 sector-entry failures with `ceiling: false`. MigrationMatrix passes 11/11
 with the working temporary Windows Python launcher. No push was performed.
+
+## Follow-up audit
+
+One host-span aliasing defect was reproduced: ReadPalette cleared its output
+before preserving the input, so an in-place raw palette was silently erased.
+PNG and JASC parsing were also unsafe when their input shared output storage.
+The reader now snapshots overlapping input before zero filling. Native's
+filesystem-backed input was separately owned; this fixes the managed span
+adapter without changing native palette semantics or credit.
+
+All nine colormap tests pass, including in-place raw/PNG/JASC inputs and the
+original compiled-native table checksum. Source now has 164 managed lines;
+the original port commit and 157 native lines remain unchanged.
