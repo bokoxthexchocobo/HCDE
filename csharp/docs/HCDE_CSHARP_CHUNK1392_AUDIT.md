@@ -32,3 +32,23 @@ Validation:
 The coverage helper now resolves the checkout location instead of assuming
 `/workspace`, and converts that path for native Python under Git Bash.
 No push is permitted until the full solution gate passes.
+
+## Follow-up audit
+
+The two Unicode functions match native output across every integer from -1
+through 0x110000 inclusive. A standalone g++ build of the unchanged native
+functions produced FNV-1a-style integer-stream checksums `66ab2dfbce29fe6e`
+for accent stripping and `2f108fc1c1830b96` for alternatives. A managed
+regression test verifies both checksums. This checks the full Unicode range,
+surrogates, and adjacent out-of-range values, not only sampled mappings.
+
+One integration defect was found and fixed: the special-font width fallback
+had no upper array bound. A font containing only U+0386 mapped to U+0391 and
+threw. The fallback now uses space width when the mapped glyph lies outside
+the font. This deliberately guards the same unchecked access present in
+native `FFont::FixXMoves`; it does not change either Unicode mapping function.
+Tests cover both the narrow-font case and copying an existing accentless
+glyph width through the default hook. All 27 targeted tests pass.
+
+The original port commit and credited ranges remain unchanged. The repair
+is a separate follow-up commit; no additional native LOC are credited.

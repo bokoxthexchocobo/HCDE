@@ -420,7 +420,7 @@ public static class VmSpecialFont1192Slice
                 if (bare != code)
                 {
                     var index = bare - font.FirstChar;
-                    if (index >= 0)
+                    if (index >= 0 && index < font.Chars.Count)
                     {
                         glyph.XMove = font.Chars[index].XMove;
                         continue;

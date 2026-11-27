@@ -231,4 +231,25 @@ public class VmSpecialFont1192SliceTests
         VmSpecialFont1192Slice.Clear();
         Assert.Equal((int)'e', VmSpecialFont1192Slice.StripAccent(0xe9));
     }
+
+    [Fact]
+    public void AccentFallbackOutsideNarrowFontUsesSpaceWidth()
+    {
+        VmSpecialFont1192Slice.Clear();
+        var font = VmSpecialFont1192Slice.CreateSpecialFont(
+            "GREEK", 0x386, 1, new VmSpecialFont1192Slice.GameTexture?[] { null },
+            new bool[256], 0, false);
+        Assert.Equal(font.SpaceWidth, font.Chars[0].XMove);
+    }
+
+    [Fact]
+    public void DefaultAccentFallbackCopiesExistingGlyphWidth()
+    {
+        VmSpecialFont1192Slice.Clear();
+        var lumps = new VmSpecialFont1192Slice.GameTexture?[0xe9 - 'e' + 1];
+        lumps[0] = Source("e", 9, 8, 9, 8);
+        var font = VmSpecialFont1192Slice.CreateSpecialFont(
+            "ACCENT", 'e', lumps.Length, lumps, new bool[256], 0, false);
+        Assert.Equal(9, font.Chars[0xe9 - 'e'].XMove);
+    }
 }
