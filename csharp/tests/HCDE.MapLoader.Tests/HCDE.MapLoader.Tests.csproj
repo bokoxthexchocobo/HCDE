@@ -19,6 +19,7 @@
     <Using Include="Xunit" />
     <None Update="Fixtures/portal-coverage1401-native.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/section-outlines1408-native.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/section-grouping1409-native.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
