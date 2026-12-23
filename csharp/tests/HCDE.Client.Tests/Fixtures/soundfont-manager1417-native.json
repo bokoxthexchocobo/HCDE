@@ -1,0 +1,1328 @@
+{
+  "cases": [
+    {
+      "files": {
+        "a.sf2": "sf2",
+        "b.wopl": "wopl",
+        "c.wopn": "wopn",
+        "d.wopn": "wopn2",
+        "e.zip": "zip"
+      },
+      "process": [
+        "a.sf2",
+        "b.wopl",
+        "c.wopn",
+        "d.wopn",
+        "e.zip"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [
+        [
+          null,
+          15
+        ],
+        [
+          "B",
+          4
+        ],
+        [
+          "C.WOPN",
+          8
+        ],
+        [
+          "missing",
+          2
+        ],
+        [
+          "a.sf2",
+          0
+        ]
+      ],
+      "open": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          4
+        ],
+        [
+          "c",
+          8
+        ],
+        [
+          "e",
+          2
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "one/Bank.sf2": "sf2",
+        "two/bank.zip": "zip"
+      },
+      "process": [
+        "one/Bank.sf2",
+        "two/bank.zip"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [
+        [
+          "BANK.SF2",
+          1
+        ]
+      ],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "short.sf2": "short",
+        "empty.sf2": "empty",
+        "bad.bin": "bad",
+        "p.wopl": "shortwopl"
+      },
+      "process": [
+        "short.sf2",
+        "empty.sf2",
+        "bad.bin",
+        "p.wopl"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [
+        [
+          "p",
+          4
+        ]
+      ],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "z.zip": "zip"
+      },
+      "process": [
+        "z.zip"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "z.zip": "zip"
+      },
+      "process": [
+        "z.zip"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "z.zip": "zip"
+      },
+      "process": [
+        "z.zip"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "other",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "z.zip": "zip"
+      },
+      "process": [
+        "z.zip"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": false,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "fallback.sf2": "sf2"
+      },
+      "process": [],
+      "collect": 1,
+      "callback": false,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "fallback.sf2": "sf2"
+      },
+      "process": [],
+      "collect": 1,
+      "callback": true,
+      "config": false,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "fallback.sf2": "sf2"
+      },
+      "process": [],
+      "collect": 1,
+      "callback": true,
+      "config": true,
+      "section": false,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "fallback.sf2": "sf2"
+      },
+      "process": [],
+      "collect": 1,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [
+        [
+          "Ignore",
+          "x"
+        ],
+        [
+          "pAtH",
+          ""
+        ],
+        [
+          "Path",
+          "missing"
+        ]
+      ],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "dir/a.sf2": "sf2",
+        "dir/b.wopl": "wopl"
+      },
+      "process": [],
+      "collect": 2,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [
+        [
+          "Other",
+          "unused"
+        ],
+        [
+          "PATH",
+          "dir\\"
+        ]
+      ],
+      "directories": {
+        "dir/": [
+          {
+            "path": "dir/sub",
+            "directory": true
+          },
+          {
+            "path": "dir/a.sf2",
+            "directory": false
+          },
+          {
+            "path": "dir/b.wopl",
+            "directory": false
+          }
+        ]
+      },
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [
+        [
+          "no",
+          15
+        ]
+      ],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "old.sf2": "sf2",
+        "fallback.sf2": "sf2"
+      },
+      "process": [
+        "old.sf2"
+      ],
+      "collect": 1,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "fake.bin": "sf2"
+      },
+      "process": [],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          "fake.bin",
+          1
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "z.zip": "zip"
+      },
+      "process": [],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [],
+      "find": [],
+      "open": [
+        [
+          "z.zip",
+          2
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "z.zip": "zip",
+        "a.sf2": "sf2"
+      },
+      "process": [
+        "a.sf2"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": false,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          "z.zip",
+          3
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "custom.cfg": "bad"
+      },
+      "process": [],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          "custom.cfg",
+          2
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "custom.CFG": "bad"
+      },
+      "process": [],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          "custom.CFG",
+          0
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      },
+      "lumps": [
+        "custom.CFG"
+      ]
+    },
+    {
+      "files": {
+        ".cfg": "bad"
+      },
+      "process": [],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          ".cfg",
+          2
+        ],
+        [
+          "",
+          3
+        ],
+        [
+          "x",
+          0
+        ],
+        [
+          null,
+          15
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "a.sf2": "sf2"
+      },
+      "process": [
+        "a.sf2"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          "missing",
+          1
+        ],
+        [
+          "missing",
+          0
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "b.wopl": "wopl"
+      },
+      "process": [
+        "b.wopl"
+      ],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": false,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          "b",
+          4
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {
+        "z.cfg": "zip"
+      },
+      "process": [],
+      "collect": 0,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [],
+      "directories": {},
+      "catalog": true,
+      "archive": false,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [
+        [
+          "z.cfg",
+          2
+        ]
+      ],
+      "nice": {
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    },
+    {
+      "files": {},
+      "process": [],
+      "collect": 1,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [
+        [
+          "Path",
+          "x"
+        ]
+      ],
+      "directories": {},
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "x": "",
+        "$PROGDIR/soundfonts/hcde.sf2": "none.sf2"
+      }
+    },
+    {
+      "files": {
+        "dir/a.sf2": "sf2",
+        "fallback.sf2": "sf2"
+      },
+      "process": [],
+      "collect": 1,
+      "callback": true,
+      "config": true,
+      "section": true,
+      "settings": [
+        [
+          "Path",
+          "x"
+        ]
+      ],
+      "directories": {
+        "dir/": [
+          {
+            "path": "dir/a.sf2",
+            "directory": false
+          }
+        ]
+      },
+      "catalog": true,
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "find": [],
+      "open": [],
+      "nice": {
+        "x": "dir\\",
+        "$PROGDIR/soundfonts/hcde.sf2": "fallback.sf2"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "trace": [
+        "file:open:a.sf2",
+        "file:read:16",
+        "spam:SF.riff: a.sf2\n",
+        "file:close:a.sf2",
+        "file:open:b.wopl",
+        "file:read:16",
+        "spam:SF.wopl: b.wopl\n",
+        "file:close:b.wopl",
+        "file:open:c.wopn",
+        "file:read:16",
+        "spam:SF.wopn: c.wopn\n",
+        "file:close:c.wopn",
+        "file:open:d.wopn",
+        "file:read:16",
+        "spam:SF.wopn: d.wopn\n",
+        "file:close:d.wopn",
+        "file:open:e.zip",
+        "file:read:16",
+        "spam:SF.zip: e.zip\n",
+        "archive:open:e.zip:1",
+        "archive:count",
+        "archive:find:timidity.cfg",
+        "archive:close",
+        "file:close:e.zip",
+        "notify:Found compatible soundfont a.sf2\n",
+        "notify:Found compatible soundfont b.wopl\n",
+        "notify:Found compatible soundfont c.wopn\n",
+        "notify:Unable to find missing soundfont. Falling back to e.zip\n",
+        "file:open:a",
+        "notify:Found compatible soundfont a.sf2\n",
+        "memory:736f756e64666f6e742022612e736632220a",
+        "file:close:memory",
+        "notify:Found compatible soundfont b.wopl\n",
+        "archive:open:b.wopl:0",
+        "archive:close",
+        "notify:Found compatible soundfont c.wopn\n",
+        "archive:open:c.wopn:0",
+        "archive:close",
+        "file:open:e",
+        "notify:Found compatible soundfont e.zip\n",
+        "archive:open:e.zip:0",
+        "archive:close"
+      ],
+      "fonts": [
+        [
+          "a",
+          "a.sf2",
+          "a.sf2",
+          1
+        ],
+        [
+          "b",
+          "b.wopl",
+          "b.wopl",
+          4
+        ],
+        [
+          "c",
+          "c.wopn",
+          "c.wopn",
+          8
+        ],
+        [
+          "d",
+          "d.wopn",
+          "d.wopn",
+          8
+        ],
+        [
+          "e",
+          "e.zip",
+          "e.zip",
+          2
+        ]
+      ],
+      "found": [
+        0,
+        1,
+        2,
+        4,
+        -1
+      ],
+      "opened": [
+        "sf2",
+        "zip",
+        "zip",
+        "zip"
+      ]
+    },
+    {
+      "trace": [
+        "file:open:one/Bank.sf2",
+        "file:read:16",
+        "spam:SF.riff: one/Bank.sf2\n",
+        "file:close:one/Bank.sf2",
+        "spam:SF.s: two/bank.zip\n",
+        "notify:Found compatible soundfont Bank.sf2\n"
+      ],
+      "fonts": [
+        [
+          "Bank",
+          "Bank.sf2",
+          "one/Bank.sf2",
+          1
+        ]
+      ],
+      "found": [
+        0
+      ],
+      "opened": []
+    },
+    {
+      "trace": [
+        "file:open:short.sf2",
+        "file:read:16",
+        "file:close:short.sf2",
+        "file:open:empty.sf2",
+        "file:read:16",
+        "file:close:empty.sf2",
+        "file:open:bad.bin",
+        "file:read:16",
+        "file:close:bad.bin",
+        "file:open:p.wopl",
+        "file:read:16",
+        "spam:SF.wopl: p.wopl\n",
+        "file:close:p.wopl",
+        "notify:Found compatible soundfont p.wopl\n"
+      ],
+      "fonts": [
+        [
+          "p",
+          "p.wopl",
+          "p.wopl",
+          4
+        ]
+      ],
+      "found": [
+        0
+      ],
+      "opened": []
+    },
+    {
+      "trace": [
+        "file:open:z.zip",
+        "file:read:16",
+        "spam:SF.zip: z.zip\n",
+        "archive:open:z.zip:1",
+        "archive:count",
+        "archive:close",
+        "file:close:z.zip"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "file:open:z.zip",
+        "file:read:16",
+        "spam:SF.zip: z.zip\n",
+        "archive:open:z.zip:1",
+        "archive:count",
+        "archive:close",
+        "file:close:z.zip"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "file:open:z.zip",
+        "file:read:16",
+        "spam:SF.zip: z.zip\n",
+        "archive:open:z.zip:1",
+        "archive:count",
+        "archive:find:timidity.cfg",
+        "archive:close",
+        "file:close:z.zip"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "file:open:z.zip",
+        "file:read:16",
+        "spam:SF.zip: z.zip\n",
+        "archive:open:z.zip:1",
+        "file:close:z.zip"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "nice:$PROGDIR/soundfonts/hcde.sf2",
+        "file:open:fallback.sf2",
+        "file:read:16",
+        "spam:SF.riff: fallback.sf2\n",
+        "file:close:fallback.sf2"
+      ],
+      "fonts": [
+        [
+          "fallback",
+          "fallback.sf2",
+          "fallback.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "config:get",
+        "nice:$PROGDIR/soundfonts/hcde.sf2",
+        "file:open:fallback.sf2",
+        "file:read:16",
+        "spam:SF.riff: fallback.sf2\n",
+        "file:close:fallback.sf2"
+      ],
+      "fonts": [
+        [
+          "fallback",
+          "fallback.sf2",
+          "fallback.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "config:get",
+        "config:section:SoundfontSearch.Directories",
+        "nice:$PROGDIR/soundfonts/hcde.sf2",
+        "file:open:fallback.sf2",
+        "file:read:16",
+        "spam:SF.riff: fallback.sf2\n",
+        "file:close:fallback.sf2"
+      ],
+      "fonts": [
+        [
+          "fallback",
+          "fallback.sf2",
+          "fallback.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "config:get",
+        "config:section:SoundfontSearch.Directories",
+        "config:next",
+        "config:next",
+        "spam:SF.d: \n",
+        "nice:",
+        "config:next",
+        "spam:SF.d: missing\n",
+        "nice:missing",
+        "scan:missing:*:1",
+        "config:next",
+        "nice:$PROGDIR/soundfonts/hcde.sf2",
+        "file:open:fallback.sf2",
+        "file:read:16",
+        "spam:SF.riff: fallback.sf2\n",
+        "file:close:fallback.sf2"
+      ],
+      "fonts": [
+        [
+          "fallback",
+          "fallback.sf2",
+          "fallback.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "config:get",
+        "config:section:SoundfontSearch.Directories",
+        "config:next",
+        "config:next",
+        "spam:SF.d: dir\\\n",
+        "nice:dir\\",
+        "scan:dir/:*:1",
+        "file:open:dir/a.sf2",
+        "file:read:16",
+        "spam:SF.riff: dir/a.sf2\n",
+        "file:close:dir/a.sf2",
+        "file:open:dir/b.wopl",
+        "file:read:16",
+        "spam:SF.wopl: dir/b.wopl\n",
+        "file:close:dir/b.wopl",
+        "config:next",
+        "config:get",
+        "config:section:SoundfontSearch.Directories",
+        "config:next",
+        "config:next",
+        "spam:SF.d: dir\\\n",
+        "nice:dir\\",
+        "scan:dir/:*:1",
+        "spam:SF.s: dir/a.sf2\n",
+        "spam:SF.s: dir/b.wopl\n",
+        "config:next",
+        "notify:Unable to find no soundfont. Falling back to a.sf2\n"
+      ],
+      "fonts": [
+        [
+          "a",
+          "a.sf2",
+          "dir/a.sf2",
+          1
+        ],
+        [
+          "b",
+          "b.wopl",
+          "dir/b.wopl",
+          4
+        ]
+      ],
+      "found": [
+        0
+      ],
+      "opened": []
+    },
+    {
+      "trace": [
+        "file:open:old.sf2",
+        "file:read:16",
+        "spam:SF.riff: old.sf2\n",
+        "file:close:old.sf2",
+        "config:get",
+        "config:section:SoundfontSearch.Directories",
+        "config:next"
+      ],
+      "fonts": [
+        [
+          "old",
+          "old.sf2",
+          "old.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "file:open:fake.bin",
+        "file:read:16",
+        "file:close:fake.bin",
+        "memory:736f756e64666f6e74202266616b652e62696e220a",
+        "file:close:memory"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": [
+        "sf2"
+      ]
+    },
+    {
+      "trace": [
+        "file:open:z.zip",
+        "file:read:2",
+        "file:close:z.zip",
+        "archive:open:z.zip:0",
+        "archive:close"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": [
+        "zip"
+      ]
+    },
+    {
+      "trace": [
+        "file:open:a.sf2",
+        "file:read:16",
+        "spam:SF.riff: a.sf2\n",
+        "file:close:a.sf2",
+        "file:open:z.zip",
+        "file:read:16",
+        "file:close:z.zip",
+        "file:open:z.zip",
+        "file:read:2",
+        "file:close:z.zip",
+        "archive:open:z.zip:0",
+        "notify:Unable to find z.zip soundfont. Falling back to a.sf2\n",
+        "memory:736f756e64666f6e742022612e736632220a",
+        "file:close:memory"
+      ],
+      "fonts": [
+        [
+          "a",
+          "a.sf2",
+          "a.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": [
+        "sf2"
+      ]
+    },
+    {
+      "trace": [
+        "lump:check:custom.cfg",
+        "file:open:custom.cfg",
+        "file:read:2",
+        "file:close:custom.cfg",
+        "exists:custom.cfg",
+        "file:open:custom.cfg",
+        "file:close:custom.cfg"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": [
+        "patch"
+      ]
+    },
+    {
+      "trace": [
+        "lump:check:custom.CFG",
+        "lump:check:custom.CFG"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": [
+        "lump"
+      ]
+    },
+    {
+      "trace": [
+        "file:open:.cfg",
+        "file:read:2",
+        "file:close:.cfg",
+        "file:open:",
+        "file:open:"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "trace": [
+        "file:open:a.sf2",
+        "file:read:16",
+        "spam:SF.riff: a.sf2\n",
+        "file:close:a.sf2",
+        "file:open:missing",
+        "notify:Unable to find missing soundfont. Falling back to a.sf2\n",
+        "memory:736f756e64666f6e742022612e736632220a",
+        "file:close:memory"
+      ],
+      "fonts": [
+        [
+          "a",
+          "a.sf2",
+          "a.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": [
+        "sf2",
+        "none"
+      ]
+    },
+    {
+      "trace": [
+        "file:open:b.wopl",
+        "file:read:16",
+        "spam:SF.wopl: b.wopl\n",
+        "file:close:b.wopl",
+        "notify:Found compatible soundfont b.wopl\n",
+        "archive:open:b.wopl:0"
+      ],
+      "fonts": [
+        [
+          "b",
+          "b.wopl",
+          "b.wopl",
+          4
+        ]
+      ],
+      "found": [],
+      "opened": [
+        "zip-invalid"
+      ]
+    },
+    {
+      "trace": [
+        "lump:check:z.cfg",
+        "file:open:z.cfg",
+        "file:read:2",
+        "file:close:z.cfg",
+        "archive:open:z.cfg:0",
+        "exists:z.cfg",
+        "file:open:z.cfg",
+        "file:close:z.cfg"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": [
+        "patch"
+      ]
+    },
+    {
+      "trace": [
+        "config:get",
+        "config:section:SoundfontSearch.Directories",
+        "config:next",
+        "spam:SF.d: x\n",
+        "nice:x",
+        "config:next",
+        "nice:$PROGDIR/soundfonts/hcde.sf2",
+        "file:open:none.sf2"
+      ],
+      "fonts": [],
+      "found": [],
+      "opened": []
+    },
+    {
+      "trace": [
+        "config:get",
+        "config:section:SoundfontSearch.Directories",
+        "config:next",
+        "spam:SF.d: x\n",
+        "nice:x",
+        "scan:dir/:*:1",
+        "file:open:dir/a.sf2",
+        "file:read:16",
+        "spam:SF.riff: dir/a.sf2\n",
+        "file:close:dir/a.sf2",
+        "config:next"
+      ],
+      "fonts": [
+        [
+          "a",
+          "a.sf2",
+          "dir/a.sf2",
+          1
+        ]
+      ],
+      "found": [],
+      "opened": []
+    }
+  ]
+}

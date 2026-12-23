@@ -29,6 +29,7 @@
     <None Update="Fixtures/screen-job1414-native.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/music-init1415-native.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/soundfont-readers1416-native.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/soundfont-manager1417-native.json" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="../../../wadsrc_extra/static/iwadinfo.txt" LogicalName="native-iwadinfo.txt" />
     <EmbeddedResource Include="Fixtures/scripts-solid.7z" />
     <EmbeddedResource Include="Fixtures/scripts-encrypted.7z" />
