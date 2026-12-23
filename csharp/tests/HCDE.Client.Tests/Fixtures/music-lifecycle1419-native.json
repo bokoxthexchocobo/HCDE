@@ -1,0 +1,3101 @@
+{
+  "cases": [
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": false,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": false,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": false,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "restart",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 0,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "restart",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "restart",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": false,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "restart",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": true,
+      "midi": true,
+      "op": "midi",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": false,
+      "op": "midi",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "midi",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": true,
+      "midi": true,
+      "op": "update",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "update",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "update",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "activate",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "last"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "activate",
+      "force": true,
+      "back": true,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [],
+      "playing": false,
+      "midi": true,
+      "op": "activate",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "start",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": true,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": true,
+      "read": false,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": false,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": 8,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -2,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": -1,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 0,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": false,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 2,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "resume",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "streamstop",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "songstop",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "close",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": true,
+      "back": false,
+      "failure": "streamstop",
+      "runtime": false
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "update",
+      "force": true,
+      "back": false,
+      "failure": "update",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "restart",
+      "force": true,
+      "back": false,
+      "failure": "change",
+      "runtime": true
+    },
+    {
+      "external": false,
+      "read": true,
+      "callback": true,
+      "find": -1,
+      "fallback": 4,
+      "length": 64,
+      "enabled": true,
+      "nomusic": 0,
+      "volume": 1,
+      "name": "old",
+      "last": "remember",
+      "order": 7,
+      "loop": true,
+      "handle": true,
+      "stream": true,
+      "paused": true,
+      "songs": [
+        "bad",
+        "good",
+        "last"
+      ],
+      "position": 0,
+      "playable": [
+        "good"
+      ],
+      "playing": false,
+      "midi": true,
+      "op": "stop",
+      "force": false,
+      "back": false,
+      "failure": "count",
+      "runtime": true
+    }
+  ],
+  "expected": [
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "playlist:count"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "playlist:count",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        null,
+        0
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "change:remember:7:1:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 0,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:midi:1",
+        "song:playing:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0",
+        "change:old:7:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:midi:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:midi:1",
+        "song:playing:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:update:1",
+        "song:playing:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:update:1",
+        "song:playing:1",
+        "playlist:count",
+        "playlist:next:1",
+        "playlist:position",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0",
+        "playlist:song:1",
+        "change:good:0:0:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:update:1",
+        "song:playing:1",
+        "playlist:count",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "playlist:position",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0",
+        "playlist:song:0",
+        "change:bad:0:0:1",
+        "playlist:next:1",
+        "playlist:song:1",
+        "change:good:0:0:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "playlist:position",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0",
+        "playlist:song:0",
+        "change:bad:0:0:1",
+        "playlist:back:2",
+        "playlist:song:2",
+        "change:last:0:0:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "playlist:position",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0",
+        "playlist:song:0",
+        "change:bad:0:0:1",
+        "playlist:next:1",
+        "playlist:song:1",
+        "change:good:0:0:1",
+        "playlist:next:2",
+        "playlist:song:2",
+        "change:last:0:0:1",
+        "playlist:next:0",
+        "playlist:clear",
+        "print:Cannot play anything in the playlist.\n"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "change:good:0:0:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": true,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "exists:probe",
+        "file:open:probe",
+        "file:close:external:probe",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "external:probe",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "exists:probe",
+        "file:open:probe",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:length:8",
+        "exists:probe",
+        "find:probe",
+        "lump:length:8",
+        "lump:reopen:8",
+        "file:close:lump:8",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:8",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:length:-2",
+        "exists:probe",
+        "find:probe",
+        "lump:length:-2",
+        "lump:reopen:-2",
+        "file:close:lump:-2",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:-2",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "print:Music \"probe\" not found\n",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        false
+      ],
+      "opened": "",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        false
+      ],
+      "opened": "",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 0,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "old",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "remember",
+        7,
+        1,
+        0,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "remember",
+        7,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "remember",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1",
+        "dispose:1",
+        "song:stop:1",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "remember",
+        7,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:resume:1",
+        "pause:1:0",
+        "stop:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        0,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": "logic:streamstop"
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "song:update:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "remember",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": "backend:update"
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "change:remember:7:1:1"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        "old",
+        7
+      ],
+      "state": [
+        "old",
+        "",
+        7,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": "backend:change"
+    },
+    {
+      "trace": [
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "exists:probe",
+        "find:probe",
+        "lump:check:probe",
+        "lump:length:4",
+        "lump:reopen:4",
+        "file:close:lump:4",
+        "info:1",
+        "debug:S_CreateStream handle=0x1 bufsize=16 sampleRate=44100 channels=1 isfloat=1",
+        "create:music:16:2:1:44100:0",
+        "debug:S_CreateStream GSnd->CreateStream returned stream-ok",
+        "play:1:1:1065353216",
+        "song:pause:1",
+        "pause:1:1",
+        "playlist:count",
+        "song:close:1:0"
+      ],
+      "enabled": 1,
+      "exists": [
+        false,
+        true
+      ],
+      "opened": "lump:4",
+      "before": [
+        "old",
+        7
+      ],
+      "after": [
+        null,
+        0
+      ],
+      "state": [
+        "",
+        "remember",
+        7,
+        1,
+        0,
+        1,
+        1,
+        0,
+        3
+      ],
+      "started": false,
+      "error": ""
+    }
+  ]
+}
