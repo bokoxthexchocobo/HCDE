@@ -1,0 +1,124 @@
+[
+  {
+    "name": "music-lookup-playlist-lifecycle-chunk1419",
+    "bucket": "conversion",
+    "note": "Port music lookup, callback dispatch, playlist advancement and stop/restart/device lifecycle.",
+    "auditSeams": "Eleven whole functions from audio/music/music.cpp. Required services supply filesystem/lump access, enabled/volume state, playlist navigation, ChangeMusic, song update/status/MIDI checks and backend stop/close. Real chunk 1418 stream state, pause/resume and stream ownership are reused. Closed native file readers are null owned handles. A missing managed FindMusic callback represents the native DefaultFindMusic return of -1; LookupFileName identity is retained. BackendException explicitly maps std::runtime_error for the native stop recovery; unrelated managed exceptions and errors during recovery close propagate. That bounded recovery intentionally retains native metadata/stream behavior, including pending LastSong preservation on errors. Actual ChangeMusic/song opening, filesystem/playlist internals, asynchronous mutation, audio devices and synthesis remain excluded.",
+    "auditRationale": "166 native LOC in one translation unit: OpenMusic 100-123 (24), MusicExists 125-141 (17), S_SetMusicCallbacks 143-147 (5), MusicEnabled 149-152 (4), S_UpdateMusic 355-377 (23), S_ActivatePlayList 405-421 (17), S_StartMusic 430-433 (4), S_RestartMusic 842-855 (14), S_MIDIDeviceChanged 864-874 (11), S_GetMusic 882-897 (16), S_StopMusic 905-935 (31). Whole functions only; declarations and inter-function comments are excluded.",
+    "auditUncreditedRangeCheck": "All eleven exact function ranges passed uncredited_range_check.py before tally insertion.",
+    "auditPaddingReview": "Function map: OpenMusic maps to music.cpp 100-123; MusicExists maps to music.cpp 125-141; S_SetMusicCallbacks maps to music.cpp 143-147; MusicEnabled maps to music.cpp 149-152; S_UpdateMusic maps to music.cpp 355-377; S_ActivatePlayList maps to music.cpp 405-421; S_StartMusic maps to music.cpp 430-433; S_RestartMusic maps to music.cpp 842-855; S_MIDIDeviceChanged maps to music.cpp 864-874; S_GetMusic maps to music.cpp 882-897; S_StopMusic maps to music.cpp 905-935. OpenMusic checks loose-file presence before callback and music-namespace lookup, distinguishes exactly -1 from other IDs, warns only when missing, and reopens only nonempty lumps. MusicExists has the null early return and identical lookup/length semantics without opening resources. SetMusicCallbacks stores the callback pair; a null finder is interpreted by the actual FindMusic helper as the native DefaultFindMusic result, without crediting that older four-line default function. MusicEnabled evaluates enabled and nomusic with short-circuit semantics. UpdateMusic calls update and is-playing before advancing and activating a playlist or force-stopping. ActivatePlaylist captures the starting position, force-stops, tries actual changes and moves forward/backward until success or a full cycle, then clears and prints. StartMusic forwards explicit order/loop/default-force arguments. RestartMusic gates on volume, detaches the pending song before changing or stops when no restart is enabled. MidiDeviceChanged checks live/MIDI/playing, snapshots name/order/loop before stop and forwards that snapshot with default force false. GetMusic returns actual name/order or null/zero. StopMusic respects the playlist unless forced, uses the real shared stream resume/stop methods, stops and clears the song handle before closing, moves name to LastSong on success, and executes only the native runtime-error recovery through a specific BackendException mapping; other failures propagate. Every lookup, state, handle, callback, playlist step and cleanup executes; no placeholder plans or declaration padding.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmMusicLifecycle1419Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "OpenMusic",
+        "start": 100,
+        "end": 123,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "MusicExists",
+        "start": 125,
+        "end": 141,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_SetMusicCallbacks",
+        "start": 143,
+        "end": 147,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases",
+          "VmMusicLifecycle1419SliceTests.MissingFinderUsesDefaultAndStoredLookupCallbackKeepsIdentity"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "MusicEnabled",
+        "start": 149,
+        "end": 152,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_UpdateMusic",
+        "start": 355,
+        "end": 377,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_ActivatePlayList",
+        "start": 405,
+        "end": 421,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases",
+          "VmMusicLifecycle1419SliceTests.PlaylistExhaustionVisitsOneCycleThenClearsAndReportsFailure"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_StartMusic",
+        "start": 430,
+        "end": 433,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_RestartMusic",
+        "start": 842,
+        "end": 855,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases",
+          "VmMusicLifecycle1419SliceTests.RestartClearsPendingSongBeforeChangeCallback"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_MIDIDeviceChanged",
+        "start": 864,
+        "end": 874,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_GetMusic",
+        "start": 882,
+        "end": 897,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_StopMusic",
+        "start": 905,
+        "end": 935,
+        "tests": [
+          "VmMusicLifecycle1419SliceTests.LookupPlaylistAndSharedStreamLifecycleMatchThirtySixExtractedNativeCases",
+          "VmMusicLifecycle1419SliceTests.RuntimeStopRecoveryClearsHandleBeforeCloseAndPreservesPreviousLastSong",
+          "VmMusicLifecycle1419SliceTests.FailureDuringRecoveryClosePropagatesAfterClearingHandle",
+          "VmMusicLifecycle1419SliceTests.OtherExceptionTypesPropagateWithoutEnteringRuntimeRecovery"
+        ]
+      }
+    ],
+    "nativeLoc": 166,
+    "managedLoc": 145,
+    "conversionManagedCommit": "6288b3c177523510f1fd200edff527b097f51b43"
+  }
+]
