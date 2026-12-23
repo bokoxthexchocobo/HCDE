@@ -83,3 +83,13 @@ The nine new translation tests passed independently in Client's focused
 suite. No push was performed. Logs: `conversion1402-build.log`,
 `conversion1402-targeted.log`, `conversion1402-full-suite.log`, and the
 preceding audit's `conversion1401-reaudit.log`.
+
+## Follow-up audit
+
+Reviewed both credited functions against native code and regenerated the
+79,384-byte oracle without fixture changes. No new defects were found.
+Additional regressions verify repeated initialization appends native slot
+sets while preserving the blood cache, matcher index zero is accepted, and
+both negative and oversized matcher results fail before publication. All 11
+focused tests pass. Strict re-audit remains zero hard failures and zero soft
+warnings. The integration and full-capacity limits above still apply.

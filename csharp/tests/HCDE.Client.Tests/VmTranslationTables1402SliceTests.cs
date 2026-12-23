@@ -143,15 +143,33 @@ public class VmTranslationTables1402SliceTests
         Assert.All(blood[2].Palette.Skip(1), color => Assert.Equal(0xff000000u, color));
     }
 
-    [Fact]
-    public void Blood_MatcherFailureDoesNotPublishPartialTableOrConsumeColorId()
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(256)]
+    public void Blood_MatcherFailureDoesNotPublishPartialTableOrConsumeColorId(int invalidIndex)
     {
         var fail = true;
-        var tables = new VmTranslationTables1402Slice(Palette(), Ice(), (_, _, _) => fail ? 256 : 2);
+        var tables = new VmTranslationTables1402Slice(Palette(), Ice(), (_, _, _) => fail ? invalidIndex : 2);
         Assert.Throws<InvalidOperationException>(() => tables.CreateBloodTranslation(0xff0000));
         Assert.Single(tables.GetTranslations(Blood));
         fail = false;
         Assert.Equal((Blood << 16) | 1, tables.CreateBloodTranslation(0xff0000));
         Assert.Equal(2, tables.GetTranslations(Blood).Count);
+    }
+
+    [Fact]
+    public void Initialize_AppendsTablesWithoutResettingBloodCache()
+    {
+        var tables = new VmTranslationTables1402Slice(Palette(), Ice(), (_, _, _) => 0);
+        var id = tables.CreateBloodTranslation(0x123456);
+        tables.Initialize(1);
+        tables.Initialize(2);
+        Assert.Equal(130, tables.GetTranslations(Players).Count);
+        Assert.Equal(16, tables.GetTranslations(Standard).Count);
+        Assert.Equal(0x60, tables.GetTranslations(Standard)[0].Remap[0x70]);
+        Assert.Equal(114, tables.GetTranslations(Standard)[8].Remap[225]);
+        Assert.Equal(id, tables.CreateBloodTranslation(0xff123456));
+        Assert.Equal(2, tables.GetTranslations(Blood).Count);
+        Assert.All(tables.GetTranslations(Blood)[1].Remap, index => Assert.Equal(0, index));
     }
 }
