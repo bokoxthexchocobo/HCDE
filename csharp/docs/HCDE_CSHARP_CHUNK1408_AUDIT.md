@@ -84,3 +84,18 @@ remain reachable through their published archive tags.
 
 Evidence: conversion1408-build.log, conversion1408-targeted.log and
 conversion1408-full-suite.log.
+
+## Follow-up audit before chunk 1409
+
+Reviewed all three credited bodies against their managed implementations;
+no additional correctness findings were identified within this scope.
+Regenerated the five extracted-native fixtures without a content change.
+Rechecked real-side preference, signed turn ordering, first-loop diagnostic
+coordinates, deferred partner assignment, reverse partner adjacency and
+sidedef reference identity. The documented terminal closure-check quirk and
+missing-partner guard remain deliberate boundaries, not additional credit.
+
+The strict chunk 1408 audit reports zero hard failures and zero soft
+warnings; port-commit coverage remains native 193 / managed 196. The fresh
+14-project gate passes with zero failures (audit1408-full-suite.log).
+The fixture cases do not establish exhaustive geometric or renderer parity.
