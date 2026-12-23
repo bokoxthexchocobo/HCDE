@@ -24,6 +24,7 @@
     <None Update="Fixtures/palette-container1407-native.bin" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/palette-container1407-chromatic-native.bin" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/view-blend1411-native.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/hex-font1412-native.json" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="../../../wadsrc_extra/static/iwadinfo.txt" LogicalName="native-iwadinfo.txt" />
     <EmbeddedResource Include="Fixtures/scripts-solid.7z" />
     <EmbeddedResource Include="Fixtures/scripts-encrypted.7z" />
