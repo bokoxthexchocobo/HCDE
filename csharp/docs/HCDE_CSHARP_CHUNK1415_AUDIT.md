@@ -78,3 +78,21 @@ and engine binding remain outside this chunk's coverage.
 Evidence: conversion1415-build.log, conversion1415-targeted.log and
 conversion1415-full-suite.log. Chunk 1414's follow-up audit and fresh
 14-project passing gate were pushed before this port began.
+
+## Follow-up audit before chunk 1416
+
+Reviewed all fourteen native bodies against the managed controller, shared
+GENMIDI validator and reader lifetime handling. No new correctness findings
+were identified within the documented host-adapter scope. Rechecked severity
+thresholds, all seven callbacks, full/lite initialization order, bank sizes
+and fallback priority, float conversion and volume ordering, namespace and
+current-song resolution, short-circuit rewind, failure diagnostics and
+reader disposal. The native ZMusic bank consumer copies exactly 175 * 36
+bytes; the existing startup loader continues preserving trailer bytes.
+
+All 21 extracted native fixtures regenerated unchanged. Six scanner
+regressions pass; strict chunk 1415 re-audit reports zero hard failures and
+zero soft warnings; port coverage remains native 163 / managed 160. The
+fresh full gate passes all 14 projects with zero failures
+(audit1415-full-suite.log). Live audio, decoder/synthesizer internals and
+engine binding remain outside the audited scope.
