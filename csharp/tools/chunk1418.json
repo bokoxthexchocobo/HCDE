@@ -1,0 +1,118 @@
+[
+  {
+    "name": "music-stream-pcm-lifecycle-chunk1418",
+    "bucket": "conversion",
+    "note": "Port custom/music stream ownership, PCM conversion, start-volume sequencing and pause/reset lifecycle.",
+    "auditSeams": "Eleven whole functions from audio/music/music.cpp. Required host services represent GSnd stream creation, ZMusic format/fill/start/stop/pause/resume, gain/CVAR callbacks, shared relative volume and stop-music dispatch. Typed backend streams retain actual callback and user-data references; disposal replaces native delete/unique_ptr ownership. Logical song IDs represent native opaque handles and pointer text in debug diagnostics. PCM uses native-endian spans and signed-16 reusable storage; fixtures target little-endian float32/int16. The relative-volume getter/setter is the explicit seam to I_SetRelativeVolume/chunk 1415; its internals are uncredited. Null active-song fills throw instead of passing an invalid handle to native backend. Real synthesis, audio devices, threading, callbacks after song teardown, invalid native pointer/buffer use and remaining music engine/playlist logic are excluded.",
+    "auditRationale": "160 native LOC in one translation unit: S_CreateCustomStream 164-182 (19), S_StopCustomStream 184-193 (10), S_PauseAllCustomStreams 195-205 (11), FillStream 208-241 (34), S_CreateStream 244-264 (21), S_PauseStream 267-270 (4), S_StopStream 272-279 (8), S_StartMusicPlaying 288-312 (25), S_PauseMusic 322-330 (9), S_ResumeMusic 339-347 (9), S_ResetMusic 385-394 (10). Whole functions only; declarations and inter-function comments are excluded.",
+    "auditUncreditedRangeCheck": "All eleven exact function ranges passed uncredited_range_check.py before tally insertion.",
+    "auditPaddingReview": "Function map: S_CreateCustomStream maps to music.cpp 164-182; S_StopCustomStream maps to music.cpp 184-193; S_PauseAllCustomStreams maps to music.cpp 195-205; FillStream maps to music.cpp 208-241; S_CreateStream maps to music.cpp 244-264; S_PauseStream maps to music.cpp 267-270; S_StopStream maps to music.cpp 272-279; S_StartMusicPlaying maps to music.cpp 288-312; S_PauseMusic maps to music.cpp 322-330; S_ResumeMusic maps to music.cpp 339-347; S_ResetMusic maps to music.cpp 385-394. CreateCustomStream validates mono/stereo, narrows size and selects sample format before forwarding the actual callback/user data, playing and retaining a successful stream. StopCustomStream stops, removes by object identity and disposes; PauseAllCustomStreams changes its sticky state and visits existing streams only when that state changes. FillStream executes backend float fill/gain or signed-16 fill/conversion with reusable storage and exact native float operation order, clearing every output byte on backend failure. CreateStream obtains the song format, records the native float flag, doubles non-float byte size, creates a float-output request with the real fill callback, replaces/disposes the previous stream after creation, and plays the new one; nonpositive buffer sizes preserve the previous stream. PauseStream forwards to a live stream and StopStream stops then clears/disposes it. StartMusicPlaying rescales relative gain before stop, runs fluid/mod callbacks before backend start, diagnoses failure including null errors, and calls volume only on success. PauseMusic and ResumeMusic gate on handle and paused state and commit state after backend and stream calls. ResetMusic conditionally force-stops and clears paused state only after successful stop. All buffers, callbacks, state, resources, gain operations and calls execute; no placeholder plans or declaration padding.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmMusicStreams1418Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_CreateCustomStream",
+        "start": 164,
+        "end": 182,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_StopCustomStream",
+        "start": 184,
+        "end": 193,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_PauseAllCustomStreams",
+        "start": 195,
+        "end": 205,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "FillStream",
+        "start": 208,
+        "end": 241,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_CreateStream",
+        "start": 244,
+        "end": 264,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_PauseStream",
+        "start": 267,
+        "end": 270,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_StopStream",
+        "start": 272,
+        "end": 279,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_StartMusicPlaying",
+        "start": 288,
+        "end": 312,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_PauseMusic",
+        "start": 322,
+        "end": 330,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_ResumeMusic",
+        "start": 339,
+        "end": 347,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_ResetMusic",
+        "start": 385,
+        "end": 394,
+        "tests": [
+          "VmMusicStreams1418SliceTests.PcmAndStreamLifecycleMatchTwentyEightExtractedNativeCases"
+        ]
+      }
+    ],
+    "nativeLoc": 160,
+    "managedLoc": 160,
+    "conversionManagedCommit": "191766efd24685f44b0805557396baff45306316"
+  }
+]
