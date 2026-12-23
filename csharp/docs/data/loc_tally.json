@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 155733,
+  "convertedThisRunNative": 155956,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 194320,
+  "convertedThisRunManaged": 194494,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 333139,
+  "remainingNative": 332916,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 174260,
+  "convertedBehaviorNative": 174483,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 174947,
-  "convertedBehaviorManaged": 203991,
+  "combinedBehaviorNative": 175170,
+  "convertedBehaviorManaged": 204165,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -49972,6 +49972,74 @@
       "nativeLoc": 172,
       "managedLoc": 143,
       "conversionManagedCommit": "a2ff177df80383db90ecadd80b0545f227f61b3d"
+    },
+    {
+      "name": "sound-backend-voc-loading-chunk1422",
+      "bucket": "conversion",
+      "note": "Port sound backend initialization/shutdown, format names and VOC loading with truncation and 16-bit silence corrections.",
+      "auditSeams": "Five whole functions from audio/sound/i_sound.cpp. Required host services represent backend/CVAR/argument access, module directory setup, renderer factories, OpenAL presence, engine unload, SFX-volume callback, diagnostics and raw sound loading. Renderer disposal replaces native delete and keeps clear-after-dispose visibility. Null factory failure raises an explicit managed error. Null-renderer no-op methods, CVAR callbacks and real renderer/driver internals are excluded and uncredited. VOC output is real owned PCM with nullable rejected data and declared metadata; valid/reference-safe cases match native bytes. Managed checks reject truncated/undersized input and inconsistent output rather than repeating native out-of-bounds/uninitialized behavior. Sixteen-bit silence now writes zeros and advances correctly, an intentional native bug correction tested separately from native byte parity. No actual OpenAL/device playback, repeated initialization without prior close, concurrent callbacks or invalid native pointer cases are claimed.",
+      "auditRationale": "223 native LOC in one translation unit: I_InitSound 246-291 (46), I_CloseSound 294-301 (8), GetSampleTypeName 303-313 (11), GetChannelConfigName 315-323 (9), SoundRenderer::LoadSoundVoc 353-501 (149). Whole functions only; no declarations, no-op methods or inter-function comments are credited.",
+      "auditUncreditedRangeCheck": "All five exact function ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "Function map: I_InitSound maps to i_sound.cpp 246-291; I_CloseSound maps to i_sound.cpp 294-301; GetSampleTypeName maps to i_sound.cpp 303-313; GetChannelConfigName maps to i_sound.cpp 315-323; SoundRenderer::LoadSoundVoc maps to i_sound.cpp 353-501. InitSound logs backend state, sets the module directory, reads both arguments, implements the no-sound early return, chooses null/eternity/OpenAL with compile/runtime gates, checks real renderer validity, unloads/deletes invalid backends before fallback, emits exact diagnostics and invokes SFX volume only on the native paths. CloseSound unloads engine samples before disposal and clears the renderer only after successful disposal. Sample/channel naming dispatches each actual ABI value with native invalid fallbacks. LoadSoundVoc validates signature and parses complete block headers/payloads, tracks codec/frequency/channels/bits/decoded size/loop offsets, preserves continuation/extra/new-format/unknown-block semantics, copies real PCM and unsigned silence, and calls the real raw loader with nullable data and all metadata, including rejected-format metadata. Truncated/undersized blocks throw before unsafe access; checked sizes prevent wrap; the native +16 versus -16 silence bug is corrected and decoded length is verified. Every argument, renderer, diagnostic, byte, block and backend call executes; no no-op renderer methods, declarations or placeholder plans are credited.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSoundBackend1422Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/i_sound.cpp",
+          "symbol": "I_InitSound",
+          "start": 246,
+          "end": 291,
+          "tests": [
+            "VmSoundBackend1422SliceTests.BackendFormatsAndVocMatchThirtyFourExtractedNativeCases",
+            "VmSoundBackend1422SliceTests.NoSoundStillReadsBothFlagsAndSkipsValidationAndVolumeCallback",
+            "VmSoundBackend1422SliceTests.InvalidNullFactoryResultIsAnExplicitError"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/i_sound.cpp",
+          "symbol": "I_CloseSound",
+          "start": 294,
+          "end": 301,
+          "tests": [
+            "VmSoundBackend1422SliceTests.BackendFormatsAndVocMatchThirtyFourExtractedNativeCases",
+            "VmSoundBackend1422SliceTests.CloseUnloadsBeforeDeletingAndPreservesRendererIfUnloadThrows"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/i_sound.cpp",
+          "symbol": "GetSampleTypeName",
+          "start": 303,
+          "end": 313,
+          "tests": [
+            "VmSoundBackend1422SliceTests.BackendFormatsAndVocMatchThirtyFourExtractedNativeCases"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/i_sound.cpp",
+          "symbol": "GetChannelConfigName",
+          "start": 315,
+          "end": 323,
+          "tests": [
+            "VmSoundBackend1422SliceTests.BackendFormatsAndVocMatchThirtyFourExtractedNativeCases"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/i_sound.cpp",
+          "symbol": "SoundRenderer::LoadSoundVoc",
+          "start": 353,
+          "end": 501,
+          "tests": [
+            "VmSoundBackend1422SliceTests.BackendFormatsAndVocMatchThirtyFourExtractedNativeCases",
+            "VmSoundBackend1422SliceTests.TruncatedVocHeadersAndPayloadsFailBeforeCallingRawBackend",
+            "VmSoundBackend1422SliceTests.SixteenBitSilenceWritesZeroSamplesAndAdvancesPastThem",
+            "VmSoundBackend1422SliceTests.RawBackendExceptionsPropagateWithDecodedBytesIntact"
+          ]
+        }
+      ],
+      "nativeLoc": 223,
+      "managedLoc": 174,
+      "conversionManagedCommit": "431ee344b20fbd7915953f37950101bc7ac8f187"
     }
   ],
   "behaviorNativeChecksum": 508086,
