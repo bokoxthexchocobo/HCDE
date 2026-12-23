@@ -38,28 +38,22 @@ public static class SoftwarePlayerBlend
 
 internal struct PlayerBlendAccumulator
 {
-    private float _r, _g, _b, _alpha;
+    private VmViewBlend1411Slice.Blend _blend;
 
     internal void Add(float r, float g, float b, float alpha)
     {
-        if (alpha <= 0) return;
-        var total = _alpha + (1 - _alpha) * alpha;
-        var oldWeight = _alpha / total;
-        _r = _r * oldWeight + r * (1 - oldWeight);
-        _g = _g * oldWeight + g * (1 - oldWeight);
-        _b = _b * oldWeight + b * (1 - oldWeight);
-        _alpha = total;
+        VmViewBlend1411Slice.AddBlend(r, g, b, alpha, ref _blend);
     }
 
     internal readonly void Apply(SoftwareFrame frame)
     {
-        if (_alpha <= 0) return;
-        var inverse = 1 - _alpha;
+        if (_blend.A <= 0) return;
+        var inverse = 1 - _blend.A;
         for (var i = 0; i < frame.Pixels.Length; i += 3)
         {
-            frame.Pixels[i] = (byte)(frame.Pixels[i] * inverse + _r * _alpha);
-            frame.Pixels[i + 1] = (byte)(frame.Pixels[i + 1] * inverse + _g * _alpha);
-            frame.Pixels[i + 2] = (byte)(frame.Pixels[i + 2] * inverse + _b * _alpha);
+            frame.Pixels[i] = (byte)(frame.Pixels[i] * inverse + _blend.R * _blend.A);
+            frame.Pixels[i + 1] = (byte)(frame.Pixels[i + 1] * inverse + _blend.G * _blend.A);
+            frame.Pixels[i + 2] = (byte)(frame.Pixels[i + 2] * inverse + _blend.B * _blend.A);
         }
     }
 }

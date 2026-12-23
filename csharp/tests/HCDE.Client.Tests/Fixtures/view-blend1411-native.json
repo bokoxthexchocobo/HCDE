@@ -1,0 +1,2078 @@
+{
+  "cases": [
+    {
+      "camera": 0,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [
+        null,
+        0,
+        1082195744,
+        2150637823
+      ],
+      "pain": 4294918176,
+      "damage": 25,
+      "bonus": 12,
+      "poison": 22,
+      "hazard": 128,
+      "ice": true,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": true,
+      "strength": 1,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [
+        4280352640
+      ],
+      "pain": 3237937152,
+      "damage": 200,
+      "bonus": 0,
+      "poison": 64,
+      "hazard": 561,
+      "ice": true,
+      "powerup": 1.6,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 14,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 1,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 8,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 8,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 8,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 0,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": true,
+      "floorside": -1,
+      "ceilside": 0,
+      "bottom": 2150852249,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 0,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": true,
+      "floorside": 1,
+      "ceilside": -1,
+      "bottom": 0,
+      "top": 4281360528,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 0,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": true,
+      "conversion": 1082167456,
+      "height": true,
+      "floorside": 0,
+      "ceilside": 1,
+      "bottom": 0,
+      "top": 0,
+      "mid": 1122867,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 0,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 4278190080,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 0.3,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 2688581887,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": true,
+      "lights": [
+        [
+          100,
+          2164195328,
+          true,
+          true
+        ],
+        [
+          50,
+          65280,
+          false,
+          true
+        ]
+      ],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": true,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": true,
+      "lights": [
+        [
+          100,
+          2151686160,
+          false,
+          false
+        ]
+      ],
+      "fadecolor": 2151686160,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": true,
+      "lights": [
+        [
+          100,
+          2164195328,
+          false,
+          false
+        ],
+        [
+          50,
+          1073742079,
+          true,
+          false
+        ]
+      ],
+      "fadecolor": 0,
+      "z": 50,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [
+        1082163455
+      ],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 2164195328,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": 2,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": true,
+      "radiostrength": 1,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 2164195328,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": -2147483648,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": true,
+      "aostrength": 1,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": 4,
+      "force": false,
+      "mode": 1,
+      "renderer": 4,
+      "enhanced": true,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": true,
+      "mode": 1,
+      "renderer": 0,
+      "enhanced": true,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": true,
+      "mode": 2,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 2,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 60,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 1074864691,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0.2,
+        0.4,
+        0.6,
+        0.3
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 4294901760,
+      "damage": 100,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0.8,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": true,
+      "radiostrength": 2,
+      "ao": true,
+      "aostrength": 0.75,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 0,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": true,
+      "aostrength": 1,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 0,
+      "damage": 0,
+      "bonus": 0,
+      "poison": -5,
+      "hazard": -8,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 14,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    },
+    {
+      "camera": 1,
+      "inventory": [],
+      "pain": 4294901760,
+      "damage": 100,
+      "bonus": 0,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 1,
+      "pickup": 1,
+      "blood": 1,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.2,
+      "maxpain": -5
+    },
+    {
+      "camera": 1,
+      "inventory": [
+        4278255360
+      ],
+      "pain": 4294901760,
+      "damage": 1,
+      "bonus": 1,
+      "poison": 0,
+      "hazard": 0,
+      "ice": false,
+      "powerup": 0,
+      "pickup": 0.3,
+      "blood": 0.25,
+      "underwater": 1,
+      "smooth": false,
+      "strength": 0.6,
+      "palette": 0,
+      "selfmap": 0,
+      "globalmap": 0,
+      "truecolor": false,
+      "conversion": 0,
+      "height": false,
+      "floorside": 0,
+      "ceilside": 0,
+      "bottom": 0,
+      "top": 0,
+      "mid": 0,
+      "floors3d": false,
+      "lights": [],
+      "fadecolor": 0,
+      "z": 60,
+      "fixedmap": -1,
+      "extra": 0,
+      "fixedlight": -1,
+      "force": false,
+      "mode": 0,
+      "renderer": 0,
+      "enhanced": false,
+      "fadeto": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "consolefade": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radio": false,
+      "radiostrength": 0,
+      "ao": false,
+      "aostrength": 0,
+      "maxalpha": 0.5,
+      "maxpain": 175
+    }
+  ],
+  "expected": [
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1052422714,
+        1054616284,
+        1056975393,
+        1056997505
+      ],
+      "calc": [
+        1121442959,
+        1123215914,
+        1124650256,
+        1056997505
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4285233544,
+          1056997505,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        3187778560,
+        1067184592,
+        1059742310,
+        1065456840
+      ],
+      "calc": [
+        0,
+        1132396544,
+        1128262924,
+        1065491381
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278255551,
+          1065491381,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1043856848,
+        1049805134,
+        1054542230,
+        1051721728
+      ],
+      "calc": [
+        1107296256,
+        1115684864,
+        1124073472,
+        1040187392
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4280303744,
+          1040187392,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        1112276992,
+        1120665600,
+        1125711872,
+        1056997505
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4281558681,
+          1056997505,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4281360528,
+      "conversions": 0,
+      "draw": [
+        [
+          4281360528,
+          1065353216,
+          1,
+          0,
+          0,
+          320,
+          200
+        ],
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        1124073472,
+        1125122048,
+        1126170624,
+        1048608897
+      ],
+      "mod": 4294967295,
+      "conversions": 2,
+      "draw": [
+        [
+          4286615712,
+          1048608897,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        1115684864,
+        1124073472,
+        1132396544,
+        1044431041
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4282417407,
+          1044431041,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        1132396544,
+        0,
+        1056964608
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278255360,
+          1056964608,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4294967295,
+      "conversions": 2,
+      "draw": [
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        1132396544,
+        1048608897
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278190335,
+          1048608897,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1051250332,
+        1053164510,
+        1059610679,
+        1054892129
+      ],
+      "calc": [
+        1124073472,
+        1124073472,
+        1132396544,
+        1048608897
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4286611711,
+          1048608897,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4292269728,
+      "conversions": 0,
+      "draw": [
+        [
+          4292269728,
+          1065353216,
+          1,
+          0,
+          0,
+          320,
+          200
+        ],
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4294967231,
+      "conversions": 0,
+      "draw": [
+        [
+          4294967231,
+          1065353216,
+          1,
+          0,
+          0,
+          320,
+          200
+        ],
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mod": 4285071208,
+      "conversions": 0,
+      "draw": [
+        [
+          4285071208,
+          1065353216,
+          1,
+          0,
+          0,
+          320,
+          200
+        ],
+        [
+          4278190080,
+          0,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1036107812,
+        1049305504,
+        1040959943,
+        1056964608
+      ],
+      "calc": [
+        1107574393,
+        1115963001,
+        1120296373,
+        1056148776
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4280369763,
+          1056148776,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1060965329,
+        1036573838,
+        1040574559,
+        1056964608
+      ],
+      "calc": [
+        1130657757,
+        1085333741,
+        1093722349,
+        1060185833
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4293133579,
+          1060185833,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1048576000
+      ],
+      "calc": [
+        0,
+        0,
+        0,
+        1034147594
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4278190080,
+          1034147594,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1043856848,
+        1049805134,
+        1054542230,
+        1051721728
+      ],
+      "calc": [
+        1107296256,
+        1115684864,
+        1124073472,
+        1040187392
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4280303744,
+          1040187392,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1045220557,
+        1050253722,
+        1053609165,
+        1045220557
+      ],
+      "calc": [
+        1132396544,
+        0,
+        0,
+        1056964608
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4294901760,
+          1056964608,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    },
+    {
+      "player": [
+        1047387821,
+        1050353094,
+        1053212268,
+        1048969210
+      ],
+      "calc": [
+        1131080664,
+        1119533943,
+        1107987223,
+        1015021311
+      ],
+      "mod": 4294967295,
+      "conversions": 0,
+      "draw": [
+        [
+          4293549346,
+          1015021311,
+          0,
+          0,
+          0,
+          320,
+          200
+        ]
+      ]
+    }
+  ]
+}

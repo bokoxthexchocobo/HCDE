@@ -3,7 +3,7 @@ namespace HCDE.Client;
 /// <summary>Player pain color blend using the native DamageToAlpha curve.</summary>
 public static class SoftwarePainBlend
 {
-    private static ReadOnlySpan<byte> DamageToAlpha =>
+    internal static ReadOnlySpan<byte> DamageToAlpha =>
     [0,8,16,23,30,36,42,47,53,58,62,67,71,75,79,83,87,90,94,97,100,103,107,109,112,115,118,120,123,125,
      128,130,133,135,137,139,141,143,145,147,149,151,153,155,157,159,160,162,164,165,167,169,170,172,173,175,
      176,178,179,181,182,183,185,186,187,189,190,191,192,194,195,196,197,198,200,201,202,203,204,205,206,207,
@@ -21,13 +21,19 @@ public static class SoftwarePainBlend
         if (smoothPain && damageCount > 0)
         {
             // Native smoothing uses the raw counter, after the color-alpha curve lookup.
-            var linear = damageCount * 0.01f;
-            var smooth = linear * linear * (3.0f - 2.0f * linear);
-            var scaled = linear + (smooth - linear) * Math.Clamp(smoothStrength, 0, 1);
+            var linear = SmoothScale(damageCount, 0);
+            var scaled = SmoothScale(damageCount, smoothStrength);
             count = (int)(count * (scaled / linear));
         }
         var alpha = (int)Math.Min(175, count * fadeScalar);
         return alpha;
+    }
+
+    internal static float SmoothScale(int damageCount, float strength)
+    {
+        var linear = Math.Clamp(damageCount, 0, 100) * 0.01f;
+        var smooth = linear * linear * (3.0f - 2.0f * linear);
+        return linear + (smooth - linear) * Math.Clamp(strength, 0, 1);
     }
 
     public static void Apply(SoftwareFrame frame, int damageCount, uint painColor = 0xffff0000u, double fadeScalar = 1,
