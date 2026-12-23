@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 337013
+    "managedCSharpLoc": 337156
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 155561,
+    "convertedThisRunNative": 155733,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 194177,
+    "convertedThisRunManaged": 194320,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 333311,
+    "remainingNative": 333139,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 174088,
+    "convertedBehaviorNative": 174260,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 174775,
-    "convertedBehaviorManaged": 203848,
+    "combinedBehaviorNative": 174947,
+    "convertedBehaviorManaged": 203991,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -49930,6 +49930,64 @@
         "nativeLoc": 177,
         "managedLoc": 129,
         "conversionManagedCommit": "0b8fc6db92bf90aa86a3e55279f15b99fe51e198"
+      },
+      {
+        "name": "replay-gain-lifecycle-persistence-chunk1421",
+        "bucket": "conversion",
+        "note": "Port replay-gain measurement lifecycle, config persistence and manual command with cache-exit reader cleanup.",
+        "auditSeams": "Four whole functions from audio/music/music.cpp. Existing replay-gain cache, config number parser/formatter, PCM sample preparation and command helpers are reused without additional native credit. Shared chunk 1418 streams hold real music volume, active handle and replay-gain enabled state. Required host services supply music opening/length/wrapping, existing ReplayGainHash/cache-key computation, config I/O, decoder, analyzer and gain callbacks. Native decoder/analyzer callees are typed disposable interfaces; local decoder closure precedes analysis. Reader wrapping transfers file ownership; decoder opening consumes the wrapper even on failure. Managed code additionally closes wrappers on pre-decoder/cache exits, correcting a native leak; wrapper/file closes are not traced by the native oracle and are checked separately by managed ownership tests. Hash computation, actual decoding/filter analysis, config/map internals, invalid native formats, asynchronous callbacks and live playback are excluded.",
+        "auditRationale": "172 native LOC in one translation unit: SaveGains 515-531 (17), ReadGains 533-551 (19), setreplaygain 553-572 (20), CheckReplayGain 574-689 (116). Whole functions only; declarations and inter-function comments are excluded.",
+        "auditUncreditedRangeCheck": "All four exact function ranges passed uncredited_range_check.py before tally insertion.",
+        "auditPaddingReview": "Function map: SaveGains maps to music.cpp 515-531; ReadGains maps to music.cpp 533-551; setreplaygain maps to music.cpp 553-572; CheckReplayGain maps to music.cpp 574-689. SaveGains constructs the app-data replaygain.ini path, opens config, writes existing cache entries through reused native-compatible persistence formatting only when the Gains section is available, and writes the config regardless of section success. ReadGains reuses the actual cache read-once flag with lazy config loading, section iteration and existing strtod-compatible float parsing; failures retain the native one-shot flag. SetGainCommand executes the existing real replay-gain command/manual-gain helper with current handle/hash/volume, cache storage, persistence and playback volume state. CheckReplayGain resets volume before fluid/mod callbacks, gates enabled state, opens and measures the file, transfers the reader, loads gains and resolves the real cache-key service, records nonempty keys, applies cached gain or gates calculation, opens/starts a decoder, closes external-player paths, collects the four native PCM preparations using existing sample helpers and the eight-minute limit, closes the decoder before analyzer creation, gates initialization/analysis results, and prints/stores/applies/persists actual gain. Unconsumed wrappers are released on cache-only exits as an explicit native leak correction. Actual control flow, PCM data, state, cache, config, callbacks and cleanup execute; no placeholder plans or declaration padding.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmReplayGain1421Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/music/music.cpp",
+            "symbol": "SaveGains",
+            "start": 515,
+            "end": 531,
+            "tests": [
+              "VmReplayGain1421SliceTests.MeasurementPcmPersistenceAndCommandMatchThirtyTwoExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/music.cpp",
+            "symbol": "ReadGains",
+            "start": 533,
+            "end": 551,
+            "tests": [
+              "VmReplayGain1421SliceTests.MeasurementPcmPersistenceAndCommandMatchThirtyTwoExtractedNativeCases",
+              "VmReplayGain1421SliceTests.FailedInitialReadDoesNotRetryAndPreservesExplicitReadOnceContract"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/music.cpp",
+            "symbol": "setreplaygain",
+            "start": 553,
+            "end": 572,
+            "tests": [
+              "VmReplayGain1421SliceTests.MeasurementPcmPersistenceAndCommandMatchThirtyTwoExtractedNativeCases",
+              "VmReplayGain1421SliceTests.CalculatedGainIsNotClampedButManualGainCapsBeforeSaving"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/music.cpp",
+            "symbol": "CheckReplayGain",
+            "start": 574,
+            "end": 689,
+            "tests": [
+              "VmReplayGain1421SliceTests.MeasurementPcmPersistenceAndCommandMatchThirtyTwoExtractedNativeCases",
+              "VmReplayGain1421SliceTests.ServiceExceptionsPropagateAndCloseEveryOwnedResource",
+              "VmReplayGain1421SliceTests.CachedExitReleasesWrapperWithoutOpeningDecoder",
+              "VmReplayGain1421SliceTests.CalculatedGainIsNotClampedButManualGainCapsBeforeSaving"
+            ]
+          }
+        ],
+        "nativeLoc": 172,
+        "managedLoc": 143,
+        "conversionManagedCommit": "a2ff177df80383db90ecadd80b0545f227f61b3d"
       }
     ],
     "behaviorNativeChecksum": 508086,
