@@ -86,3 +86,14 @@ The six new player translation tests and the preceding chunk's expanded
 11-test audit passed independently. No push was performed. Local logs:
 `conversion1403-build.log`, `conversion1403-targeted.log`,
 `conversion1403-full-suite.log`, and `conversion1402-reaudit.log`.
+
+## Follow-up audit
+
+Reviewed native game branches, optional table initialization, foreign alpha,
+range identity tests, short-lump fallback and inactive-state propagation.
+Regenerated the 144-case native oracle without fixture changes. No new
+defects were found. Added a regression confirming predefined Hexen lifegems
+copy inactive state and independent arrays, and a reused main table becomes
+active again on generated recoloring. All seven focused tests pass; strict
+re-audit remains zero hard failures and zero soft warnings. Prior integration
+and input coverage limits above remain unchanged.

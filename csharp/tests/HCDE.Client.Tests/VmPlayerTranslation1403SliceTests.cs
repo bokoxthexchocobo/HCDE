@@ -4,6 +4,24 @@ namespace HCDE.Client.Tests;
 
 public class VmPlayerTranslation1403SliceTests
 {
+    [Fact]
+    public void Create_ReusedMainTableReactivatesAndHexenCopiesPredefinedInactiveState()
+    {
+        var host = CreateHost();
+        var table = new PlayerTable();
+        var alt = new PlayerTable();
+        var identity = new ColorSet(164, 185, []);
+        host.Create(4, 120, 1, 1, identity, new Skin(164, 185, false, "MAGE"), table, alt);
+        Assert.True(table.Inactive);
+        Assert.True(alt.Inactive);
+        Assert.Equal(table.Colors.Remap, alt.Colors.Remap);
+        Assert.Equal(table.Colors.Palette, alt.Colors.Palette);
+        host.Create(1, 0, 0, 1, null, new Skin(112, 127, false, "PLAY"), table);
+        Assert.False(table.Inactive);
+        Assert.Equal(0xffffffffu, table.Colors.Palette[112]);
+        Assert.NotEqual(table.Colors.Palette[112], alt.Colors.Palette[112]);
+    }
+
     private static uint[] Palette()
     {
         var colors = Enumerable.Range(0, 256).Select(i => (uint)((i * 47 & 255) << 16 | (i * 71 & 255) << 8 | (i * 113 & 255))).ToArray();
