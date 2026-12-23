@@ -108,3 +108,20 @@ Evidence: conversion1412-build.log, conversion1412-targeted.log,
 conversion1412-full-suite.log and conversion1412-audit-tool-tests.log.
 Chunk 1411's follow-up audit and passing 14-project gate were pushed before
 this port began.
+
+## Follow-up audit before chunk 1413
+
+Reviewed all thirteen credited native functions against the managed
+raster/font/lookup implementation and regenerated all three native cases
+without a content change. No new correctness findings were identified
+within the documented resource-adapter scope. Rechecked MSB-first decoding,
+column-major shadow/layer ordering, bitmap pitches/palettes/default frame,
+width/advance/kerning, texture registration, translation IDs and live glyph
+storage views, including missing-glyph nulls and BMP boundary indices.
+
+The six padding-scanner regressions pass. Strict chunk 1412 re-audit reports
+zero hard failures and zero soft warnings; port-commit coverage remains
+native 202 / managed 189. The fresh 14-project gate passes with zero failures
+(audit1412-full-suite.log). Parser/archive and live font-manager behavior
+remain outside the verified scope. The uncredited ParseDefinition and
+LoadHexFont bodies together total 50 lines and stay below the chunk floor.
