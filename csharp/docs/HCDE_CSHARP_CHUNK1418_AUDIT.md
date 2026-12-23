@@ -92,3 +92,20 @@ engine binding remain outside this chunk's validated scope.
 Evidence: conversion1418-build.log, conversion1418-targeted.log and
 conversion1418-full-suite.log. Chunk 1417's follow-up audit and fresh passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1419
+
+Reviewed all eleven native bodies against the managed stream controller.
+No new correctness findings were identified within the documented adapter
+scope. Rechecked custom format/channel selection and ownership, sticky pause
+state, PCM buffer lengths and float operation order, failure clearing,
+format-driven output sizing, create-before-dispose replacement, nonpositive
+buffer retention, relative-volume/gain callback order, start diagnostics and
+pause/resume/reset state commits after successful backend calls.
+
+All 28 native fixtures regenerated unchanged. Six scanner regressions pass;
+strict chunk 1418 re-audit reports zero hard failures and zero soft warnings;
+port coverage remains native 160 / managed 160. The fresh full gate passes
+all 14 projects with zero failures (audit1418-full-suite.log). Concurrent
+callbacks, arbitrary backend partial writes, invalid native buffers/handles,
+actual device output and live engine binding remain outside this audit.
