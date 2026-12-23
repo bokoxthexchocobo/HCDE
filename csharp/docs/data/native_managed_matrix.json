@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 334997
+    "managedCSharpLoc": 335199
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 153451,
+    "convertedThisRunNative": 153622,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 192168,
+    "convertedThisRunManaged": 192370,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 335421,
+    "remainingNative": 335250,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 171978,
+    "convertedBehaviorNative": 172149,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 172665,
-    "convertedBehaviorManaged": 201839,
+    "combinedBehaviorNative": 172836,
+    "convertedBehaviorManaged": 202041,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -48771,6 +48771,57 @@
         "nativeLoc": 163,
         "managedLoc": 168,
         "conversionManagedCommit": "96c1f9251aa1855a2de67505764c2d81a48ce2da"
+      },
+      {
+        "name": "section-compilation-bounds-output-chunk1410",
+        "bucket": "conversion",
+        "note": "Port section compilation/missing-sector repair, outer-loop bounds and final section container assembly.",
+        "auditSeams": "Three whole functions from r_sections.cpp. Reuses chunks 1408/1409 outline resources, connectivity and grouping. Required explicit bucket order and side-map enumeration provider replace TMap iterator dependency; TMap internals/order are not credited. Typed side/linedef topology and actual-sector references supply native level resources. Output contains real shared array views, partner and subsector back-references. FindOuterLoops omits only unused aggregate bounds/polyorg locals; emitted bounds/cursor preserve native behavior. FixMissingReferences, debug printing, CreateSections startup wiring and complete game rendering are excluded.",
+        "auditRationale": "171 native LOC: CompileSections() 184-223 (40), FindOuterLoops 497-535 (39), ConstructOutput 668-759 (92). All whole functions in one translation unit. Declarations, allocator code, header helper bodies and inter-function comments are not credited.",
+        "auditUncreditedRangeCheck": "All three exact ranges passed uncredited_range_check.py before tally insertion.",
+        "auditPaddingReview": "CompileSections maps to r_sections.cpp 184-223: traverses explicitly ordered real buckets through the already ported connectivity callee, chooses the last non-null sector within each connected group, carries the prior/fallback sector, repairs missing references and clears bucket storage. FindOuterLoops maps to 497-535: scans referenced line endpoints, flushes at separators and the final sentinel, selects containing bounds and preserves the native loop-start cursor's conditional advance. ConstructOutput maps to 668-759: indexes real segments globally, excludes separator lines, collects distinct same-sector two-sided originals, allocates shared output arrays, creates section views and initial metadata, resolves partner indices, accumulates bounds, stores explicitly ordered sides, assigns subsector references/back-references and builds first/count sector tables. Validation rejects incomplete map orders and missing resources instead of inventing output. Bounds helpers execute the uncredited native header semantics using FLT_MAX and comparisons. No placeholder plans or declaration padding.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.MapLoader/VmSectionOutput1410Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/r_data/r_sections.cpp",
+            "symbol": "FSectionCreator::CompileSections()",
+            "start": 184,
+            "end": 223,
+            "tests": [
+              "VmSectionOutput1410SliceTests.CompilationBoundsAndOutputMatchThreeExtractedNativeCases",
+              "VmSectionOutput1410SliceTests.BucketOrderControlsFallbackWhileExistingSectorsAreRetained",
+              "VmSectionOutput1410SliceTests.CompilationOutlineBoundsGroupingAndOutputRunTogether"
+            ]
+          },
+          {
+            "file": "src/r_data/r_sections.cpp",
+            "symbol": "FSectionCreator::FindOuterLoops",
+            "start": 497,
+            "end": 535,
+            "tests": [
+              "VmSectionOutput1410SliceTests.CompilationBoundsAndOutputMatchThreeExtractedNativeCases",
+              "VmSectionOutput1410SliceTests.OuterLoopCursorRetainsNativeAdvanceTiming",
+              "VmSectionOutput1410SliceTests.CompilationOutlineBoundsGroupingAndOutputRunTogether"
+            ]
+          },
+          {
+            "file": "src/r_data/r_sections.cpp",
+            "symbol": "FSectionCreator::ConstructOutput",
+            "start": 668,
+            "end": 759,
+            "tests": [
+              "VmSectionOutput1410SliceTests.CompilationBoundsAndOutputMatchThreeExtractedNativeCases",
+              "VmSectionOutput1410SliceTests.OutputUsesSharedViewsResolvesPartnersAndKeepsMissingReferences",
+              "VmSectionOutput1410SliceTests.RequiredMapOrdersAreHonoredAndInvalidResourcesSurfaceErrors",
+              "VmSectionOutput1410SliceTests.CompilationOutlineBoundsGroupingAndOutputRunTogether"
+            ]
+          }
+        ],
+        "nativeLoc": 171,
+        "managedLoc": 202,
+        "conversionManagedCommit": "7303cce83611d50f60e4e24c9a69ddb0d35b5e91"
       }
     ],
     "behaviorNativeChecksum": 508086,
