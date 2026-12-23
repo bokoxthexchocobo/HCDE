@@ -124,4 +124,4 @@ zero hard failures and zero soft warnings; port-commit coverage remains
 native 202 / managed 189. The fresh 14-project gate passes with zero failures
 (audit1412-full-suite.log). Parser/archive and live font-manager behavior
 remain outside the verified scope. The uncredited ParseDefinition and
-LoadHexFont bodies together total 50 lines and stay below the chunk floor.
+LoadHexFont bodies together total 49 lines and stay below the chunk floor.

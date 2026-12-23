@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 335636
+    "managedCSharpLoc": 335819
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 154145,
+    "convertedThisRunNative": 154296,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 192807,
+    "convertedThisRunManaged": 192990,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 334727,
+    "remainingNative": 334576,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 172672,
+    "convertedBehaviorNative": 172823,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 173359,
-    "convertedBehaviorManaged": 202478,
+    "combinedBehaviorNative": 173510,
+    "convertedBehaviorManaged": 202661,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -49032,6 +49032,57 @@
         "nativeLoc": 202,
         "managedLoc": 189,
         "conversionManagedCommit": "d678f68c6291c4140c0ac44cdc0793d366935525"
+      },
+      {
+        "name": "character-text-drawing-chunk1413",
+        "bucket": "conversion",
+        "note": "Port both DrawChar overloads and shared byte/wide text layout and draw submission.",
+        "auditSeams": "Three whole active functions in common/2d/v_drawtext.cpp. Managed tag arguments replace ABI-specific va_list/VMVa_List storage; VM first-tag consumption remains deferred until a glyph exists. Required font lookup/translation, tag parsing, SetTextureParms, AddTexture and byte font-color parsing replace native callees. Existing VmUtf8MixedEncoding supplies mixed UTF-8/Windows-1252 decoding. Wide input retains the native uncredited dummy color helper. Typed DrawParms covers the fields observed by these bodies; unrelated renderer/tag fields and live screen/canvas VM binding remain host responsibilities. Disabled #if 0 BuildTextTexture, DrawText wrappers/localization and action bindings are excluded.",
+        "auditRationale": "151 native LOC from one translation unit: direct DrawChar 156-184 (29), VM DrawChar 186-209 (24), DrawTextCommon 257-354 (98). Whole active functions only; the template is counted once despite byte and wide instantiations. No declarations, disabled code, constant helper or inter-function comments are credited.",
+        "auditUncreditedRangeCheck": "All three exact ranges passed uncredited_range_check.py before insertion.",
+        "auditPaddingReview": "Direct DrawChar maps to v_drawtext.cpp 156-184 and VM DrawChar maps to 186-209 through a shared DrawCharacter core: null-font/glyph handling, color-range normalization, real glyph lookup, deferred first-tag extraction, required tag parsing, native-palette translation preservation, RGBA integer modulation and actual texture submission. Direct and VM paths differ in how the first tag is supplied/consumed, preserving native call order. DrawTextCommon maps to 257-354: computes combined scales, defaults/scales line cells, resolves palette/normal/bold colors and translation, preserves text alpha, scans native byte/code-unit length limits, processes escapes/newlines, gets real glyph advances even for absent pictures, applies texture parameters/cell dimensions/monospacing and submits stable per-call snapshots before advancing coordinates. Existing decoding and required font-color callees advance local offsets; wide color behavior is uncredited support. Source models carry actual picture dimensions, mutable draw state and callbacks rather than placeholder plans; no native helper/data padding.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmDrawText1413Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/2d/v_drawtext.cpp",
+            "symbol": "DrawChar(varargs)",
+            "start": 156,
+            "end": 184,
+            "tests": [
+              "VmDrawText1413SliceTests.CharacterOverloadsAndBothTextEncodingsMatchTwentyOneNativeCases",
+              "VmDrawText1413SliceTests.CharacterAlphaMultipliesButTextAlphaUsesOriginalParameter"
+            ]
+          },
+          {
+            "file": "src/common/2d/v_drawtext.cpp",
+            "symbol": "DrawChar(VMVa_List)",
+            "start": 186,
+            "end": 209,
+            "tests": [
+              "VmDrawText1413SliceTests.CharacterOverloadsAndBothTextEncodingsMatchTwentyOneNativeCases",
+              "VmDrawText1413SliceTests.MissingFontsOrPicturesDoNotConsumeVmTagsAndRejectedTagsDoNotDraw"
+            ]
+          },
+          {
+            "file": "src/common/2d/v_drawtext.cpp",
+            "symbol": "DrawTextCommon",
+            "start": 257,
+            "end": 354,
+            "tests": [
+              "VmDrawText1413SliceTests.CharacterOverloadsAndBothTextEncodingsMatchTwentyOneNativeCases",
+              "VmDrawText1413SliceTests.LengthLimitCountsBytesForMixedUtf8AndUnitsForWideText",
+              "VmDrawText1413SliceTests.PaletteTranslationSurvivesColorEscapeWhileRgbAndLookupColorChange",
+              "VmDrawText1413SliceTests.NewlineResetsCenterOffsetAndScaledLineHeightIsRetained",
+              "VmDrawText1413SliceTests.HexFontGlyphResourcesCanSupplyActualTextDraws",
+              "VmDrawText1413SliceTests.InvalidColorConsumptionAndRequiredCalleeFailuresSurfaceErrors"
+            ]
+          }
+        ],
+        "nativeLoc": 151,
+        "managedLoc": 183,
+        "conversionManagedCommit": "1fccdabfabf5617d8c02fe66b1568ca0ea810674"
       }
     ],
     "behaviorNativeChecksum": 508086,
