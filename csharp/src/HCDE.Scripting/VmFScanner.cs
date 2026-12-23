@@ -330,7 +330,8 @@ public sealed class VmFScanner
             return true;
         }
 
-        if (cMode && IsCModePunctuator(script[position]))
+        if (cMode && IsCModePunctuator(script[position])
+            && !(script[position] == '.' && position + 1 < script.Length && char.IsDigit(script[position + 1])))
         {
             String = script[position].ToString();
             position++;
@@ -426,9 +427,30 @@ public sealed class VmFScanner
     private void ReadNumberToken()
     {
         var start = position;
-        while (position < script.Length && (char.IsDigit(script[position]) || script[position] is '.' or 'e' or 'E' or '+' or '-'))
-            position++;
+        if (position + 1 < script.Length && script[position] == '0' && script[position + 1] is 'x' or 'X')
+        {
+            position += 2;
+            while (position < script.Length && Uri.IsHexDigit(script[position])) position++;
+        }
+        else
+        {
+            while (position < script.Length && char.IsDigit(script[position])) position++;
+            if (position < script.Length && script[position] == '.')
+            {
+                position++;
+                while (position < script.Length && char.IsDigit(script[position])) position++;
+            }
+            if (position < script.Length && script[position] is 'e' or 'E')
+            {
+                position++;
+                if (position < script.Length && script[position] is '+' or '-') position++;
+                while (position < script.Length && char.IsDigit(script[position])) position++;
+            }
+        }
         String = script[start..position];
+        if (VmScriptNumber.TryParseInteger(String, noOctals, out _, out _)) TokenType = VmScriptTokens.IntConst;
+        else if (VmScriptNumber.TryParseFloat(String, out _, out _)) TokenType = VmScriptTokens.FloatConst;
+        else ScriptError($"Bad numeric constant '{String}'.");
     }
 
     private static bool IsCModePunctuator(char ch) =>

@@ -3,6 +3,33 @@ namespace HCDE.Scripting.Tests;
 public class VmFScannerTests
 {
     [Fact]
+    public void CMode_NumbersReplacePunctuationTypeAndSeparateArithmeticSigns()
+    {
+        var scanner = new VmFScanner();
+        scanner.OpenString("numbers", ":0,+10 1-2 0x6 .5 1.5e-2");
+        scanner.SetCMode(true);
+        scanner.MustGetToken(':');
+        scanner.MustGetToken(VmScriptTokens.IntConst);
+        Assert.Equal(0, scanner.Number);
+        scanner.MustGetToken(',');
+        scanner.MustGetToken('+');
+        scanner.MustGetToken(VmScriptTokens.IntConst);
+        Assert.Equal(10, scanner.Number);
+        scanner.MustGetToken(VmScriptTokens.IntConst);
+        Assert.Equal(1, scanner.Number);
+        scanner.MustGetToken('-');
+        scanner.MustGetToken(VmScriptTokens.IntConst);
+        Assert.Equal(2, scanner.Number);
+        scanner.MustGetToken(VmScriptTokens.IntConst);
+        Assert.Equal(6, scanner.Number);
+        scanner.MustGetToken(VmScriptTokens.FloatConst);
+        Assert.Equal(0.5, scanner.Float);
+        scanner.MustGetToken(VmScriptTokens.FloatConst);
+        Assert.Equal(0.015, scanner.Float);
+        Assert.False(scanner.GetToken());
+    }
+
+    [Fact]
     public void CheckString_MatchesCaseInsensitive()
     {
         var scanner = new VmFScanner();
