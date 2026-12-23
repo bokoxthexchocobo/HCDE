@@ -9,6 +9,25 @@ namespace HCDE.Client.Tests;
 
 public class VmTranslationRegistry1404SliceTests
 {
+    [Fact]
+    public void Parse_NegativeResourceIndexFallsBackAndLaterErrorKeepsEarlierDefinition()
+    {
+        var f = new Fixture();
+        var user = f.Registry.AddTranslation(f.Palette);
+        f.Resources["1:1=2:2"] = new(-1, [], "missing");
+        f.Tables[3 << 16].Inactive = true;
+        Assert.Throws<VmScriptException>(() => f.Registry.ParseTrnslate([
+            new("first", "amber:0=\"1:1=2:2\" cobalt:missing=\"1:1=2:2\"")]));
+        var id = f.Registry.FindCustomTranslation("amber");
+        Assert.True(f.Tables[id].Inactive);
+        Assert.Equal(2, f.Tables[id].Colors.Remap[1]);
+        Assert.Equal(-1, f.Registry.FindCustomTranslation("cobalt"));
+        Assert.Contains(user, f.Tables.Keys);
+        Assert.Empty(f.AppliedColors);
+        f.Registry.ParseTrnslate([]);
+        Assert.Contains(user, f.Tables.Keys);
+    }
+
     private sealed class Fixture
     {
         public readonly uint[] Palette = Enumerable.Range(0, 256).Select(i => 0xff000000u | (uint)(i * 65793)).ToArray();

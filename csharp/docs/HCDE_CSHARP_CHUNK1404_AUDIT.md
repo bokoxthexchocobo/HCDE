@@ -96,3 +96,14 @@ No push was performed. Local logs: `conversion1404-build.log`,
 `conversion1404-targeted.log`, `conversion1404-scanner.log`,
 `conversion1404-full-suite.log`, and the preceding chunk's
 `conversion1403-reaudit.log`.
+
+## Follow-up audit
+
+Compared all five credited functions with native code, including partial
+publication on parse failure, inherited inactive flags and resource-index
+selection. No new defects were found. A regression verifies a negative
+resource index falls back to range parsing, a later bad base does not undo
+an earlier stored definition, and clearing custom definitions preserves the
+user slot. The 12 registry and seven preceding recoloring tests pass together
+(19/19). Strict chunk 1404 re-audit remains zero hard failures and zero soft
+warnings. The native-executable and integration limits above still apply.
