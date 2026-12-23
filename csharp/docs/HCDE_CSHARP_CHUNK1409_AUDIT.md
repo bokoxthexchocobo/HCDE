@@ -85,3 +85,18 @@ extreme-coordinate distance arithmetic and complete maps are not exhausted.
 Evidence: conversion1409-build.log, conversion1409-targeted.log and
 conversion1409-full-suite.log. Chunk 1408's follow-up audit and its passing
 full gate were published before this port began.
+
+## Follow-up audit before chunk 1410
+
+Reviewed all seven credited functions against the native source and
+regenerated the five grouping and two connectivity fixtures without a
+content change. No additional correctness findings were identified within
+the credited scope. Rechecked seed pop order, dynamic partner worklist
+growth, bucket membership, compatibility flags, contiguous run grouping,
+strict distance cutoff, sidedef identity and seed-move/candidate-append
+ownership. The supplied ordering and bounds boundaries remain explicit.
+
+Strict chunk 1409 re-audit: zero hard failures and zero soft warnings.
+Port-commit coverage remains native 163 / managed 168. The fresh full gate
+passes all 14 projects with zero failures (audit1409-full-suite.log).
+These checks do not establish native TMap iteration or full-map parity.
