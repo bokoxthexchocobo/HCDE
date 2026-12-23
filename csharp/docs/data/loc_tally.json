@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 154296,
+  "convertedThisRunNative": 154515,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 192990,
+  "convertedThisRunManaged": 193234,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 334576,
+  "remainingNative": 334357,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 172823,
+  "convertedBehaviorNative": 173042,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 173510,
-  "convertedBehaviorManaged": 202661,
+  "combinedBehaviorNative": 173729,
+  "convertedBehaviorManaged": 202905,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -49067,6 +49067,181 @@
       "nativeLoc": 151,
       "managedLoc": 183,
       "conversionManagedCommit": "1fccdabfabf5617d8c02fe66b1568ca0ea810674"
+    },
+    {
+      "name": "cutscene-screen-job-lifecycle-chunk1414",
+      "bucket": "conversion",
+      "note": "Port cutscene runner setup, typed VM/sound dispatch, completion lifecycle, input/tick/draw/validation, start cleanup and wipe policy.",
+      "auditSeams": "Sixteen whole functions in common/cutscenes/screenjob.cpp. One managed controller represents the native global screen-job state. Required class/function/type lookup, VM invocation, GC marker/barrier, event conversion, renderer scale scope, timer, binding/command and sound/system callbacks replace engine callees. Typed VM values retain object/bool/int/string/event/double distinctions and reference-token identity. Startup cleanup uses finally with rethrow semantics rather than swallowing errors. Unqualified names and missing required results/resources produce managed errors instead of native invalid accesses. Actual VM/GC, event layout, scale-override internals, media decoding, transition action, debug command and live engine binding remain excluded.",
+      "auditRationale": "219 native LOC in one translation unit: Job_Init 54-65 (12), LookupFunction 73-91 (19), CallCreateFunction 99-106 (8), CreateRunner 114-121 (8), AddGenericVideo 129-134 (6), GetSound 142-148 (7), definition Create 150-160 (11), DeleteScreenJob 168-172 (5), EndScreenJob 174-188 (15), responder 197-228 (32), tick 236-252 (17), draw 260-276 (17), validate 284-300 (17), definition StartCutscene 308-333 (26), string overload 335-340 (6), CanWipe 363-375 (13). Whole functions only; declarations and inter-function comments are excluded.",
+      "auditUncreditedRangeCheck": "All sixteen exact function ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "JobInit maps to screenjob.cpp 54-65: registers one live runner marker and resolves the runner class/type on each call. LookupFunction maps to 73-91: resolves qualified class/function names and validates static void requirements; CallCreateFunction maps to 99-106: validates one exact reference-type argument and invokes it. CreateRunner maps to 114-121: allocates a real runner and calls Init with object, clear-before, false and skip type; AddGenericVideo maps to 129-134: invokes video setup with object/string/sound/fps values. GetSound maps to 142-148: name lookup followed by resource fallback only for -1; Create maps to 150-160: script priority over video. DeleteScreenJob maps to 168-172: destroys and clears the runner; EndScreenJob maps to 174-188: detaches the completion before destruction and invokes the captured callback once. Responder maps to 197-228: intercepts console/screenshot keys, converts events and dispatches under a scale scope; Tick maps to 236-252: advances ticks even without a runner and dispatches under the same scope. Draw maps to 260-276: samples time, clears and runs a frame with a double argument. Validate maps to 284-300: invokes the method, resets frame time and restores scaling. StartCutscene maps to 308-333 and 335-340: gates disabled definitions, stores completion, creates/barriers/builds/validates the runner, masks block-UI flags, cleans up on failed validation or exception and forwards string definitions. CanWipe maps to 363-375: no-runner/missing-method true paths and actual VM result dispatch without a scale scope. All state, resources, calls and cleanup are executed; there are no placeholder plans or declaration padding.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmScreenJob1414Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "Job_Init",
+          "start": 54,
+          "end": 65,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.MarkerRegistersOnceEvenAcrossInitFailureAndReadsCurrentRunner"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "LookupFunction",
+          "start": 73,
+          "end": 91,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.LookupChecksStaticVoidSignatureArgumentCountAndTypeIdentity"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "CallCreateFunction",
+          "start": 99,
+          "end": 106,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.LookupChecksStaticVoidSignatureArgumentCountAndTypeIdentity"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "CreateRunner",
+          "start": 114,
+          "end": 121,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.RunnerInitAndVideoCallsPreserveArgumentKindsAndOrder"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "AddGenericVideo",
+          "start": 129,
+          "end": 134,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.RunnerInitAndVideoCallsPreserveArgumentKindsAndOrder"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "CutsceneDef::GetSound",
+          "start": 142,
+          "end": 148,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.SoundZeroIsValidAndFunctionDefinitionsTakePriorityOverVideo"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "CutsceneDef::Create",
+          "start": 150,
+          "end": 160,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.SoundZeroIsValidAndFunctionDefinitionsTakePriorityOverVideo"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "DeleteScreenJob",
+          "start": 168,
+          "end": 172,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.FailedStartDestroysRunnerKeepsPendingCompletionAndPropagatesError"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "EndScreenJob",
+          "start": 174,
+          "end": 188,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.CompletionIsDetachedBeforeDestroyAndNestedCompletionRunsExactlyOnce"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "ScreenJobResponder",
+          "start": 197,
+          "end": 228,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "ScreenJobTick",
+          "start": 236,
+          "end": 252,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.ScaleRestoresOnThrowAndMissingMethodsStillEnterAndLeaveScope"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "ScreenJobDraw",
+          "start": 260,
+          "end": 276,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "ScreenJobValidate",
+          "start": 284,
+          "end": 300,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.ScaleRestoresOnThrowAndMissingMethodsStillEnterAndLeaveScope"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "StartCutscene(definition)",
+          "start": 308,
+          "end": 333,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.FailedStartDestroysRunnerKeepsPendingCompletionAndPropagatesError"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "StartCutscene(string)",
+          "start": 335,
+          "end": 340,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.CompletionIsDetachedBeforeDestroyAndNestedCompletionRunsExactlyOnce"
+          ]
+        },
+        {
+          "file": "src/common/cutscenes/screenjob.cpp",
+          "symbol": "CanWipe",
+          "start": 363,
+          "end": 375,
+          "tests": [
+            "VmScreenJob1414SliceTests.LifecycleDispatchErrorsAndReentrancyMatchTwentyTwoNativeCases",
+            "VmScreenJob1414SliceTests.CanWipeFastPathsAvoidScaleAndInterpretAnyNonzeroVmResultAsTrue"
+          ]
+        }
+      ],
+      "nativeLoc": 219,
+      "managedLoc": 244,
+      "conversionManagedCommit": "2f89b61f056d4766729bfaa5def34fc5d32a67d6"
     }
   ],
   "behaviorNativeChecksum": 508086,
