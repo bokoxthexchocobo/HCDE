@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 153095,
+  "convertedThisRunNative": 153288,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 191804,
+  "convertedThisRunManaged": 192000,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 335777,
+  "remainingNative": 335584,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 171622,
+  "convertedBehaviorNative": 171815,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 172309,
-  "convertedBehaviorManaged": 201475,
+  "combinedBehaviorNative": 172502,
+  "convertedBehaviorManaged": 201671,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -48619,6 +48619,55 @@
       "nativeLoc": 167,
       "managedLoc": 201,
       "conversionManagedCommit": "d4242cd638e00531b4076f8cfef2049480c27111"
+    },
+    {
+      "name": "section-outlines-merging-chunk1408",
+      "bucket": "conversion",
+      "note": "Port render-section outline construction, partner assignment and same-sidedef line merging.",
+      "auditSeams": "Three whole functions from r_sections.cpp only. Compiled subsector groups are obtained through a required caller-supplied CompileSections callee; grouping bodies are not credited. Typed vertex/side/segment resources replace native pointers, and managed line objects replace NewLine arena allocations. Signed BAM turn comparison preserves native round-to-even normalization. Triangulation, outer-loop analysis, final renderer output and startup wiring remain excluded.",
+      "auditRationale": "193 native LOC: MakeOutlines 282-304 (23), MakeOutline 312-446 (135), MergeLines 454-488 (35). All complete functions in one translation unit. No declaration or inter-function comment bands are counted.",
+      "auditUncreditedRangeCheck": "All three exact function ranges passed uncredited_range_check.py before insertion.",
+      "auditPaddingReview": "MakeOutlines maps to r_sections.cpp 282-304: invokes compiled-group production, constructs all outlines and then assigns partner references through segment identity. MakeOutline maps to 312-446: collects boundary segs and original sidedefs, prioritizes real sidedefs, joins equal positions, chooses signed normalized turns, emits separators/diagnostics and real section/line metadata. MergeLines maps to 454-488: scans backward, compares sidedef identity, merges unpartnered edges or both partnered sides when reverse adjacency agrees, retaining native endpoint/reference updates. Shared geometry helpers execute coordinate comparison and native signed-BAM quantization. Input bounds and missing-partner guards avoid native invalid accesses; there are no fake plans or placeholder outputs.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.MapLoader/VmSectionOutlines1408Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::MakeOutlines",
+          "start": 282,
+          "end": 304,
+          "tests": [
+            "VmSectionOutlines1408SliceTests.OutlinesAndMergesMatchFiveExtractedNativeGeometryCases",
+            "VmSectionOutlines1408SliceTests.MissingCompiledResourcesAndInvalidIndicesSurfaceErrors"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::MakeOutline",
+          "start": 312,
+          "end": 446,
+          "tests": [
+            "VmSectionOutlines1408SliceTests.OutlinesAndMergesMatchFiveExtractedNativeGeometryCases",
+            "VmSectionOutlines1408SliceTests.DisconnectedOpenLoopsReportNativeFirstLoopPositionAndKeepSeparators",
+            "VmSectionOutlines1408SliceTests.SameSectorPartnerSegmentsAreInternalAndEmptyGroupsDoNotCreateSections",
+            "VmSectionOutlines1408SliceTests.PositionEqualityConnectsDistinctVertexObjectsAndInputsAreCopied"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::MergeLines",
+          "start": 454,
+          "end": 488,
+          "tests": [
+            "VmSectionOutlines1408SliceTests.OutlinesAndMergesMatchFiveExtractedNativeGeometryCases",
+            "VmSectionOutlines1408SliceTests.MergeUsesSidedefIdentityAndRetainsOriginalSideReferences"
+          ]
+        }
+      ],
+      "nativeLoc": 193,
+      "managedLoc": 196,
+      "conversionManagedCommit": "a5c6062379dd0c7002bb26459cc206367f9ee734"
     }
   ],
   "behaviorNativeChecksum": 508086,
