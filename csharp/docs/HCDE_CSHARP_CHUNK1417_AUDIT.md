@@ -85,3 +85,21 @@ not a live playback or whole-engine readiness claim.
 Evidence: conversion1417-build.log, conversion1417-targeted.log and
 conversion1417-full-suite.log. Chunk 1416's follow-up audit and fresh passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1418
+
+Reviewed all five credited native bodies against the manager and concrete
+reader integration. No new correctness findings were identified within
+the documented adapter scope. Rechecked duplicate suppression before I/O,
+zero-filled short headers, all signatures, catalog count/config checks,
+config iteration and scan order, fallback timing, compatibility masks,
+selection diagnostics, lump/direct/config/collection priority and probe
+disposal before reader creation. The collected non-SF2 ZIP path and safe
+short-name extension guard remain documented behavior.
+
+All 24 native fixtures regenerated unchanged. Six scanner regressions pass;
+strict chunk 1417 re-audit reports zero hard failures and zero soft warnings;
+port coverage remains native 188 / managed 160. The fresh full gate passes
+all 14 projects with zero failures (audit1417-full-suite.log). Actual I/O,
+config/archive/scan internals, non-ASCII case folding and live playback
+remain outside the audited scope.
