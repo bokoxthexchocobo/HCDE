@@ -101,3 +101,21 @@ music-engine readiness.
 Evidence: conversion1419-build.log, conversion1419-targeted.log and
 conversion1419-full-suite.log. Chunk 1418's follow-up audit and fresh passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1420
+
+Reviewed all eleven native bodies against the managed lookup, playlist and
+shared stream implementation. No new correctness findings were identified
+within the documented adapter scope. Rechecked external-file precedence,
+the exact -1 sentinel, empty lumps, default finder behavior, enabled checks,
+update/playlist ordering, forward/backward cycle exhaustion, restart
+detachment, MIDI metadata snapshots, current-music results, playlist stop
+gating and clear-before-close runtime-error recovery.
+
+All 36 native fixtures regenerated unchanged. Six scanner regressions pass;
+strict chunk 1419 re-audit reports zero hard failures and zero soft warnings;
+port coverage remains native 166 / managed 145. The fresh full gate passes
+all 14 projects with zero failures (audit1419-full-suite.log). Recovery-close
+errors and unrelated exception types retain their tested propagation.
+Actual I/O, ChangeMusic internals, asynchronous/reentrant backend mutations,
+playlist parsing and live audio remain outside this audit's scope.
