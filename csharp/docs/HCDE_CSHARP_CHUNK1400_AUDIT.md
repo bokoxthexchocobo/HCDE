@@ -40,8 +40,9 @@ assignment and also permits clearing an assignment.
 
 Managed safety changes guard empty resource tables, validate sprite/frame
 indices and reject storage exceeding the native 16-bit address space instead
-of allowing offsets to wrap. The capacity guard was reviewed but not tested
-at the 65,536-frame boundary.
+of allowing offsets to wrap. Follow-up audit tests fill storage to exactly
+65,536 frames, reject an extension without mutating count or contents, and
+verify assignment clearing still works at capacity.
 
 Resource descriptions, voxel loading and diagnostics are explicit host
 boundaries. Texture/voxel decoding, renderer startup integration and complete
@@ -66,3 +67,12 @@ Playsim reported 20,739 passes and the same two failures in
 SectorEntryUsesNativeLineCheckOpening with ceiling=false, for both reverse
 values. These failures were also recorded in preceding conversion work.
 The full log is `conversion1400-full-suite.log`. No push was performed.
+
+## Follow-up audit
+
+Reviewed all three credited functions against native code, including reverse
+hash traversal, voxel override order, rotation finalization, copying and
+zero initialization. No new defects were found in the credited behavior.
+All 14 chunk-specific test cases pass, including the added capacity test.
+Strict re-audit remains zero hard failures and zero soft warnings. Decoder,
+renderer integration and angle lookup limits above still apply.

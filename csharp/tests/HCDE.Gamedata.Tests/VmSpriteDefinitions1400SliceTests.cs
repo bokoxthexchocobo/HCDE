@@ -2,6 +2,23 @@ namespace HCDE.Gamedata.Tests;
 
 public class VmSpriteDefinitions1400SliceTests
 {
+    [Fact]
+    public void Extend_EnforcesCapacityWithoutMutatingFullStorage()
+    {
+        var table = Create(Enumerable.Repeat("TROO", 2260).ToArray(), []);
+        var voxel = new object();
+        for (var i = 0; i < 2259; i++) table.AddVoxel(i, 28, voxel);
+        table.AddVoxel(2259, 24, voxel);
+        Assert.Equal(65536, table.Frames.Count);
+        Assert.Equal(65511, table.Sprites[2259].FrameStart);
+        Assert.Throws<InvalidOperationException>(() => table.AddVoxel(2259, 25, voxel));
+        Assert.Equal(65536, table.Frames.Count);
+        Assert.Equal(25, table.Sprites[2259].FrameCount);
+        Assert.Same(voxel, table.Frames[65535].Voxel);
+        table.AddVoxel(2259, 24, null);
+        Assert.Null(table.Frames[65535].Voxel);
+    }
+
     private static VmSpriteTextureAsset[] Textures(params string[] names) =>
         new[] { new VmSpriteTextureAsset("", false) }.Concat(names.Select(name => new VmSpriteTextureAsset(name))).ToArray();
 
