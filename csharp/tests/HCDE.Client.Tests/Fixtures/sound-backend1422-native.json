@@ -1,0 +1,1897 @@
+{
+  "cases": [
+    {
+      "backend": "openal",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "NuLl",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "ETERNITY",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "eternity",
+      "present": true,
+      "valid": false,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "eternity",
+      "present": true,
+      "valid": true,
+      "eternitynull": true,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "openal",
+      "present": false,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "openal",
+      "present": true,
+      "valid": false,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "unknown",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "openal",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": true,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "eternity",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": true,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "openal",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": true,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "openal",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": true,
+      "nosfx": true,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "openal",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": true,
+      "engine": false,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "openal",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": false,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff00"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c65000000000000000106000083040102ff0000"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000091000002256000010020400000000000102030400"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000090f000044ac000063010000000000000080ff00"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c650000000000000001040000830001020602000002000202000003040700000003030000010083040200000001050400007465787400"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c65000000000000000804000000800001010500008300007fff00"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000080400000080000100"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c65000000000000000203000001020300"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c650000000000000001050000830501020300"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c65000000000000006300000000"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff010400008304010200"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff0303000001008200"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c650000000000000007000000010500008300007fff00"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff0200000000"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000010500008300007fff"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000090e00002256000010020400000000000102090e0000225600001002040000000000030400"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000040200000102050400007465787400"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c650000000000000001030000ff000100"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": "437265617469766520566f6963652046696c6500000000000000"
+    },
+    {
+      "backend": "null",
+      "present": true,
+      "valid": true,
+      "eternitynull": false,
+      "nosound": false,
+      "nosfx": false,
+      "engine": true,
+      "noal": false,
+      "load": true,
+      "voc": ""
+    }
+  ],
+  "expected": [
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "openal:present",
+        "create:openal",
+        "valid:openal",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:openal"
+      ],
+      "selected": "openal",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=NuLl",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=ETERNITY",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:eternity",
+        "valid:eternity",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:eternity"
+      ],
+      "selected": "eternity",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=eternity",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:eternity",
+        "valid:eternity",
+        "unload",
+        "dispose:eternity",
+        "create:null",
+        "debug:Sound init failed. Using nosound.",
+        "print:red:Sound init failed. Using nosound.\n",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=eternity",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:eternity",
+        "unload",
+        "create:null",
+        "debug:Sound init failed. Using nosound.",
+        "print:red:Sound init failed. Using nosound.\n",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "openal:present",
+        "debug:OpenAL runtime not found",
+        "print:orange:OpenAL runtime not found. Put soft_oal.dll or OpenAL32.dll next to hcde.exe.\n",
+        "unload",
+        "create:null",
+        "debug:Sound init failed. Using nosound.",
+        "print:red:Sound init failed. Using nosound.\n",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "openal:present",
+        "create:openal",
+        "valid:openal",
+        "unload",
+        "dispose:openal",
+        "create:null",
+        "debug:Sound init failed. Using nosound.",
+        "print:red:Sound init failed. Using nosound.\n",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=unknown",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "openal:present",
+        "create:openal",
+        "valid:openal",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:openal"
+      ],
+      "selected": "openal",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "unload",
+        "create:null",
+        "debug:Sound init failed. Using nosound.",
+        "print:red:Sound init failed. Using nosound.\n",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=eternity",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:eternity",
+        "valid:eternity",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:eternity"
+      ],
+      "selected": "eternity",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        1,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        1,
+        1,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "openal:present",
+        "create:openal",
+        "valid:openal",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "dispose:openal"
+      ],
+      "selected": "openal",
+      "state": [
+        0,
+        1,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=openal",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "openal:present",
+        "create:openal",
+        "valid:openal",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:openal"
+      ],
+      "selected": "openal",
+      "state": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:4:8000:1:16:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "0102ff00",
+        4,
+        8000,
+        1,
+        16,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:4:22050:2:16:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "01020304",
+        4,
+        22050,
+        2,
+        16,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:44100:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "0080ff",
+        3,
+        44100,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:6:8000:1:8:2:4",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "010203048080",
+        6,
+        8000,
+        1,
+        8,
+        2,
+        4
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:0:3906:2:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        0,
+        3906,
+        2,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:0:0:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        3,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        3,
+        8000,
+        1,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "error:Unknown VOC block type 99\n",
+        "raw:0:0:0:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:0",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        0
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:3:8000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "007fff",
+        3,
+        8000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:2:22050:2:16:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        2,
+        22050,
+        2,
+        16,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:0:0:0:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:1:1000000:1:8:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        "01",
+        1,
+        1000000,
+        1,
+        8,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:0:0:0:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:0:0:0:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    },
+    {
+      "trace": [
+        "debug:I_InitSound called, backend=null",
+        "module:P:/app",
+        "arg:-nosound",
+        "arg:-nosfx",
+        "create:null",
+        "valid:null",
+        "sfx:callback",
+        "raw:0:0:0:0:-1:-1",
+        "unload",
+        "dispose:null"
+      ],
+      "selected": "null",
+      "state": [
+        0,
+        0,
+        0,
+        21
+      ],
+      "raw": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ],
+      "samples": [
+        "(invalid sample type)",
+        "Unsigned 8-bit",
+        "Signed 16-bit",
+        "32-bit float",
+        "(invalid sample type)"
+      ],
+      "channels": [
+        "(invalid channel config)",
+        "Mono",
+        "Stereo",
+        "(invalid channel config)"
+      ]
+    }
+  ]
+}
