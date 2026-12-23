@@ -93,3 +93,23 @@ malformed-pointer behavior, complete renderer parity or startup integration.
 Evidence: conversion1410-build.log, conversion1410-targeted.log and
 conversion1410-full-suite.log. Chunk 1409's follow-up audit and passing
 14-project gate were pushed before this port began.
+
+## Follow-up audit before chunk 1411
+
+Reviewed all three credited bodies against their managed implementations
+and regenerated the three extracted-native fixtures without a content
+change. No new correctness findings were identified in the supported
+one-shot build. Rechecked sector fallback traversal, FLT_MAX bounds and
+conditional cursor advance, global line indexing, partner resolution,
+sidedef topology filtering, output views, metadata and back-references.
+Map-order dependencies and unported degenerate-reference repair remain
+explicit limits of this audit.
+
+Strict chunk 1410 re-audit reports zero hard failures and zero soft
+warnings; port-commit coverage remains native 171 / managed 202. The fresh
+full gate passes all 14 projects with zero failures
+(audit1410-full-suite.log).
+
+The remaining eight section/allocator/debug functions total 137 native
+lines. They remain uncredited under the 150-line minimum rather than being
+combined with a second translation unit or padded with declarations.
