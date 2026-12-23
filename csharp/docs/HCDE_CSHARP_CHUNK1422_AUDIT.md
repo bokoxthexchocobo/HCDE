@@ -100,3 +100,20 @@ cases establish adapter-level parity, not whole audio-engine readiness.
 Evidence: conversion1422-build.log, conversion1422-targeted.log and
 conversion1422-full-suite.log. Chunk 1421's follow-up audit and fresh passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1423
+
+Reviewed all five credited native bodies against the backend controller and
+VOC parser. No new correctness findings were identified within the documented
+adapter scope. Rechecked argument/module ordering, no-sound early return,
+OpenAL build/runtime gates, validity/fallback and unload/disposal ordering,
+format labels, VOC signature and block interpretation, codec metadata, loops,
+PCM bytes and nullable rejected data. Truncation guards and corrected +16-bit
+silence remain intentional managed corrections with separate expectations.
+
+All 34 native fixtures regenerated unchanged. Six scanner regressions pass;
+strict chunk 1422 re-audit reports zero hard failures and zero soft warnings;
+port coverage remains native 223 / managed 174. The fresh full gate passes
+all 14 projects with zero failures (audit1422-full-suite.log). Unsafe native
+malformed/uninitialized cases, real renderer/device internals, repeated
+startup without closing and concurrent/live playback remain outside scope.
