@@ -3,6 +3,7 @@
 import ast
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 repo = Path(__file__).resolve().parents[2]
@@ -38,7 +39,7 @@ void Write(const FRemapTable& table) {
     for(int i=0;i<256;i++){std::cout.write((char*)&table.Remap[i],1);std::cout.write((char*)&table.Palette[i].value,4);}
 }
 int main() {
-    uint8_t colors[768];for(int i=0;i<256;i++)for(int j=0;j<3;j++)colors[i*3+j]=i;
+    uint8_t colors[768];for(int i=0;i<256;i++)for(int j=0;j<3;j++)colors[i*3+j]=CHROMATIC ? (i*(j==0 ? 47 : j==1 ? 71 : 113))&255 : i;
     for(int i=0;i<16;i++)for(int j=0;j<3;j++)IcePalette[i][j]=(i*17+j*23)&255;
     for(int transparent : {-1,0,17,255,256}) {
         GPalette.SetPalette(colors,transparent);
@@ -49,6 +50,8 @@ int main() {
     }
 }
 '''
+chromatic = "--chromatic" in sys.argv
+main = main.replace("CHROMATIC", "true" if chromatic else "false")
 source = support + "\n".join(native[376:393]) + "\n" + "\n".join(native[59:139]) + main
 with tempfile.TemporaryDirectory(prefix="hcde1407-") as directory:
     cpp = Path(directory) / "reference.cpp"
@@ -58,6 +61,7 @@ with tempfile.TemporaryDirectory(prefix="hcde1407-") as directory:
     executable = linux.removesuffix(".cpp")
     subprocess.run(["bash", "-lc", f"g++ -std=c++17 -O2 '{linux}' -o '{executable}'"], check=True)
     output = subprocess.run(["bash", "-lc", f"'{executable}'"], capture_output=True, check=True).stdout
-    target = repo / "csharp/tests/HCDE.Client.Tests/Fixtures/palette-container1407-native.bin"
+    filename = "palette-container1407-chromatic-native.bin" if chromatic else "palette-container1407-native.bin"
+    target = repo / "csharp/tests/HCDE.Client.Tests/Fixtures" / filename
     target.write_bytes(output)
     print(f"Wrote {len(output)} bytes for five native transparency cases")

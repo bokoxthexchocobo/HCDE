@@ -32,13 +32,20 @@ public class VmPaletteContainer1407SliceTests
     }
 
     [Fact]
-    public void SetPalette_MatchesFiveNativeDerivedMapCases()
+    public void SetPalette_MatchesFiveNativeDerivedMapCases() => CompareNativeMaps(false);
+
+    [Fact]
+    public void SetPalette_ChromaticMapsMatchNativeLuminanceWeights() => CompareNativeMaps(true);
+
+    private static void CompareNativeMaps(bool chromatic)
     {
-        using var reader = new BinaryReader(File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Fixtures", "palette-container1407-native.bin")));
+        var filename = chromatic ? "palette-container1407-chromatic-native.bin" : "palette-container1407-native.bin";
+        using var reader = new BinaryReader(File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Fixtures", filename)));
         var container = Create(new Matcher(true));
+        var colors = chromatic ? Enumerable.Range(0, 768).Select(i => (byte)(i / 3 * (i % 3 == 0 ? 47 : i % 3 == 1 ? 71 : 113) & 255)).ToArray() : Rgb();
         foreach (var transparent in new[] { -1, 0, 17, 255, 256 })
         {
-            container.SetPalette(Rgb(), transparent);
+            container.SetPalette(colors, transparent);
             Assert.Equal(reader.ReadInt32(), container.WhiteIndex);
             Assert.Equal(reader.ReadInt32(), container.BlackIndex);
             for (var i = 0; i < 256; i++)
@@ -54,7 +61,7 @@ public class VmPaletteContainer1407SliceTests
                     Assert.Equal(reader.ReadByte(), table.Colors.Remap[i]);
                     Assert.Equal(reader.ReadUInt32(), table.Colors.Palette[i]);
                 }
-            Assert.Equal(254, container.WhiteIndex); // Native nearest-white search excludes entry 255.
+            if (!chromatic) Assert.Equal(254, container.WhiteIndex); // Native search excludes entry 255.
             Assert.True(container.Unique[0].Inactive);
             Assert.Equal(VmNativeCrc32.Calc(System.Runtime.InteropServices.MemoryMarshal.AsBytes(container.Unique[0].Colors.Palette.AsSpan())),
                 container.Unique[0].Checksum);

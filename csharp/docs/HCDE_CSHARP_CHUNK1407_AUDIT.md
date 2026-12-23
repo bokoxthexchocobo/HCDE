@@ -92,3 +92,23 @@ tests, not a separate native pool executable or a running renderer.
 
 Local evidence: conversion1407-build.log, conversion1407-targeted.log and
 conversion1407-full-suite.log.
+
+## Follow-up audit and branch cleanup
+
+Reviewed all nine credited functions against native source. No new defects
+were found. The original five-case fixture regenerates unchanged, and a
+second five-case native fixture now covers a chromatic base palette to
+distinguish the individual luminance weights and ice-map indexing. All seven
+container tests pass in the full gate: all 14 projects pass with zero
+failures, including Client 3,403 and Playsim 20,742. Strict re-audit and
+recorded-port coverage pass.
+
+The user also authorized removal of five old GitHub cursor branches and the
+local backup/local-june-crash-fix branch. Four remote branches were merged.
+The two unmerged tips were preserved as published annotated tags before
+deletion: archive/local-june-crash-fix-a182cbe0d and
+archive/native-managed-matrix-1392-3df6-91974ca37. The latter preserves its
+151 commits not reachable from main. Remote changes were atomic and guarded
+by expected branch-tip leases. Main was not deleted or rewritten.
+
+Evidence: conversion1407-reaudit-build.log and conversion1407-reaudit-full.log.
