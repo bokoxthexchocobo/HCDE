@@ -1,0 +1,1783 @@
+{
+  "cases": [
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 1,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 1,
+      "channels": 0,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 0,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": false,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": false,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [
+        [
+          "KEY",
+          "-6"
+        ]
+      ],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": false,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": false,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": false,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 0,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 0,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 0,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 0,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 0,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 1024,
+      "sample": 2,
+      "channels": 0,
+      "rate": 1,
+      "blocks": 10,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": true,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 12,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "check",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [
+        [
+          "A",
+          "1.25junk"
+        ],
+        [
+          "A",
+          "-2"
+        ],
+        [
+          "HEX",
+          "0x1.8p+1"
+        ]
+      ],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "read",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": false,
+      "writesection": true,
+      "path": "/data",
+      "op": "read",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [
+        [
+          "FIRST",
+          1.25
+        ],
+        [
+          "SECOND",
+          -2
+        ]
+      ],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data/",
+      "op": "save",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [
+        [
+          "KEY",
+          1
+        ]
+      ],
+      "readsection": true,
+      "writesection": false,
+      "path": "/data",
+      "op": "save",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "20"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "-40"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "0x1.8p+1junk"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": false,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "",
+      "args": [
+        "setreplaygain",
+        "6"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "bad"
+      ]
+    },
+    {
+      "replay": true,
+      "read": true,
+      "hash": "KEY",
+      "calculate": true,
+      "open": true,
+      "start": true,
+      "buffer": 16,
+      "sample": 2,
+      "channels": 1,
+      "rate": 44100,
+      "blocks": 2,
+      "init": 1,
+      "analyze": 1,
+      "gain": 6,
+      "settings": [],
+      "seed": [],
+      "readsection": true,
+      "writesection": true,
+      "path": "/data",
+      "op": "command",
+      "repeat": false,
+      "handle": true,
+      "currenthash": "old-hash",
+      "args": [
+        "setreplaygain",
+        "-0"
+      ]
+    }
+  ],
+  "expected": [
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:2:3338665984,1174405120,3338665984,1174405120,:1182793728,3313500160,1182793728,3313500160,",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:2:3338665984,1174405120,3338665984,1174405120,3338665984,1174405120,3338665984,1174405120,:1182793728,3313500160,1182793728,3313500160,1182793728,3313500160,1182793728,3313500160,",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:1:3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,:",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:1:3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,:",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod"
+      ],
+      "volume": 1065353216,
+      "hash": "old-hash",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music"
+      ],
+      "volume": 1065353216,
+      "hash": "old-hash",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font"
+      ],
+      "volume": 1065353216,
+      "hash": "old-hash",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font"
+      ],
+      "volume": 1056984526,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "-6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font"
+      ],
+      "volume": 1065353216,
+      "hash": "KEY",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font"
+      ],
+      "volume": 1065353216,
+      "hash": "KEY",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "decode:close:2"
+      ],
+      "volume": 1065353216,
+      "hash": "KEY",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:close:2"
+      ],
+      "volume": 1065353216,
+      "hash": "KEY",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:close"
+      ],
+      "volume": 1065353216,
+      "hash": "KEY",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:2:3338665984,1174405120,3338665984,1174405120,:1182793728,3313500160,1182793728,3313500160,",
+        "analyzer:close"
+      ],
+      "volume": 1065353216,
+      "hash": "KEY",
+      "cache": []
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:1::",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:1::",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:1024",
+        "decode:fill:2:1024",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:1",
+        "analyzer:samples:1:3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,3338665984,1182793728,1174405120,3313500160,:",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:2:3338665984,1174405120,3338665984,1174405120,:1182793728,3313500160,1182793728,3313500160,",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 6.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=6.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close",
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "key:41:64:-1:font"
+      ],
+      "volume": 1073702082,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "cvar:fluid",
+        "cvar:mod",
+        "exists:music",
+        "file:open:music",
+        "reader:length:external:music",
+        "wrap:external:music",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:close",
+        "key:41:64:-1:font",
+        "decode:open:41:-1:font",
+        "song:start:2:0:0",
+        "info:2",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:fill:2:16",
+        "decode:close:2",
+        "analyzer:create",
+        "analyzer:init:44100",
+        "analyzer:samples:2:3338665984,1174405120,3338665984,1174405120,:1182793728,3313500160,1182793728,3313500160,",
+        "analyzer:gain",
+        "print:Calculated replay gain for music (KEY) at 12.000000 dB\n",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:KEY=12.000000",
+        "config:write",
+        "config:close",
+        "analyzer:close"
+      ],
+      "volume": 1082051042,
+      "hash": "KEY",
+      "cache": [
+        [
+          "KEY",
+          "12.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:next",
+        "config:next",
+        "config:next",
+        "config:next",
+        "config:close",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:A=-2.000000",
+        "config:set:HEX=3.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1061158912,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "A",
+          "-2.000000"
+        ],
+        [
+          "HEX",
+          "3.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:0",
+        "config:close",
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1061158912,
+      "hash": "old-hash",
+      "cache": []
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data//replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:FIRST=1.250000",
+        "config:set:SECOND=-2.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1061158912,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "FIRST",
+          "1.250000"
+        ],
+        [
+          "SECOND",
+          "-2.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1061158912,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "KEY",
+          "1.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:old-hash=6.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1073702082,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "old-hash",
+          "6.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:old-hash=10.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1078616770,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "old-hash",
+          "10.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:old-hash=-40.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1008981770,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "old-hash",
+          "-40.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:old-hash=3.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1068813832,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "old-hash",
+          "3.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "print:Usage: setreplaygain {dB}\n",
+        "print:Current replay gain is -2.498775 dB\n"
+      ],
+      "volume": 1061158912,
+      "hash": "old-hash",
+      "cache": []
+    },
+    {
+      "trace": [
+        "print:setreplaygain needs some music playing\n"
+      ],
+      "volume": 1061158912,
+      "hash": "old-hash",
+      "cache": []
+    },
+    {
+      "trace": [
+        "print:setreplaygain needs some music playing\n"
+      ],
+      "volume": 1061158912,
+      "hash": "",
+      "cache": []
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:old-hash=0.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1065353216,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "old-hash",
+          "0.000000"
+        ]
+      ]
+    },
+    {
+      "trace": [
+        "appdata:1",
+        "config:open:/data/replaygain.ini",
+        "config:section:Gains:1",
+        "config:set:old-hash=-0.000000",
+        "config:write",
+        "config:close"
+      ],
+      "volume": 1065353216,
+      "hash": "old-hash",
+      "cache": [
+        [
+          "old-hash",
+          "-0.000000"
+        ]
+      ]
+    }
+  ]
+}
