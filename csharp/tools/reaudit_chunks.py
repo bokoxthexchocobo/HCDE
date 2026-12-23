@@ -237,6 +237,9 @@ def scan_padding_methods(cs_text: str) -> list[dict]:
         name = m.group(1)
         if name in _not_methods:
             continue
+        # A constructor initializer is a call, not a method named this/base.
+        if name in {"this", "base"} and re.search(r":\s*$", text[:m.start()]):
+            continue
         hits.append({"method": name, "kind": "empty_block", "detail": ""})
     plan_struct = re.compile(
         r"\b(?:public\s+)?(?:readonly\s+)?record\s+struct\s+(\w*Plan)\s*\(",
