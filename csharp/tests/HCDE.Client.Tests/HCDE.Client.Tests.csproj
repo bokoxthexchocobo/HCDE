@@ -20,6 +20,7 @@
     <None Update="Fixtures/translation-tables1402-native.bin" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/player-translation1403-native.bin" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/remap-ranges1405-native.bin" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/remap-parser1406-native.bin" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="../../../wadsrc_extra/static/iwadinfo.txt" LogicalName="native-iwadinfo.txt" />
     <EmbeddedResource Include="Fixtures/scripts-solid.7z" />
     <EmbeddedResource Include="Fixtures/scripts-encrypted.7z" />
