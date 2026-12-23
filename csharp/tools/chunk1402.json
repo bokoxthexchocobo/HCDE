@@ -1,0 +1,40 @@
+[
+  {
+    "name": "palette-standard-blood-translations-chunk1402",
+    "bucket": "conversion",
+    "note": "Port player/standard palette table initialization and cached blood color translations.",
+    "auditSeams": "Two whole functions in r_translate.cpp only. Palette and ice table inputs are snapshots; color matching is a required host callee. Reuses native game flags and can use VmPaletteBestColor as the real matcher. The font-specific Playsim remap class owns separate font state, so these general tables use the existing Client uint palette format. Palette manager deduplication, serialization, player HSV recoloring, renderer hookup and global startup registration are excluded.",
+    "auditRationale": "163 native LOC: CreateBloodTranslation 168-207 (40) and R_InitTranslationTables 217-339 (123). Both ranges were uncredited, and both are complete functions from one translation unit. No declarations or comment-only bands.",
+    "auditUncreditedRangeCheck": "Both exact ranges passed uncredited_range_check.py before insertion.",
+    "auditPaddingReview": "CreateBloodTranslation maps to r_translate.cpp 168-207: reserved identity slot, RGB-only cache search, native capacity guard, integer brightness scaling, host color matching, transparent zero, opaque nonzero entries and packed translation IDs. Initialize maps to 217-339: 64 player/extra/rain identities, menu identity, 32 corpse identities, eight standard maps, Doom/Chex and Heretic ramps, Strife merchant/special ranges and ice map insertion. Identity and Set perform the real remap/palette writes; Store publishes actual tables. Cloning preserves table ownership. No constant-result plans, empty callbacks or no-op behavior are credited.",
+    "managedSourceFiles": ["csharp/src/HCDE.Client/VmTranslationTables1402Slice.cs"],
+    "nativeRanges": [
+      {
+        "file": "src/r_data/r_translate.cpp",
+        "symbol": "CreateBloodTranslation",
+        "start": 168,
+        "end": 207,
+        "tests": [
+          "VmTranslationTables1402SliceTests.Blood_UsesBrightnessIntegerTruncationTransparencyAndRgbDeduplication",
+          "VmTranslationTables1402SliceTests.Blood_MatcherFailureDoesNotPublishPartialTableOrConsumeColorId",
+          "VmTranslationTables1402SliceTests.Tables_MatchExtractedNativeReferenceForSevenGamesAndSixBloodRequests"
+        ]
+      },
+      {
+        "file": "src/r_data/r_translate.cpp",
+        "symbol": "R_InitTranslationTables",
+        "start": 217,
+        "end": 339,
+        "tests": [
+          "VmTranslationTables1402SliceTests.Initialize_MapsGameRampsAndAllocatesAllRequiredSlots",
+          "VmTranslationTables1402SliceTests.Initialize_StrifeIncludesMerchantHairAndSpecialEndpoints",
+          "VmTranslationTables1402SliceTests.Initialize_UnknownGameKeepsIdentityAndCopiesIceAndPaletteInputs",
+          "VmTranslationTables1402SliceTests.Tables_MatchExtractedNativeReferenceForSevenGamesAndSixBloodRequests"
+        ]
+      }
+    ],
+    "nativeLoc": 163,
+    "managedLoc": 155,
+    "conversionManagedCommit": "ce76dc2a653074f420c383926d5db61c0402d67c"
+  }
+]
