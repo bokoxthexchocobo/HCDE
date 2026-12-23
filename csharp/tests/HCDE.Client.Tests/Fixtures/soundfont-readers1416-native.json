@@ -1,0 +1,1148 @@
+{
+  "cases": [
+    {
+      "windows": false,
+      "kind": "sf2",
+      "filename": "bank.sf2",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "bank.sf2",
+        "missing"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": false,
+      "kind": "sf2",
+      "filename": "bank.sf2",
+      "paths": [],
+      "files": [
+        "bank.sf2"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "bank.sf2",
+        "missing"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": false,
+      "kind": "sf2",
+      "filename": "Bank.sf2",
+      "paths": [],
+      "files": [
+        "bank.sf2"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        "bank.sf2",
+        "other.sf2"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": false,
+      "kind": "sf2",
+      "filename": "bank.sf2",
+      "paths": [
+        "",
+        "/absolute",
+        "A\\B",
+        "a/b/",
+        "last"
+      ],
+      "files": [
+        "bank.sf2"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "bank.sf2",
+        "missing"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": false,
+      "kind": "zip",
+      "filename": "patch.zip",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat",
+        "missing"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "zip",
+      "filename": "bank.sf2",
+      "paths": [],
+      "files": [
+        "timidity.cfg",
+        "patch.pat"
+      ],
+      "archive": false,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "zip",
+      "filename": "bank.sf2",
+      "paths": [
+        "first",
+        "last"
+      ],
+      "files": [
+        "last/patch.pat",
+        "first/patch.pat",
+        "patch.pat"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "zip",
+      "filename": "bank.sf2",
+      "paths": [
+        "first",
+        "last",
+        "FIRST"
+      ],
+      "files": [],
+      "archive": true,
+      "entries": [
+        "first/patch.pat"
+      ],
+      "lumps": [],
+      "queries": [
+        "patch.pat"
+      ],
+      "interface": "missing"
+    },
+    {
+      "windows": false,
+      "kind": "zip",
+      "filename": "bank.sf2",
+      "paths": [
+        "/absolute"
+      ],
+      "files": [],
+      "archive": true,
+      "entries": [
+        "/absolute/patch.pat"
+      ],
+      "lumps": [],
+      "queries": [
+        "patch.pat",
+        "/absolute/patch.pat"
+      ],
+      "interface": "/absolute/patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "patch",
+      "filename": "cfg/timidity.cfg",
+      "paths": [],
+      "files": [
+        "cfg/timidity.cfg",
+        "cfg/patch.pat"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "patch",
+      "filename": "timidity.cfg",
+      "paths": [],
+      "files": [
+        "/usr/local/lib/timidity/timidity.cfg",
+        "/etc/timidity/timidity.cfg",
+        "/etc/timidity.cfg",
+        "/etc/patch.pat"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "patch",
+      "filename": "timidity.cfg",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat",
+        "/absolute.pat"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": false,
+      "kind": "patch",
+      "filename": "/missing.cfg",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": false,
+      "kind": "patch",
+      "filename": "cfg\\timidity.cfg",
+      "paths": [],
+      "files": [
+        "cfg\\timidity.cfg",
+        "cfg/patch.pat"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "patch",
+      "filename": "timidity.cfg",
+      "paths": [
+        "A",
+        "a",
+        "A/"
+      ],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        "patch.pat"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": true,
+      "kind": "patch",
+      "filename": "timidity.cfg",
+      "paths": [],
+      "files": [
+        "C:/TIMIDITY/timidity.cfg",
+        "/TIMIDITY/timidity.cfg",
+        "P:/app/timidity.cfg",
+        "P:/app/patch.pat"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": true,
+      "kind": "patch",
+      "filename": "C:missing.cfg",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": true,
+      "kind": "patch",
+      "filename": "timidity.cfg",
+      "paths": [
+        "A",
+        "a",
+        "A/"
+      ],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        "patch.pat"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": true,
+      "kind": "patch",
+      "filename": "timidity.cfg",
+      "paths": [],
+      "files": [
+        "timidity.cfg",
+        "C:patch.pat",
+        "\\patch.pat"
+      ],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        "C:patch.pat",
+        "\\patch.pat"
+      ],
+      "interface": "C:patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "lump",
+      "filename": "music/timidity.cfg",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [
+        "music/timidity.cfg",
+        "music/patch.pat"
+      ],
+      "queries": [
+        null,
+        "patch.pat",
+        "/absolute.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "lump",
+      "filename": "music\\timidity.cfg",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [
+        "music\\timidity.cfg",
+        "music/patch.pat"
+      ],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "lump",
+      "filename": "missing.cfg",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [],
+      "queries": [
+        null,
+        "patch.pat"
+      ],
+      "interface": "bank.sf2"
+    },
+    {
+      "windows": false,
+      "kind": "lump",
+      "filename": "music/timidity.cfg",
+      "paths": [
+        "",
+        "/absolute",
+        "first",
+        "last",
+        "FIRST/"
+      ],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [
+        "music/timidity.cfg",
+        "music/last/patch.pat",
+        "music/FIRST/patch.pat"
+      ],
+      "queries": [
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": true,
+      "kind": "lump",
+      "filename": "music/timidity.cfg",
+      "paths": [],
+      "files": [],
+      "archive": true,
+      "entries": [],
+      "lumps": [
+        "music/timidity.cfg"
+      ],
+      "queries": [
+        "C:patch.pat",
+        "\\patch.pat",
+        "/patch.pat"
+      ],
+      "interface": "C:patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "zip",
+      "filename": "patch.zip",
+      "paths": [
+        "first",
+        "last",
+        "first"
+      ],
+      "files": [],
+      "archive": true,
+      "entries": [
+        "first/patch.pat",
+        "last/patch.pat"
+      ],
+      "lumps": [],
+      "queries": [
+        "patch.pat"
+      ],
+      "interface": "patch.pat"
+    },
+    {
+      "windows": false,
+      "kind": "zip",
+      "filename": "patch.zip",
+      "paths": [
+        "relative"
+      ],
+      "files": [],
+      "archive": true,
+      "entries": [
+        "C:patch.pat"
+      ],
+      "lumps": [],
+      "queries": [
+        "C:patch.pat"
+      ],
+      "interface": "C:patch.pat"
+    }
+  ],
+  "expected": [
+    {
+      "trace": [
+        "memory:736f756e64666f6e74202262616e6b2e736632220a",
+        "open:bank.sf2",
+        "open:bank.sf2"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "memory:736f756e64666f6e74202262616e6b2e736632220a",
+          "timidity.cfg"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "memory:736f756e64666f6e74202262616e6b2e736632220a",
+        "open:bank.sf2",
+        "open:bank.sf2",
+        "wrap:file:bank.sf2"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "memory:736f756e64666f6e74202262616e6b2e736632220a",
+          "timidity.cfg"
+        ],
+        [
+          "file:bank.sf2",
+          "bank.sf2"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": "file:bank.sf2"
+    },
+    {
+      "trace": [
+        "open:bank.sf2",
+        "open:bank.sf2",
+        "wrap:file:bank.sf2"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "file:bank.sf2",
+          "bank.sf2"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": "file:bank.sf2"
+    },
+    {
+      "trace": [
+        "memory:736f756e64666f6e74202262616e6b2e736632220a",
+        "open:bank.sf2",
+        "open:bank.sf2",
+        "wrap:file:bank.sf2"
+      ],
+      "paths": [
+        "a/b/",
+        "last/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "memory:736f756e64666f6e74202262616e6b2e736632220a",
+          "timidity.cfg"
+        ],
+        [
+          "file:bank.sf2",
+          "bank.sf2"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": "file:bank.sf2"
+    },
+    {
+      "trace": [
+        "archive:open:patch.zip",
+        "archive:find:timidity.cfg",
+        "archive:entry:new:seekable:0",
+        "archive:find:patch.pat",
+        "archive:entry:new:seekable:1",
+        "archive:find:missing",
+        "open:missing",
+        "archive:find:patch.pat",
+        "archive:entry:new:seekable:1",
+        "wrap:entry:1",
+        "archive:close"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "entry:0",
+          "timidity.cfg"
+        ],
+        [
+          "entry:1",
+          "patch.pat"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": "entry:1"
+    },
+    {
+      "trace": [
+        "archive:open:bank.sf2",
+        "open:timidity.cfg",
+        "open:patch.pat",
+        "open:patch.pat",
+        "wrap:file:patch.pat"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "file:timidity.cfg",
+          "timidity.cfg"
+        ],
+        [
+          "file:patch.pat",
+          "patch.pat"
+        ]
+      ],
+      "custom": "file:patch.pat"
+    },
+    {
+      "trace": [
+        "archive:open:bank.sf2",
+        "archive:find:last/patch.pat",
+        "open:last/patch.pat",
+        "archive:find:last/patch.pat",
+        "open:last/patch.pat",
+        "wrap:file:last/patch.pat",
+        "archive:close"
+      ],
+      "paths": [
+        "first/",
+        "last/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "file:last/patch.pat",
+          "last/patch.pat"
+        ]
+      ],
+      "custom": "file:last/patch.pat"
+    },
+    {
+      "trace": [
+        "archive:open:bank.sf2",
+        "archive:find:FIRST/patch.pat",
+        "open:FIRST/patch.pat",
+        "archive:find:last/patch.pat",
+        "open:last/patch.pat",
+        "archive:find:patch.pat",
+        "open:patch.pat",
+        "archive:find:FIRST/missing",
+        "open:FIRST/missing",
+        "archive:find:last/missing",
+        "open:last/missing",
+        "archive:find:missing",
+        "open:missing",
+        "archive:close"
+      ],
+      "paths": [
+        "last/",
+        "FIRST/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "archive:open:bank.sf2",
+        "archive:find:/absolute/patch.pat",
+        "archive:entry:new:seekable:0",
+        "archive:find:/absolute/patch.pat",
+        "archive:entry:new:seekable:0",
+        "archive:find:/absolute/patch.pat",
+        "archive:entry:new:seekable:0",
+        "wrap:entry:0",
+        "archive:close"
+      ],
+      "paths": [
+        "/absolute/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "entry:0",
+          "/absolute/patch.pat"
+        ],
+        [
+          "entry:0",
+          "/absolute/patch.pat"
+        ]
+      ],
+      "custom": "entry:0"
+    },
+    {
+      "trace": [
+        "open:cfg/timidity.cfg",
+        "open:cfg/timidity.cfg",
+        "open:cfg/patch.pat",
+        "open:cfg/patch.pat",
+        "wrap:file:cfg/patch.pat"
+      ],
+      "paths": [],
+      "base": "cfg/",
+      "main": "cfg/timidity.cfg",
+      "results": [
+        [
+          "file:cfg/timidity.cfg",
+          "cfg/timidity.cfg"
+        ],
+        [
+          "file:cfg/patch.pat",
+          "patch.pat"
+        ]
+      ],
+      "custom": "file:cfg/patch.pat"
+    },
+    {
+      "trace": [
+        "open:timidity.cfg",
+        "open:/usr/local/lib/timidity/timidity.cfg",
+        "open:/etc/timidity/timidity.cfg",
+        "open:/etc/timidity.cfg",
+        "open:/etc/timidity.cfg",
+        "open:/etc/patch.pat",
+        "open:/etc/patch.pat",
+        "wrap:file:/etc/patch.pat"
+      ],
+      "paths": [],
+      "base": "/etc/",
+      "main": "/etc/timidity.cfg",
+      "results": [
+        [
+          "file:/etc/timidity.cfg",
+          "/etc/timidity.cfg"
+        ],
+        [
+          "file:/etc/patch.pat",
+          "patch.pat"
+        ]
+      ],
+      "custom": "file:/etc/patch.pat"
+    },
+    {
+      "trace": [
+        "open:timidity.cfg",
+        "open:/usr/local/lib/timidity/timidity.cfg",
+        "open:/etc/timidity/timidity.cfg",
+        "open:/etc/timidity.cfg",
+        "open:",
+        "open:patch.pat",
+        "open:/absolute.pat",
+        "open:bank.sf2"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "",
+          "timidity.cfg"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "open:/missing.cfg",
+        "open:",
+        "open:patch.pat",
+        "open:bank.sf2"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "",
+          "timidity.cfg"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "open:cfg\\timidity.cfg",
+        "open:cfg/timidity.cfg",
+        "open:cfg/patch.pat",
+        "open:cfg/patch.pat",
+        "wrap:file:cfg/patch.pat"
+      ],
+      "paths": [],
+      "base": "cfg/",
+      "main": "cfg/timidity.cfg",
+      "results": [
+        [
+          "",
+          "cfg/timidity.cfg"
+        ],
+        [
+          "file:cfg/patch.pat",
+          "patch.pat"
+        ]
+      ],
+      "custom": "file:cfg/patch.pat"
+    },
+    {
+      "trace": [
+        "open:timidity.cfg",
+        "open:/usr/local/lib/timidity/timidity.cfg",
+        "open:/etc/timidity/timidity.cfg",
+        "open:/etc/timidity.cfg",
+        "open:A/patch.pat",
+        "open:a/patch.pat",
+        "open:patch.pat",
+        "open:A/bank.sf2",
+        "open:a/bank.sf2",
+        "open:bank.sf2"
+      ],
+      "paths": [
+        "a/",
+        "A/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "open:timidity.cfg",
+        "open:C:/TIMIDITY/timidity.cfg",
+        "open:/TIMIDITY/timidity.cfg",
+        "open:P:/app/timidity.cfg",
+        "open:P:/app/timidity.cfg",
+        "open:P:/app/patch.pat",
+        "open:P:/app/patch.pat",
+        "wrap:file:P:/app/patch.pat"
+      ],
+      "paths": [],
+      "base": "P:/app/",
+      "main": "P:/app/timidity.cfg",
+      "results": [
+        [
+          "file:P:/app/timidity.cfg",
+          "P:/app/timidity.cfg"
+        ],
+        [
+          "file:P:/app/patch.pat",
+          "patch.pat"
+        ]
+      ],
+      "custom": "file:P:/app/patch.pat"
+    },
+    {
+      "trace": [
+        "open:C:missing.cfg",
+        "open:",
+        "open:patch.pat",
+        "open:bank.sf2"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "",
+          "timidity.cfg"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "open:timidity.cfg",
+        "open:C:/TIMIDITY/timidity.cfg",
+        "open:/TIMIDITY/timidity.cfg",
+        "open:P:/app/timidity.cfg",
+        "open:A/patch.pat",
+        "open:patch.pat",
+        "open:A/bank.sf2",
+        "open:bank.sf2"
+      ],
+      "paths": [
+        "A/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "open:timidity.cfg",
+        "open:C:patch.pat",
+        "open:\\patch.pat",
+        "open:C:patch.pat",
+        "wrap:file:C:patch.pat"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "file:C:patch.pat",
+          "C:patch.pat"
+        ],
+        [
+          "file:\\patch.pat",
+          "\\patch.pat"
+        ]
+      ],
+      "custom": "file:C:patch.pat"
+    },
+    {
+      "trace": [
+        "lump:check:music/timidity.cfg",
+        "lump:reopen:0",
+        "lump:check:music/patch.pat",
+        "lump:reopen:1",
+        "lump:check:music/patch.pat",
+        "lump:reopen:1",
+        "wrap:lump:1"
+      ],
+      "paths": [],
+      "base": "music/",
+      "main": "music/timidity.cfg",
+      "results": [
+        [
+          "lump:0",
+          "music/timidity.cfg"
+        ],
+        [
+          "lump:1",
+          "patch.pat"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": "lump:1"
+    },
+    {
+      "trace": [
+        "lump:check:music\\timidity.cfg",
+        "lump:reopen:0",
+        "lump:check:music/patch.pat",
+        "lump:reopen:1",
+        "lump:check:music/patch.pat",
+        "lump:reopen:1",
+        "wrap:lump:1"
+      ],
+      "paths": [],
+      "base": "music/",
+      "main": "music/timidity.cfg",
+      "results": [
+        [
+          "lump:0",
+          "music/timidity.cfg"
+        ],
+        [
+          "lump:1",
+          "patch.pat"
+        ]
+      ],
+      "custom": "lump:1"
+    },
+    {
+      "trace": [
+        "lump:check:missing.cfg",
+        "lump:reopen:-1",
+        "lump:check:patch.pat",
+        "lump:check:bank.sf2"
+      ],
+      "paths": [],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "",
+          "timidity.cfg"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "lump:check:music/timidity.cfg",
+        "lump:check:music/FIRST/patch.pat",
+        "lump:reopen:2",
+        "lump:check:music/FIRST/patch.pat",
+        "lump:reopen:2",
+        "wrap:lump:2"
+      ],
+      "paths": [
+        "last/",
+        "FIRST/"
+      ],
+      "base": "music/",
+      "main": "music/timidity.cfg",
+      "results": [
+        [
+          "lump:2",
+          "FIRST/patch.pat"
+        ]
+      ],
+      "custom": "lump:2"
+    },
+    {
+      "trace": [
+        "lump:check:music/timidity.cfg"
+      ],
+      "paths": [],
+      "base": "music/",
+      "main": "music/timidity.cfg",
+      "results": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "custom": ""
+    },
+    {
+      "trace": [
+        "archive:open:patch.zip",
+        "archive:find:first/patch.pat",
+        "archive:entry:new:seekable:0",
+        "archive:find:first/patch.pat",
+        "archive:entry:new:seekable:0",
+        "wrap:entry:0",
+        "archive:close"
+      ],
+      "paths": [
+        "last/",
+        "first/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "entry:0",
+          "first/patch.pat"
+        ]
+      ],
+      "custom": "entry:0"
+    },
+    {
+      "trace": [
+        "archive:open:patch.zip",
+        "archive:find:relative/C:patch.pat",
+        "open:relative/C:patch.pat",
+        "archive:find:C:patch.pat",
+        "archive:entry:new:seekable:0",
+        "archive:find:relative/C:patch.pat",
+        "open:relative/C:patch.pat",
+        "archive:find:C:patch.pat",
+        "archive:entry:new:seekable:0",
+        "wrap:entry:0",
+        "archive:close"
+      ],
+      "paths": [
+        "relative/"
+      ],
+      "base": "",
+      "main": "timidity.cfg",
+      "results": [
+        [
+          "entry:0",
+          "C:patch.pat"
+        ]
+      ],
+      "custom": "entry:0"
+    }
+  ]
+}
