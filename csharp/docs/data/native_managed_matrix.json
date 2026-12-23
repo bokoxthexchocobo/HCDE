@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 334432
+    "managedCSharpLoc": 334633
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 152928,
+    "convertedThisRunNative": 153095,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 191603,
+    "convertedThisRunManaged": 191804,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 335944,
+    "remainingNative": 335777,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 171455,
+    "convertedBehaviorNative": 171622,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 172142,
-    "convertedBehaviorManaged": 201274,
+    "combinedBehaviorNative": 172309,
+    "convertedBehaviorManaged": 201475,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -48532,6 +48532,109 @@
         "nativeLoc": 180,
         "managedLoc": 137,
         "conversionManagedCommit": "8ae380b55f6097a98d270026f46c448a40a605a8"
+      },
+      {
+        "name": "palette-container-storage-chunk1407",
+        "bucket": "conversion",
+        "note": "Port palette-container initialization, derived maps, pooled ownership and translation slot operations.",
+        "auditSeams": "Nine whole functions from palettecontainer.cpp only. Reuses existing remap arrays, palette equality, nearest-color and CRC helpers. Color matcher configuration and picking are required interface calls; ice RGB data is supplied. Managed objects replace the native arena and growable pointer arrays. Brightmap generation, translucency inference, unrepresented remap flags, startup and renderer registration are excluded. Player adapters require 256 entries; pool equality supports explicit smaller counts.",
+        "auditRationale": "167 native LOC: Init 45-58 (14), SetPalette 60-139 (80), Clear 148-153 (6), AddRemap 190-206 (17), UpdateTranslation 214-218 (5), AddTranslation 226-235 (10), CopyTranslation 243-246 (4), TranslationToTable 254-265 (12), StoreTranslation 273-291 (19). One translation unit, complete functions, no declarations or intervening comments.",
+        "auditUncreditedRangeCheck": "All nine exact ranges passed uncredited_range_check.py before insertion.",
+        "auditPaddingReview": "Init maps to palettecontainer.cpp 45-58: clears ownership, resets brightmap state, creates inactive identity in slot zero and configures the real matcher. SetPalette maps to 60-139: base/raw palettes, transparent color, identity checksum, nearest white/black and gray/ice maps. Clear maps to 148-153: drops owned pool and slot registries. AddRemap maps to 190-206: full-array checksum, count/palette/inactive deduplication and independent stable copies. UpdateTranslation maps to 214-218 and AddTranslation to 226-235: actual pooled reference registration and packed IDs. CopyTranslation maps to 243-246: shared reference assignment. TranslationToTable maps to 254-265: luminosity null, identity fallback and sparse slot lookup. StoreTranslation maps to 273-291: palette/count-only deduplication before capacity checking. Player adapters copy actual arrays and flags. Bounds guards reject ID overflow; sparse null entries are skipped instead of dereferenced during store. No no-op plans or fake manager effects are credited.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmPaletteContainer1407Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::Init",
+            "start": 45,
+            "end": 58,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.Init_ConfiguresMatcherClonesIndexMapAndClearReleasesOwnedRegistries"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::SetPalette",
+            "start": 60,
+            "end": 139,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.SetPalette_MatchesFiveNativeDerivedMapCases",
+              "VmPaletteContainer1407SliceTests.Init_ConfiguresMatcherClonesIndexMapAndClearReleasesOwnedRegistries",
+              "VmPaletteContainer1407SliceTests.RegistryCanUseTheRealContainerForStorageUpdatesAndInheritance"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::Clear",
+            "start": 148,
+            "end": 153,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.Init_ConfiguresMatcherClonesIndexMapAndClearReleasesOwnedRegistries"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::AddRemap",
+            "start": 190,
+            "end": 206,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.AddRemap_CopiesInputsAndDeduplicatesByPaletteCountAndInactiveNotRemap"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::UpdateTranslation",
+            "start": 214,
+            "end": 218,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.StoreUpdateCopyAndLookupPreserveNativeSlotAndAliasRules",
+              "VmPaletteContainer1407SliceTests.RegistryCanUseTheRealContainerForStorageUpdatesAndInheritance"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::AddTranslation",
+            "start": 226,
+            "end": 235,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.StoreLimitStillAllowsDuplicatesAndLowLevelAddGuardsIndexOverflow"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::CopyTranslation",
+            "start": 243,
+            "end": 246,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.StoreUpdateCopyAndLookupPreserveNativeSlotAndAliasRules"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::TranslationToTable",
+            "start": 254,
+            "end": 265,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.StoreUpdateCopyAndLookupPreserveNativeSlotAndAliasRules"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "PaletteContainer::StoreTranslation",
+            "start": 273,
+            "end": 291,
+            "tests": [
+              "VmPaletteContainer1407SliceTests.StoreLimitStillAllowsDuplicatesAndLowLevelAddGuardsIndexOverflow",
+              "VmPaletteContainer1407SliceTests.StoreUpdateCopyAndLookupPreserveNativeSlotAndAliasRules",
+              "VmPaletteContainer1407SliceTests.RegistryCanUseTheRealContainerForStorageUpdatesAndInheritance"
+            ]
+          }
+        ],
+        "nativeLoc": 167,
+        "managedLoc": 201,
+        "conversionManagedCommit": "d4242cd638e00531b4076f8cfef2049480c27111"
       }
     ],
     "behaviorNativeChecksum": 508086,
