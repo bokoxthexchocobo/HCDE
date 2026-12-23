@@ -85,3 +85,14 @@ matrix test implementation. No push was performed.
 
 Local evidence: `conversion1401-build.log`, `conversion1401-targeted.log`,
 `conversion1401-full-suite.log`, and `conversion1401-matrix-recheck.log`.
+
+## Follow-up audit
+
+Reviewed fixed conversion, float node lengths, shifted side classification,
+intersection bounds and rounding, edge reconstruction, and recursive ordering
+against the credited native functions. No new defects were found. Added a
+translated, reversed-direction partition regression covering one-sided and
+split polygons, intersection position, and partition distance. All 12 focused
+tests pass, including the 968-case native oracle. Strict chunk 1401 re-audit
+reports zero hard failures and zero soft warnings. Integration and extreme
+geometry limits above remain outside this audit.

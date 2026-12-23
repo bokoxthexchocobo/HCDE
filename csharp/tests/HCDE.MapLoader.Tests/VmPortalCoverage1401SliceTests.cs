@@ -5,6 +5,19 @@ namespace HCDE.MapLoader.Tests;
 public class VmPortalCoverage1401SliceTests
 {
     [Fact]
+    public void Build_HandlesTranslatedAndReversedPartitions()
+    {
+        var root = new Partition(17 * 65536, -11 * 65536, 0, -128 * 65536,
+            new Subsector(8), new Subsector(9));
+        Assert.Equal(new[] { 8 }, BuildPortalCoverage(root, Square(0, 0, 4), 0, 0));
+        Assert.Equal(new[] { 9 }, BuildPortalCoverage(root, Square(40, 0, 4), 0, 0));
+        Assert.Equal(new[] { 8, 9 }, BuildPortalCoverage(root, Square(17, -11, 32), 0, 0));
+        Assert.True(GetIntersection(new(0, -65536), new(40 * 65536, -65536), root, out var hit));
+        Assert.Equal(new Vertex(17 * 65536, -65536), hit);
+        Assert.Equal(65536, PartitionDistance(new(18 * 65536, 0), root));
+    }
+
+    [Fact]
     public void Build_MatchesExtractedNativeReferenceAcross968Polygons()
     {
         var rows = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "Fixtures", "portal-coverage1401-native.txt"));
