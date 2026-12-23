@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 153288,
+  "convertedThisRunNative": 153451,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 192000,
+  "convertedThisRunManaged": 192168,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 335584,
+  "remainingNative": 335421,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 171815,
+  "convertedBehaviorNative": 171978,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 172502,
-  "convertedBehaviorManaged": 201671,
+  "combinedBehaviorNative": 172665,
+  "convertedBehaviorManaged": 201839,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -48668,6 +48668,93 @@
       "nativeLoc": 193,
       "managedLoc": 196,
       "conversionManagedCommit": "a5c6062379dd0c7002bb26459cc206367f9ee734"
+    },
+    {
+      "name": "subsector-section-grouping-chunk1409",
+      "bucket": "conversion",
+      "note": "Port packed subsector buckets, connected-subsector traversal and nearby/shared-sidedef section groups.",
+      "auditSeams": "Seven whole functions from r_sections.cpp. Reuses chunk 1408 real subsector, segment, side and section resources. The caller chooses bucket traversal order and supplies outer-loop bounding boxes. The no-argument CompileSections orchestrator, native TMap iteration, missing-sector repair, FindOuterLoops, triangulation and final renderer registration are excluded. Owned work copies model moved subsector arrays without modifying prior outline output. BoundingRect distance behavior is implemented as an uncredited header dependency.",
+      "auditRationale": "163 native LOC in one translation unit: MakeKey overloads 139-142 (4), 144-147 (4), GroupSubsectors 167-175 (9), CompileSections(list,raw) 231-274 (44), GroupSections 543-569 (27), GroupWorkingSet 577-637 (61), CheckForSharedSidedef 645-658 (14). All complete function bodies; no declarations or inter-function comments credited.",
+      "auditUncreditedRangeCheck": "All seven exact ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "MakeKey overloads map to r_sections.cpp 139-142 and 144-147: native packed arithmetic directly drives actual bucket selection. GroupSubsectors maps to 167-175: retains input-order subsector indices within sector/mapsection keys. CompileSections(list,raw) maps to 231-274: consumes seeds from the end, grows the partner worklist transitively, respects same-render-sector and no-section-merge rules, deletes visited indices and produces owned connected groups. GroupSections maps to 543-569: groups contiguous sector/mapsection runs, includes the first section and skips later empty sections, filling the section-to-group table. GroupWorkingSet maps to 577-637: grows groups transitively using strict distance <256 or shared-sidedef identity, transfers seed subsector storage, appends candidate subsectors and preserves scan/output order. CheckForSharedSidedef maps to 645-658: nested real sidedef reference comparison. Header distance support intentionally retains native max/min edge distance rather than substituting Euclidean distance. No placeholder output or credited orchestration callback.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.MapLoader/VmSectionGrouping1409Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::MakeKey(int,int)",
+          "start": 139,
+          "end": 142,
+          "tests": [
+            "VmSectionGrouping1409SliceTests.KeysPreserveNativePackedArithmeticAndBucketInputOrder",
+            "VmSectionGrouping1409SliceTests.ConnectivityAndKeysMatchExtractedNativeWithCompatibilityFlag"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::MakeKey(subsector)",
+          "start": 144,
+          "end": 147,
+          "tests": [
+            "VmSectionGrouping1409SliceTests.KeysPreserveNativePackedArithmeticAndBucketInputOrder"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::GroupSubsectors",
+          "start": 167,
+          "end": 175,
+          "tests": [
+            "VmSectionGrouping1409SliceTests.ConnectivityAndKeysMatchExtractedNativeWithCompatibilityFlag",
+            "VmSectionGrouping1409SliceTests.KeysPreserveNativePackedArithmeticAndBucketInputOrder"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::CompileSections(list,raw)",
+          "start": 231,
+          "end": 274,
+          "tests": [
+            "VmSectionGrouping1409SliceTests.ConnectivityAndKeysMatchExtractedNativeWithCompatibilityFlag",
+            "VmSectionGrouping1409SliceTests.ConnectivityFeedsOutlineBuilderWithoutCrossingSectorOrBucket",
+            "VmSectionGrouping1409SliceTests.RequiredBoundsAndInvalidConnectivitySurfaceErrors"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::GroupSections",
+          "start": 543,
+          "end": 569,
+          "tests": [
+            "VmSectionGrouping1409SliceTests.GroupingMatchesFiveExtractedNativeCasesIncludingMoveState",
+            "VmSectionGrouping1409SliceTests.ConnectivityFeedsOutlineBuilderWithoutCrossingSectorOrBucket"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::GroupWorkingSet",
+          "start": 577,
+          "end": 637,
+          "tests": [
+            "VmSectionGrouping1409SliceTests.GroupingMatchesFiveExtractedNativeCasesIncludingMoveState",
+            "VmSectionGrouping1409SliceTests.ConnectivityFeedsOutlineBuilderWithoutCrossingSectorOrBucket"
+          ]
+        },
+        {
+          "file": "src/r_data/r_sections.cpp",
+          "symbol": "FSectionCreator::CheckForSharedSidedef",
+          "start": 645,
+          "end": 658,
+          "tests": [
+            "VmSectionGrouping1409SliceTests.GroupingMatchesFiveExtractedNativeCasesIncludingMoveState",
+            "VmSectionGrouping1409SliceTests.SharedSidesUseIdentityAndNativeDistanceIsNotEuclidean"
+          ]
+        }
+      ],
+      "nativeLoc": 163,
+      "managedLoc": 168,
+      "conversionManagedCommit": "96c1f9251aa1855a2de67505764c2d81a48ce2da"
     }
   ],
   "behaviorNativeChecksum": 508086,
