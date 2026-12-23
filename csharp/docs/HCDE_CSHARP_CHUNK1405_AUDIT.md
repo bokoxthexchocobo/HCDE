@@ -99,3 +99,13 @@ The six new range tests and the preceding audit's combined 19 tests passed
 independently. No push was performed. Local logs: `conversion1405-build.log`,
 `conversion1405-targeted.log`, `conversion1405-full-suite.log`, and
 `conversion1404-reaudit.log`.
+
+## Follow-up audit
+
+Compared all nine credited functions with native code and regenerated the
+84-case binary oracle without fixture changes. No new defects were found.
+Added checks for half-step index rounding away from zero, constructor input
+snapshots and the different zero-count import return rules at starts zero
+and one. All seven focused tests pass; strict re-audit remains zero hard
+failures and zero soft warnings. The prior integration and input-space
+limits above still apply.

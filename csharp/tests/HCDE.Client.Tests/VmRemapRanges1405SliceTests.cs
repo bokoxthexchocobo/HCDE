@@ -5,6 +5,27 @@ namespace HCDE.Client.Tests;
 
 public class VmRemapRanges1405SliceTests
 {
+    [Fact]
+    public void IndexHalfStepsRoundUpAndEmptyImportsKeepNativeReturnRules()
+    {
+        var palette = Palette();
+        var mapping = Mapping();
+        var messages = new List<string>();
+        var operations = new VmRemapRanges1405Slice(palette, mapping, (_, _, _) => throw new InvalidOperationException("Unexpected match"), messages.Add);
+        var table = Identity(palette);
+        var sourceColor = palette[28];
+        palette[28] = 0;
+        mapping[2] = 0;
+        Assert.True(operations.AddIndexRange(table, 1, 3, 20, 21));
+        Assert.Equal(28, table.Remap[9]);
+        Assert.Equal(sourceColor | 0xff000000u, table.Palette[9]);
+        var before = table.Palette.ToArray();
+        Assert.True(operations.AddColors(table, 1, 0, []));
+        Assert.False(operations.AddColors(table, 0, 0, []));
+        Assert.Contains("-1", Assert.Single(messages));
+        Assert.Equal(before, table.Palette);
+    }
+
     private static uint[] Palette(int mode = 0) => Enumerable.Range(0, 256).Select(i => mode == 1 ? 0x42ffffffu
         : 0x12000000u | (uint)((i * 47 & 255) << 16 | (i * 71 & 255) << 8 | (i * 113 & 255))).ToArray();
     private static byte[] Mapping() => Enumerable.Range(0, 256).Select(i => (byte)((i + 7) & 255)).ToArray();
