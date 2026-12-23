@@ -1,0 +1,50 @@
+[
+  {
+    "name": "music-change-console-controls-chunk1420",
+    "bucket": "conversion",
+    "note": "Port main song switching and changemus/stopmus console controls using shared lifecycle and streams.",
+    "auditSeams": "Three whole functions from audio/music/music.cpp. Real chunks 1419 and 1418 provide music lookup/enabled/stop and shared song metadata, gain/start/stream behavior. Required host services represent native looping/subsong/status/start, full read/rewind, device/mod/volume maps, CheckReplayGain, music-reader ownership transfer, mod setting, backend open/error, CVAR reads, atoi and debug/print. Reader wrapping transfers ownership; files are disposed locally only before successful transfer. Host backends own wrappers thereafter. Callers must share the same lifecycle/streams/playlist and bind lifecycle ChangeMusic to this controller; a test exercises that integration. Opaque handles use logical IDs and ASCII comparisons are fixture-tested. File/config/map internals, actual replay-gain analysis, post-transfer backend exceptions, synthesis, asynchronous callbacks and live engine binding remain excluded.",
+    "auditRationale": "177 native LOC in one translation unit: S_ChangeMusic 691-834 (144), changemus 943-969 (27), stopmus 977-982 (6). Whole functions only; declarations and inter-function comments are excluded.",
+    "auditUncreditedRangeCheck": "All three exact function ranges passed uncredited_range_check.py before tally insertion.",
+    "auditPaddingReview": "Function map: S_ChangeMusic maps to music.cpp 691-834; changemus maps to music.cpp 943-969; stopmus maps to music.cpp 977-982. ChangeMusic logs entry, checks enabled and playlist gates, applies the real name/order callback, handles null/empty songs and implements same-song looping/subsong/restart fast paths. It strips only lowercase file://, opens through chunk 1419, performs the full read and rewind before stopping old music, preserves deferred metadata at zero volume/disabled state, looks up device/mod/volume overrides, runs replay gain only when needed, transfers the actual reader, sets mod selection before backend open, records success/failure diagnostics and state, and uses chunk 1418 start/gain/stream creation with exact result/order semantics. The native local handle is always null, so its unreachable non-null branch is folded without changing behavior. ChangeCommand checks enabled state, clears the actual playlist for a request, parses order through the native atoi callee seam, invokes ChangeMusic with native defaults, or prints actual current-name status. StopCommand clears the playlist, invokes the real lifecycle stop with force false and clears LastSong. Every state, lookup, reader, map, callback, command and backend operation executes; there are no placeholder plans or declaration padding.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmMusicChange1420Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "S_ChangeMusic",
+        "start": 691,
+        "end": 834,
+        "tests": [
+          "VmMusicChange1420SliceTests.SwitchingAndConsoleControlsMatchThirtyEightExtractedNativeCases",
+          "VmMusicChange1420SliceTests.FailureBeforeOwnershipTransferDisposesFileAndPropagates",
+          "VmMusicChange1420SliceTests.NewSongStartFailureKeepsLoadedHandleAndLeavesBaseOrderZero",
+          "VmMusicChange1420SliceTests.SameSongRestartFailureStillCreatesStreamAndReportsSuccess"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "changemus",
+        "start": 943,
+        "end": 969,
+        "tests": [
+          "VmMusicChange1420SliceTests.SwitchingAndConsoleControlsMatchThirtyEightExtractedNativeCases"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music.cpp",
+        "symbol": "stopmus",
+        "start": 977,
+        "end": 982,
+        "tests": [
+          "VmMusicChange1420SliceTests.SwitchingAndConsoleControlsMatchThirtyEightExtractedNativeCases",
+          "VmMusicChange1420SliceTests.LifecycleStartAndConsoleStopUseTheRealSwitchController"
+        ]
+      }
+    ],
+    "nativeLoc": 177,
+    "managedLoc": 129,
+    "conversionManagedCommit": "0b8fc6db92bf90aa86a3e55279f15b99fe51e198"
+  }
+]
