@@ -1,0 +1,57 @@
+[
+  {
+    "name": "translation-registry-player-dispatch-chunk1404",
+    "bucket": "conversion",
+    "note": "Port TRNSLATE parsing and lookup, player recolor dispatch and user palette registration; repair required scanner number tokens.",
+    "auditSeams": "Five complete functions in r_translate.cpp only. Reuses VmPlayerTranslation1403Slice, RGB-to-HSV, VmFScanner and the real ReadPalette decoder. Translation manager get/update/store/clear, resource lookup, AddColors and AddToTranslation are required host callees. Those bodies, SetPlayerTranslation's class binding and startup/renderer registration are not credited. Scanner dependency fixes receive no native credit.",
+    "auditRationale": "154 native LOC: R_BuildPlayerTranslation 613-626 (14), R_GetPlayerTranslation 634-646 (13), R_FindCustomTranslation 684-718 (35), R_ParseTrnslate 726-804 (79), AddTranslation 817-829 (13). One translation unit, whole functions; no declarations or comment-only bands.",
+    "auditUncreditedRangeCheck": "Each of the five exact ranges passed uncredited_range_check.py before tally insertion.",
+    "auditPaddingReview": "BuildPlayerTranslation maps to r_translate.cpp 613-626, invoking recoloring and updating player, extra and rain tables in order. GetPlayerTranslation maps to 634-646, selecting representative RGB before HSV conversion and recoloring. FindCustomTranslation maps to 684-718, executing reserved-name precedence and case-insensitive map lookup. ParseTrnslate maps to 726-804: reset, multi-lump scan, inherited table copies, numeric/named base validation, resource-first dispatch, real palette decode, signed starts, recoverable range errors and actual registry storage. AddTranslation maps to 817-829: copying all supplied alpha values, matching all 256 entries and storing in the user slot. Identity and Copy perform real array writes; all effectful host callees are required and tested with actual stored state. No no-op plans or placeholder outputs are credited.",
+    "managedSourceFiles": ["csharp/src/HCDE.Client/VmTranslationRegistry1404Slice.cs"],
+    "nativeRanges": [
+      {
+        "file": "src/r_data/r_translate.cpp",
+        "symbol": "R_BuildPlayerTranslation",
+        "start": 613,
+        "end": 626,
+        "tests": ["VmTranslationRegistry1404SliceTests.Build_UpdatesRealPlayerExtraAndRainTablesInNativeOrder"]
+      },
+      {
+        "file": "src/r_data/r_translate.cpp",
+        "symbol": "R_GetPlayerTranslation",
+        "start": 634,
+        "end": 646,
+        "tests": ["VmTranslationRegistry1404SliceTests.GetPlayerTranslation_UsesRepresentativeColorBeforeShortLumpFallback"]
+      },
+      {
+        "file": "src/r_data/r_translate.cpp",
+        "symbol": "R_FindCustomTranslation",
+        "start": 684,
+        "end": 718,
+        "tests": ["VmTranslationRegistry1404SliceTests.Lookup_ReservedNamesTakePrecedenceAndUseExactNativeEightSlots"]
+      },
+      {
+        "file": "src/r_data/r_translate.cpp",
+        "symbol": "R_ParseTrnslate",
+        "start": 726,
+        "end": 804,
+        "tests": [
+          "VmTranslationRegistry1404SliceTests.Parse_InheritsCopiesOverridesAndResetsAcrossLumps",
+          "VmTranslationRegistry1404SliceTests.Parse_RealPaletteDecoderUsesResourceBeforeRangeAndForwardsSignedStart",
+          "VmTranslationRegistry1404SliceTests.Parse_RecoversOnlyExpectedRangeErrorsAndContinues",
+          "VmTranslationRegistry1404SliceTests.Parse_RejectsMalformedDefinitionsWithoutPublishing"
+        ]
+      },
+      {
+        "file": "src/r_data/r_translate.cpp",
+        "symbol": "DEFINE_ACTION_FUNCTION(_Translation, AddTranslation)",
+        "start": 817,
+        "end": 829,
+        "tests": ["VmTranslationRegistry1404SliceTests.AddTranslation_PreservesAllAlphaMatchesZeroAndStoresDeduplicatedUserTable"]
+      }
+    ],
+    "nativeLoc": 154,
+    "managedLoc": 184,
+    "conversionManagedCommit": "211efd985a3275f2befe81f246ed54ff24f99115"
+  }
+]
