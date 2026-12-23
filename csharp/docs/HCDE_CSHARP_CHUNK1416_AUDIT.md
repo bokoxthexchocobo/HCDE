@@ -91,3 +91,20 @@ chunk's coverage. This is an adapter-level port, not a live playback claim.
 Evidence: conversion1416-build.log, conversion1416-targeted.log and
 conversion1416-full-suite.log. Chunk 1415's follow-up audit and fresh passing
 14-project gate were pushed before this port began.
+
+## Follow-up audit before chunk 1417
+
+Reviewed all eighteen native bodies against the managed reader hierarchy.
+No new correctness findings were identified within the documented adapter
+scope. Rechecked reverse path priority and duplicate promotion, absolute-path
+policy, case rules, null-name config dispatch, SF2 bytes and filename checks,
+archive-entry precedence, last-success loose-config probing, normalized lump
+base paths, reader ownership transfer and cleanup on wrapper failure.
+
+All 26 Windows/POSIX native fixtures regenerated unchanged. Six scanner
+regressions pass; strict chunk 1416 re-audit reports zero hard failures and
+zero soft warnings; port coverage remains native 192 / managed 189. The
+fresh full gate passes all 14 projects with zero failures
+(audit1416-full-suite.log). Native file-handle destruction is checked through
+managed ownership tests rather than instrumented in the oracle; real I/O,
+non-ASCII case folding and live playback remain outside this audit's scope.
