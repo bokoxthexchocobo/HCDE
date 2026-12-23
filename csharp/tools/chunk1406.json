@@ -1,0 +1,37 @@
+[
+  {
+    "name": "palette-range-parser-identity-chunk1406",
+    "bucket": "conversion",
+    "note": "Port palette range-string grammar, equality and identity operations; connect range parsing to TRNSLATE recovery.",
+    "auditSeams": "Four complete functions from palettecontainer.cpp only. Reuses VmFScanner, chunk 1405 operations and existing RemapTable arrays. Explicit entry-count arguments carry native NumEntries for identity/equality; fixed backing capacity is 256. ApplyRegistryRange maps only scanner errors to the required recoverable range exception. Color matching, palette ownership, startup and renderer registration are not credited.",
+    "auditRationale": "180 native LOC: FRemapTable::operator== 362-369 (8), MakeIdentity 377-393 (17), IsIdentity 401-411 (11), AddToTranslation 641-784 (144). Whole functions in one translation unit, no declaration or inter-function comment bands.",
+    "auditUncreditedRangeCheck": "All four exact ranges passed uncredited_range_check.py before insertion.",
+    "auditPaddingReview": "TablesEqual maps to palettecontainer.cpp 362-369: reference fast path, entry-count comparison and palette-only equality. MakeIdentity maps to 377-393: index identity, base-palette copy and nonzero alpha initialization within the entry count. IsIdentity maps to 401-411: checks all 256 remap bytes independently of palette values. AddToTranslation maps to 641-784: C-mode scanning, source index validation and real dispatch of index, RGB, percent desaturation, hash colorization and at-sign tint syntax. Helpers consume typed comma/bracket-delimited channels rather than returning placeholder plans. Native trailing-text tolerance and operation return values are retained. The registry adapter performs a narrow exception translation for real downstream recovery.",
+    "managedSourceFiles": ["csharp/src/HCDE.Client/VmRemapParser1406Slice.cs"],
+    "nativeRanges": [
+      {
+        "file": "src/common/engine/palettecontainer.cpp", "symbol": "FRemapTable::operator==", "start": 362, "end": 369,
+        "tests": ["VmRemapParser1406SliceTests.EqualityUsesPaletteAndEntryCountWhileIdentityUsesAllRemapBytes"]
+      },
+      {
+        "file": "src/common/engine/palettecontainer.cpp", "symbol": "FRemapTable::MakeIdentity", "start": 377, "end": 393,
+        "tests": ["VmRemapParser1406SliceTests.MakeIdentity_RespectsEntryCountAndAlphaWithoutClearingUnusedEntries", "VmRemapParser1406SliceTests.Parser_Matches20ExtractedNativeCasesIncludingErrorsAndTrailingText"]
+      },
+      {
+        "file": "src/common/engine/palettecontainer.cpp", "symbol": "FRemapTable::IsIdentity", "start": 401, "end": 411,
+        "tests": ["VmRemapParser1406SliceTests.EqualityUsesPaletteAndEntryCountWhileIdentityUsesAllRemapBytes"]
+      },
+      {
+        "file": "src/common/engine/palettecontainer.cpp", "symbol": "FRemapTable::AddToTranslation", "start": 641, "end": 784,
+        "tests": [
+          "VmRemapParser1406SliceTests.Parser_Matches20ExtractedNativeCasesIncludingErrorsAndTrailingText",
+          "VmRemapParser1406SliceTests.BadTargetReturnsFalseWithDiagnosticsAndMalformedSyntaxIsRecoverable",
+          "VmRemapParser1406SliceTests.RegistryCanApplyAllFiveRangeFormsAndContinueAfterBadRange"
+        ]
+      }
+    ],
+    "nativeLoc": 180,
+    "managedLoc": 137,
+    "conversionManagedCommit": "8ae380b55f6097a98d270026f46c448a40a605a8"
+  }
+]
