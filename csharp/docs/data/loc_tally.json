@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 153943,
+  "convertedThisRunNative": 154145,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 192618,
+  "convertedThisRunManaged": 192807,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 334929,
+  "remainingNative": 334727,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 172470,
+  "convertedBehaviorNative": 172672,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 173157,
-  "convertedBehaviorManaged": 202289,
+  "combinedBehaviorNative": 173359,
+  "convertedBehaviorManaged": 202478,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -48868,6 +48868,154 @@
       "nativeLoc": 321,
       "managedLoc": 248,
       "conversionManagedCommit": "6f812ed837122920633c2aa62161e15a04a1537c"
+    },
+    {
+      "name": "hex-font-glyphs-construction-chunk1412",
+      "bucket": "conversion",
+      "note": "Port HEX console/small glyph pixels, bitmap submission, font texture construction, translations, factories and glyph lookup.",
+      "auditSeams": "Thirteen whole functions from common/fonts/hexfont.cpp. Parsed byte storage, 65536-entry glyph map, first/last bounds and palettes are required resources; ParseDefinition and archive loading are not credited. Typed image/texture/font records replace native wrappers; texture creation/registration and bitmap CopyPixelData remain required callees. Glyphs and lookup retain shared backing storage. Luminosity ID encoding reuses the existing translation-index helper as an uncredited header dependency. No native parser, texture manager, bitmap internals or live console-host wiring is claimed.",
+      "auditRationale": "202 native LOC in one translation unit: glyph constructors 118-126 (9), 195-198 (4); rasterizers 136-165 (30), 208-245 (38); bitmap submissions 167-175 (9), 247-254 (8); font constructors 270-299 (30), 335-363 (29); translations 307-318 (12), 371-382 (12); factories 392-396 (5), 404-408 (5); GetHexChar 416-426 (11). Whole functions only, without declarations or inter-function comments.",
+      "auditUncreditedRangeCheck": "All thirteen exact ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "FHexFontChar constructor maps to 118-126: stores source/stride/dimensions and zero offsets; FHexFontChar2 constructor maps to 195-198: delegates the same resource initialization. Console CreatePalettedPixels maps to 136-165: zeroes owned output, decodes MSB-first row bytes into column-major pixels, uses row+2 foreground and bottom-right shadow with last-row exclusion. Small CreatePalettedPixels maps to 208-245: repeats the actual source for eight dark offset layers then a bright center layer. CopyPixels maps to 167-175 and 247-254: normalizes luminance conversion, invokes the correct virtual rasterizer with default frame and submits actual pixels/dimensions/column pitch/palette to the bitmap callee. Font constructors map to 270-299 and 335-363: scan the full character range, create/register real image textures for mapped glyphs, derive byte width from size/16, retain gaps, spacing, heights and kerning through a shared parameterized builder. LoadTranslations maps to 307-318 and 371-382: reads each palette's luminance bounds, emits odd/even luminosity ranges and untranslated zero through shared encoding. Factories map to 392-396 and 404-408: require loaded resources and instantiate the corresponding real font. GetHexChar maps to 416-426: returns a live size-prefixed glyph view or null. Every constructor/factory initializes or creates resources consumed by rasterization/tests; no declaration padding or placeholder plans.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHexFont1412Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFontChar::FHexFontChar",
+          "start": 118,
+          "end": 126,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.ConsoleShadowIsOverwrittenByLaterForegroundAndLastRowDoesNotOverflow"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFontChar::CreatePalettedPixels",
+          "start": 136,
+          "end": 165,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.ConsoleShadowIsOverwrittenByLaterForegroundAndLastRowDoesNotOverflow"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFontChar::CopyPixels",
+          "start": 167,
+          "end": 175,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.BitmapCopyUsesColumnMajorPitchNormalConversionAndDefaultFrame"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFontChar2::FHexFontChar2",
+          "start": 195,
+          "end": 198,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.SmallGlyphDrawsEightBorderLayersBeforeBrightCenter"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFontChar2::CreatePalettedPixels",
+          "start": 208,
+          "end": 245,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.SmallGlyphDrawsEightBorderLayersBeforeBrightCenter"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFontChar2::CopyPixels",
+          "start": 247,
+          "end": 254,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.BitmapCopyUsesColumnMajorPitchNormalConversionAndDefaultFrame"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFont::FHexFont",
+          "start": 270,
+          "end": 299,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.TextureConstructionPreservesGapsSizesOrderAndSharedGlyphStorage"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFont::LoadTranslations",
+          "start": 307,
+          "end": 318,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.TranslationRangesUseSharedEncodingAndLeaveUntranslatedZero"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFont2::FHexFont2",
+          "start": 335,
+          "end": 363,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.TranslationRangesUseSharedEncodingAndLeaveUntranslatedZero"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "FHexFont2::LoadTranslations",
+          "start": 371,
+          "end": 382,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.TranslationRangesUseSharedEncodingAndLeaveUntranslatedZero"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "CreateHexLumpFont",
+          "start": 392,
+          "end": 396,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.MissingResourcesBadDimensionsAndDependencyFailuresSurfaceErrors"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "CreateHexLumpFont2",
+          "start": 404,
+          "end": 408,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.MissingResourcesBadDimensionsAndDependencyFailuresSurfaceErrors"
+          ]
+        },
+        {
+          "file": "src/common/fonts/hexfont.cpp",
+          "symbol": "GetHexChar",
+          "start": 416,
+          "end": 426,
+          "tests": [
+            "VmHexFont1412SliceTests.GlyphsFontsCopiesTranslationsAndLookupMatchThreeNativeCases",
+            "VmHexFont1412SliceTests.TextureConstructionPreservesGapsSizesOrderAndSharedGlyphStorage",
+            "VmHexFont1412SliceTests.MissingResourcesBadDimensionsAndDependencyFailuresSurfaceErrors"
+          ]
+        }
+      ],
+      "nativeLoc": 202,
+      "managedLoc": 189,
+      "conversionManagedCommit": "d678f68c6291c4140c0ac44cdc0793d366935525"
     }
   ],
   "behaviorNativeChecksum": 508086,
