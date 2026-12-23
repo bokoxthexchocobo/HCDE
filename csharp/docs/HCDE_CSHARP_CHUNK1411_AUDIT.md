@@ -97,3 +97,18 @@ pointers, full VM side effects or complete map/renderer integration.
 Evidence: conversion1411-build.log, conversion1411-targeted.log and
 conversion1411-full-suite.log. Chunk 1410's follow-up audit and its passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1412
+
+Reviewed all four native bodies and the shared software composition/pain
+integration. Regenerated all 24 native cases without a content change;
+no new correctness findings were identified within the documented adapter
+scope. Rechecked uint counters, layer/callback order, linked inventory,
+palette flags and caps, height-sector and next-plane selection, fullbright
+gates, fade-to camera fallback, overlay clamping and draw submission order.
+
+Strict chunk 1411 re-audit reports zero hard failures and zero soft
+warnings; port-commit coverage remains native 321 / managed 248. The fresh
+full gate passes all 14 projects with zero failures
+(audit1411-full-suite.log). Full VM side effects and live renderer-host
+binding remain outside the verified scope.
