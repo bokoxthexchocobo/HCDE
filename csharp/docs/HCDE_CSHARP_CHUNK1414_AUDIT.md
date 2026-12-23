@@ -120,3 +120,19 @@ video/audio playback and map transitions.
 Evidence: conversion1414-build.log, conversion1414-targeted.log and
 conversion1414-full-suite.log. Chunk 1413's follow-up audit and passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1415
+
+Reviewed all sixteen credited native bodies against the managed lifecycle
+and dispatch implementation. Regenerated all 22 native traces without a
+content change; no new correctness findings were identified within the
+documented host-adapter scope. Rechecked marker/class initialization order,
+signature/type identity, VM argument kinds, sound fallback, completion
+detachment, input fast paths, tick/time behavior, scale restoration,
+validation and startup cleanup, pending completion and wipe defaults.
+
+The six padding-scanner regressions pass. Strict chunk 1414 re-audit reports
+zero hard failures and zero soft warnings; port-commit coverage remains
+native 219 / managed 244. The fresh 14-project gate passes with zero failures
+(audit1414-full-suite.log). Native VM/GC/backend internals, arbitrary script
+mutations, media playback and live map transitions remain outside coverage.
