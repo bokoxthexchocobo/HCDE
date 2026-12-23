@@ -99,3 +99,20 @@ adapter-level switching behavior, not whole-engine playback readiness.
 Evidence: conversion1420-build.log, conversion1420-targeted.log and
 conversion1420-full-suite.log. Chunk 1419's follow-up audit and fresh passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1421
+
+Reviewed all three credited native bodies against the switching controller
+and real lifecycle/stream integration. No new correctness findings were
+identified within the documented adapter scope. Rechecked enabled/playlist
+gates, lookup order changes, same-song/subsong/restart branches, URI stripping,
+read/rewind before old-song shutdown, deferred playback, map lookup order,
+volume override versus replay gain, reader transfer, mod setting and open
+diagnostics, start-failure metadata and console command defaults/cleanup.
+
+All 38 native fixtures regenerated unchanged. Six scanner regressions pass;
+strict chunk 1420 re-audit reports zero hard failures and zero soft warnings;
+port coverage remains native 177 / managed 129. The fresh full gate passes
+all 14 projects with zero failures (audit1420-full-suite.log). Replay-gain
+analysis, post-transfer backend exceptions, asynchronous/reentrant callbacks,
+actual decoding/device output and live engine binding remain outside scope.
