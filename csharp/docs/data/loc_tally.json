@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 152125,
+  "convertedThisRunNative": 152364,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 190918,
+  "convertedThisRunManaged": 191122,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 336747,
+  "remainingNative": 336508,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 170652,
+  "convertedBehaviorNative": 170891,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 171339,
-  "convertedBehaviorManaged": 200589,
+  "combinedBehaviorNative": 171578,
+  "convertedBehaviorManaged": 200793,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -48234,6 +48234,62 @@
       "nativeLoc": 163,
       "managedLoc": 155,
       "conversionManagedCommit": "ce76dc2a653074f420c383926d5db61c0402d67c"
+    },
+    {
+      "name": "player-rain-lifegem-translations-chunk1403",
+      "bucket": "conversion",
+      "note": "Port player skin recoloring, predefined ranges, Heretic rain/pillar and Hexen lifegem translations.",
+      "auditSeams": "Four whole functions from r_translate.cpp. Reuses chunk 1402 remap arrays, existing Client HSV conversion and channel scaling. Palette/remap/foreign palette and loaded colorset bytes are inputs; matching is a required host callee. No filesystem loading, global translation manager update, player/userinfo retrieval, renderer hookup, or color conversion callee bodies are credited.",
+      "auditRationale": "239 native LOC: SetRemap 348-355 (8), SetPillarRemap 365-378 (14), SetRange 382-406 (25), R_CreatePlayerTranslation 414-605 (192). Complete functions in one translation unit; no declarations or inter-function comment bands.",
+      "auditUncreditedRangeCheck": "All four exact ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "SetRemap maps to r_translate.cpp 348-355: truncated/clamped RGB bytes, required color matching and actual opaque remap writes. SetPillarRemap maps to 365-378: source HSV value blended 80 percent with 20 percent requested value. SetRange maps to 382-406: midpoint or integer interpolation, global remapping, alpha writes and pre-remap identity checks. Create maps to 414-605: foreign/identity initialization, zero-range disable, short-lump fallback, predefined ranges/lump application, game-specific HSV ramps, Heretic alternate/pillar effects and Hexen lifegem copy/recolor. Helpers perform shared transformations and state copies; no plans or no-op host defaults are credited. Managed validation rejects malformed resources and missing Heretic pillar rather than dereferencing null.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmPlayerTranslation1403Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/r_data/r_translate.cpp",
+          "symbol": "SetRemap",
+          "start": 348,
+          "end": 355,
+          "tests": [
+            "VmPlayerTranslation1403SliceTests.SetRemap_TruncatesAndClampsChannelsBeforeRequiredMatcher"
+          ]
+        },
+        {
+          "file": "src/r_data/r_translate.cpp",
+          "symbol": "SetPillarRemap",
+          "start": 365,
+          "end": 378,
+          "tests": [
+            "VmPlayerTranslation1403SliceTests.Create_Matches144ExtractedNativeCasesAcrossAllGameAndColorSetBranches"
+          ]
+        },
+        {
+          "file": "src/r_data/r_translate.cpp",
+          "symbol": "SetRange",
+          "start": 382,
+          "end": 406,
+          "tests": [
+            "VmPlayerTranslation1403SliceTests.SetRange_HandlesSingleDescendingAndIdentityBeforeGlobalRemapping"
+          ]
+        },
+        {
+          "file": "src/r_data/r_translate.cpp",
+          "symbol": "R_CreatePlayerTranslation",
+          "start": 414,
+          "end": 605,
+          "tests": [
+            "VmPlayerTranslation1403SliceTests.Create_Matches144ExtractedNativeCasesAcrossAllGameAndColorSetBranches",
+            "VmPlayerTranslation1403SliceTests.Create_ZeroRangeDisablesAndPreservesForeignTransparentEntry",
+            "VmPlayerTranslation1403SliceTests.Create_HexenMagePreservesNativeLastSaturationZero",
+            "VmPlayerTranslation1403SliceTests.Create_RejectsInvalidInputsAndMissingHereticPillar"
+          ]
+        }
+      ],
+      "nativeLoc": 239,
+      "managedLoc": 204,
+      "conversionManagedCommit": "29b4908297a1cfb4c3d5dd25d3dcbc271f1cebe3"
     }
   ],
   "behaviorNativeChecksum": 508086,
