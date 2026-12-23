@@ -93,3 +93,19 @@ live backend/VM text rendering.
 Evidence: conversion1413-build.log, conversion1413-targeted.log and
 conversion1413-full-suite.log. Chunk 1412's follow-up audit and passing
 14-project gate were pushed before this port began.
+
+## Follow-up audit before chunk 1414
+
+Reviewed both native character overloads and the shared template against
+the managed implementation. Regenerated all 21 native cases without a
+content change; no new correctness findings were identified within the
+documented callee-adapter scope. Rechecked deferred tag reads, palette
+translation IDs, alpha/RGB rules, length accounting and decoder reuse,
+color-control state, newline/monospace coordinates, missing-glyph advances,
+mutable working parameters and per-draw snapshots.
+
+The six padding-scanner regressions pass. Strict chunk 1413 re-audit reports
+zero hard failures and zero soft warnings; port-commit coverage remains
+native 151 / managed 183. The fresh 14-project gate passes with zero failures
+(audit1413-full-suite.log). Full tag parsing, localization wrappers and live
+screen/canvas VM binding remain outside the verified scope.
