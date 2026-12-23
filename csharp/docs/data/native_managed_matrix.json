@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 336419
+    "managedCSharpLoc": 336579
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 154870,
+    "convertedThisRunNative": 155058,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 193583,
+    "convertedThisRunManaged": 193743,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 334002,
+    "remainingNative": 333814,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 173397,
+    "convertedBehaviorNative": 173585,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 174084,
-    "convertedBehaviorManaged": 203254,
+    "combinedBehaviorNative": 174272,
+    "convertedBehaviorManaged": 203414,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -49580,6 +49580,70 @@
         "nativeLoc": 192,
         "managedLoc": 189,
         "conversionManagedCommit": "2b6cb6f12211fadde4725228535d451806848f6b"
+      },
+      {
+        "name": "soundfont-manager-discovery-chunk1417",
+        "bucket": "conversion",
+        "note": "Port soundfont discovery, content detection, compatible selection and real reader creation.",
+        "auditSeams": "Five whole functions from audio/music/i_soundfont.cpp. Required host services supply header probes, quiet catalog opening, config access, directory scans, path expansion, existence checks and debug output. Existing cmdlib base-name/separator helpers are reused and the native absolute-path/I/O services plus concrete chunk 1416 readers perform actual reader creation. Closed native probes are null; disposable resources preserve cleanup and explicit close-before-factory order. BackendInfo and BackendReader expose typed chunk 1415 callback adapters as uncredited integration. Native short-name pointer arithmetic is represented by a safe length guard; tests cover empty/short names and the exact four-character .cfg exclusion. ASCII name comparisons and Windows directory behavior are fixture-tested. Real filesystem/archive/config/scan internals, arbitrary non-ASCII case folding, synthesis and live playback remain excluded.",
+        "auditRationale": "188 native LOC in one translation unit: FSoundFontManager::ProcessOneFile 323-381 (59), FSoundFontManager::CollectSoundfonts 389-430 (42), FSoundFontManager::FindSoundFont 438-459 (22), FSoundFontManager::OpenSoundFont 467-527 (61), I_InitSoundFonts 529-532 (4). Whole functions only; declarations and inter-function comments are excluded.",
+        "auditUncreditedRangeCheck": "All five exact function ranges passed uncredited_range_check.py before tally insertion.",
+        "auditPaddingReview": "Function map: FSoundFontManager::ProcessOneFile maps to i_soundfont.cpp 323-381; FSoundFontManager::CollectSoundfonts maps to i_soundfont.cpp 389-430; FSoundFontManager::FindSoundFont maps to i_soundfont.cpp 438-459; FSoundFontManager::OpenSoundFont maps to i_soundfont.cpp 467-527; I_InitSoundFonts maps to i_soundfont.cpp 529-532. ProcessOneFile derives both base names, suppresses duplicates before I/O, zero-initializes and reads the 16-byte header, recognizes RIFF/SF2 and both WOPN signatures plus WOPL, and validates PK catalogs by entry count and timidity.cfg before adding real ordered entries. CollectSoundfonts resolves optional config and the search section, iterates only Path keys, resolves/normalizes paths, scans recursively with the wildcard mask, skips directories, and attempts the default bank only when the accumulated collection is empty. FindSoundFont scans compatible named or unnamed entries first and returns the first compatible fallback with the exact notify diagnostic. OpenSoundFont prioritizes loaded .cfg lumps regardless of mask, probes direct SF2 then GUS ZIP with explicit probe disposal before reader creation, discards invalid ZIP readers, checks existing loose configs, and finally creates the selected collected reader; non-SF2 collected formats retain the native ZIP path. I_InitSoundFonts delegates to actual collection. Real discovery, header bytes, state, masks, diagnostics, reader instances and cleanup execute; there are no placeholder plans or declaration padding.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSoundFontManager1417Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontManager::ProcessOneFile",
+            "start": 323,
+            "end": 381,
+            "tests": [
+              "VmSoundFontManager1417SliceTests.DiscoverySelectionAndReaderIntegrationMatchTwentyFourExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontManager::CollectSoundfonts",
+            "start": 389,
+            "end": 430,
+            "tests": [
+              "VmSoundFontManager1417SliceTests.DiscoverySelectionAndReaderIntegrationMatchTwentyFourExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontManager::FindSoundFont",
+            "start": 438,
+            "end": 459,
+            "tests": [
+              "VmSoundFontManager1417SliceTests.DiscoverySelectionAndReaderIntegrationMatchTwentyFourExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontManager::OpenSoundFont",
+            "start": 467,
+            "end": 527,
+            "tests": [
+              "VmSoundFontManager1417SliceTests.DiscoverySelectionAndReaderIntegrationMatchTwentyFourExtractedNativeCases",
+              "VmSoundFontManager1417SliceTests.LumpConfigPrecedesAllowedMaskAndShortNamesAreSafe",
+              "VmSoundFontManager1417SliceTests.BackendAdaptersResolveRealReaderAndTransferItsMemoryHandle"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "I_InitSoundFonts",
+            "start": 529,
+            "end": 532,
+            "tests": [
+              "VmSoundFontManager1417SliceTests.DiscoverySelectionAndReaderIntegrationMatchTwentyFourExtractedNativeCases"
+            ]
+          }
+        ],
+        "nativeLoc": 188,
+        "managedLoc": 160,
+        "conversionManagedCommit": "90ffa5c179a05e569e8368b97163f3c783438ae6"
       }
     ],
     "behaviorNativeChecksum": 508086,
