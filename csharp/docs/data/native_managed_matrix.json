@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 336063
+    "managedCSharpLoc": 336230
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 154515,
+    "convertedThisRunNative": 154678,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 193234,
+    "convertedThisRunManaged": 193394,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 334357,
+    "remainingNative": 334194,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 173042,
+    "convertedBehaviorNative": 173205,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 173729,
-    "convertedBehaviorManaged": 202905,
+    "combinedBehaviorNative": 173892,
+    "convertedBehaviorManaged": 203065,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -49258,6 +49258,149 @@
         "nativeLoc": 219,
         "managedLoc": 244,
         "conversionManagedCommit": "2f89b61f056d4766729bfaa5def34fc5d32a67d6"
+      },
+      {
+        "name": "music-init-midi-source-chunk1415",
+        "bucket": "conversion",
+        "note": "Port music initialization, seven backend callbacks, startup banks, relative volume and MIDI source loading.",
+        "auditSeams": "Fourteen whole functions from audio/music/i_music.cpp. Required host callbacks represent CVAR application, filesystem/resource lookup, soundfont management, logging, fatal errors, bank consumption and ZMusic MIDI identification/source creation. One managed controller owns the native global music state and callback path lifetime. Typed disposable readers replace FileReader RAII. The shared existing startup GENMIDI validator is reused without crediting its older loader. Full and ZMUSIC_LITE initialization paths are supported. Actual synthesizer/decoder internals, CVAR callback bodies, dump commands, statistics, filesystem/soundfont internals and live engine binding remain excluded.",
+        "auditRationale": "163 native LOC in one translation unit: zmusic_printfunc 98-120 (23), mus_NicePath 123-127 (5), mus_pathToSoundFont 129-133 (5), mus_openSoundFont 135-138 (4), mus_sfopenfile 140-143 (4), mus_sfaddpath 145-148 (4), mus_sfclose 150-153 (4), SetupGenMidi 163-177 (15), SetupWgOpn 179-188 (10), SetupDMXGUS 190-200 (11), I_InitMusic 210-237 (28), I_SetRelativeVolume 246-251 (6), I_SetMusicVolume 258-262 (5), GetMIDISource 301-339 (39). Whole functions only; declarations and inter-function comments are excluded.",
+        "auditUncreditedRangeCheck": "All fourteen exact function ranges passed uncredited_range_check.py before tally insertion.",
+        "auditPaddingReview": "Function map: zmusic_printfunc maps to i_music.cpp 98-120; mus_NicePath maps to i_music.cpp 123-127; mus_pathToSoundFont maps to i_music.cpp 129-133; mus_openSoundFont maps to i_music.cpp 135-138; mus_sfopenfile maps to i_music.cpp 140-143; mus_sfaddpath maps to i_music.cpp 145-148; mus_sfclose maps to i_music.cpp 150-153; SetupGenMidi maps to i_music.cpp 163-177; SetupWgOpn maps to i_music.cpp 179-188; SetupDMXGUS maps to i_music.cpp 190-200; I_InitMusic maps to i_music.cpp 210-237; I_SetRelativeVolume maps to i_music.cpp 246-251; I_SetMusicVolume maps to i_music.cpp 258-262; GetMIDISource maps to i_music.cpp 301-339. Message maps severity thresholds to fatal/error/warning/notify/debug calls. NicePath retains the resolved path; soundfont callbacks forward real typed reader handles and paths, including nullable lookup/open results. SetupGenMidi checks presence, minimum length and header before sending the fixed 6300-byte instrument bank; SetupDmxGus prefers DMXGUSC and falls back only when missing; SetupWgOpn forwards all bytes. InitMusic preserves soundfont/CVAR/state/device/callback/bank order and excludes banks for lite builds. SetRelativeVolume updates state then backend then volume callback; SetMusicVolume clamps the double factor before float conversion. GetMidiSource resolves current-song and namespace fallbacks, requires 32 bytes and successful rewind, rejects non-MIDI, forwards all data and type to creation, diagnoses failure and disposes the reader on every exit including exceptions. All calls, state and resources execute; no placeholder plans or declaration padding.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmMusicInit1415Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "zmusic_printfunc",
+            "start": 98,
+            "end": 120,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "mus_NicePath",
+            "start": 123,
+            "end": 127,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "mus_pathToSoundFont",
+            "start": 129,
+            "end": 133,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "mus_openSoundFont",
+            "start": 135,
+            "end": 138,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "mus_sfopenfile",
+            "start": 140,
+            "end": 143,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "mus_sfaddpath",
+            "start": 145,
+            "end": 148,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "mus_sfclose",
+            "start": 150,
+            "end": 153,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "SetupGenMidi",
+            "start": 163,
+            "end": 177,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "SetupWgOpn",
+            "start": 179,
+            "end": 188,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "SetupDMXGUS",
+            "start": 190,
+            "end": 200,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "I_InitMusic",
+            "start": 210,
+            "end": 237,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "I_SetRelativeVolume",
+            "start": 246,
+            "end": 251,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "I_SetMusicVolume",
+            "start": 258,
+            "end": 262,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_music.cpp",
+            "symbol": "GetMIDISource",
+            "start": 301,
+            "end": 339,
+            "tests": [
+              "VmMusicInit1415SliceTests.FullAndLiteDispatchMatchesTwentyOneExtractedNativeCases"
+            ]
+          }
+        ],
+        "nativeLoc": 163,
+        "managedLoc": 160,
+        "conversionManagedCommit": "fe72dd993b9f99a1b3f2b086f43ad3e96fcd2e34"
       }
     ],
     "behaviorNativeChecksum": 508086,
