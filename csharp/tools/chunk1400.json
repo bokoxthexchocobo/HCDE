@@ -1,0 +1,45 @@
+[
+  {
+    "name": "sprite-definition-assembly-chunk1400",
+    "bucket": "conversion",
+    "note": "Port complete sprite/voxel definition assembly and frame storage growth; repair reused rotation finalization and native name IDs.",
+    "auditSeams": "One translation unit. Reuses sprite texture hashing, voxel name parsing and rotation installation. Texture resources and voxel loading are supplied by the host; texture decoding, voxel decoding, rendering and game startup registration are not credited. Older scan helpers do not assemble a usable frame store and are not used by this port.",
+    "auditRationale": "189 native LOC: R_InitSpriteDefs 312-460 (149), R_ExtendSpriteFrames 470-504 (35), VOX_AddVoxel 514-518 (5). Three complete functions; no declarations or inter-function comment bands.",
+    "auditUncreditedRangeCheck": "All three ranges passed uncredited_range_check.py before insertion.",
+    "auditPaddingReview": "Constructor assembly maps to sprites.cpp 312-460: reverse-priority texture and voxel hash chains, matching sprite IDs, primary/secondary rotation installation with diagnostics, signed voxel spin forwarding, wildcard/specific precedence, finalization and global texture rotation indices. ExtendSpriteFrames maps to 470-504: no-op, tail append, non-tail deep relocation, zero initialization and sprite offset/count updates. AddVoxel maps to 514-518: extend then assign the actual voxel reference. Capacity validation prevents native 16-bit offset wrap. Data models carry real state; required voxel loader performs resource loading. Shared helper repairs receive no new native credit.",
+    "managedSourceFiles": ["csharp/src/HCDE.Gamedata/VmSpriteDefinitions1400Slice.cs"],
+    "nativeRanges": [
+      {
+        "file": "src/r_data/sprites.cpp",
+        "symbol": "R_InitSpriteDefs",
+        "start": 312,
+        "end": 460,
+        "tests": [
+          "VmSpriteDefinitions1400SliceTests.Initialize_UsesNewestTextureAndZerosFrameGaps",
+          "VmSpriteDefinitions1400SliceTests.Initialize_InstallsMirroredSecondaryAndRegistersDirectionalFrames",
+          "VmSpriteDefinitions1400SliceTests.Initialize_RejectsIncompleteDirectionalFrames",
+          "VmSpriteDefinitions1400SliceTests.Initialize_InvalidPrimarySkipsSecondaryAndReportsDiagnostic",
+          "VmSpriteDefinitions1400SliceTests.Initialize_VoxelsPreserveSpecificOverridesAndForwardSignedSpin",
+          "VmSpriteDefinitions1400SliceTests.Initialize_LaterWildcardDoesNotReplaceSpecificOrEarlierWildcard"
+        ]
+      },
+      {
+        "file": "src/r_data/sprites.cpp",
+        "symbol": "R_ExtendSpriteFrames",
+        "start": 470,
+        "end": 504,
+        "tests": ["VmSpriteDefinitions1400SliceTests.Extend_RelocatesNonTailFramesAndCopiesRotationStorage"]
+      },
+      {
+        "file": "src/r_data/sprites.cpp",
+        "symbol": "VOX_AddVoxel",
+        "start": 514,
+        "end": 518,
+        "tests": ["VmSpriteDefinitions1400SliceTests.AddVoxel_ExtendsEmptySpriteAndCanClearAssignment"]
+      }
+    ],
+    "nativeLoc": 189,
+    "managedLoc": 168,
+    "conversionManagedCommit": "6e31185220b301c471ebadafa7038d24881b966c"
+  }
+]

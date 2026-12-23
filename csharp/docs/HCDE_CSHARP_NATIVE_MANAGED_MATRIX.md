@@ -1,20 +1,20 @@
 # HCDE native-to-managed support matrix
 
-Generated: 2026-11-27. Machine-readable: [`data/native_managed_matrix.json`](data/native_managed_matrix.json).
+Generated: 2026-12-23. Machine-readable: [`data/native_managed_matrix.json`](data/native_managed_matrix.json).
 
 ## LOC scope and tally
 
 - Native engine scope: `src/` `*.cpp` / `*.c` only → **508,086** lines.
 - Excluded from engine scope: libraries/ (vendored deps), tools/ (build utilities), protocol/ (shared constants; mirrored in HCDE.Protocol).
-- Managed implementation: `csharp/src/**/*.cs` → **333,231** lines.
+- Managed implementation: `csharp/src/**/*.cs` → **333,413** lines.
 
 ### Run tally
 
-- Converted this run (native behavior, tested): **151,608** native lines.
+- Converted this run (native behavior, tested): **151,797** native lines.
 - Recognition this run (already ported, tested): **-4,753** native lines.
-- Added this run (managed): **190,456** C# lines.
-- Cumulative conversion (native): **170,135**; recognition: **687**; combined: **170,822**.
-- Native engine remaining (scope): **337,264** lines.
+- Added this run (managed): **190,624** C# lines.
+- Cumulative conversion (native): **170,324**; recognition: **687**; combined: **171,011**.
+- Native engine remaining (scope): **337,075** lines.
 
 Native lines count toward conversion only when matching behavior is implemented and covered by regression tests.
 
