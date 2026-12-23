@@ -1,0 +1,25 @@
+[
+  {
+    "name": "view-player-sector-blending-chunk1411",
+    "bucket": "conversion",
+    "note": "Port full view blending: composition, player effects, sector/fullbright calculation and fullscreen draw submission.",
+    "auditSeams": "Four whole functions in rendering/2d/v_blend.cpp. Typed actor/player/sector/light/CVAR resources replace native globals. Optional inventory/pain virtual methods retain native zero-color behavior; linked inventory traversal observes changed next links. Required plane, colormap, fullbright-mode and draw callees supply existing engine dependencies. Reuses the existing DamageToAlpha table and extracts shared pain smoothing without crediting the external smoothing TU. Existing SoftwarePlayerBlend uses the same new composition helper; complete VM actor binding, native palette/plane internals and full renderer host wiring remain excluded.",
+    "auditRationale": "321 native LOC: V_AddBlend 81-94 (14), V_AddPlayerBlend 102-236 (135), V_CalcBlend 244-402 (159), V_DrawBlend 410-422 (13). All four complete functions in one translation unit. The two initial helpers alone total 149, so the full coherent calculation/drawing pipeline is ported rather than padding declarations or mixing files.",
+    "auditUncreditedRangeCheck": "All four exact function ranges passed uncredited_range_check.py before insertion. The r_sections.cpp remainder is 137 function lines and remains uncredited.",
+    "auditPaddingReview": "V_AddBlend maps to v_blend.cpp 81-94: ignores nonpositive alpha and composes float colors using the native accumulated-alpha weights. V_AddPlayerBlend maps to 102-236: traverses real linked inventory resources, invokes optional virtual blend/pain providers, raises the inventory cap, applies pickup scaling, pain lookup/smoothing/cap, poison/hazard palette and smooth modes, ice colors, and the final opacity cap in native order. V_CalcBlend maps to 244-402: resolves camera player/fullbright gates, height-sector maps or 3D-floor fog with strict plane boundaries, legacy fog alpha, truecolor colormap conversion, multiplicative/underwater effects, torch/night-vision modulation, player/fadeto layering, FakeRadio/AO presentation overlay and RGB output clamping. V_DrawBlend maps to 410-422: invokes the actual managed calculator, submits multiplicative modulation before the additive rectangle, truncates RGB to bytes and preserves even zero-alpha submissions. Required dependency failures propagate; output is real color state and draw commands. Shared table, smoothing helper and prior software accumulator delegation are integration dependencies with no additional native credit.",
+    "managedSourceFiles": ["csharp/src/HCDE.Client/VmViewBlend1411Slice.cs"],
+    "nativeRanges": [
+      { "file": "src/rendering/2d/v_blend.cpp", "symbol": "V_AddBlend", "start": 81, "end": 94,
+        "tests": ["VmViewBlend1411SliceTests.AllFourFunctionsMatchNativeFloatBitsAndDrawCommands", "VmViewBlend1411SliceTests.NonpositiveAlphaIsAnExactNoOpAndExistingAlphaSetsColorWeight"] },
+      { "file": "src/rendering/2d/v_blend.cpp", "symbol": "V_AddPlayerBlend", "start": 102, "end": 236,
+        "tests": ["VmViewBlend1411SliceTests.AllFourFunctionsMatchNativeFloatBitsAndDrawCommands", "VmViewBlend1411SliceTests.VirtualInventoryAndPainCallsRetainOrderAndInventoryRaisesAlphaCap", "VmViewBlend1411SliceTests.InventoryTraversalFollowsLinksChangedByVirtualBlendCall", "VmViewBlend1411SliceTests.HazardPaletteFlashRetainsStrictTimerAndBlinkBoundaries"] },
+      { "file": "src/rendering/2d/v_blend.cpp", "symbol": "V_CalcBlend", "start": 244, "end": 402,
+        "tests": ["VmViewBlend1411SliceTests.AllFourFunctionsMatchNativeFloatBitsAndDrawCommands", "VmViewBlend1411SliceTests.ThreeDimensionalFloorQueriesUseNextPlaneAndSkipFadeWallsCasters", "VmViewBlend1411SliceTests.DrawSubmitsMultiplyBeforeAdditiveAndIncludesZeroAlphaCommand", "VmViewBlend1411SliceTests.RequiredNativeCalleesSurfaceFailures"] },
+      { "file": "src/rendering/2d/v_blend.cpp", "symbol": "V_DrawBlend", "start": 410, "end": 422,
+        "tests": ["VmViewBlend1411SliceTests.AllFourFunctionsMatchNativeFloatBitsAndDrawCommands", "VmViewBlend1411SliceTests.DrawSubmitsMultiplyBeforeAdditiveAndIncludesZeroAlphaCommand", "VmViewBlend1411SliceTests.RequiredNativeCalleesSurfaceFailures"] }
+    ],
+    "nativeLoc": 321,
+    "managedLoc": 248,
+    "conversionManagedCommit": "6f812ed837122920633c2aa62161e15a04a1537c"
+  }
+]
