@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 336230
+    "managedCSharpLoc": 336419
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 154678,
+    "convertedThisRunNative": 154870,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 193394,
+    "convertedThisRunManaged": 193583,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 334194,
+    "remainingNative": 334002,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 173205,
+    "convertedBehaviorNative": 173397,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 173892,
-    "convertedBehaviorManaged": 203065,
+    "combinedBehaviorNative": 174084,
+    "convertedBehaviorManaged": 203254,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -49401,6 +49401,185 @@
         "nativeLoc": 163,
         "managedLoc": 160,
         "conversionManagedCommit": "fe72dd993b9f99a1b3f2b086f43ad3e96fcd2e34"
+      },
+      {
+        "name": "soundfont-resource-readers-chunk1416",
+        "bucket": "conversion",
+        "note": "Port soundfont search paths and SF2, archive, loose patch-set and lump reader behavior.",
+        "auditSeams": "Eighteen complete functions from audio/music/i_soundfont.cpp. Required host services represent native IsAbsPath, loose-file and memory readers, resource archives, lump lookup/reopen and GetMusicReader ownership transfer. Closed native FileReader results are represented by null handles. Existing path normalization/extraction helpers are reused. Windows and POSIX default directories/case rules are selectable for parity tests; ASCII path comparisons match native strcmp/stricmp equality. Uncredited base-path/main-name accessors and managed disposal guards represent header-level polymorphism/lifetime. AsBackendReader connects to the typed chunk 1415 callbacks. Archive internals, actual file I/O, music-reader wrapper internals, soundfont manager discovery/selection and synthesis remain excluded.",
+        "auditRationale": "192 native LOC in one translation unit: FSoundFontReader::LookupFile 53-67 (15), FSoundFontReader::AddPath 75-95 (21), FSoundFontReader::pathcmp 97-100 (4), FSoundFontReader::Open 108-123 (16), FSoundFontReader::open_interface 131-139 (9), FSF2Reader::FSF2Reader 148-152 (5), FSF2Reader::OpenMainConfigFile 160-168 (9), FSF2Reader::OpenFile 170-178 (9), FZipPatReader::FZipPatReader 186-190 (5), FZipPatReader::~FZipPatReader 192-195 (4), FZipPatReader::OpenMainConfigFile 197-200 (4), FZipPatReader::OpenFile 202-215 (14), FPatchSetReader::FPatchSetReader 223-262 (40), FPatchSetReader::OpenMainConfigFile 265-270 (6), FPatchSetReader::OpenFile 272-280 (9), FLumpPatchSetReader::FLumpPatchSetReader 288-296 (9), FLumpPatchSetReader::OpenMainConfigFile 298-301 (4), FLumpPatchSetReader::OpenFile 303-311 (9). Whole functions only; declarations and inter-function comments are excluded.",
+        "auditUncreditedRangeCheck": "All eighteen exact function ranges passed uncredited_range_check.py before tally insertion.",
+        "auditPaddingReview": "Function map: FSoundFontReader::LookupFile maps to i_soundfont.cpp 53-67; FSoundFontReader::AddPath maps to i_soundfont.cpp 75-95; FSoundFontReader::pathcmp maps to i_soundfont.cpp 97-100; FSoundFontReader::Open maps to i_soundfont.cpp 108-123; FSoundFontReader::open_interface maps to i_soundfont.cpp 131-139; FSF2Reader::FSF2Reader maps to i_soundfont.cpp 148-152; FSF2Reader::OpenMainConfigFile maps to i_soundfont.cpp 160-168; FSF2Reader::OpenFile maps to i_soundfont.cpp 170-178; FZipPatReader::FZipPatReader maps to i_soundfont.cpp 186-190; FZipPatReader::~FZipPatReader maps to i_soundfont.cpp 192-195; FZipPatReader::OpenMainConfigFile maps to i_soundfont.cpp 197-200; FZipPatReader::OpenFile maps to i_soundfont.cpp 202-215; FPatchSetReader::FPatchSetReader maps to i_soundfont.cpp 223-262; FPatchSetReader::OpenMainConfigFile maps to i_soundfont.cpp 265-270; FPatchSetReader::OpenFile maps to i_soundfont.cpp 272-280; FLumpPatchSetReader::FLumpPatchSetReader maps to i_soundfont.cpp 288-296; FLumpPatchSetReader::OpenMainConfigFile maps to i_soundfont.cpp 298-301; FLumpPatchSetReader::OpenFile maps to i_soundfont.cpp 303-311. LookupFile searches paths in reverse then the raw name, retaining the actual successful path or empty failure name. AddPath rejects empty/disallowed absolute paths, normalizes separators and slash termination, and moves comparison-equal paths to the back; PathCompare preserves case-sensitive versus insensitive equality. Open dispatches null names to the main config and otherwise lookup. OpenInterface checks open success and transfers reader ownership, disposing on wrapper failure. SF2 construction produces actual UTF-8 quoted config bytes; its main/file methods open memory or only a case-insensitive matching filename. Zip construction opens the archive and allows absolute paths; disposal releases it once, main opens timidity.cfg, and file lookup prefers found archive entries with NEW/SEEKABLE semantics before loose fallback. Patch construction probes the direct file then all platform defaults without early break, retaining the last success and normalized base path; main/file methods open the resolved config and absolute-or-prefixed paths. Lump construction resolves the original name and normalized base path, main reopens that index, and file access rejects absolute paths and checks/reopens the combined lump path. Every state, path, resource, lookup and cleanup executes; there are no placeholder plans or declaration padding.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSoundFontReaders1416Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontReader::LookupFile",
+            "start": 53,
+            "end": 67,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontReader::AddPath",
+            "start": 75,
+            "end": 95,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontReader::pathcmp",
+            "start": 97,
+            "end": 100,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontReader::Open",
+            "start": 108,
+            "end": 123,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSoundFontReader::open_interface",
+            "start": 131,
+            "end": 139,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSF2Reader::FSF2Reader",
+            "start": 148,
+            "end": 152,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSF2Reader::OpenMainConfigFile",
+            "start": 160,
+            "end": 168,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FSF2Reader::OpenFile",
+            "start": 170,
+            "end": 178,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FZipPatReader::FZipPatReader",
+            "start": 186,
+            "end": 190,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FZipPatReader::~FZipPatReader",
+            "start": 192,
+            "end": 195,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FZipPatReader::OpenMainConfigFile",
+            "start": 197,
+            "end": 200,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FZipPatReader::OpenFile",
+            "start": 202,
+            "end": 215,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FPatchSetReader::FPatchSetReader",
+            "start": 223,
+            "end": 262,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FPatchSetReader::OpenMainConfigFile",
+            "start": 265,
+            "end": 270,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FPatchSetReader::OpenFile",
+            "start": 272,
+            "end": 280,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FLumpPatchSetReader::FLumpPatchSetReader",
+            "start": 288,
+            "end": 296,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FLumpPatchSetReader::OpenMainConfigFile",
+            "start": 298,
+            "end": 301,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          },
+          {
+            "file": "src/common/audio/music/i_soundfont.cpp",
+            "symbol": "FLumpPatchSetReader::OpenFile",
+            "start": 303,
+            "end": 311,
+            "tests": [
+              "VmSoundFontReaders1416SliceTests.AllReaderPathsMatchTwentySixExtractedNativeWindowsAndPosixCases"
+            ]
+          }
+        ],
+        "nativeLoc": 192,
+        "managedLoc": 189,
+        "conversionManagedCommit": "2b6cb6f12211fadde4725228535d451806848f6b"
       }
     ],
     "behaviorNativeChecksum": 508086,
