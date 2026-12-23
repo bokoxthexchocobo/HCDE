@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 334117
+    "managedCSharpLoc": 334277
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 152518,
+    "convertedThisRunNative": 152748,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 191306,
+    "convertedThisRunManaged": 191466,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 336354,
+    "remainingNative": 336124,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 171045,
+    "convertedBehaviorNative": 171275,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 171732,
-    "convertedBehaviorManaged": 200977,
+    "combinedBehaviorNative": 171962,
+    "convertedBehaviorManaged": 201137,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -48371,6 +48371,111 @@
         "nativeLoc": 154,
         "managedLoc": 184,
         "conversionManagedCommit": "211efd985a3275f2befe81f246ed54ff24f99115"
+      },
+      {
+        "name": "palette-remap-ranges-chunk1405",
+        "bucket": "conversion",
+        "note": "Port index/RGB ranges, desaturation, colorization, tinting, imported colors and range diagnostics.",
+        "auditSeams": "Nine whole functions in palettecontainer.cpp only. Reuses the existing Client 256-entry RemapTable arrays. Base palette/global remapping are input snapshots; color matching and diagnostics are required host operations. The three validation overloads consolidate into one ordered loop. AddToTranslation grammar, palette container storage, other entry counts and renderer/startup wiring are not credited.",
+        "auditRationale": "230 native LOC: IndexOutOfRange 332-342 (11), 344-348 (5), 350-354 (5); AddIndexRange 419-452 (34); AddColorRange 460-517 (58); AddDesaturation 525-571 (47); AddColourisation 579-602 (24); AddTint 610-633 (24); AddColors 792-813 (22). Whole functions, one translation unit, no declarations or comment-only bands.",
+        "auditUncreditedRangeCheck": "All nine exact function ranges passed uncredited_range_check.py before insertion.",
+        "auditPaddingReview": "IndexOutOfRange maps to palettecontainer.cpp 332-342, 344-348 and 350-354: ordered validation/diagnostics for every argument, consolidated without short-circuit omissions. AddIndexRange maps to 419-452: reversal, single target, rounded double interpolation and remapped destination/source indices. AddColorRange maps to 460-517: reversed endpoints, truncated double RGB interpolation and native byte conversion. AddDesaturation maps to 525-571: clamped factors, weighted intensity, matching-before-palette assignment and destination alpha. AddColourisation maps to 579-602 and AddTint to 610-633: source-palette luminance or float blending, exclusive endpoints and actual writes. AddColors maps to 792-813: sequential RGB consumption, global destination remap and custom transparent index. Shared helpers pack/match/write real colors; no plans or no-op outputs are added.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmRemapRanges1405Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "IndexOutOfRange(int)",
+            "start": 332,
+            "end": 342,
+            "tests": [
+              "VmRemapRanges1405SliceTests.IndexValidation_ReportsEveryInvalidArgumentWithoutMutatingTable"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "IndexOutOfRange(int,int)",
+            "start": 344,
+            "end": 348,
+            "tests": [
+              "VmRemapRanges1405SliceTests.Operations_MatchAll84ExtractedNativeTablesAndReturnValues"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "IndexOutOfRange(int,int,int,int)",
+            "start": 350,
+            "end": 354,
+            "tests": [
+              "VmRemapRanges1405SliceTests.IndexValidation_ReportsEveryInvalidArgumentWithoutMutatingTable"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "FRemapTable::AddIndexRange",
+            "start": 419,
+            "end": 452,
+            "tests": [
+              "VmRemapRanges1405SliceTests.Operations_MatchAll84ExtractedNativeTablesAndReturnValues",
+              "VmRemapRanges1405SliceTests.SingleIndexRangeUsesFirstTargetAndTintPreservesExclusiveEnd"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "FRemapTable::AddColorRange",
+            "start": 460,
+            "end": 517,
+            "tests": [
+              "VmRemapRanges1405SliceTests.Operations_MatchAll84ExtractedNativeTablesAndReturnValues",
+              "VmRemapRanges1405SliceTests.Operations_RespectNativeMatcherWriteOrderAndRejectNonfiniteFactors"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "FRemapTable::AddDesaturation",
+            "start": 525,
+            "end": 571,
+            "tests": [
+              "VmRemapRanges1405SliceTests.Operations_MatchAll84ExtractedNativeTablesAndReturnValues",
+              "VmRemapRanges1405SliceTests.Operations_RespectNativeMatcherWriteOrderAndRejectNonfiniteFactors"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "FRemapTable::AddColourisation",
+            "start": 579,
+            "end": 602,
+            "tests": [
+              "VmRemapRanges1405SliceTests.Operations_MatchAll84ExtractedNativeTablesAndReturnValues",
+              "VmRemapRanges1405SliceTests.SingleIndexRangeUsesFirstTargetAndTintPreservesExclusiveEnd"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "FRemapTable::AddTint",
+            "start": 610,
+            "end": 633,
+            "tests": [
+              "VmRemapRanges1405SliceTests.Operations_MatchAll84ExtractedNativeTablesAndReturnValues",
+              "VmRemapRanges1405SliceTests.SingleIndexRangeUsesFirstTargetAndTintPreservesExclusiveEnd"
+            ]
+          },
+          {
+            "file": "src/common/engine/palettecontainer.cpp",
+            "symbol": "FRemapTable::AddColors",
+            "start": 792,
+            "end": 813,
+            "tests": [
+              "VmRemapRanges1405SliceTests.Operations_MatchAll84ExtractedNativeTablesAndReturnValues",
+              "VmRemapRanges1405SliceTests.AddColors_UsesMappedDestinationTransparencyAndChecksInputLength",
+              "VmRemapRanges1405SliceTests.RegistryPaletteDispatchCanBindToRealAddColorsOperation"
+            ]
+          }
+        ],
+        "nativeLoc": 230,
+        "managedLoc": 160,
+        "conversionManagedCommit": "7280e8d88feda6cd4c33ba903ce378a04f904f3d"
       }
     ],
     "behaviorNativeChecksum": 508086,
