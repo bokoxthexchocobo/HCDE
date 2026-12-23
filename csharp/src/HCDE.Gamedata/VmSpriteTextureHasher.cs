@@ -5,7 +5,7 @@ public static class VmSpriteTextureHasher
 {
     public static uint SpriteNameId(string name) =>
         name.Length >= 4
-            ? (uint)((name[0] << 24) | (name[1] << 16) | (name[2] << 8) | name[3])
+            ? (uint)(name[0] | (name[1] << 8) | (name[2] << 16) | (name[3] << 24))
             : 0;
 
     public static void BuildSpriteTextureChains(

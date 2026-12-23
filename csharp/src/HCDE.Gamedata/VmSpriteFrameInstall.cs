@@ -47,12 +47,11 @@ public static class VmSpriteFrameInstall
 
     public static bool InstallSpriteLump(VmSpriteTempFrame frame, int textureId, int frameIndex, char rotChar, bool flipped, ref int maxFrame)
     {
-        if (frameIndex >= 256) return false;
+        if ((uint)frameIndex >= 29) return false;
         var rotation = rotChar switch
         {
             >= '0' and <= '9' => rotChar - '0',
             >= 'A' and <= 'Z' => rotChar - 'A' + 10,
-            >= 'a' and <= 'z' => rotChar - 'a' + 10,
             _ => 17
         };
         if (rotation > 16) return false;
@@ -61,7 +60,7 @@ public static class VmSpriteFrameInstall
         {
             for (var r = 14; r >= 0; r -= 2)
             {
-                if (frame.TextureIds[r] < 0)
+                if (frame.TextureIds[r] <= 0)
                 {
                     frame.TextureIds[r] = textureId;
                     if (flipped) frame.FlipMask |= (ushort)(1 << r);
@@ -72,7 +71,7 @@ public static class VmSpriteFrameInstall
         else
         {
             rotation = rotation <= 8 ? (rotation - 1) * 2 : (rotation - 9) * 2 + 1;
-            if (frame.TextureIds[rotation] < 0)
+            if (frame.TextureIds[rotation] <= 0)
             {
                 frame.TextureIds[rotation] = textureId;
                 if (flipped) frame.FlipMask |= (ushort)(1 << rotation);
@@ -93,6 +92,9 @@ public static class VmSpriteFrameInstall
             switch (frame.RotateMode)
             {
                 case -1:
+                    Array.Fill(frame.TextureIds, 0);
+                    frame.FlipMask = 0;
+                    frame.RotateMode = 0;
                     break;
                 case 0:
                     for (var rot = 1; rot < 16; rot++) frame.TextureIds[rot] = frame.TextureIds[0];
@@ -101,10 +103,21 @@ public static class VmSpriteFrameInstall
                 case 1:
                     for (var rot = 0; rot < 8; rot++)
                     {
-                        if (frame.TextureIds[rot * 2 + 1] < 0) frame.TextureIds[rot * 2 + 1] = frame.TextureIds[rot * 2];
-                        if (frame.TextureIds[rot * 2] < 0) frame.TextureIds[rot * 2] = frame.TextureIds[rot * 2 + 1];
+                        var even = rot * 2;
+                        var odd = even + 1;
+                        if (frame.TextureIds[odd] <= 0)
+                        {
+                            frame.TextureIds[odd] = frame.TextureIds[even];
+                            if ((frame.FlipMask & (1 << even)) != 0) frame.FlipMask |= (ushort)(1 << odd);
+                        }
+                        if (frame.TextureIds[even] <= 0)
+                        {
+                            frame.TextureIds[even] = frame.TextureIds[odd];
+                            if ((frame.FlipMask & (1 << odd)) != 0) frame.FlipMask |= (ushort)(1 << even);
+                        }
                     }
-
+                    if (frame.TextureIds.Any(id => id <= 0))
+                        throw new InvalidOperationException($"Sprite frame {f} is missing rotations.");
                     break;
             }
         }

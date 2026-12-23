@@ -54,7 +54,8 @@ public static class VmSpriteInitScan
     public static uint SkinSpriteNameToInt(string name)
     {
         Span<char> chars = stackalloc char[4];
+        chars.Clear();
         for (var i = 0; i < 4 && i < name.Length; i++) chars[i] = char.ToUpperInvariant(name[i]);
-        return (uint)((chars[0] << 24) | (chars[1] << 16) | (chars[2] << 8) | chars[3]);
+        return (uint)(chars[0] | (chars[1] << 8) | (chars[2] << 16) | (chars[3] << 24));
     }
 }
