@@ -44,6 +44,16 @@ public static class CombatTraceLineCheck
         if (hasBack)
             lineFlags |= VmPTraceLineCheck.MlTwoSided;
 
+        // Ray/line division can put exact contact a few ulps outside a flat opening.
+        // Normalize only roundoff; a full fixed-point step below the floor still blocks.
+        if (hasBack)
+        {
+            var floor = FloorZ(back, hitX, hitY);
+            var ceiling = CeilingZ(back, hitX, hitY);
+            if (Math.Abs(hitZ - floor) <= 1e-12) hitZ = floor;
+            else if (Math.Abs(hitZ - ceiling) <= 1e-12) hitZ = ceiling;
+        }
+
         var state = new VmPTraceLineCheck.LineCheckState
         {
             InterceptLine = line,

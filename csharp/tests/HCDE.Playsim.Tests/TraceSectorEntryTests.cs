@@ -8,6 +8,25 @@ namespace HCDE.Playsim.Tests;
 /// </summary>
 public class TraceSectorEntryTests
 {
+    [Fact]
+    public void FlatOpeningContactSnapsRoundoffButRetainsARealFixedPointGap()
+    {
+        var sim = AuthoritySimulation.Start(new PlayLevel
+        {
+            Sectors = [new LevelSector { FloorHeight = -256, CeilingHeight = 256 },
+                new LevelSector { FloorHeight = 0, CeilingHeight = 256 }],
+            Sides = [new LevelSide { Sector = 0 }, new LevelSide { Sector = 1 }],
+            Lines = [new LevelLine { X1 = 28, X2 = 28, Y1 = 128, Y2 = -128, SideFront = 0, SideBack = 1 }],
+            Things = [new LevelThing { Type = 1 }]
+        });
+        var line = sim.Level.Lines[0];
+        Assert.False(CombatTraceLineCheck.LineBlocks(sim, line, 0, 0, 28, 28, 0, -1e-14,
+            0, LevelLine.BlockHitscanFlag, 40, 0.1, 0, out var crossed));
+        Assert.Equal(1, crossed);
+        Assert.True(CombatTraceLineCheck.LineBlocks(sim, line, 0, 0, 28, 28, 0, -1.0 / 65536,
+            0, LevelLine.BlockHitscanFlag, 40, 0.1, 0, out _));
+    }
+
     [Theory]
     [InlineData(false, false)]
     [InlineData(false, true)]

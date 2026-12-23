@@ -6,6 +6,31 @@ namespace HCDE.Client.Tests;
 
 public class VmRemapParser1406SliceTests
 {
+    [Fact]
+    public void CountLimitedEqualityIgnoresUnusedPaletteAndZeroIdentityDoesNotWrite()
+    {
+        var parser = Parser();
+        var left = new RemapTable();
+        var right = new RemapTable();
+        parser.MakeIdentity(left);
+        parser.MakeIdentity(right);
+        right.Palette[200] ^= 1;
+        Assert.True(VmRemapParser1406Slice.TablesEqual(left, right, 4, 4));
+        Assert.False(VmRemapParser1406Slice.TablesEqual(left, right));
+        var before = right.Palette.ToArray();
+        parser.MakeIdentity(right, 0);
+        Assert.Equal(before, right.Palette);
+    }
+
+    [Fact]
+    public void RegistryAdapterDoesNotRecoverUnexpectedMatcherFailures()
+    {
+        var operations = new VmRemapRanges1405Slice(Palette(), Mapping(),
+            (_, _, _) => throw new InvalidOperationException("matcher failed"), _ => { });
+        var parser = new VmRemapParser1406Slice(Palette(), operations);
+        Assert.Throws<InvalidOperationException>(() => parser.ApplyRegistryRange(new(), "1:2=[0,0,0]:[255,255,255]"));
+    }
+
     private static uint[] Palette() => Enumerable.Range(0, 256).Select(i =>
         0x12000000u | (uint)((i * 47 & 255) << 16 | (i * 71 & 255) << 8 | (i * 113 & 255))).ToArray();
     private static byte[] Mapping() => Enumerable.Range(0, 256).Select(i => (byte)((i + 7) & 255)).ToArray();

@@ -15,6 +15,7 @@ public sealed class VmRenderMemoryArena : IDisposable
 
     public nint AllocateBytes(int size)
     {
+        if (size < 0 || size > BlockSize) throw new ArgumentOutOfRangeException(nameof(size));
         var aligned = (size + Alignment - 1) / Alignment * Alignment;
         if (_activeBlock is null || _position + (nuint)aligned > BlockSize)
         {
@@ -52,7 +53,7 @@ public sealed class VmRenderMemoryArena : IDisposable
 
     private sealed class VmRenderMemoryBlock : IDisposable
     {
-        public nint Data { get; }
+        public nint Data { get; private set; }
         public uint Position { get; set; }
 
         public unsafe VmRenderMemoryBlock()
@@ -65,7 +66,8 @@ public sealed class VmRenderMemoryArena : IDisposable
         public unsafe void Dispose()
         {
             if (Data != 0)
-                NativeMemory.Free((void*)Data);
+                NativeMemory.AlignedFree((void*)Data);
+            Data = 0;
         }
     }
 }

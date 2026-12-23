@@ -26,6 +26,12 @@ public static class VmGameConfigSearchPaths
             return paths;
         }
 
+        return CollectUnixSearchPaths(dataDir, shareDir, defaultShareDir);
+    }
+
+    public static IReadOnlyList<string> CollectUnixSearchPaths(string? dataDir, string shareDir, string defaultShareDir)
+    {
+        var paths = new List<string>();
         var shareDirChanged = !string.Equals(shareDir, defaultShareDir, StringComparison.Ordinal);
         paths.Add("$PROGDIR");
         dataDir ??= "";

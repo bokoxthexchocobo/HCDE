@@ -90,3 +90,18 @@ The five new parser tests and preceding chunk's seven-test audit passed
 independently. No push was performed. Local logs: `conversion1406-build.log`,
 `conversion1406-targeted.log`, `conversion1406-full-suite.log`, and
 `conversion1405-reaudit.log`.
+
+## Follow-up audit and GitHub gate
+
+Reviewed the four credited functions against native source and regenerated
+the 20-case oracle without fixture changes. No new defects were found.
+Additional tests cover count-limited equality, zero-entry initialization and
+propagation of unexpected matcher failures through the registry adapter.
+All seven chunk-specific tests pass in the complete Client run.
+
+The previously recorded full-gate blockers were repaired separately; see
+HCDE_CSHARP_GITHUB_GATE_FIXES.md. The full gate now passes all 14 projects,
+including Client 3,396/3,396 and Playsim 20,742/20,742, with zero failures.
+Chunks 1392-1406 pass strict re-audit (zero hard/soft) and individual coverage
+checks on their recorded port commits. Historical failed-run results above
+remain the evidence from those earlier runs.
