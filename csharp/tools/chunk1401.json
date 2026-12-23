@@ -1,0 +1,61 @@
+[
+  {
+    "name": "portal-bsp-coverage-chunk1401",
+    "bucket": "conversion",
+    "note": "Port fixed-point polygon intersection, partition classification and BSP subsector portal coverage.",
+    "auditSeams": "Five whole functions from portalgroups.cpp only. Managed typed tree nodes replace tagged native pointers. Point classification preserves the existing R_PointOnSide/DMulScale callee semantics without claiming that header. No portal grouping, renderer integration, node loading, struct declarations or constructor-only padding is credited.",
+    "auditRationale": "165 native LOC: GetIntersection 112-140 (29), PartitionDistance 148-151 (4), PointOnSide 159-162 (4), CollectNode 170-276 (107), BuildPortalCoverage 291-311 (21). All ranges were uncredited before insertion.",
+    "auditUncreditedRangeCheck": "Each of the five exact function ranges passed uncredited_range_check.py before tally insertion.",
+    "auditPaddingReview": "GetIntersection maps to portalgroups.cpp 112-140, executing segment/partition intersection with parallel and outside rejection plus half-up rounding. PartitionDistance maps to 148-151, preserving fixed-distance scaling and float node length. PointOnSide maps to 159-162, implementing its R_PointOnSide callee using shifted fixed-point classification. CollectNode maps to 170-276: six-fixed-unit epsilon, original center classification, splitting, edge reconstruction, front/back recursion and ordered leaf collection. BuildPortalCoverage maps to 291-311: displacement before fixed conversion, half-even vertex/center rounding and actual output collection. Typed nodes and validation replace pointer tagging safely; recursion-local scratch prevents shared-buffer interference. No plans, no-op callees or placeholder outputs are used.",
+    "managedSourceFiles": ["csharp/src/HCDE.MapLoader/VmPortalCoverage1401Slice.cs"],
+    "nativeRanges": [
+      {
+        "file": "src/r_data/portalgroups.cpp",
+        "symbol": "FCoverageBuilder::GetIntersection",
+        "start": 112,
+        "end": 140,
+        "tests": ["VmPortalCoverage1401SliceTests.Intersection_HandlesParallelOutsideEndpointsAndHalfUpRounding"]
+      },
+      {
+        "file": "src/r_data/portalgroups.cpp",
+        "symbol": "FCoverageBuilder::PartitionDistance",
+        "start": 148,
+        "end": 151,
+        "tests": ["VmPortalCoverage1401SliceTests.Collect_NearPartitionUsesOriginalPolygonCenter"]
+      },
+      {
+        "file": "src/r_data/portalgroups.cpp",
+        "symbol": "FCoverageBuilder::PointOnSide",
+        "start": 159,
+        "end": 162,
+        "tests": ["VmPortalCoverage1401SliceTests.PointOnSide_PreservesShiftedFixedPointDeadBand"]
+      },
+      {
+        "file": "src/r_data/portalgroups.cpp",
+        "symbol": "FCoverageBuilder::CollectNode",
+        "start": 170,
+        "end": 276,
+        "tests": [
+          "VmPortalCoverage1401SliceTests.Build_TraversesClippedPolygonsInNativeFrontBackOrder",
+          "VmPortalCoverage1401SliceTests.Build_MatchesExtractedNativeReferenceAcross968Polygons",
+          "VmPortalCoverage1401SliceTests.Collect_NearPartitionUsesOriginalPolygonCenter",
+          "VmPortalCoverage1401SliceTests.Collect_PreservesRepeatedLeafIndicesAndHasNoSharedScratchState"
+        ]
+      },
+      {
+        "file": "src/r_data/portalgroups.cpp",
+        "symbol": "BuildPortalCoverage",
+        "start": 291,
+        "end": 311,
+        "tests": [
+          "VmPortalCoverage1401SliceTests.Build_AppliesDisplacementBeforeFixedConversion",
+          "VmPortalCoverage1401SliceTests.Build_MatchesExtractedNativeReferenceAcross968Polygons",
+          "VmPortalCoverage1401SliceTests.Build_RejectsInvalidGeometryExplicitly"
+        ]
+      }
+    ],
+    "nativeLoc": 165,
+    "managedLoc": 139,
+    "conversionManagedCommit": "1ea9a1c298d3100d666cdd9f28d3df675f5fe530"
+  }
+]
