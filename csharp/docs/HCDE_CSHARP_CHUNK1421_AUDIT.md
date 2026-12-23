@@ -103,3 +103,21 @@ not complete replay-gain or whole-engine playback readiness.
 Evidence: conversion1421-build.log, conversion1421-targeted.log and
 conversion1421-full-suite.log. Chunk 1420's follow-up audit and fresh passing
 14-project gate were pushed before starting this port.
+
+## Follow-up audit before chunk 1422
+
+Reviewed all four native bodies against the managed controller and reused
+cache/number/command/PCM helpers. No new correctness findings were identified
+within the documented adapter scope. Rechecked config path and write order,
+read-once failure semantics, volume/callback gates, cache-key/hash state,
+cached versus calculated paths, four PCM preparations and time cap, decoder
+closure before analysis, analyzer status checks, persistence and manual caps.
+
+All 32 native fixtures regenerated unchanged. Six scanner regressions pass;
+strict chunk 1421 re-audit reports zero hard failures and zero soft warnings;
+port coverage remains native 172 / managed 143. The fresh full gate passes
+all 14 projects with zero failures (audit1421-full-suite.log). The intentional
+wrapper leak correction remains separately covered by managed ownership
+tests, including service exceptions. Actual hashing/decoding/analysis,
+config I/O, post-transfer host ownership violations and live playback remain
+outside the audited scope.
