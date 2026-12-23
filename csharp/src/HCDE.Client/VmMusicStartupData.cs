@@ -25,11 +25,18 @@ public sealed class VmMusicStartupData
             const string message = "No GENMIDI lump found. OPL playback not available.";
             if (warning is null) Console.Error.WriteLine(message); else warning(message);
         }
-        else if (gen.Length >= 8 + 175 * 36 && gen.AsSpan(0, 8).SequenceEqual("#OPL_II#"u8))
-            instruments = gen.AsSpan(8).ToArray();
+        else if (GetGenMidiPayload(gen) is { } payload)
+            instruments = payload.ToArray();
         var gus = globalResource("DMXGUSC") ?? globalResource("DMXGUS");
         var opn = fullNameResource("xg.wopn");
         return new(instruments, gus?.ToArray(), opn?.ToArray());
+    }
+
+    internal static ReadOnlyMemory<byte>? GetGenMidiPayload(ReadOnlyMemory<byte> lump)
+    {
+        if (lump.Length < 8 + VmMusicGenMidiBank.InstrumentCount * VmMusicGenMidiBank.InstrumentSize ||
+            !lump.Span.StartsWith("#OPL_II#"u8)) return null;
+        return lump[8..];
     }
 
     public byte[]? CreateAdlGenMidiBank() => genMidi is null ? null : VmMusicGenMidiBank.ConvertToWopl(genMidi);
