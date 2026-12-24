@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 157528,
+  "convertedThisRunNative": 157804,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 195972,
+  "convertedThisRunManaged": 196180,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 331344,
+  "remainingNative": 331068,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 176055,
+  "convertedBehaviorNative": 176331,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 176742,
-  "convertedBehaviorManaged": 205643,
+  "combinedBehaviorNative": 177018,
+  "convertedBehaviorManaged": 205851,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -50387,7 +50387,7 @@
         }
       ],
       "nativeLoc": 176,
-      "managedLoc": 188,
+      "managedLoc": 197,
       "conversionManagedCommit": "2c5f753cd14f94dcd7b3e1063c750d8751ced9d3"
     },
     {
@@ -50733,6 +50733,43 @@
       "nativeLoc": 155,
       "managedLoc": 165,
       "conversionManagedCommit": "2d8ba3dae7c0c1696985beb549d4b3689fe28938"
+    },
+    {
+      "name": "openal-sound-start-chunk1432",
+      "bucket": "conversion",
+      "note": "Port OpenAL 2D and 3D sound source startup.",
+      "auditSeams": "Typed backend supplies OpenAL operations, the lowest-channel candidate, elapsed time and rolloff. The existing channel controller and buffer-length port supply shared renderer state. Live playback is outside the tested scope.",
+      "auditRationale": "Two complete functions in oalsound.cpp.",
+      "auditUncreditedRangeCheck": "Native lines 1305-1581 verified uncredited before tally insertion.",
+      "auditPaddingReview": "OpenALSoundRenderer::StartSound maps to oalsound.cpp 1305-1408; OpenALSoundRenderer::StartSound3D maps to oalsound.cpp 1410-1581",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmOpenAlStart1432Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::StartSound",
+          "start": 1305,
+          "end": 1408,
+          "tests": [
+            "VmOpenAlStart1432SliceTests.TwoDimensionalStartDefersPausedPlaybackAndTracksReverb",
+            "VmOpenAlStart1432SliceTests.StartupErrorsKeepTheSourceFreeAndClearAFailedBinding"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::StartSound3D",
+          "start": 1410,
+          "end": 1581,
+          "tests": [
+            "VmOpenAlStart1432SliceTests.SpatialStartUsesPriorityDistanceManualRolloffAndDryResume",
+            "VmOpenAlStart1432SliceTests.SpatialLinearModelAndHeadRelativeLoopUseNativeOffsets"
+          ]
+        }
+      ],
+      "nativeLoc": 276,
+      "managedLoc": 199,
+      "conversionManagedCommit": "4e2fec603599a2bb6f28ccb5c049ec13eb554cc3"
     }
   ],
   "behaviorNativeChecksum": 508086,
