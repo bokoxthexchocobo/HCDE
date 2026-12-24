@@ -1,0 +1,67 @@
+[
+  {
+    "name": "sky-selection-portal-submission-chunk1461",
+    "bucket": "conversion",
+    "note": "Port transferred and layered sky selection, plane portal routing, line sky transfers, and one-sided wall sky spans.",
+    "auditSeams": "The host supplies validated sector portals, current view, texture resolution, and portal submission. Live renderer and portal-manager binding remain unverified.",
+    "auditRationale": "Five complete, previously uncredited functions in hw_sky.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "GetSkyTexture maps to hw_sky.cpp 41-46; HWSkyInfo::init maps to hw_sky.cpp 54-119; HWWall::SkyPlane maps to hw_sky.cpp 128-196; HWWall::SkyLine maps to hw_sky.cpp 205-230; HWWall::SkyNormal maps to hw_sky.cpp 239-250",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSkyPortal1461Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_sky.cpp",
+        "symbol": "GetSkyTexture",
+        "start": 41,
+        "end": 46,
+        "tests": [
+          "VmSkyPortal1461SliceTests.SkyTransferUsesTheSwappedSideAndFallsBackOnAnInvalidTexture",
+          "VmSkyPortal1461SliceTests.DoubleSkyRetainsPrimaryOverlayAndAvoidsDuplicatingTheSameSky"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_sky.cpp",
+        "symbol": "HWSkyInfo::init",
+        "start": 54,
+        "end": 119,
+        "tests": [
+          "VmSkyPortal1461SliceTests.SkyTransferUsesTheSwappedSideAndFallsBackOnAnInvalidTexture",
+          "VmSkyPortal1461SliceTests.DoubleSkyRetainsPrimaryOverlayAndAvoidsDuplicatingTheSameSky"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_sky.cpp",
+        "symbol": "HWWall::SkyPlane",
+        "start": 128,
+        "end": 196,
+        "tests": [
+          "VmSkyPortal1461SliceTests.PlanePortalSelectionHandlesRecursionViewCullingAndReflections",
+          "VmSkyPortal1461SliceTests.LineAndOneSidedWallSubmitTheExpectedPortalSpans"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_sky.cpp",
+        "symbol": "HWWall::SkyLine",
+        "start": 205,
+        "end": 230,
+        "tests": [
+          "VmSkyPortal1461SliceTests.LineAndOneSidedWallSubmitTheExpectedPortalSpans"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_sky.cpp",
+        "symbol": "HWWall::SkyNormal",
+        "start": 239,
+        "end": 250,
+        "tests": [
+          "VmSkyPortal1461SliceTests.LineAndOneSidedWallSubmitTheExpectedPortalSpans"
+        ]
+      }
+    ],
+    "nativeLoc": 179,
+    "managedLoc": 179,
+    "conversionManagedCommit": "1bed698981bf32f7826ec23155546c28f79d877d"
+  }
+]
