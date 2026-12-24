@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 338119
+    "managedCSharpLoc": 338293
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 156725,
+    "convertedThisRunNative": 156892,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 195157,
+    "convertedThisRunManaged": 195331,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 332147,
+    "remainingNative": 331980,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 175252,
+    "convertedBehaviorNative": 175419,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 175939,
-    "convertedBehaviorManaged": 204828,
+    "combinedBehaviorNative": 176106,
+    "convertedBehaviorManaged": 205002,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -50405,6 +50405,96 @@
         "nativeLoc": 176,
         "managedLoc": 187,
         "conversionManagedCommit": "2c5f753cd14f94dcd7b3e1063c750d8751ced9d3"
+      },
+      {
+        "name": "openal-buffer-volume-chunk1427",
+        "bucket": "conversion",
+        "note": "Port OpenAL raw buffers, duration queries, and volume propagation.",
+        "auditSeams": "Typed backend supplies OpenAL calls and stream updates. Unload reuses the chunk 1426 channel controller. Managed guards handle invalid metadata and release buffers when backend exceptions interrupt upload. Unsupported-loop warnings are tracked per controller. Live OpenAL execution remains outside scope.",
+        "auditRationale": "Eight complete functions in oalsound.cpp.",
+        "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+        "auditPaddingReview": "SetSfxVolume maps to oalsound.cpp 1026-1049; SetMusicVolume maps to oalsound.cpp 1051-1055; UpdateMusicParams maps to oalsound.cpp 1057-1061; GetMSLength maps to oalsound.cpp 1063-1080; GetSampleLength maps to oalsound.cpp 1082-1095; GetOutputRate maps to oalsound.cpp 1097-1102; LoadSoundRaw maps to oalsound.cpp 1105-1172; UnloadSound maps to oalsound.cpp 1257-1283",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmOpenAlBuffers1427Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::SetSfxVolume",
+            "start": 1026,
+            "end": 1049,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.QueriesAndVolumeUseNativeOrderAndSharedChannelState"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::SetMusicVolume",
+            "start": 1051,
+            "end": 1055,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.QueriesAndVolumeUseNativeOrderAndSharedChannelState"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::UpdateMusicParams",
+            "start": 1057,
+            "end": 1061,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.QueriesAndVolumeUseNativeOrderAndSharedChannelState"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::GetMSLength",
+            "start": 1063,
+            "end": 1080,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.QueriesAndVolumeUseNativeOrderAndSharedChannelState"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::GetSampleLength",
+            "start": 1082,
+            "end": 1095,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.QueriesAndVolumeUseNativeOrderAndSharedChannelState"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::GetOutputRate",
+            "start": 1097,
+            "end": 1102,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.QueriesAndVolumeUseNativeOrderAndSharedChannelState"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::LoadSoundRaw",
+            "start": 1105,
+            "end": 1172,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.RawUploadAlignsFramesAndNormalizesLoopPoints",
+              "VmOpenAlBuffers1427SliceTests.FailedUploadDeletesGeneratedBufferAndPropagatesExceptions"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::UnloadSound",
+            "start": 1257,
+            "end": 1283,
+            "tests": [
+              "VmOpenAlBuffers1427SliceTests.UnloadStopsOnlyMatchingChannelsBeforeDeletingBuffer"
+            ]
+          }
+        ],
+        "nativeLoc": 167,
+        "managedLoc": 174,
+        "conversionManagedCommit": "17f6b165caa39911d89aae29f45fa82767e74a62"
       }
     ],
     "behaviorNativeChecksum": 508086,
