@@ -20,4 +20,13 @@ Live OpenAL execution and native engine wiring were outside the tested scope.
 The warnings-as-errors build passed. Port coverage and strict re-audit
 passed with zero hard failures and zero soft warnings.
 
+## Follow-up audit
+
+Compared all eight native bodies with the managed controller and recording
+backend tests. Reviewed source capture before channel-end callbacks, eviction
+and recycling order, pause-slot transitions, synchronization filtering,
+device gain ordering and the spatial threshold and axis conversion.
+No new findings within the tested scope. Strict audit and coverage passed.
+
 All 14 solution test projects passed with zero failures.
+The fresh full gate passed all 14 projects with zero failures.
