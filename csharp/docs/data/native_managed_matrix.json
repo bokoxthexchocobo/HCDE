@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 342860
+    "managedCSharpLoc": 342993
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 161906,
+    "convertedThisRunNative": 162092,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 199929,
+    "convertedThisRunManaged": 200062,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 326966,
+    "remainingNative": 326780,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 180433,
+    "convertedBehaviorNative": 180619,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 181120,
-    "convertedBehaviorManaged": 209600,
+    "combinedBehaviorNative": 181306,
+    "convertedBehaviorManaged": 209733,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -53506,6 +53506,95 @@
         "nativeLoc": 274,
         "managedLoc": 226,
         "conversionManagedCommit": "9cfeb537103a8da67bb2c8897c9959881a55d14a"
+      },
+      {
+        "name": "game-rng-registry-save-state-chunk1453",
+        "bucket": "conversion",
+        "note": "Port named and unnamed gameplay RNG registration, reseeding, save-state persistence and ordered rollback.",
+        "auditSeams": "Reuses the existing managed game RNG step and seed routines. The caller supplies the native-compatible name CRC. The managed registry exposes the save and rollback data to the host. Live bindings to the engine save and rewind call sites remain outside the verified scope.",
+        "auditRationale": "Eight complete, previously uncredited functions in m_random.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "FRandom::FRandom(bool) maps to m_random.cpp 132-149; FRandom::FRandom(name) maps to m_random.cpp 159-192; FRandom::~FRandom maps to m_random.cpp 200-219; FRandom::StaticClearRandom maps to m_random.cpp 231-243; FRandom::StaticWriteRNGState maps to m_random.cpp 283-307; FRandom::StaticReadRNGState maps to m_random.cpp 318-353; FRandom::StaticFindRNG maps to m_random.cpp 366-394; FRandom::RollbackRNGState maps to m_random.cpp 398-408",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Playsim/VmGameRandomRegistry1453Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::FRandom(bool)",
+            "start": 132,
+            "end": 149,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+            ]
+          },
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::FRandom(name)",
+            "start": 159,
+            "end": 192,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+            ]
+          },
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::~FRandom",
+            "start": 200,
+            "end": 219,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.RollbackIncludesNamelessStreamsAndLeavesClientStateAlone"
+            ]
+          },
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::StaticClearRandom",
+            "start": 231,
+            "end": 243,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+            ]
+          },
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::StaticWriteRNGState",
+            "start": 283,
+            "end": 307,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.SaveRestoresNativeWordsAndReseedsNewAndClientStreams"
+            ]
+          },
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::StaticReadRNGState",
+            "start": 318,
+            "end": 353,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.SaveRestoresNativeWordsAndReseedsNewAndClientStreams"
+            ]
+          },
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::StaticFindRNG",
+            "start": 366,
+            "end": 394,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+            ]
+          },
+          {
+            "file": "src/common/engine/m_random.cpp",
+            "symbol": "FRandom::RollbackRNGState",
+            "start": 398,
+            "end": 408,
+            "tests": [
+              "VmGameRandomRegistry1453SliceTests.RollbackIncludesNamelessStreamsAndLeavesClientStateAlone"
+            ]
+          }
+        ],
+        "nativeLoc": 186,
+        "managedLoc": 133,
+        "conversionManagedCommit": "4671cbfc08fbb9ebec4f196a6bb8c2025602f347"
       }
     ],
     "behaviorNativeChecksum": 508086,

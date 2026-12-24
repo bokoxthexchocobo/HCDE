@@ -1,0 +1,91 @@
+[
+  {
+    "name": "game-rng-registry-save-state-chunk1453",
+    "bucket": "conversion",
+    "note": "Port named and unnamed gameplay RNG registration, reseeding, save-state persistence and ordered rollback.",
+    "auditSeams": "Reuses the existing managed game RNG step and seed routines. The caller supplies the native-compatible name CRC. The managed registry exposes the save and rollback data to the host. Live bindings to the engine save and rewind call sites remain outside the verified scope.",
+    "auditRationale": "Eight complete, previously uncredited functions in m_random.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "FRandom::FRandom(bool) maps to m_random.cpp 132-149; FRandom::FRandom(name) maps to m_random.cpp 159-192; FRandom::~FRandom maps to m_random.cpp 200-219; FRandom::StaticClearRandom maps to m_random.cpp 231-243; FRandom::StaticWriteRNGState maps to m_random.cpp 283-307; FRandom::StaticReadRNGState maps to m_random.cpp 318-353; FRandom::StaticFindRNG maps to m_random.cpp 366-394; FRandom::RollbackRNGState maps to m_random.cpp 398-408",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Playsim/VmGameRandomRegistry1453Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::FRandom(bool)",
+        "start": 132,
+        "end": 149,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+        ]
+      },
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::FRandom(name)",
+        "start": 159,
+        "end": 192,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+        ]
+      },
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::~FRandom",
+        "start": 200,
+        "end": 219,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.RollbackIncludesNamelessStreamsAndLeavesClientStateAlone"
+        ]
+      },
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::StaticClearRandom",
+        "start": 231,
+        "end": 243,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+        ]
+      },
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::StaticWriteRNGState",
+        "start": 283,
+        "end": 307,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.SaveRestoresNativeWordsAndReseedsNewAndClientStreams"
+        ]
+      },
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::StaticReadRNGState",
+        "start": 318,
+        "end": 353,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.SaveRestoresNativeWordsAndReseedsNewAndClientStreams"
+        ]
+      },
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::StaticFindRNG",
+        "start": 366,
+        "end": 394,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.RegistrySeparatesClientStreamsAndUsesNativeSeedAndCrcOrdering"
+        ]
+      },
+      {
+        "file": "src/common/engine/m_random.cpp",
+        "symbol": "FRandom::RollbackRNGState",
+        "start": 398,
+        "end": 408,
+        "tests": [
+          "VmGameRandomRegistry1453SliceTests.RollbackIncludesNamelessStreamsAndLeavesClientStateAlone"
+        ]
+      }
+    ],
+    "nativeLoc": 186,
+    "managedLoc": 133,
+    "conversionManagedCommit": "4671cbfc08fbb9ebec4f196a6bb8c2025602f347"
+  }
+]
