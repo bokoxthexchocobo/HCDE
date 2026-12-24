@@ -51,6 +51,17 @@ public class VmVisibilityClipper1463SliceTests
     }
 
     [Fact]
+    public void ContainedAdditionDoesNotJoinRangesTouchingAtARemovalBoundary()
+    {
+        var clipper = new Clipper();
+        clipper.Add(0, 30);
+        clipper.Remove(10, 10);
+        clipper.Add(10, 20);
+        Assert.Equal(new Clipper.AngleRange[] { new(0, 10), new(10, 30) }, clipper.Ranges);
+        Assert.True(clipper.IsVisible(5, 15));
+    }
+
+    [Fact]
     public void SilhouetteIsProtectedFromLaterRemovalsUntilClear()
     {
         var clipper = new Clipper();

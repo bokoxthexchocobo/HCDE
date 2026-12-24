@@ -12,3 +12,10 @@ endpoints, and silhouette protection. World-to-angle projection and
 live renderer integration remain outside the verified scope.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Range insertion now performs native containment checks before merging
+touching endpoints. The regression test confirms that a contained
+addition preserves the visibility boundary left by a zero-width
+removal. Coverage, strict re-audit, and all 14 test projects passed.

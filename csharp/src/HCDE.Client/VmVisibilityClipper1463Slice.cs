@@ -80,12 +80,16 @@ public sealed class VmVisibilityClipper1463Slice
         while (first < ranges.Count && ranges[first].End < start)
             first++;
 
-        if (first < ranges.Count)
+        // Apply native containment before merging touching endpoints.
+        for (var index = first; index < ranges.Count && ranges[index].Start < end;)
         {
-            var containing = ranges[first];
-            if (containing.Start < end && containing.Start <= start && containing.End >= end &&
-                containing != new AngleRange(start, end))
+            var range = ranges[index];
+            if (range.Start >= start && range.End <= end)
+                ranges.RemoveAt(index);
+            else if (range.Start <= start && range.End >= end)
                 return;
+            else
+                index++;
         }
 
         var last = first;
