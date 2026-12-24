@@ -54,6 +54,7 @@ public class VmSkyGeometry1459SliceTests
     {
         var buffer = new Buffer();
         using var sky = new Sky(() => buffer);
+        Assert.Same(buffer, sky.UploadedBuffer);
         Assert.Equal(new[] { 4662, 4666, 4670, 4674, 4678, 4682, 4686 }, sky.FaceStarts);
         Assert.Equal(new Sky.Vertex(128, 128, -128, 1, 0), sky.Vertices[sky.SideStart + 8]);
         Assert.Equal(new Sky.Vertex(-128, 128, 128, 1, 0), sky.Vertices[sky.FaceStarts[1] + 1]);
@@ -71,6 +72,7 @@ public class VmSkyGeometry1459SliceTests
         sky.Dispose();
         sky.Dispose();
         Assert.Equal(1, buffer.Disposals);
+        Assert.Throws<ObjectDisposedException>(() => sky.UploadedBuffer);
     }
 
     [Fact]

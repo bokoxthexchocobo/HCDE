@@ -29,6 +29,7 @@ public sealed class VmSkyGeometry1459Slice : IDisposable
     public IReadOnlyList<int> BuildPrimitiveStarts { get; }
     public IReadOnlyList<int> FaceStarts { get; }
     public int SideStart { get; }
+    public VertexBuffer UploadedBuffer => buffer ?? throw new ObjectDisposedException(nameof(VmSkyGeometry1459Slice));
 
     public VmSkyGeometry1459Slice(Func<VertexBuffer> createBuffer)
     {

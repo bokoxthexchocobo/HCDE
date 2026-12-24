@@ -12,3 +12,10 @@ deterministic default lightmap fields. Live rendering remains
 unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Renderers can now retrieve the uploaded vertex buffer while its
+geometry owner is alive. A regression test verifies that access
+returns the uploaded instance and fails after disposal. Port coverage,
+strict re-audit, and all 14 solution test projects passed.
