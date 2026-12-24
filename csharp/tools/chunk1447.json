@@ -1,0 +1,136 @@
+[
+  {
+    "name": "doom-sound-actions-resources-chunk1447",
+    "bucket": "conversion",
+    "note": "Port Doom sound action entry points, resource reads and resolution, and sound console commands.",
+    "auditSeams": "The host supplies loaded sound definitions, lump streams, synchronized random draws, player skin resolution and speaker actor spawning. The existing dispatch slice issues playback requests. Live game and renderer integration remains outside the tested scope.",
+    "auditRationale": "Thirteen complete functions in s_doomsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "DObject::S_Sound maps to s_doomsound.cpp 453-464; DObject::S_StartSound maps to s_doomsound.cpp 466-478; S_StartSoundAt maps to s_doomsound.cpp 480-484; DObject::S_StartSoundAt maps to s_doomsound.cpp 486-501; DoomSoundEngine::CacheSound maps to s_doomsound.cpp 509-512; DoomSoundEngine::ResolveSound maps to s_doomsound.cpp 520-531; DoomSoundEngine::ReadSound maps to s_doomsound.cpp 1261-1268; DoomSoundEngine::PickReplacement maps to s_doomsound.cpp 1280-1288; DoomSoundEngine::PrintSoundList maps to s_doomsound.cpp 1430-1465; soundlist maps to s_doomsound.cpp 1467-1470; playsound maps to s_doomsound.cpp 1478-1492; loopsound maps to s_doomsound.cpp 1500-1518; snd_reset maps to s_doomsound.cpp 1520-1523",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmDoomSoundActions1447Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DObject::S_Sound",
+        "start": 453,
+        "end": 464,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ScriptEntrypointsForwardPackedFlagsAndDetachedCoordinates"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DObject::S_StartSound",
+        "start": 466,
+        "end": 478,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ScriptEntrypointsForwardPackedFlagsAndDetachedCoordinates"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_StartSoundAt",
+        "start": 480,
+        "end": 484,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ScriptEntrypointsForwardPackedFlagsAndDetachedCoordinates"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DObject::S_StartSoundAt",
+        "start": 486,
+        "end": 501,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ScriptEntrypointsForwardPackedFlagsAndDetachedCoordinates"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::CacheSound",
+        "start": 509,
+        "end": 512,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ResourcesUseSkinResolutionShortReadsAndSynchronizedReplacementChoices"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::ResolveSound",
+        "start": 520,
+        "end": 531,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ResourcesUseSkinResolutionShortReadsAndSynchronizedReplacementChoices"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::ReadSound",
+        "start": 1261,
+        "end": 1268,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ResourcesUseSkinResolutionShortReadsAndSynchronizedReplacementChoices"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::PickReplacement",
+        "start": 1280,
+        "end": 1288,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ResourcesUseSkinResolutionShortReadsAndSynchronizedReplacementChoices"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::PrintSoundList",
+        "start": 1430,
+        "end": 1465,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ConsoleCommandsListPlayLoopAndResetThroughTheHost"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "soundlist",
+        "start": 1467,
+        "end": 1470,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ConsoleCommandsListPlayLoopAndResetThroughTheHost"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "playsound",
+        "start": 1478,
+        "end": 1492,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ConsoleCommandsListPlayLoopAndResetThroughTheHost"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "loopsound",
+        "start": 1500,
+        "end": 1518,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ConsoleCommandsListPlayLoopAndResetThroughTheHost"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "snd_reset",
+        "start": 1520,
+        "end": 1523,
+        "tests": [
+          "VmDoomSoundActions1447SliceTests.ConsoleCommandsListPlayLoopAndResetThroughTheHost"
+        ]
+      }
+    ],
+    "nativeLoc": 157,
+    "managedLoc": 146,
+    "conversionManagedCommit": "69447860a760dced6082abbd3c438455b5e8faf8"
+  }
+]
