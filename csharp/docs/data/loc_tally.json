@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 155956,
+  "convertedThisRunNative": 156134,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 194494,
+  "convertedThisRunManaged": 194653,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 332916,
+  "remainingNative": 332738,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 174483,
+  "convertedBehaviorNative": 174661,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 175170,
-  "convertedBehaviorManaged": 204165,
+  "combinedBehaviorNative": 175348,
+  "convertedBehaviorManaged": 204324,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -50040,6 +50040,75 @@
       "nativeLoc": 223,
       "managedLoc": 174,
       "conversionManagedCommit": "431ee344b20fbd7915953f37950101bc7ac8f187"
+    },
+    {
+      "name": "reverb-definitions-environment-lifecycle-chunk1423",
+      "bucket": "conversion",
+      "note": "Port reverb definition parsing, preset inheritance, lookup and sorted environment list lifetime.",
+      "auditSeams": "Five whole functions from audio/sound/s_environment.cpp. A required typed Scanner represents existing FScanner token/number/float/match/error operations; release callback represents native owned-name/node deletion. Native properties are indexed typed int/float slots with uint flags and explicit value copying. Node IDs narrow to uint16; integer lookup queries retain their width. Actual native field ranges and all 33 presets/26 default references are generated into a separate uncredited data file, loaded independently for each controller. Modified, an unused/uninitialized native parser member, is not exposed. Managed strings/GC avoid native allocation leaks on rejected builtin definitions or parse errors; no extra release callback is fabricated. Lexical scanning internals, arbitrary non-ASCII folding, native undefined shifts/uninitialized fields, reentrant release callbacks and live renderer binding remain excluded.",
+      "auditRationale": "178 native LOC in one translation unit: S_FindEnvironment(name) 494-510 (17), S_FindEnvironment(id) 512-521 (10), S_AddEnvironment 523-550 (28), S_ReadReverbDef 552-652 (101), S_UnloadReverbDef 654-675 (22). Whole functions only; preset/field declarations and inter-function comments are not credited.",
+      "auditUncreditedRangeCheck": "All five exact function ranges passed uncredited_range_check.py before tally insertion.",
+      "auditPaddingReview": "Function map: S_FindEnvironment(name) maps to s_environment.cpp 494-510; S_FindEnvironment(id) maps to s_environment.cpp 512-521; S_AddEnvironment maps to s_environment.cpp 523-550; S_ReadReverbDef maps to s_environment.cpp 552-652; S_UnloadReverbDef maps to s_environment.cpp 654-675. Find(name) walks the actual list with null and case-insensitive matching; Find(id) stops at the sorted integer position without narrowing the lookup query. Add walks by native uint16 node ID, protects builtins, links replacements before releasing the old custom node and inserts new IDs at the real head/next link. ReadDefinitions executes scanner calls in native order, clamps numeric fields with Environment-specific range errors, tracks initialized fields and Boolean overrides, requires Environment, inherits missing values from the selected actual default preset, rebuilds flags, copies property values and combines/narrows the ID before real insertion. Unload walks while saving the next pointer, reconnects surviving builtin links, releases custom entries only and restores Off. Properties.Copy preserves native embedded-struct value semantics; generated data supplies native tables but is excluded from LOC credit. Every scanner operation, field, property, flag, list link, lookup and release executes; no placeholder plans, declaration padding or builtin-data LOC are credited.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmReverb1423Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/s_environment.cpp",
+          "symbol": "S_FindEnvironment(name)",
+          "start": 494,
+          "end": 510,
+          "tests": [
+            "VmReverb1423SliceTests.ParserListsLookupsAndPresetDataMatchTwentySixExtractedNativeCases"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_environment.cpp",
+          "symbol": "S_FindEnvironment(id)",
+          "start": 512,
+          "end": 521,
+          "tests": [
+            "VmReverb1423SliceTests.ParserListsLookupsAndPresetDataMatchTwentySixExtractedNativeCases"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_environment.cpp",
+          "symbol": "S_AddEnvironment",
+          "start": 523,
+          "end": 550,
+          "tests": [
+            "VmReverb1423SliceTests.ParserListsLookupsAndPresetDataMatchTwentySixExtractedNativeCases",
+            "VmReverb1423SliceTests.BuiltinsAreProtectedAndReplacementIsLinkedBeforeRelease"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_environment.cpp",
+          "symbol": "S_ReadReverbDef",
+          "start": 552,
+          "end": 652,
+          "tests": [
+            "VmReverb1423SliceTests.ParserListsLookupsAndPresetDataMatchTwentySixExtractedNativeCases",
+            "VmReverb1423SliceTests.InheritedPropertiesAreIndependentAndExplicitFalseClearsDefaultFlag",
+            "VmReverb1423SliceTests.EnvironmentConstructionCopiesNativePropertyValueSemantics",
+            "VmReverb1423SliceTests.IdsNarrowToNativeUnsignedSixteenBits",
+            "VmReverb1423SliceTests.ParsingErrorsKeepEarlierDefinitionsAndRejectMissingEnvironment",
+            "VmReverb1423SliceTests.NumericFieldsClampButEnvironmentRangeErrorsAreExplicit"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_environment.cpp",
+          "symbol": "S_UnloadReverbDef",
+          "start": 654,
+          "end": 675,
+          "tests": [
+            "VmReverb1423SliceTests.ParserListsLookupsAndPresetDataMatchTwentySixExtractedNativeCases",
+            "VmReverb1423SliceTests.UnloadRestoresOffAndReleasesOnlyCustomEntriesOnce"
+          ]
+        }
+      ],
+      "nativeLoc": 178,
+      "managedLoc": 159,
+      "conversionManagedCommit": "a2c49642a45ab06dd2129949cee8a6c318cb8823"
     }
   ],
   "behaviorNativeChecksum": 508086,
