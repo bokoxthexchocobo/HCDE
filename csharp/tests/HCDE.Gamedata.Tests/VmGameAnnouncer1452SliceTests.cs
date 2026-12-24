@@ -97,4 +97,24 @@ public class VmGameAnnouncer1452SliceTests
         Assert.Equal("OB_MPTELEFRAG", fixture.Messages[^1]);
         Assert.Equal("VO40.SFX", fixture.Sounds[^1]);
     }
+
+    [Fact]
+    public void SuicideAndRemoteKillsChooseDifferentObituariesAndVoiceAudiences()
+    {
+        var fixture = new Fixture { Random = 3 };
+        var announcer = fixture.Create();
+        announcer.BloodbathEnabled = announcer.Deathmatch = true;
+        var local = new VmGameAnnouncer1452Slice.Actor(new("local", 0), true);
+        Assert.True(announcer.AnnounceKill(local, local));
+        Assert.Equal(("TXT_SELFOBIT6", 0, "local", "local"), Assert.Single(fixture.Obituaries));
+        Assert.Equal("VO16.SFX", Assert.Single(fixture.Sounds));
+
+        fixture.Time += 5;
+        fixture.Random = 30;
+        var remote = new VmGameAnnouncer1452Slice.Actor(new("remote", 1), false);
+        var killer = new VmGameAnnouncer1452Slice.Actor(new("other", 0), false);
+        Assert.True(announcer.AnnounceKill(killer, remote));
+        Assert.Equal(("TXT_OBITUARY1", 1, "remote", "other"), fixture.Obituaries[^1]);
+        Assert.Single(fixture.Sounds);
+    }
 }

@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 161632,
+  "convertedThisRunNative": 161906,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 199703,
+  "convertedThisRunManaged": 199926,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 327240,
+  "remainingNative": 326966,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 180159,
+  "convertedBehaviorNative": 180433,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 180846,
-  "convertedBehaviorManaged": 209374,
+  "combinedBehaviorNative": 181120,
+  "convertedBehaviorManaged": 209597,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -53373,6 +53373,123 @@
       "nativeLoc": 164,
       "managedLoc": 176,
       "conversionManagedCommit": "4971dd12054e790bcc66516ad1519ab0f31952c3"
+    },
+    {
+      "name": "game-announcer-ancrinfo-chunk1452",
+      "bucket": "conversion",
+      "note": "Port ANCRINFO parsing, voice cooldown, and Bloodbath and Skulltag game announcements.",
+      "auditSeams": "The client host supplies game time, ordered lump texts, both random streams, logical voice playback, localization and obituary formatting. Actor snapshots represent view and player state. Live game event and audio bindings remain outside the verified scope.",
+      "auditRationale": "Eleven complete, previously uncredited functions in bbannouncer.cpp.",
+      "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+      "auditPaddingReview": "DoVoiceAnnounce maps to bbannouncer.cpp 197-205; FindSkulltagAnnouncerEvent maps to bbannouncer.cpp 213-224; LoadSkulltagAnnouncerInfo maps to bbannouncer.cpp 226-281; PlaySkulltagAnnouncer(name) maps to bbannouncer.cpp 283-295; PlaySkulltagAnnouncer(name, fallback) maps to bbannouncer.cpp 297-300; AnnounceGameStart maps to bbannouncer.cpp 310-322; AnnounceKill maps to bbannouncer.cpp 332-403; AnnounceTelefrag maps to bbannouncer.cpp 413-436; AnnounceSpree maps to bbannouncer.cpp 446-472; AnnounceSpreeLoss maps to bbannouncer.cpp 482-496; AnnounceMultikill maps to bbannouncer.cpp 506-534",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Gamedata/VmGameAnnouncer1452Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "DoVoiceAnnounce",
+          "start": 197,
+          "end": 205,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.OrderedLumpsLoadOnceAndUseFallbacksWithTheNativeCooldown"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "FindSkulltagAnnouncerEvent",
+          "start": 213,
+          "end": 224,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.OrderedLumpsLoadOnceAndUseFallbacksWithTheNativeCooldown"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "LoadSkulltagAnnouncerInfo",
+          "start": 226,
+          "end": 281,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.RecoverableParseErrorsSkipBlocksAndSpreeLossUsesTheLocalView"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "PlaySkulltagAnnouncer(name)",
+          "start": 283,
+          "end": 295,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.OrderedLumpsLoadOnceAndUseFallbacksWithTheNativeCooldown"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "PlaySkulltagAnnouncer(name, fallback)",
+          "start": 297,
+          "end": 300,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.OrderedLumpsLoadOnceAndUseFallbacksWithTheNativeCooldown"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "AnnounceGameStart",
+          "start": 310,
+          "end": 322,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.OrderedLumpsLoadOnceAndUseFallbacksWithTheNativeCooldown"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "AnnounceKill",
+          "start": 332,
+          "end": 403,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.KillAndTelefragKeepSelectionAudienceAndObituaryIndependent",
+            "VmGameAnnouncer1452SliceTests.SuicideAndRemoteKillsChooseDifferentObituariesAndVoiceAudiences"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "AnnounceTelefrag",
+          "start": 413,
+          "end": 436,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.KillAndTelefragKeepSelectionAudienceAndObituaryIndependent"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "AnnounceSpree",
+          "start": 446,
+          "end": 472,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.OrderedLumpsLoadOnceAndUseFallbacksWithTheNativeCooldown"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "AnnounceSpreeLoss",
+          "start": 482,
+          "end": 496,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.RecoverableParseErrorsSkipBlocksAndSpreeLossUsesTheLocalView"
+          ]
+        },
+        {
+          "file": "src/bbannouncer.cpp",
+          "symbol": "AnnounceMultikill",
+          "start": 506,
+          "end": 534,
+          "tests": [
+            "VmGameAnnouncer1452SliceTests.OrderedLumpsLoadOnceAndUseFallbacksWithTheNativeCooldown"
+          ]
+        }
+      ],
+      "nativeLoc": 274,
+      "managedLoc": 223,
+      "conversionManagedCommit": "9cfeb537103a8da67bb2c8897c9959881a55d14a"
     }
   ],
   "behaviorNativeChecksum": 508086,
