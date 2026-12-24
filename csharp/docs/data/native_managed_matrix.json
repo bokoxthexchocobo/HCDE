@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 346255
+    "managedCSharpLoc": 346395
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 165977,
+    "convertedThisRunNative": 166162,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 203323,
+    "convertedThisRunManaged": 203463,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 322895,
+    "remainingNative": 322710,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 184504,
+    "convertedBehaviorNative": 184689,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 185191,
-    "convertedBehaviorManaged": 212994,
+    "combinedBehaviorNative": 185376,
+    "convertedBehaviorManaged": 213134,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -54962,6 +54962,71 @@
         "nativeLoc": 247,
         "managedLoc": 172,
         "conversionManagedCommit": "9cb5b4f1391a22aa8e9427741702f5c2acec4d90"
+      },
+      {
+        "name": "hardware-shadow-capability-budget-chunk1473",
+        "bucket": "conversion",
+        "note": "Port shadow-map quality tiers, hardware and map caps, profile restoration, and adaptive runtime light budgets.",
+        "auditSeams": "The host supplies the device capabilities, profile setting callback, and previous upload timing. Live GPU integration remains unverified.",
+        "auditRationale": "Five complete functions from hw_entrypoint.cpp. Native declarations and the light collection pass are outside the credited ranges.",
+        "auditUncreditedRangeCheck": "Checked hw_entrypoint.cpp 92-296 before inserting tally credit.",
+        "auditPaddingReview": "ShadowMapQualityCapForTextureLimit maps to hw_entrypoint.cpp 92-101; ShadowMapBudgetCapForQuality maps to hw_entrypoint.cpp 103-113; ResolveShadowMinQuality maps to hw_entrypoint.cpp 115-121; ApplyMapShadowProfileOverride maps to hw_entrypoint.cpp 139-167; ApplyShadowCapabilityFallbacks maps to hw_entrypoint.cpp 169-296",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHwShadowBudget1473Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "ShadowMapQualityCapForTextureLimit",
+            "start": 92,
+            "end": 101,
+            "tests": [
+              "VmHwShadowBudget1473SliceTests.QualityTiersAndRowCapsFollowNativeThresholds",
+              "VmHwShadowBudget1473SliceTests.CapWritesUseNativeCvarNormalizationAndRecomputeBudgetFromLiveQuality"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "ShadowMapBudgetCapForQuality",
+            "start": 103,
+            "end": 113,
+            "tests": [
+              "VmHwShadowBudget1473SliceTests.QualityTiersAndRowCapsFollowNativeThresholds",
+              "VmHwShadowBudget1473SliceTests.CapWritesUseNativeCvarNormalizationAndRecomputeBudgetFromLiveQuality"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "ResolveShadowMinQuality",
+            "start": 115,
+            "end": 121,
+            "tests": [
+              "VmHwShadowBudget1473SliceTests.QualityTiersAndRowCapsFollowNativeThresholds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "ApplyMapShadowProfileOverride",
+            "start": 139,
+            "end": 167,
+            "tests": [
+              "VmHwShadowBudget1473SliceTests.MapProfileRestoresOriginalAfterConsecutiveOverridesEvenWithoutHardware"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "ApplyShadowCapabilityFallbacks",
+            "start": 169,
+            "end": 296,
+            "tests": [
+              "VmHwShadowBudget1473SliceTests.CapWritesUseNativeCvarNormalizationAndRecomputeBudgetFromLiveQuality",
+              "VmHwShadowBudget1473SliceTests.AdaptiveBudgetHonorsDeadbandClampsAndResetsOnHardCapChange"
+            ]
+          }
+        ],
+        "nativeLoc": 185,
+        "managedLoc": 140,
+        "conversionManagedCommit": "ac127a67c998a085d6844f2d124999c726f18212"
       }
     ],
     "behaviorNativeChecksum": 508086,
