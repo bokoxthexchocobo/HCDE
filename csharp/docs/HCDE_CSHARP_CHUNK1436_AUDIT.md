@@ -14,3 +14,11 @@ the FluidSynth replay gain override. Live ZMusic integration remains
 unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Compared the FluidSynth, GUS, and TiMidity declarations with the native
+callbacks. Checked Lite availability, flag and key mappings, normalized
+value storage before a restart, and the replay gain override. No new
+behavioral findings in the reviewed scope. Coverage and strict re-audit
+passed, and all 14 test projects passed. Live ZMusic remains unverified.
