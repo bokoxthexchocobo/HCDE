@@ -55,7 +55,9 @@ public class VmHwFlat1471SliceTests
         var host = new RecordingHost { HasDynamicLights = true };
         var renderer = new Flat(host);
         var flat = MakeFlat() with { Texture = host.AvailableTexture };
-        renderer.PutFlat(flat, fog: false);
+        var prepared = renderer.PutFlat(flat, fog: false);
+        Assert.Equal(22, prepared.LightIndex);
+        prepared.LightIndex = 90;
         Assert.Equal(22, host.Submitted[0].Flat.LightIndex);
         Assert.Equal(1, host.Uploads);
 

@@ -1,6 +1,7 @@
 [
   {
     "name": "hardware-flat-render-submission-chunk1471",
+    "auditManagedLocJustification": "Explicit host and draw-state contracts, snapshot types, and shared light evaluation replace state supplied by native renderer globals and pointers.",
     "bucket": "conversion",
     "note": "Port flat render dispatch, render-list submission, model-plane preparation, and 3D-floor lighting and style setup.",
     "auditSeams": "The host supplies textures, render-list allocation, render state, plane-light lookup, and dynamic-light upload. The native debug breakpoint hook is excluded from behavior. Live renderer integration remains unverified.",
@@ -50,7 +51,7 @@
       }
     ],
     "nativeLoc": 154,
-    "managedLoc": 227,
+    "managedLoc": 238,
     "conversionManagedCommit": "d670d24cc25515c98035a8046098b029684498b1"
   }
 ]

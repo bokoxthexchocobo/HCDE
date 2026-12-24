@@ -37,6 +37,8 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
         public float Alpha { get; init; } = 1;
         public Style Style { get; init; } = Style.Translucent;
         public float Height { get; init; }
+        public bool Stack { get; init; }
+        public bool Render3DPlanes { get; init; }
     }
 
     public interface Host : FlatDraw.RenderState
@@ -146,7 +148,7 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
             flat.Style == Style.Add, host.LightAdditiveSurfaces);
     }
 
-    public void PutFlat(Flat flat, bool fog)
+    public Flat PutFlat(Flat flat, bool fog)
     {
         if (host.Fullbright)
             flat = flat with { Map = new(0xffffff, 0, 0, 0, 0) };
@@ -159,9 +161,10 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
             flat = flat with { LightIndex = draw.LightIndex };
         }
         host.AddFlat(flat with { Surface = flat.Surface with { } }, fog);
+        return flat;
     }
 
-    public void Process(Flat flat, Sector model, bool sourceCeiling, bool fog)
+    public Flat Process(Flat flat, Sector model, bool sourceCeiling, bool fog)
     {
         var surface = (sourceCeiling ? model.Ceiling : model.Floor) with { };
         model.Ceiling.Dither = false;
@@ -178,10 +181,9 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
         if (!fog)
         {
             var texture = host.FindTexture(surface.TextureId, allowReplacement: true);
-            if (texture is not { Valid: true })
-                return;
-
             flat = flat with { Texture = texture };
+            if (texture is not { Valid: true })
+                return flat;
             if (texture.Fullbright)
                 flat = flat with { Map = flat.Map with { Light = 0xffffff }, LightLevel = 255 };
         }
@@ -196,16 +198,16 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
             flat = flat with { IndexStart = host.AllocateVertices(vertices) };
         }
 
-        PutFlat(flat, fog);
+        flat = PutFlat(flat, fog);
         RenderedFlats++;
+        return flat;
     }
 
     public Flat SetFrom3DFloor(Flat flat, Floor3D floor, bool top, bool underside)
     {
         var reference = top ? floor.Top : floor.Bottom;
         var light = host.FindPlaneLight(flat.Sector, reference.Equation, underside);
-        var extra = host.ExtraLight;
-        var level = Math.Max((int)(Math.Clamp(light.Level, 0, 255) / 255.0 * (255.0 - extra)) + extra, 0);
+        var level = RescaleLightLevel(light.Level, host.ExtraLight);
         if (floor.Fog)
         {
             flat = flat with { Map = flat.Map with { Light = light.Map.Fade },
@@ -213,15 +215,24 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
         }
         else
         {
-            var map = flat.Map with { Light = light.Map.Light, Desaturation = light.Map.Desaturation,
-                BlendFactor = light.Map.BlendFactor };
-            if (light.FadeWalls && light.Map.Fade != 0)
-                map = map with { Fade = light.Map.Fade, FogDensity = light.Map.FogDensity };
+            var map = CopyFrom3DLight(flat.Map, light);
             var surface = reference.Ceiling ? reference.Model.Ceiling : reference.Model.Floor;
             flat = flat with { Map = map, Color = surface.Color, AddColor = surface.AddColor, TextureFx = surface.TextureFx };
         }
 
         return flat with { LightLevel = level, Alpha = floor.Alpha / 255f,
             Style = floor.Additive ? Style.Add : Style.Translucent, IndexStart = reference.IndexStart };
+    }
+
+    internal static int RescaleLightLevel(int level, int extra) =>
+        Math.Max((int)(Math.Clamp(level, 0, 255) / 255.0 * (255.0 - extra)) + extra, 0);
+
+    internal static Colormap CopyFrom3DLight(Colormap map, PlaneLight light)
+    {
+        map = map with { Light = light.Map.Light, Desaturation = light.Map.Desaturation,
+            BlendFactor = light.Map.BlendFactor };
+        if (light.FadeWalls && light.Map.Fade != 0)
+            map = map with { Fade = light.Map.Fade, FogDensity = light.Map.FogDensity };
+        return map;
     }
 }

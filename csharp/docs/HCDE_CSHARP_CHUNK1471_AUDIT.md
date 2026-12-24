@@ -14,3 +14,5 @@ render host supplies the draw list, textures, render state, and light buffers.
 Live renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up review preserves the prepared flat state for subsequent sector passes while queuing a separate snapshot. The queued flat carries stack and 3D-plane flags for render-list routing.
