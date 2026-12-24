@@ -80,6 +80,19 @@ public class VmSkyWall1462SliceTests
     }
 
     [Fact]
+    public void UpperBoundaryFlagSurvivesTheLowerPassWithoutChangingItsHeights()
+    {
+        var host = new Host();
+        var renderer = new Wall(Level, host);
+        var front = MakeSector(0, 64);
+        var back = MakeSector(32, 32);
+        var skyHack = renderer.SkyTop(front, back, Seg, 0);
+        Assert.True(skyHack);
+        Assert.True(renderer.SkyBottom(front, back, Seg with { SkyHack = skyHack }, 0));
+        Assert.Equal(new Sky.WallSpan(new(11, 12), new(-32768, -32768), true), host.Submissions[1].Span);
+    }
+
+    [Fact]
     public void MatchingStackGroupsSuppressBothBoundariesUnlessBackBlocksView()
     {
         var host = new Host();

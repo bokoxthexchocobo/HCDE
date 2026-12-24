@@ -9,13 +9,13 @@ public sealed class VmSkyWall1462Slice(Sky.Level level, Sky.Host host)
         bool NoSkyDraw = false, bool NoSkyWalls = false, bool TransparentDoor = false);
     public sealed record Wall(Sky.Point First, Sky.Point Second, Sky.Heights CeilingHeights, Sky.Heights FloorHeights,
         int UpperTexture, int MiddleTexture, int LowerTexture, double MiddleYOffset = 0,
-        bool NoSkyWalls = false, bool DontPegTop = false);
+        bool NoSkyWalls = false, bool DontPegTop = false, bool SkyHack = false);
 
     private static readonly Sky.Heights UpperLimit = new(32768, 32768);
     private static readonly Sky.Heights LowerLimit = new(-32768, -32768);
     private readonly Sky portals = new(level, host);
 
-    public void SkyTop(Sector front, Sector back, Wall wall, uint fadeColor)
+    public bool SkyTop(Sector front, Sector back, Wall wall, uint fadeColor)
     {
         var frontCeiling = front.Planes.Ceiling;
         var backCeiling = back.Planes.Ceiling;
@@ -24,21 +24,22 @@ public sealed class VmSkyWall1462Slice(Sky.Level level, Sky.Host host)
         var skyHack = false;
         if (frontCeiling.Flat == level.SkyFlat)
         {
-            if (SuppressSkyWalls(back, wall)) return;
+            if (SuppressSkyWalls(back, wall)) return wall.SkyHack;
             var backIsSky = backCeiling.Flat == level.SkyFlat;
             if (backIsSky)
             {
-                if (IsOpen(back, wall) || back.TransparentDoor) return;
+                if (IsOpen(back, wall) || back.TransparentDoor) return wall.SkyHack;
                 if (!IsSlope(backFloor.Equation) && !IsSlope(front.Planes.Floor.Equation) &&
                     back.FloorTextureZ == front.FloorTextureZ + 1)
                 {
-                    if (host.GetTexture(wall.LowerTexture, resolveReplacement: true) is not { IsValid: true }) return;
+                    if (host.GetTexture(wall.LowerTexture, resolveReplacement: true) is not { IsValid: true }) return wall.SkyHack;
                     if (host.GetTexture(wall.MiddleTexture, resolveReplacement: true) is not null &&
                         !wall.DontPegTop && wall.MiddleYOffset > 0)
                     {
                         var height = (float)(backCeiling.Equation.HeightAt(wall.Second) + wall.MiddleYOffset);
-                        portals.SkyPlane(front.Planes, Sky.PlaneSide.Ceiling, false, new(UpperLimit, new(height, height)), fadeColor);
-                        return;
+                        portals.SkyPlane(front.Planes, Sky.PlaneSide.Ceiling, false,
+                            new(UpperLimit, new(height, height), wall.SkyHack), fadeColor);
+                        return wall.SkyHack;
                     }
                 }
             }
@@ -49,13 +50,15 @@ public sealed class VmSkyWall1462Slice(Sky.Level level, Sky.Host host)
         }
         else
         {
-            if (SuppressStackBoundary(frontCeiling, backCeiling)) return;
+            if (SuppressStackBoundary(frontCeiling, backCeiling)) return wall.SkyHack;
             bottom = Sample(frontCeiling.Equation, wall);
         }
+        skyHack |= wall.SkyHack;
         portals.SkyPlane(front.Planes, Sky.PlaneSide.Ceiling, true, new(UpperLimit, bottom, skyHack), fadeColor);
+        return skyHack;
     }
 
-    public void SkyBottom(Sector front, Sector back, Wall wall, uint fadeColor)
+    public bool SkyBottom(Sector front, Sector back, Wall wall, uint fadeColor)
     {
         var frontFloor = front.Planes.Floor;
         var backFloor = back.Planes.Floor;
@@ -63,18 +66,18 @@ public sealed class VmSkyWall1462Slice(Sky.Level level, Sky.Host host)
         var skyHack = false;
         if (frontFloor.Flat == level.SkyFlat)
         {
-            if (SuppressSkyWalls(back, wall)) return;
+            if (SuppressSkyWalls(back, wall)) return wall.SkyHack;
             var lower = host.GetTexture(wall.LowerTexture, resolveReplacement: true);
             var backIsSky = backFloor.Flat == level.SkyFlat;
             if (lower is not { IsValid: true })
             {
                 if (backIsSky)
                 {
-                    if (IsOpen(back, wall)) return;
+                    if (IsOpen(back, wall)) return wall.SkyHack;
                 }
                 else if (host.CurrentView is { } view && backFloor.Equation.HeightAt(view.Position) > view.Position.Z)
                 {
-                    return;
+                    return wall.SkyHack;
                 }
             }
             skyHack = lower is not { IsValid: true } && backIsSky;
@@ -82,10 +85,12 @@ public sealed class VmSkyWall1462Slice(Sky.Level level, Sky.Host host)
         }
         else
         {
-            if (SuppressStackBoundary(frontFloor, backFloor)) return;
+            if (SuppressStackBoundary(frontFloor, backFloor)) return wall.SkyHack;
             top = Sample(frontFloor.Equation, wall);
         }
+        skyHack |= wall.SkyHack;
         portals.SkyPlane(front.Planes, Sky.PlaneSide.Floor, true, new(top, LowerLimit, skyHack), fadeColor);
+        return skyHack;
     }
 
     private static bool SuppressSkyWalls(Sector back, Wall wall) => back.NoSkyDraw || back.NoSkyWalls || wall.NoSkyWalls;
