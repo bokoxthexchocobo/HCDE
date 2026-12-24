@@ -110,6 +110,20 @@ public class VmSoundSequenceCompiler1440SliceTests
     }
 
     [Theory]
+    [InlineData("50")]
+    [InlineData("50.1")]
+    public void VolumeRangesThatQuantizeToZeroStillPlay(string maximum)
+    {
+        var catalog = Compile([new("SNDSEQ", $":Fixed\nvolumerand 50 {maximum}\nplay motor\nend")],
+            null, false, _ => 12);
+        var backend = new Capture();
+        var runtime = catalog.CreateRuntime(backend);
+        runtime.Start(new(SourceKind.Actor, 9, 4), 0, 0);
+        runtime.Update(false);
+        Assert.Equal(new[] { "play:12:False:0.49998474:1.001", "stop" }, backend.Calls);
+    }
+
+    [Theory]
     [InlineData(":First\nplay test", "End of file")]
     [InlineData(":First\n:Second\nend", "Nested Script")]
     [InlineData(":First\nunknown\nend", "Unknown sound sequence command")]

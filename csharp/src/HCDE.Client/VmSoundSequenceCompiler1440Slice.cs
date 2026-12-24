@@ -178,7 +178,8 @@ public static class VmSoundSequenceCompiler1440Slice
                     case "volumerand":
                         var initial = ReadFloat(scanner);
                         words.Add(Word(Command.VolumeRandom, VolumeWord(initial)));
-                        words.Add(unchecked((uint)(int)((ReadFloat(scanner) - (float)initial) * (256 / 100f))));
+                        var width = (int)((ReadFloat(scanner) - (float)initial) * (256 / 100f));
+                        words.Add(unchecked((uint)(width == 0 ? 1 : width)));
                         break;
                     case "stopsound":
                         stopSound = ReadSound(scanner);

@@ -12,7 +12,7 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 340984
+    "managedCSharpLoc": 340985
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
@@ -20,7 +20,7 @@
     "runStartConvertedBehaviorManaged": 9671,
     "convertedThisRunNative": 159628,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 198022,
+    "convertedThisRunManaged": 198023,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
@@ -30,7 +30,7 @@
     "convertedBehaviorNative": 178155,
     "recognitionBehaviorNative": 687,
     "combinedBehaviorNative": 178842,
-    "convertedBehaviorManaged": 207693,
+    "convertedBehaviorManaged": 207694,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -52077,7 +52077,8 @@
               "VmSoundSequenceCompiler1440SliceTests.CompilesOpcodeOperandsAndStopMetadata",
               "VmSoundSequenceCompiler1440SliceTests.LevelOverrideRetainsSequenceIdAndSelectionRunsCompiledTarget",
               "VmSoundSequenceCompiler1440SliceTests.HexenTranslationsOverrideExplicitIdsAndEachCompileStartsFresh",
-              "VmSoundSequenceCompiler1440SliceTests.RejectsMalformedDefinitionsWithScannerDiagnostics"
+              "VmSoundSequenceCompiler1440SliceTests.RejectsMalformedDefinitionsWithScannerDiagnostics",
+              "VmSoundSequenceCompiler1440SliceTests.VolumeRangesThatQuantizeToZeroStillPlay"
             ]
           },
           {
@@ -52092,7 +52093,7 @@
           }
         ],
         "nativeLoc": 291,
-        "managedLoc": 282,
+        "managedLoc": 283,
         "conversionManagedCommit": "b6ade643be5c243045d39cc7f5295060aa474b47"
       }
     ],
