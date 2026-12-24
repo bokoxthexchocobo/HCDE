@@ -4,7 +4,7 @@ using Plane = HCDE.Client.VmSkyPortal1461Slice.PlaneEquation;
 
 namespace HCDE.Client.Tests;
 
-public sealed class VmHwFlat1470SliceTests
+public class VmHwFlat1470SliceTests
 {
     [Fact]
     public void TextureMatrixPreservesNoOpAndUsesCanvasFlipAndNativeTransformOrder()

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "hardware-flat-draw-helpers-chunk1470",
+    "bucket": "conversion",
+    "note": "Port flat texture transforms, skybox strip geometry, dynamic-light setup, and indexed, alternate and flood-plane draws.",
+    "auditSeams": "Render state, dynamic-light upload, and ordered lists of section lights and plane-hack nodes are supplied by the caller. Live renderer integration remains unverified.",
+    "auditRationale": "Seven complete functions from one translation unit. DrawFlat and later functions are outside the credited ranges.",
+    "auditUncreditedRangeCheck": "The range 53-295 in hw_flats.cpp was verified uncredited before tally insertion.",
+    "auditPaddingReview": "hw_SetPlaneTextureRotation maps to hw_flats.cpp 53-84; SetPlaneTextureRotation maps to hw_flats.cpp 86-92; HWFlat::CreateSkyboxVertices maps to hw_flats.cpp 105-134; HWFlat::SetupLights maps to hw_flats.cpp 142-184; HWFlat::DrawSubsectors maps to hw_flats.cpp 192-204; HWFlat::DrawOtherPlanes maps to hw_flats.cpp 213-233; HWFlat::DrawFloodPlanes maps to hw_flats.cpp 241-295",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHwFlat1470Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "hw_SetPlaneTextureRotation",
+        "start": 53,
+        "end": 84,
+        "tests": [
+          "VmHwFlat1470SliceTests.TextureMatrixPreservesNoOpAndUsesCanvasFlipAndNativeTransformOrder"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "SetPlaneTextureRotation",
+        "start": 86,
+        "end": 92,
+        "tests": [
+          "VmHwFlat1470SliceTests.TextureMatrixPreservesNoOpAndUsesCanvasFlipAndNativeTransformOrder"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::CreateSkyboxVertices",
+        "start": 105,
+        "end": 134,
+        "tests": [
+          "VmHwFlat1470SliceTests.SkyboxVerticesUseBothEndpointsAndFloorNegativeQuarterTurns"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::SetupLights",
+        "start": 142,
+        "end": 184,
+        "tests": [
+          "VmHwFlat1470SliceTests.IndexedDrawFiltersLightSideAndPreservesIndexWhenSetupIsSkipped"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::DrawSubsectors",
+        "start": 192,
+        "end": 204,
+        "tests": [
+          "VmHwFlat1470SliceTests.IndexedDrawFiltersLightSideAndPreservesIndexWhenSetupIsSkipped"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::DrawOtherPlanes",
+        "start": 213,
+        "end": 233,
+        "tests": [
+          "VmHwFlat1470SliceTests.FloodDrawRestoresStencilDepthAndTextureStateAfterThreePasses"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::DrawFloodPlanes",
+        "start": 241,
+        "end": 295,
+        "tests": [
+          "VmHwFlat1470SliceTests.FloodDrawRestoresStencilDepthAndTextureStateAfterThreePasses"
+        ]
+      }
+    ],
+    "nativeLoc": 201,
+    "managedLoc": 193,
+    "conversionManagedCommit": "7b659d2745de142d241c992eac85803d42f7d167"
+  }
+]
