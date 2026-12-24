@@ -1,0 +1,108 @@
+[
+  {
+    "name": "sound-sequence-interpreter-chunk1439",
+    "bucket": "conversion",
+    "note": "Port compiled SNDSEQ execution, sequence state, and destruction.",
+    "auditSeams": "Host supplies compiled script definitions, playback, source dispatch, and random inputs. Managed list lifetime and child completion preserve native ordering. Invalid wordcode is reported and a non-yielding instruction budget protects the update loop. Live playback remains outside the tested scope.",
+    "auditRationale": "Nine complete functions in s_sndseq.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "DSeqNode::OnDestroy maps to s_sndseq.cpp 391-417; DSeqNode::StopAndDestroy maps to s_sndseq.cpp 419-426; DSeqNode::ActivateSequence maps to s_sndseq.cpp 827-837; DSeqActorNode::OnDestroy maps to s_sndseq.cpp 1131-1138; DSeqSectorNode::OnDestroy maps to s_sndseq.cpp 1140-1147; DSeqPolyNode::OnDestroy maps to s_sndseq.cpp 1149-1156; DSeqNode::Tick maps to s_sndseq.cpp 1193-1364; SN_UpdateActiveSequences maps to s_sndseq.cpp 1366-1378; SN_StopAllSequences maps to s_sndseq.cpp 1386-1397",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSoundSequence1439Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "DSeqNode::OnDestroy",
+        "start": 391,
+        "end": 417,
+        "tests": [
+          "VmSoundSequence1439SliceTests.ChildRunsOnNextUpdateAndResumesParentWithInheritedParameters",
+          "VmSoundSequence1439SliceTests.DelayOnceRewritesSharedScriptAndCorruptCommandsStopTheNode"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "DSeqNode::StopAndDestroy",
+        "start": 419,
+        "end": 426,
+        "tests": [
+          "VmSoundSequence1439SliceTests.WaitDelayAndRepeatAdvanceInNativeTickOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "DSeqNode::ActivateSequence",
+        "start": 827,
+        "end": 837,
+        "tests": [
+          "VmSoundSequence1439SliceTests.WaitBlocksModeSelectionAndPlayLoopDoesNotAdvance"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "DSeqActorNode::OnDestroy",
+        "start": 1131,
+        "end": 1138,
+        "tests": [
+          "VmSoundSequence1439SliceTests.WaitDelayAndRepeatAdvanceInNativeTickOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "DSeqSectorNode::OnDestroy",
+        "start": 1140,
+        "end": 1147,
+        "tests": [
+          "VmSoundSequence1439SliceTests.WaitDelayAndRepeatAdvanceInNativeTickOrder",
+          "VmSoundSequence1439SliceTests.WaitBlocksModeSelectionAndPlayLoopDoesNotAdvance"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "DSeqPolyNode::OnDestroy",
+        "start": 1149,
+        "end": 1156,
+        "tests": [
+          "VmSoundSequence1439SliceTests.WaitDelayAndRepeatAdvanceInNativeTickOrder",
+          "VmSoundSequence1439SliceTests.WaitBlocksModeSelectionAndPlayLoopDoesNotAdvance"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "DSeqNode::Tick",
+        "start": 1193,
+        "end": 1364,
+        "tests": [
+          "VmSoundSequence1439SliceTests.WaitDelayAndRepeatAdvanceInNativeTickOrder",
+          "VmSoundSequence1439SliceTests.ChildRunsOnNextUpdateAndResumesParentWithInheritedParameters",
+          "VmSoundSequence1439SliceTests.WaitBlocksModeSelectionAndPlayLoopDoesNotAdvance",
+          "VmSoundSequence1439SliceTests.DelayOnceRewritesSharedScriptAndCorruptCommandsStopTheNode"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "SN_UpdateActiveSequences",
+        "start": 1366,
+        "end": 1378,
+        "tests": [
+          "VmSoundSequence1439SliceTests.WaitDelayAndRepeatAdvanceInNativeTickOrder",
+          "VmSoundSequence1439SliceTests.ChildRunsOnNextUpdateAndResumesParentWithInheritedParameters"
+        ]
+      },
+      {
+        "file": "src/sound/s_sndseq.cpp",
+        "symbol": "SN_StopAllSequences",
+        "start": 1386,
+        "end": 1397,
+        "tests": [
+          "VmSoundSequence1439SliceTests.ChildRunsOnNextUpdateAndResumesParentWithInheritedParameters",
+          "VmSoundSequence1439SliceTests.WaitBlocksModeSelectionAndPlayLoopDoesNotAdvance"
+        ]
+      }
+    ],
+    "nativeLoc": 267,
+    "managedLoc": 257,
+    "conversionManagedCommit": "790411429847d9c8139aecbc5db06a3029e8600a"
+  }
+]
