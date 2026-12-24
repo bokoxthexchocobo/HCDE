@@ -67,6 +67,21 @@ public class VmSndInfoPlayerRegistry1450SliceTests
         Assert.Throws<ArgumentOutOfRangeException>(() => registry.RegisterAlias("skin", -1, "*copy", male));
     }
 
+    [Fact]
+    public void DuplicationPreservesAnOrdinarySoundId()
+    {
+        var registry = new VmSndInfoPlayerRegistry1450Slice(Parse("""
+            $playersound base male *copy DSCOPY
+            direct DSDIRECT
+            $alias linked direct
+            $random varied { direct linked }
+            """));
+        Assert.Equal("direct", registry.Duplicate("skin", 0, "*copy", "direct"));
+        Assert.Equal("linked", registry.Duplicate("skin", 0, "*copy", "linked"));
+        Assert.Equal("varied", registry.Duplicate("skin", 0, "*copy", "varied"));
+        Assert.Equal("", registry.Duplicate("skin", 0, "*copy", "missing"));
+    }
+
     private static SndInfoData Parse(string text)
     {
         Assert.True(SndInfoMapMusicParser.TryParseData(text, out var data, out var error), error);

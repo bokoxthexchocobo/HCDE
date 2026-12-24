@@ -17,3 +17,10 @@ The port coverage check passed. The strict re-audit reported zero hard
 failures and zero soft warnings for chunks 1449 and 1450.
 
 The build completed with zero warnings and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Duplicating an ordinary sound previously looked it up as a player slot
+and could bind the destination to silence. Duplication now retains the
+IDs of direct sounds, aliases, and random groups. A regression test also
+checks that an unknown source still yields silence.

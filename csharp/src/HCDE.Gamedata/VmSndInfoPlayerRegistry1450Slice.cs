@@ -26,8 +26,14 @@ public sealed class VmSndInfoPlayerRegistry1450Slice(SndInfoData initial)
     public string? RegisterAlias(string className, int gender, string slot, string target, bool fromSkin = false) =>
         Register(new(className, gender, slot, target, true), fromSkin);
 
-    public string? Duplicate(string className, int gender, string slot, string sourceSlot) =>
-        RegisterAlias(className, gender, slot, FindRegisteredTarget(Current.PlayerSounds, className, gender, sourceSlot));
+    public string? Duplicate(string className, int gender, string slot, string sourceSlot)
+    {
+        var target = Current.PlayerReservedSlots.Contains(sourceSlot, Names)
+            ? FindRegisteredTarget(Current.PlayerSounds, className, gender, sourceSlot)
+            : Current.Sounds.ContainsKey(sourceSlot) || Current.Aliases.ContainsKey(sourceSlot) ||
+                Current.RandomGroups.ContainsKey(sourceSlot) ? sourceSlot : "";
+        return RegisterAlias(className, gender, slot, target);
+    }
 
     private string? Register(SkinMapping mapping, bool fromSkin)
     {
