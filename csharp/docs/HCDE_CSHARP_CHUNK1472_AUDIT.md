@@ -15,3 +15,5 @@ translucent planes. The host resolves real sectors, portal alpha, and light-sour
 identity. Live renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+The follow-up audit verified that native plane and flood hacks pass a null section. The port now carries that null section through submission and skips section-only visibility flags, while regular indexed draws require a section.

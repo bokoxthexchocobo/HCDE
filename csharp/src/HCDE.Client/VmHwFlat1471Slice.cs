@@ -24,7 +24,7 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
     public sealed record PlaneRef(Plane Equation, Sector Model, bool Ceiling, int IndexStart);
     public sealed record Floor3D(PlaneRef Top, PlaneRef Bottom, byte Alpha, bool Fog, bool Additive);
     public readonly record struct PlaneLight(int Level, Colormap Map, bool FadeWalls);
-    public sealed record Flat(Sector Sector, FlatDraw.Section Section, bool Ceiling, bool RenderFloor,
+    public sealed record Flat(Sector Sector, FlatDraw.Section? Section, bool Ceiling, bool RenderFloor,
         Hack Hacks, Surface Surface, int IndexStart)
     {
         public Texture? Texture { get; init; }
@@ -143,7 +143,7 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
             host.EnableTextureMatrix(false);
         }
 
-        void DrawSubsectors() => draw.DrawSubsectors(flat.Section, flat.IndexStart, host.HasDynamicLights,
+        void DrawSubsectors() => draw.DrawSubsectors(RequireSection(flat), flat.IndexStart, host.HasDynamicLights,
             host.PersistentBuffers, host.Fullbright, host.Lights, plane, flat.Ceiling,
             flat.Style == Style.Add, host.LightAdditiveSurfaces);
     }
@@ -156,7 +156,7 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
             && (flat.Hacks & (Hack.Plane | Hack.Flood)) == 0)
         {
             var draw = new FlatDraw(host) { LightIndex = flat.LightIndex };
-            draw.SetupLights(host.Lights, flat.Section, flat.Surface.Equation, flat.Ceiling,
+            draw.SetupLights(host.Lights, RequireSection(flat), flat.Surface.Equation, flat.Ceiling,
                 flat.Style == Style.Add, host.LightAdditiveSurfaces);
             flat = flat with { LightIndex = draw.LightIndex };
         }
@@ -226,6 +226,9 @@ public sealed class VmHwFlat1471Slice(VmHwFlat1471Slice.Host host)
 
     internal static int RescaleLightLevel(int level, int extra) =>
         Math.Max((int)(Math.Clamp(level, 0, 255) / 255.0 * (255.0 - extra)) + extra, 0);
+
+    private static FlatDraw.Section RequireSection(Flat flat) =>
+        flat.Section ?? throw new InvalidOperationException("Indexed hardware flats require a section.");
 
     internal static Colormap CopyFrom3DLight(Colormap map, PlaneLight light)
     {

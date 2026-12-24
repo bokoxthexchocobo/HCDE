@@ -36,11 +36,14 @@ public sealed class VmHwSectorFlats1472Slice(VmHwSectorFlats1472Slice.Host host)
 
     public int RenderedFlats => _renderer.RenderedFlats;
 
-    public Pass ProcessSector(FrontSector front, Draw.Section section, View view, Pass requested,
+    public Pass ProcessSector(FrontSector front, Draw.Section? section, View view, Pass requested,
         Pass currentFlags, Pass disabledSectionPlanes = Pass.None, Render.Hack hacks = Render.Hack.None)
     {
         var real = host.GetRealSector(front.Sector.Index);
         var flat = new Render.Flat(real.Geometry, section, false, false, hacks, front.Sector.Floor, 0);
+        var sectionPass = (hacks & (Render.Hack.Plane | Render.Hack.Flood)) == 0;
+        if (sectionPass)
+            ArgumentNullException.ThrowIfNull(section);
         var rendered = Pass.None;
 
         ProcessBasePlane(ceiling: false);
@@ -76,12 +79,12 @@ public sealed class VmHwSectorFlats1472Slice(VmHwSectorFlats1472Slice.Host host)
             }
         }
 
-        return (hacks & (Render.Hack.Plane | Render.Hack.Flood)) == 0 ? currentFlags | rendered : currentFlags;
+        return sectionPass ? currentFlags | rendered : currentFlags;
 
         void ProcessBasePlane(bool ceiling)
         {
             var pass = ceiling ? Pass.Ceiling : Pass.Floor;
-            if ((requested & pass) == 0 || (disabledSectionPlanes & pass) != 0)
+            if ((requested & pass) == 0 || (section is not null && (disabledSectionPlanes & pass) != 0))
                 return;
 
             var surface = ceiling ? front.Sector.Ceiling : front.Sector.Floor;

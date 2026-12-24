@@ -52,10 +52,12 @@ public class VmHwSectorFlats1472SliceTests
             new(60, 22, false, null, 0), FrontMap);
         var view = new SectorDraw.View(new(0, 0, 1000), new(0, 0, -1), true);
         var requested = SectorDraw.Pass.Floor | SectorDraw.Pass.Ceiling;
-        var result = renderer.ProcessSector(source, Section, view, requested, SectorDraw.Pass.Ceiling,
-            hacks: Render.Hack.Plane);
+        var result = renderer.ProcessSector(source, null, view, requested, SectorDraw.Pass.Ceiling,
+            disabledSectionPlanes: SectorDraw.Pass.Floor, hacks: Render.Hack.Plane);
         Assert.Equal(SectorDraw.Pass.Ceiling, result);
-        Assert.Equal(Render.Hack.Plane, Assert.Single(host.Submitted).Flat.Hacks);
+        var hacked = Assert.Single(host.Submitted).Flat;
+        Assert.Equal(Render.Hack.Plane, hacked.Hacks);
+        Assert.Null(hacked.Section);
 
         host.Submitted.Clear();
         host.SkyFlat = front.Floor.TextureId;
