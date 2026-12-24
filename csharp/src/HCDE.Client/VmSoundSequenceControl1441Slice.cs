@@ -4,7 +4,7 @@ using static HCDE.Client.VmSoundSequenceCompiler1440Slice;
 namespace HCDE.Client;
 
 /// <summary>Sound sequence lookup and source-level controls from s_sndseq.cpp.</summary>
-public sealed class VmSoundSequenceControl1441Slice(Catalog catalog, Backend backend)
+public sealed partial class VmSoundSequenceControl1441Slice(Catalog catalog, Backend backend)
 {
     private const int BodyChannel = 4;
     private readonly Dictionary<string, Entry> names =
