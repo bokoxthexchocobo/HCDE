@@ -64,6 +64,13 @@ public sealed class VmOpenAlChannels1426Slice(VmOpenAlChannels1426Slice.Backend 
         free.RemoveAt(free.Count - 1);
         return source;
     }
+    internal void ForgetSources(IReadOnlySet<uint> sources)
+    {
+        free.RemoveAll(sources.Contains);
+        group.RemoveAll(sources.Contains);
+        pausable.RemoveAll(sources.Contains);
+        reverb.RemoveAll(sources.Contains);
+    }
     public IReadOnlyList<uint> FreeSources => free.AsReadOnly();
     public IReadOnlyList<uint> ActiveSources => group.AsReadOnly();
     public IReadOnlyList<uint> ReverbSources => reverb.AsReadOnly();
