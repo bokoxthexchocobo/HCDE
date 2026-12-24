@@ -186,13 +186,8 @@ public static class SndInfoMapMusicParser
                     if (!(duplicate && slot.Equals(target, StringComparison.OrdinalIgnoreCase))
                         && !IsPlayerReserve(lookupSlot))
                     { error = "SNDINFO duplicate target is not a player sound."; return false; }
-                    var entries = playerSounds.Where(p => p.ClassName.Equals(className, StringComparison.OrdinalIgnoreCase)).ToArray();
-                    if (entries.Length == 0 && playerSounds.Count > 0)
-                        entries = playerSounds.Where(p => p.ClassName.Equals(playerSounds[0].ClassName, StringComparison.OrdinalIgnoreCase)).ToArray();
-                    var selectedGender = entries.Any(p => p.Gender == gender) ? gender : entries.Select(p => p.Gender).DefaultIfEmpty(0).Min();
                     // During parsing native lookup skips unavailable-slot/resource fallback and captures the sound ID now.
-                    var selected = entries.FirstOrDefault(p => p.Gender == selectedGender
-                        && p.Slot.Equals(lookupSlot, StringComparison.OrdinalIgnoreCase))?.Target ?? "";
+                    var selected = VmSndInfoPlayerRegistry1450Slice.FindRegisteredTarget(playerSounds, className, gender, lookupSlot);
                     if (compat)
                     {
                         if (IsRandomCompatibility(target))
@@ -219,14 +214,11 @@ public static class SndInfoMapMusicParser
                 if (!alias)
                 {
                     var playerResource = target;
-                    target = $"__player/{className}/{gender}/{slot}";
+                    target = VmSndInfoPlayerRegistry1450Slice.PlayerResourceName(className, gender, slot);
                     sounds[target] = playerResource;
                     settings.TryAdd(target, new SndInfoSoundSettings(PitchMask: currentPitchMask));
                 }
-                var prior = playerSounds.FindIndex(p => p.ClassName.Equals(className, StringComparison.OrdinalIgnoreCase)
-                    && p.Gender == gender && p.Slot.Equals(slot, StringComparison.OrdinalIgnoreCase));
-                var definition = new SndInfoPlayerSound(className, gender, slot, target);
-                if (prior < 0) playerSounds.Add(definition); else playerSounds[prior] = definition;
+                VmSndInfoPlayerRegistry1450Slice.SetPlayerSound(playerSounds, new(className, gender, slot, target));
                 continue;
             }
             if (tokens[index].Equals("$rolloff", StringComparison.OrdinalIgnoreCase))
@@ -414,20 +406,9 @@ public static class SndInfoMapMusicParser
                 if (index >= tokens.Count || tokens[index].StartsWith('$') || tokens[index] == "=")
                 { error = "SNDINFO sound mapping is missing a resource."; return false; }
                 name = Unquote(name);
-                if (IsRandomCompatibility(name))
-                { error = "Redefining a random player compatibility sound is unsupported."; return false; }
-                if (IsPlayerReserve(name))
-                { error = "Sounds that are reserved for players cannot be reassigned."; return false; }
-                if (compatibility.TryGetValue(name, out var resourceTarget))
-                {
-                    if (resourceTarget.Length == 0) { error = "Replacing a silent player compatibility target is unsupported."; return false; }
-                    name = resourceTarget;
-                }
-                settings.TryAdd(name, new SndInfoSoundSettings(PitchMask: currentPitchMask));
-                ResetInheritedLimit(settings, name);
-                sounds[name] = Unquote(tokens[index++]);
-                aliases.Remove(name);
-                groups.Remove(name);
+                error = VmSndInfoPlayerRegistry1450Slice.AssignResource(name, Unquote(tokens[index++]), IsPlayerReserve(name),
+                    compatibility, currentPitchMask, sounds, aliases, groups, settings);
+                if (error is not null) return false;
                 continue;
             }
             if (index + 2 >= tokens.Count || !int.TryParse(tokens[index + 1], NumberStyles.Integer, CultureInfo.InvariantCulture, out var number))

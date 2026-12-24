@@ -134,36 +134,11 @@ public sealed class VmSndInfoLifecycle1449Slice(
 
     private static bool TryAddStrifeVoice(SndInfoData data, Lump lump, out SndInfoData result, out string? error)
     {
-        result = data;
-        error = null;
         var name = $"svox/{lump.Name}";
-        if (data.PlayerReservedSlots.Contains(name, Names))
-        {
-            error = $"{lump.Name}: Sounds that are reserved for players cannot be reassigned.";
-            return false;
-        }
-        if (data.PlayerCompatibilityTargets.TryGetValue(name, out var target))
-        {
-            if (target.Length == 0)
-            {
-                error = $"{lump.Name}: Replacing a silent player compatibility target is unsupported.";
-                return false;
-            }
-            name = target;
-        }
-        var sounds = new Dictionary<string, string>(data.Sounds, Names) { [name] = lump.ResourceName ?? lump.Name };
-        var aliases = new Dictionary<string, string>(data.Aliases, Names);
-        var groups = new Dictionary<string, IReadOnlyList<string>>(data.RandomGroups, Names);
-        var settings = new Dictionary<string, SndInfoSoundSettings>(data.Settings, Names);
-        aliases.Remove(name);
-        groups.Remove(name);
-        if (settings.TryGetValue(name, out var previous))
-            settings[name] = previous.NearLimit == -1
-                ? previous with { NearLimit = 2, LimitRange = 65536, IsTentative = false }
-                : previous with { IsTentative = false };
-        else settings[name] = new(PitchMask: data.CurrentPitchMask);
-        result = data with { Sounds = sounds, Aliases = aliases, RandomGroups = groups, Settings = settings };
-        return true;
+        if (VmSndInfoPlayerRegistry1450Slice.TrySetResource(data, name, lump.ResourceName ?? lump.Name,
+            out result, out error)) return true;
+        error = $"{lump.Name}: {error}";
+        return false;
     }
 
     private static SndInfoData Empty() => new(new Dictionary<int, string>(), new Dictionary<string, string>(Names));
