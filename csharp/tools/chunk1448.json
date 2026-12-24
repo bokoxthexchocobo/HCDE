@@ -1,0 +1,75 @@
+[
+  {
+    "name": "doom-player-sound-resolution-chunk1448",
+    "bucket": "conversion",
+    "note": "Port Doom player sound class selection, slot lookup, extended names, and alias equivalence.",
+    "auditSeams": "Reuses parsed player sound definitions, aliases and random groups from the existing level resource resolver. The runtime supplies actor and skin state. Equivalence leaves random groups unresolved and diagnoses cyclic aliases. Live playback remains outside the tested scope.",
+    "auditRationale": "Six complete functions in s_advsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "S_LookupPlayerSound(const char*) maps to s_advsound.cpp 1507-1517; S_LookupPlayerSound(int) maps to s_advsound.cpp 1519-1571; S_AreSoundsEquivalent maps to s_advsound.cpp 1617-1661; S_GetSoundClass maps to s_advsound.cpp 1669-1683; S_FindSkinnedSound maps to s_advsound.cpp 1692-1708; S_FindSkinnedSoundEx maps to s_advsound.cpp 1717-1732",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.MapLoader/VmDoomPlayerSound1448Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_LookupPlayerSound(const char*)",
+        "start": 1507,
+        "end": 1517,
+        "tests": [
+          "VmDoomPlayerSound1448SliceTests.SkinOverrideAndHexenFallbackSelectTheExpectedSoundClass",
+          "VmDoomPlayerSound1448SliceTests.EquivalenceTraversesAliasesAndPlayerSlotsWithoutPickingRandomSounds"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_LookupPlayerSound(int)",
+        "start": 1519,
+        "end": 1571,
+        "tests": [
+          "VmDoomPlayerSound1448SliceTests.SkinOverrideAndHexenFallbackSelectTheExpectedSoundClass",
+          "VmDoomPlayerSound1448SliceTests.EquivalenceTraversesAliasesAndPlayerSlotsWithoutPickingRandomSounds"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_AreSoundsEquivalent",
+        "start": 1617,
+        "end": 1661,
+        "tests": [
+          "VmDoomPlayerSound1448SliceTests.EquivalenceTraversesAliasesAndPlayerSlotsWithoutPickingRandomSounds"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_GetSoundClass",
+        "start": 1669,
+        "end": 1683,
+        "tests": [
+          "VmDoomPlayerSound1448SliceTests.SkinOverrideAndHexenFallbackSelectTheExpectedSoundClass"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_FindSkinnedSound",
+        "start": 1692,
+        "end": 1708,
+        "tests": [
+          "VmDoomPlayerSound1448SliceTests.SkinOverrideAndHexenFallbackSelectTheExpectedSoundClass"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_FindSkinnedSoundEx",
+        "start": 1717,
+        "end": 1732,
+        "tests": [
+          "VmDoomPlayerSound1448SliceTests.ExtendedSoundUsesTheVariantOnlyWhenTheNameExists"
+        ]
+      }
+    ],
+    "nativeLoc": 157,
+    "managedLoc": 134,
+    "conversionManagedCommit": "3ecfb6069ecbfcda5e97f5b01567f27e94621deb"
+  }
+]
