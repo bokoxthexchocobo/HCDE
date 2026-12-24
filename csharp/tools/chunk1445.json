@@ -1,0 +1,82 @@
+[
+  {
+    "name": "doom-sound-level-lifecycle-chunk1445",
+    "bucket": "conversion",
+    "note": "Port Doom sound initialization, shutdown, level definition reload, precache and listener updates.",
+    "auditSeams": "Reuses existing renderer lifecycle, music callbacks, listener state, and sequence runtime. The host supplies resource lookup, level data and engine operations. Live engine wiring remains outside the tested scope.",
+    "auditRationale": "Seven complete functions in s_doomsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "S_Init maps to s_doomsound.cpp 265-291; S_Shutdown maps to s_doomsound.cpp 299-321; S_Start maps to s_doomsound.cpp 331-383; S_PrecacheLevel maps to s_doomsound.cpp 393-422; S_InitData maps to s_doomsound.cpp 430-435; S_SetListener maps to s_doomsound.cpp 858-887; S_UpdateSounds maps to s_doomsound.cpp 896-909",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmDoomSoundLifecycle1445Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Init",
+        "start": 265,
+        "end": 291,
+        "tests": [
+          "VmDoomSoundLifecycle1445SliceTests.InitializationInstallsCallbacksAndShutdownOrdersMusicSequencesEngineAndRenderer"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Shutdown",
+        "start": 299,
+        "end": 321,
+        "tests": [
+          "VmDoomSoundLifecycle1445SliceTests.InitializationInstallsCallbacksAndShutdownOrdersMusicSequencesEngineAndRenderer"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Start",
+        "start": 331,
+        "end": 383,
+        "tests": [
+          "VmDoomSoundLifecycle1445SliceTests.LevelStartReloadsOnlyChangedDefinitionsAndPrecacheRespectsPrimaryLevel"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_PrecacheLevel",
+        "start": 393,
+        "end": 422,
+        "tests": [
+          "VmDoomSoundLifecycle1445SliceTests.LevelStartReloadsOnlyChangedDefinitionsAndPrecacheRespectsPrimaryLevel"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_InitData",
+        "start": 430,
+        "end": 435,
+        "tests": [
+          "VmDoomSoundLifecycle1445SliceTests.LevelStartReloadsOnlyChangedDefinitionsAndPrecacheRespectsPrimaryLevel"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_SetListener",
+        "start": 858,
+        "end": 887,
+        "tests": [
+          "VmDoomSoundLifecycle1445SliceTests.ListenerAndSequenceUpdatesFollowLevelTickOrderAndPauseState"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_UpdateSounds",
+        "start": 896,
+        "end": 909,
+        "tests": [
+          "VmDoomSoundLifecycle1445SliceTests.ListenerAndSequenceUpdatesFollowLevelTickOrderAndPauseState"
+        ]
+      }
+    ],
+    "nativeLoc": 183,
+    "managedLoc": 174,
+    "conversionManagedCommit": "bb7692b3fc79baed8460a429ebb571f4cbbc55d7"
+  }
+]
