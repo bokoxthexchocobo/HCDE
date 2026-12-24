@@ -13,3 +13,11 @@ validation of tracker sample rates. The registry uses the existing CVar
 backend seams. Live ZMusic integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Checked full and Lite availability, bank flags, OPN-to-ADL mappings,
+replay gain, and tracker sample-rate validation against the native
+callbacks. No new behavioral findings in the reviewed scope. Port coverage,
+strict re-audit, and all 14 test projects passed. Live ZMusic integration
+remains unverified.
