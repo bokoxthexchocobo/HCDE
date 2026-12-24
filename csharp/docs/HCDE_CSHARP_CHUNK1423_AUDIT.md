@@ -29,3 +29,13 @@ All 26 native fixture cases match. Eight focused tests and all 14 solution
 test projects passed with zero failures. The solution build passed with
 zero warnings and errors. Strict re-audit reported zero hard failures and
 zero soft warnings. Port coverage passed at 178 native and 159 managed lines.
+
+## Follow-up audit
+
+Reviewed the five native functions against managed lookup, insertion, parsing
+and unload behavior. No new findings in the tested scope. All 26 native
+fixtures regenerated without changes. Coverage passed at 178 native and 159
+managed lines. Strict audit reported zero hard failures and zero soft warnings.
+
+The matrix generator test failed on the first full run and passed on its own.
+The full retry passed all 14 projects with zero failures.
