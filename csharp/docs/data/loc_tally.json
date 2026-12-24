@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 158714,
+  "convertedThisRunNative": 158914,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 197233,
+  "convertedThisRunManaged": 197338,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 330158,
+  "remainingNative": 329958,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 177241,
+  "convertedBehaviorNative": 177441,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 177928,
-  "convertedBehaviorManaged": 206904,
+  "combinedBehaviorNative": 178128,
+  "convertedBehaviorManaged": 207009,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -51443,8 +51443,390 @@
         }
       ],
       "nativeLoc": 173,
-      "managedLoc": 160,
+      "managedLoc": 150,
       "conversionManagedCommit": "bf776169f3ee4dd9136754768ab77f2479439d7c"
+    },
+    {
+      "name": "zmusic-remaining-config-chunk1437",
+      "bucket": "conversion",
+      "note": "Port remaining ADL, OPL, OPN, WildMidi, MMAPI, GME, sndfile and tracker settings.",
+      "auditSeams": "Shared CVar declarations and typed ZMusic host from chunk 1436. The combined registry retains build availability, setting flags and the native ADL keys for two OPN callbacks. Live ZMusic binding remains outside the tested scope.",
+      "auditRationale": "Forty complete custom CVar callback functions in music_config.cpp.",
+      "auditUncreditedRangeCheck": "Exact callback ranges verified before tally insertion.",
+      "auditPaddingReview": "adl_chips_count maps to music_config.cpp 57-60; adl_emulator_id maps to music_config.cpp 62-65; adl_run_at_pcm_rate maps to music_config.cpp 67-70; adl_fullpan maps to music_config.cpp 72-75; adl_bank maps to music_config.cpp 77-80; adl_use_custom_bank maps to music_config.cpp 82-85; adl_use_genmidi maps to music_config.cpp 87-90; adl_custom_bank maps to music_config.cpp 92-95; adl_volume_model maps to music_config.cpp 97-100; adl_chan_alloc maps to music_config.cpp 102-105; adl_auto_arpeggio maps to music_config.cpp 107-110; adl_gain maps to music_config.cpp 112-124; opl_numchips maps to music_config.cpp 239-242; opl_core maps to music_config.cpp 244-247; opl_fullpan maps to music_config.cpp 249-252; opl_gain maps to music_config.cpp 254-266; opn_chips_count maps to music_config.cpp 276-279; opn_emulator_id maps to music_config.cpp 281-284; opn_run_at_pcm_rate maps to music_config.cpp 286-289; opn_fullpan maps to music_config.cpp 291-294; opn_use_custom_bank maps to music_config.cpp 296-299; opn_custom_bank maps to music_config.cpp 301-304; opn_volume_model maps to music_config.cpp 306-309; opn_chan_alloc maps to music_config.cpp 311-314; opn_auto_arpeggio maps to music_config.cpp 316-319; opn_gain maps to music_config.cpp 321-333; wildmidi_config maps to music_config.cpp 469-472; wildmidi_reverb maps to music_config.cpp 474-477; wildmidi_enhanced_resampling maps to music_config.cpp 479-482; snd_midiprecache maps to music_config.cpp 491-494; gme_stereodepth maps to music_config.cpp 502-505; snd_streambuffersize maps to music_config.cpp 513-516; mod_samplerate maps to music_config.cpp 524-532; mod_volramp maps to music_config.cpp 534-537; mod_interp maps to music_config.cpp 539-542; mod_autochip maps to music_config.cpp 544-547; mod_autochip_size_force maps to music_config.cpp 549-552; mod_autochip_size_scan maps to music_config.cpp 554-557; mod_autochip_scan_threshold maps to music_config.cpp 559-562; mod_dumb_mastervolume maps to music_config.cpp 564-575",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmMusicSynthConfig1437Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_chips_count",
+          "start": 57,
+          "end": 60,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_emulator_id",
+          "start": 62,
+          "end": 65,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_run_at_pcm_rate",
+          "start": 67,
+          "end": 70,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_fullpan",
+          "start": 72,
+          "end": 75,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_bank",
+          "start": 77,
+          "end": 80,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_use_custom_bank",
+          "start": 82,
+          "end": 85,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_use_genmidi",
+          "start": 87,
+          "end": 90,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_custom_bank",
+          "start": 92,
+          "end": 95,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_volume_model",
+          "start": 97,
+          "end": 100,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_chan_alloc",
+          "start": 102,
+          "end": 105,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_auto_arpeggio",
+          "start": 107,
+          "end": 110,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "adl_gain",
+          "start": 112,
+          "end": 124,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags",
+            "VmMusicSynthConfig1437SliceTests.ReplayGainUsesEachBackendOverrideWithoutSavingItOrRestarting"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opl_numchips",
+          "start": 239,
+          "end": 242,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opl_core",
+          "start": 244,
+          "end": 247,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opl_fullpan",
+          "start": 249,
+          "end": 252,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opl_gain",
+          "start": 254,
+          "end": 266,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags",
+            "VmMusicSynthConfig1437SliceTests.ReplayGainUsesEachBackendOverrideWithoutSavingItOrRestarting"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_chips_count",
+          "start": 276,
+          "end": 279,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_emulator_id",
+          "start": 281,
+          "end": 284,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_run_at_pcm_rate",
+          "start": 286,
+          "end": 289,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_fullpan",
+          "start": 291,
+          "end": 294,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_use_custom_bank",
+          "start": 296,
+          "end": 299,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_custom_bank",
+          "start": 301,
+          "end": 304,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_volume_model",
+          "start": 306,
+          "end": 309,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_chan_alloc",
+          "start": 311,
+          "end": 314,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_auto_arpeggio",
+          "start": 316,
+          "end": 319,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "opn_gain",
+          "start": 321,
+          "end": 333,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags",
+            "VmMusicSynthConfig1437SliceTests.ReplayGainUsesEachBackendOverrideWithoutSavingItOrRestarting"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "wildmidi_config",
+          "start": 469,
+          "end": 472,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "wildmidi_reverb",
+          "start": 474,
+          "end": 477,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "wildmidi_enhanced_resampling",
+          "start": 479,
+          "end": 482,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "snd_midiprecache",
+          "start": 491,
+          "end": 494,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "gme_stereodepth",
+          "start": 502,
+          "end": 505,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "snd_streambuffersize",
+          "start": 513,
+          "end": 516,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_samplerate",
+          "start": 524,
+          "end": 532,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags",
+            "VmMusicSynthConfig1437SliceTests.TrackerSampleRateRejectsUnsupportedValuesBeforeCallingBackend"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_volramp",
+          "start": 534,
+          "end": 537,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_interp",
+          "start": 539,
+          "end": 542,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_autochip",
+          "start": 544,
+          "end": 547,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_autochip_size_force",
+          "start": 549,
+          "end": 552,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_autochip_size_scan",
+          "start": 554,
+          "end": 557,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_autochip_scan_threshold",
+          "start": 559,
+          "end": 562,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags"
+          ]
+        },
+        {
+          "file": "src/common/audio/music/music_config.cpp",
+          "symbol": "mod_dumb_mastervolume",
+          "start": 564,
+          "end": 575,
+          "tests": [
+            "VmMusicSynthConfig1437SliceTests.FullAndLiteRegistriesForwardNativeKeysAndKeepBankFlags",
+            "VmMusicSynthConfig1437SliceTests.ReplayGainUsesEachBackendOverrideWithoutSavingItOrRestarting"
+          ]
+        }
+      ],
+      "nativeLoc": 200,
+      "managedLoc": 115,
+      "conversionManagedCommit": "19e5ad84cafe20f1c7d1fbb9e230ce10f1eac93c"
     }
   ],
   "behaviorNativeChecksum": 508086,
