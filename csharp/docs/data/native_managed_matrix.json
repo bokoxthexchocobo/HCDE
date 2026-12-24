@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 343583
+    "managedCSharpLoc": 343728
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 162666,
+    "convertedThisRunNative": 162829,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 200652,
+    "convertedThisRunManaged": 200797,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 326206,
+    "remainingNative": 326043,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 181193,
+    "convertedBehaviorNative": 181356,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 181880,
-    "convertedBehaviorManaged": 210323,
+    "combinedBehaviorNative": 182043,
+    "convertedBehaviorManaged": 210468,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -53833,6 +53833,80 @@
         "nativeLoc": 226,
         "managedLoc": 231,
         "conversionManagedCommit": "f7614a9f57ee9c2bff6b02c6847e7d54269b4d13"
+      },
+      {
+        "name": "stereo-frame-presentation-chunk1457",
+        "bucket": "conversion",
+        "note": "Port stereo menu filtering, anaglyph, side-by-side, top-bottom, and quad-buffer presentation.",
+        "auditSeams": "The host supplies OpenGL capability queries, framebuffers, color masks, output rectangles, and texture drawing. Live OpenGL and interleaved presentation remain outside the verified scope.",
+        "auditRationale": "Six complete, previously uncredited functions in gl_stereo3d.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "UpdateVRModes maps to gl_stereo3d.cpp 49-70; FGLRenderer::PresentAnaglyph maps to gl_stereo3d.cpp 81-95; FGLRenderer::PresentSideBySide maps to gl_stereo3d.cpp 103-156; FGLRenderer::PresentTopBottom maps to gl_stereo3d.cpp 165-185; FGLRenderer::QuadStereoCheckInitialRenderContextState maps to gl_stereo3d.cpp 338-362; FGLRenderer::PresentQuadStereo maps to gl_stereo3d.cpp 370-395",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmStereoPresent1457Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+            "symbol": "UpdateVRModes",
+            "start": 49,
+            "end": 70,
+            "tests": [
+              "VmStereoPresent1457SliceTests.QuadProbeKeepsOptionsUntilAUsableContextRejectsStereo",
+              "VmStereoPresent1457SliceTests.QuadPresentationSelectsBothEyeBuffersThenRestoresTheDefault"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+            "symbol": "FGLRenderer::PresentAnaglyph",
+            "start": 81,
+            "end": 95,
+            "tests": [
+              "VmStereoPresent1457SliceTests.AnaglyphUsesComplementaryMasksAndRestoresColorWrites"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+            "symbol": "FGLRenderer::PresentSideBySide",
+            "start": 103,
+            "end": 156,
+            "tests": [
+              "VmStereoPresent1457SliceTests.SplitPresentationsPreserveOddPixelsAndRestoreLetterboxForScreenshots"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+            "symbol": "FGLRenderer::PresentTopBottom",
+            "start": 165,
+            "end": 185,
+            "tests": [
+              "VmStereoPresent1457SliceTests.SplitPresentationsPreserveOddPixelsAndRestoreLetterboxForScreenshots"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+            "symbol": "FGLRenderer::QuadStereoCheckInitialRenderContextState",
+            "start": 338,
+            "end": 362,
+            "tests": [
+              "VmStereoPresent1457SliceTests.QuadProbeKeepsOptionsUntilAUsableContextRejectsStereo",
+              "VmStereoPresent1457SliceTests.QuadPresentationSelectsBothEyeBuffersThenRestoresTheDefault"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+            "symbol": "FGLRenderer::PresentQuadStereo",
+            "start": 370,
+            "end": 395,
+            "tests": [
+              "VmStereoPresent1457SliceTests.QuadProbeKeepsOptionsUntilAUsableContextRejectsStereo",
+              "VmStereoPresent1457SliceTests.QuadPresentationSelectsBothEyeBuffersThenRestoresTheDefault"
+            ]
+          }
+        ],
+        "nativeLoc": 163,
+        "managedLoc": 145,
+        "conversionManagedCommit": "165f25f382ce4c1ac2330449168d7beae9d23bab"
       }
     ],
     "behaviorNativeChecksum": 508086,
