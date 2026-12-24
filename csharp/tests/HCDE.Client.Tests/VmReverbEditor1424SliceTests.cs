@@ -3,6 +3,17 @@ namespace HCDE.Client.Tests;
 public class VmReverbEditor1424SliceTests
 {
     [Fact]
+    public void LargeNumericSuffixDoesNotInterruptCreation()
+    {
+        var catalog = new VmReverb1423Slice(_ => { });
+        var editor = new VmReverbEditor1424Slice(catalog, (_, _) => { });
+        editor.Initialize();
+        Assert.True(editor.Create("Room 100000", 30, 0));
+        Assert.Same(catalog.Find("Room 100000"), editor.Current);
+        Assert.Equal("Room 1", editor.SuggestedName);
+    }
+
+    [Fact]
     public void SelectionAndCreationPreserveCasePreviewAndPropertySnapshots()
     {
         var catalog = new VmReverb1423Slice(_ => { });

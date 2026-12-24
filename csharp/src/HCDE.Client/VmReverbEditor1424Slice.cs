@@ -65,9 +65,9 @@ public sealed class VmReverbEditor1424Slice(VmReverb1423Slice catalog, Action<st
         var length = text.Length;
         while (length > 0 && char.IsAsciiDigit(text[length - 1])) length--;
         var digits = text.AsSpan(length);
-        if (!int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var number))
-            number = digits.IsEmpty ? 1 : 100000;
-        number = Math.Max(1, number);
+        if (!int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var number) ||
+            number is < 1 or >= 100000)
+            number = 1;
 
         var prefix = text[..length];
         if (!prefix.EndsWith(' ') && Encoding.UTF8.GetByteCount(prefix) < 31)

@@ -20,4 +20,13 @@ in the native ID search and a full primary ID group. Coverage and strict
 audit passed. The port uses the managed registry and a message callback for
 UI feedback. Live menu and renderer integration remain outside this scope.
 
+## Follow-up audit
+
+Compared selection, ID search, name suggestions, creation and revert with
+the native editor. Found that a name ending in 100000 could be inserted
+successfully and then throw while generating the next suggestion. Suffixes
+outside the supported range now restart the search at 1. The regression test
+checks that creation completes, the editor selects the new entry, and the
+next suggestion is usable.
+
 The warnings-as-errors build and both focused tests passed. All 14 solution test projects passed with zero failures.
