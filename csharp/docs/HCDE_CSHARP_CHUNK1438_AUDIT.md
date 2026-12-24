@@ -12,3 +12,10 @@ distance and volume scaling, cached timing from sound length, and missing
 definition or sound handling. Live renderer playback remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Compared ambient activation, countdown, repeat scheduling, volume and
+distance scaling, sound marking, and deactivation with the native functions.
+No new behavioral findings in the reviewed scope. Port coverage, strict
+re-audit, and all 14 test projects passed. Live playback remains unverified.
