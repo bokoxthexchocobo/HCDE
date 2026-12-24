@@ -21,4 +21,12 @@ Both focused tests passed with a warnings-as-errors solution build.
 Coverage passed on the port commit and strict re-audit reported zero hard
 failures and zero soft warnings.
 
+## Follow-up audit
+
+Reviewed the ten native functions against the managed editor and writer.
+Saving with unchecked rows previously opened the destination and could
+truncate an existing file. The command now clears its selection state
+without opening a writer when no environment is selected. A regression
+test verifies that the destination callback is skipped.
+
 All 14 solution test projects passed with zero failures.

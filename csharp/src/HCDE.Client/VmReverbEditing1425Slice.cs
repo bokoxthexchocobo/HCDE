@@ -105,7 +105,7 @@ public sealed class VmReverbEditing1425Slice(
     {
         if (saveState.Count == 0) return;
         var selected = saveState.Where(item => item.Selected).Select(item => item.Environment).ToArray();
-        ExportEnvironments(filename, selected);
+        if (selected.Length != 0) ExportEnvironments(filename, selected);
         saveState.Clear();
     }
 

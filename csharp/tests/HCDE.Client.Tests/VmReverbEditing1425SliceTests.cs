@@ -3,6 +3,21 @@ namespace HCDE.Client.Tests;
 public class VmReverbEditing1425SliceTests
 {
     [Fact]
+    public void SavingWithoutCheckedRowsDoesNotOpenDestination()
+    {
+        var catalog = new VmReverb1423Slice(_ => { });
+        var editor = new VmReverbEditor1424Slice(catalog, (_, _) => { });
+        editor.Initialize();
+        Assert.True(editor.Create("Custom", 30, 0));
+        var actions = new VmReverbEditing1425Slice(catalog, editor, () => "",
+            _ => throw new InvalidOperationException("The destination would be truncated."), (_, _) => { });
+        actions.FillSaveMenu(new List<string?>(), entry => entry.Label);
+        actions.SaveReverbs("existing.txt");
+        actions.ToggleSaveSelection(0);
+        Assert.False(actions.GetSaveSelection(0));
+    }
+
+    [Fact]
     public void EditsAndSaveMenuExportOnlySelectedOverrides()
     {
         var catalog = new VmReverb1423Slice(_ => { });
