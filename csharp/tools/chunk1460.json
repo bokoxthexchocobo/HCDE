@@ -1,0 +1,74 @@
+[
+  {
+    "name": "sky-draw-matrices-cap-colors-chunk1460",
+    "bucket": "conversion",
+    "note": "Port cached cap colors, sky matrices, dome draw ranges, and skybox face submission.",
+    "auditSeams": "The host supplies textures, bitmap pixels, and render-state calls. The port reuses the existing sky geometry, matrix operations, and color averaging. Missing bitmap data uses white cap colors. Live rendering remains unverified.",
+    "auditRationale": "Six complete, previously uncredited functions in hw_skydome.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "R_GetSkyCapColor maps to hw_skydome.cpp 53-81; FSkyVertexBuffer::SetupMatrices maps to hw_skydome.cpp 357-409; FSkyVertexBuffer::RenderRow maps to hw_skydome.cpp 417-420; FSkyVertexBuffer::DoRenderDome maps to hw_skydome.cpp 428-469; FSkyVertexBuffer::RenderDome maps to hw_skydome.cpp 478-485; FSkyVertexBuffer::RenderBox maps to hw_skydome.cpp 494-545",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSkyRender1460Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+        "symbol": "R_GetSkyCapColor",
+        "start": 53,
+        "end": 81,
+        "tests": [
+          "VmSkyRender1460SliceTests.DomeCachesCapRowsAndSubmitsFanAndStripDrawsByLayer"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+        "symbol": "FSkyVertexBuffer::SetupMatrices",
+        "start": 357,
+        "end": 409,
+        "tests": [
+          "VmSkyRender1460SliceTests.MatrixSetupPreservesNativeHeightRegimes",
+          "VmSkyRender1460SliceTests.DomeCachesCapRowsAndSubmitsFanAndStripDrawsByLayer"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+        "symbol": "FSkyVertexBuffer::RenderRow",
+        "start": 417,
+        "end": 420,
+        "tests": [
+          "VmSkyRender1460SliceTests.DomeCachesCapRowsAndSubmitsFanAndStripDrawsByLayer"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+        "symbol": "FSkyVertexBuffer::DoRenderDome",
+        "start": 428,
+        "end": 469,
+        "tests": [
+          "VmSkyRender1460SliceTests.DomeCachesCapRowsAndSubmitsFanAndStripDrawsByLayer"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+        "symbol": "FSkyVertexBuffer::RenderDome",
+        "start": 478,
+        "end": 485,
+        "tests": [
+          "VmSkyRender1460SliceTests.DomeCachesCapRowsAndSubmitsFanAndStripDrawsByLayer"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+        "symbol": "FSkyVertexBuffer::RenderBox",
+        "start": 494,
+        "end": 545,
+        "tests": [
+          "VmSkyRender1460SliceTests.SkyboxesChooseSeparateFacesOrWrappedSidesAndFlipOnlyTheTop"
+        ]
+      }
+    ],
+    "nativeLoc": 188,
+    "managedLoc": 188,
+    "conversionManagedCommit": "e0c8b9a866e2cb56d55c35d5acaaf41e8824f850"
+  }
+]
