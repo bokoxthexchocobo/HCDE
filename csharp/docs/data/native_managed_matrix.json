@@ -12,7 +12,7 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 342323
+    "managedCSharpLoc": 342341
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
@@ -20,7 +20,7 @@
     "runStartConvertedBehaviorManaged": 9671,
     "convertedThisRunNative": 161304,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 199386,
+    "convertedThisRunManaged": 199404,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
@@ -30,7 +30,7 @@
     "convertedBehaviorNative": 179831,
     "recognitionBehaviorNative": 687,
     "combinedBehaviorNative": 180518,
-    "convertedBehaviorManaged": 209057,
+    "convertedBehaviorManaged": 209075,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -53163,12 +53163,13 @@
             "start": 1333,
             "end": 1338,
             "tests": [
-              "VmSndInfoLifecycle1449SliceTests.GlobalLoadResetsDefinitionsAndRegistersOnlyRelevantNamespaces"
+              "VmSndInfoLifecycle1449SliceTests.GlobalLoadResetsDefinitionsAndRegistersOnlyRelevantNamespaces",
+              "VmSndInfoLifecycle1449SliceTests.StrifeVoiceRegistrationRespectsPlayerSlotsAndCompatibilityLinks"
             ]
           }
         ],
         "nativeLoc": 165,
-        "managedLoc": 152,
+        "managedLoc": 170,
         "conversionManagedCommit": "1389de499776343061c22dd132258f2d0ae96483"
       }
     ],

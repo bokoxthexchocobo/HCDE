@@ -64,4 +64,27 @@ public class VmSndInfoLifecycle1449SliceTests
         Assert.Same(current, loader.Current);
         Assert.Equal(new[] { "reset", "ready", "ready", "Local SNDINFO cannot be combined with DSDHacked sounds!" }, calls);
     }
+
+    [Fact]
+    public void StrifeVoiceRegistrationRespectsPlayerSlotsAndCompatibilityLinks()
+    {
+        var loader = new VmSndInfoLifecycle1449Slice(_ => { }, () => { }, () => { });
+        var voice = new Lump("VOICE1", Namespace.StrifeVoices, ResourceName: "voices/VOICE1");
+        Assert.True(loader.TryParseGlobal([
+            new("SNDINFO", Namespace.Global, """
+                $playersound player male *death DSOLD
+                $playercompat player male *death svox/VOICE1
+                """),
+            voice
+        ], false, out var error), error);
+        var compatible = loader.Current;
+        var target = compatible.PlayerSounds[0].Target;
+        Assert.Equal(target, compatible.Aliases["svox/VOICE1"]);
+        Assert.Equal("voices/VOICE1", compatible.Sounds[target]);
+        Assert.False(loader.TryParseGlobal([
+            new("SNDINFO", Namespace.Global, "$playersound player male svox/VOICE1 DSOLD"), voice
+        ], false, out error));
+        Assert.Contains("reserved for players", error);
+        Assert.Same(compatible, loader.Current);
+    }
 }

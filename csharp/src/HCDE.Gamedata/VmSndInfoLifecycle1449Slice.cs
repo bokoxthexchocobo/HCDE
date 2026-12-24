@@ -32,7 +32,8 @@ public sealed class VmSndInfoLifecycle1449Slice(
         {
             if (lump.Namespace == Namespace.StrifeVoices)
             {
-                data = AddStrifeVoice(data, lump);
+                if (!TryAddStrifeVoice(data, lump, out var voiceData, out error)) return false;
+                data = voiceData;
                 continue;
             }
             if (lump.Namespace != Namespace.Global || !Names.Equals(lump.Name, "SNDINFO")) continue;
@@ -131,9 +132,25 @@ public sealed class VmSndInfoLifecycle1449Slice(
         return path;
     }
 
-    private static SndInfoData AddStrifeVoice(SndInfoData data, Lump lump)
+    private static bool TryAddStrifeVoice(SndInfoData data, Lump lump, out SndInfoData result, out string? error)
     {
+        result = data;
+        error = null;
         var name = $"svox/{lump.Name}";
+        if (data.PlayerReservedSlots.Contains(name, Names))
+        {
+            error = $"{lump.Name}: Sounds that are reserved for players cannot be reassigned.";
+            return false;
+        }
+        if (data.PlayerCompatibilityTargets.TryGetValue(name, out var target))
+        {
+            if (target.Length == 0)
+            {
+                error = $"{lump.Name}: Replacing a silent player compatibility target is unsupported.";
+                return false;
+            }
+            name = target;
+        }
         var sounds = new Dictionary<string, string>(data.Sounds, Names) { [name] = lump.ResourceName ?? lump.Name };
         var aliases = new Dictionary<string, string>(data.Aliases, Names);
         var groups = new Dictionary<string, IReadOnlyList<string>>(data.RandomGroups, Names);
@@ -145,7 +162,8 @@ public sealed class VmSndInfoLifecycle1449Slice(
                 ? previous with { NearLimit = 2, LimitRange = 65536, IsTentative = false }
                 : previous with { IsTentative = false };
         else settings[name] = new(PitchMask: data.CurrentPitchMask);
-        return data with { Sounds = sounds, Aliases = aliases, RandomGroups = groups, Settings = settings };
+        result = data with { Sounds = sounds, Aliases = aliases, RandomGroups = groups, Settings = settings };
+        return true;
     }
 
     private static SndInfoData Empty() => new(new Dictionary<int, string>(), new Dictionary<string, string>(Names));

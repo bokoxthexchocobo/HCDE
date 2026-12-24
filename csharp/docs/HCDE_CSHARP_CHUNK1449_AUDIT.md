@@ -13,3 +13,10 @@ and random-list cycles, and local reload behavior. Failed parses retain
 the previous catalog. Live game-level wiring remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Strife voice registration previously bypassed player-reserved slot checks
+and could replace a compatibility alias instead of its linked resource.
+The managed loader now rejects reserved slots and redirects valid
+compatibility mappings. Regression coverage checks both cases.
