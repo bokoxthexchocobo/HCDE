@@ -1,6 +1,6 @@
 namespace HCDE.Client.Tests;
 
-public sealed class VmReverbEditor1424SliceTests
+public class VmReverbEditor1424SliceTests
 {
     [Fact]
     public void SelectionAndCreationPreserveCasePreviewAndPropertySnapshots()
