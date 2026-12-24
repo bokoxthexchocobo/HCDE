@@ -1,0 +1,31 @@
+[
+  {
+    "name": "hardware-sector-flat-traversal-chunk1472",
+    "bucket": "conversion",
+    "note": "Port sector visibility, portal and reflection alpha, base-plane lighting, and bidirectional 3D-floor traversal.",
+    "auditSeams": "The host resolves real sectors, validated portal alpha, native light pointer relationships, and render-list dispatch. Debug breakpoint scaffolding has no managed behavior. Live renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function from hw_flats.cpp.",
+    "auditUncreditedRangeCheck": "Checked hw_flats.cpp 490-736 before inserting tally credit.",
+    "auditPaddingReview": "HWFlat::ProcessSector maps to hw_flats.cpp 490-736.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHwSectorFlats1472Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::ProcessSector",
+        "start": 490,
+        "end": 736,
+        "tests": [
+          "VmHwSectorFlats1472SliceTests.BasePlanesUseFrontGeometryAndRealSectorLightingWithAsymmetricAbsoluteRules",
+          "VmHwSectorFlats1472SliceTests.OrthographicHackKeepsSectionFlagsAndSkyMarksVisibilityWithoutQueueingAFlat",
+          "VmHwSectorFlats1472SliceTests.ThreeDFloorPassesTraverseOppositeDirectionsAndPreserveFixedAndFogLighting",
+          "VmHwSectorFlats1472SliceTests.TranslucentTopKeepsTheNextCoincidentFloorInTheTraversal"
+        ]
+      }
+    ],
+    "nativeLoc": 247,
+    "managedLoc": 169,
+    "conversionManagedCommit": "9cb5b4f1391a22aa8e9427741702f5c2acec4d90"
+  }
+]
