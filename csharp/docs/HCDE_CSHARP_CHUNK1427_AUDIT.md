@@ -21,4 +21,13 @@ Live OpenAL calls and device behavior remain outside the tested scope.
 Port coverage passed and strict re-audit reported zero hard failures and
 zero soft warnings.
 
+## Follow-up audit
+
+Compared the eight credited functions with the native renderer. Reviewed
+signed-byte conversion, frame rounding, loop extension handling, error
+checks, gain propagation, and stopping matching channels before buffer
+deletion. No new findings in the tested scope. The per-controller warning
+and exception cleanup remain documented managed behavior.
+
 All 14 solution test projects passed with zero failures.
+Coverage and strict re-audit passed. The matrix generator test failed on the first gate run, passed in isolation and passed on the full retry. All 14 projects passed on that retry.
