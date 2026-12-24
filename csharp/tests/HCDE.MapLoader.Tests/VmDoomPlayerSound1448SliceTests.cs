@@ -60,6 +60,8 @@ public class VmDoomPlayerSound1448SliceTests
         Assert.Equal("pain-hard", sound);
         Assert.True(TryResolveExtended(level, "pain", "other", null, [], false, out sound, out error), error);
         Assert.Equal("pain", sound);
+        Assert.True(TryResolveExtended(level, "missing", "hard", null, [], false, out sound, out error), error);
+        Assert.Empty(sound);
     }
 
     [Fact]

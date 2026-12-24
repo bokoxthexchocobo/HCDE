@@ -39,8 +39,13 @@ public static class VmDoomPlayerSound1448Slice
         Func<string, bool>? isAvailable = null)
     {
         var extended = $"{name}-{extension}";
-        return TryResolveForActor(level, ContainsSound(level, extended) ? extended : name, actor, skins,
-            hexen, out resolved, out error, isAvailable);
+        if (ContainsSound(level, extended))
+            return TryResolveForActor(level, extended, actor, skins, hexen, out resolved, out error, isAvailable);
+        if (ContainsSound(level, name))
+            return TryResolveForActor(level, name, actor, skins, hexen, out resolved, out error, isAvailable);
+        resolved = "";
+        error = null;
+        return true;
     }
 
     public static bool TryResolveSlot(PlayLevel level, string sound, string className, out string resolved,

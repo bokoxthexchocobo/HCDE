@@ -13,3 +13,10 @@ skin, Hexen fallback, extended-name, and equivalence behavior. Live
 playback remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Extended-name lookup previously passed the base name through even when
+neither candidate existed. The lookup now returns the native no-sound
+result in that case. A regression assertion covers a missing variant
+and base name alongside the existing successful fallback.
