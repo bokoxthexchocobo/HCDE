@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 337932
+    "managedCSharpLoc": 338119
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 156549,
+    "convertedThisRunNative": 156725,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 194970,
+    "convertedThisRunManaged": 195157,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 332323,
+    "remainingNative": 332147,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 175076,
+    "convertedBehaviorNative": 175252,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 175763,
-    "convertedBehaviorManaged": 204641,
+    "combinedBehaviorNative": 175939,
+    "convertedBehaviorManaged": 204828,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -50315,6 +50315,96 @@
         "nativeLoc": 219,
         "managedLoc": 161,
         "conversionManagedCommit": "e4ff9474f62027844c92ac9e8b78ccfd41df864c"
+      },
+      {
+        "name": "openal-channel-control-chunk1426",
+        "bucket": "conversion",
+        "note": "Port OpenAL channel control, pause slots, synchronization and spatial updates.",
+        "auditSeams": "Typed backend supplies OpenAL operations, sound engine notifications, rolloff and stopped-source purging. Managed source tracking supports those operations. Invalid pause slots are rejected instead of silently wrapping shifts. Live device wiring is outside scope.",
+        "auditRationale": "Eight complete functions in oalsound.cpp.",
+        "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+        "auditPaddingReview": "ChannelVolume maps to oalsound.cpp 1583-1592; ChannelPitch maps to oalsound.cpp 1594-1606; StopChannel maps to oalsound.cpp 1608-1633; GetPosition maps to oalsound.cpp 1636-1646; SetSfxPaused maps to oalsound.cpp 1649-1672; SetInactive maps to oalsound.cpp 1674-1698; Sync maps to oalsound.cpp 1700-1735; UpdateSoundParams3D maps to oalsound.cpp 1737-1767",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmOpenAlChannels1426Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::ChannelVolume",
+            "start": 1583,
+            "end": 1592,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.SpatialUpdatesPreserveRolloffAndCoordinateConventions"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::ChannelPitch",
+            "start": 1594,
+            "end": 1606,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.SpatialUpdatesPreserveRolloffAndCoordinateConventions"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::StopChannel",
+            "start": 1608,
+            "end": 1633,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.PauseSlotsSyncAndStopMaintainSourceMembership",
+              "VmOpenAlChannels1426SliceTests.DeviceTransitionsAndOffsetErrorsFollowNativeOrdering"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::GetPosition",
+            "start": 1636,
+            "end": 1646,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.DeviceTransitionsAndOffsetErrorsFollowNativeOrdering"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::SetSfxPaused",
+            "start": 1649,
+            "end": 1672,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.PauseSlotsSyncAndStopMaintainSourceMembership"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::SetInactive",
+            "start": 1674,
+            "end": 1698,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.DeviceTransitionsAndOffsetErrorsFollowNativeOrdering"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::Sync",
+            "start": 1700,
+            "end": 1735,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.PauseSlotsSyncAndStopMaintainSourceMembership"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::UpdateSoundParams3D",
+            "start": 1737,
+            "end": 1767,
+            "tests": [
+              "VmOpenAlChannels1426SliceTests.SpatialUpdatesPreserveRolloffAndCoordinateConventions"
+            ]
+          }
+        ],
+        "nativeLoc": 176,
+        "managedLoc": 187,
+        "conversionManagedCommit": "2c5f753cd14f94dcd7b3e1063c750d8751ced9d3"
       }
     ],
     "behaviorNativeChecksum": 508086,
