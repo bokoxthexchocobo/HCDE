@@ -12,3 +12,9 @@ fallback, and draw-buffer restoration. Live OpenGL integration and
 interleaved presentation remain outside the verified scope.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Letterbox presentation restores the original output bounds if clearing
+the borders fails. Successful clears keep the native zero-top reset.
+The regression test verifies that failed clears leave the bounds intact.

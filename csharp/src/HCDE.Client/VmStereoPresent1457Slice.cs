@@ -71,13 +71,15 @@ public sealed class VmStereoPresent1457Slice(VmStereoPresent1457Slice.Host host)
                 host.BindOutputFramebuffer();
                 var bounds = host.OutputLetterbox;
                 host.OutputLetterbox = bounds with { Top = bounds.Height };
+                var bordersCleared = false;
                 try
                 {
                     host.ClearBorders();
+                    bordersCleared = true;
                 }
                 finally
                 {
-                    host.OutputLetterbox = bounds with { Top = 0 };
+                    host.OutputLetterbox = bordersCleared ? bounds with { Top = 0 } : bounds;
                 }
                 var height = bounds.Height / 2;
                 DrawHorizontalPair(host.OutputLetterbox with { Top = height / 2, Height = height });

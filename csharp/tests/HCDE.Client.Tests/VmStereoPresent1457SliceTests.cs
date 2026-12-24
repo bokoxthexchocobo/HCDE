@@ -14,6 +14,7 @@ public class VmStereoPresent1457SliceTests
         public bool DoubleBuffered { get; set; } = true;
         public bool StereoSupported { get; set; }
         public bool FailDraw { get; set; }
+        public bool FailClear { get; set; }
         public List<string> Calls { get; } = [];
         public List<Stereo.Rectangle> Borders { get; } = [];
         public List<Stereo.ColorMask> Masks { get; } = [];
@@ -23,7 +24,11 @@ public class VmStereoPresent1457SliceTests
         public void BindDefaultDrawFramebuffer() => Calls.Add("default");
         public bool SupportsDoubleBuffering() { Calls.Add("double"); return DoubleBuffered; }
         public bool SupportsStereo() { Calls.Add("stereo"); return StereoSupported; }
-        public void ClearBorders() => Borders.Add(OutputLetterbox);
+        public void ClearBorders()
+        {
+            Borders.Add(OutputLetterbox);
+            if (FailClear) throw new InvalidOperationException("Border clear failed.");
+        }
         public void SetColorMask(Stereo.ColorMask mask) => Masks.Add(mask);
         public void SetDrawBuffer(Stereo.BackBuffer buffer) => Buffers.Add(buffer);
         public void BindEyeTexture(int index, int unit)
@@ -59,6 +64,17 @@ public class VmStereoPresent1457SliceTests
         present.PresentTopBottom();
         Assert.Equal(new[] { (0, new Stereo.Rectangle(10, 40, 101, 40)),
             (1, new Stereo.Rectangle(10, 0, 101, 41)) }, host.Draws);
+    }
+
+    [Fact]
+    public void FailedLetterboxClearRestoresTheOriginalOutputBounds()
+    {
+        var host = new Host { FailClear = true };
+        var bounds = host.OutputLetterbox;
+        var present = new Stereo(host);
+        Assert.Throws<InvalidOperationException>(() => present.PresentSideBySide(Stereo.SideBySideMode.Letterbox));
+        Assert.Equal(bounds, host.OutputLetterbox);
+        Assert.Empty(host.Draws);
     }
 
     [Fact]
