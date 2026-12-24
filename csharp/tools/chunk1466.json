@@ -1,0 +1,49 @@
+[
+  {
+    "name": "hardware-fake-flat-sector-construction-chunk1466",
+    "bucket": "conversion",
+    "note": "Port fake-flat sector construction, height and texture transfers, copied lighting, and cache lifecycle.",
+    "auditSeams": "Managed sector snapshots replace arena-allocated sector copies. Callers provide sector geometry, textures, and pipeline height data. Live hardware renderer integration remains unverified.",
+    "auditRationale": "Three complete, previously uncredited functions in hw_fakeflat.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "allocateSector maps to hw_fakeflat.cpp 186-197; hw_FakeFlat maps to hw_fakeflat.cpp 206-415; hw_ClearFakeFlat maps to hw_fakeflat.cpp 418-422",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareFakeFlat1466Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_fakeflat.cpp",
+        "symbol": "allocateSector",
+        "start": 186,
+        "end": 197,
+        "tests": [
+          "VmHardwareFakeFlat1466SliceTests.OverlappingBackSectorReusesItsCopyUntilTheCacheClears"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_fakeflat.cpp",
+        "symbol": "hw_FakeFlat",
+        "start": 206,
+        "end": 415,
+        "tests": [
+          "VmHardwareFakeFlat1466SliceTests.BelowWaterUsesTheControlFloorAsCeilingAndKeepsNativeGeometryBindings",
+          "VmHardwareFakeFlat1466SliceTests.AboveWaterKeepsSurfaceLightingWhenFakeLightIsDisabled",
+          "VmHardwareFakeFlat1466SliceTests.ClippedFloorOnlyTransfersRequireAValidPlaneAndDowngradeAboveWater",
+          "VmHardwareFakeFlat1466SliceTests.OverlappingBackSectorReusesItsCopyUntilTheCacheClears"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_fakeflat.cpp",
+        "symbol": "hw_ClearFakeFlat",
+        "start": 418,
+        "end": 422,
+        "tests": [
+          "VmHardwareFakeFlat1466SliceTests.OverlappingBackSectorReusesItsCopyUntilTheCacheClears"
+        ]
+      }
+    ],
+    "nativeLoc": 227,
+    "managedLoc": 144,
+    "conversionManagedCommit": "3bdfefaa051b96541ca2adf15d6d5125b893198e"
+  }
+]
