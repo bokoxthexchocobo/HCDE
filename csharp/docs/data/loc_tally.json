@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 164006,
+  "convertedThisRunNative": 164189,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 201740,
+  "convertedThisRunManaged": 201899,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 324866,
+  "remainingNative": 324683,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 182533,
+  "convertedBehaviorNative": 182716,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 183220,
-  "convertedBehaviorManaged": 211411,
+  "combinedBehaviorNative": 183403,
+  "convertedBehaviorManaged": 211570,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -54307,6 +54307,100 @@
       "nativeLoc": 254,
       "managedLoc": 167,
       "conversionManagedCommit": "13b25010d6f16ba54e9da547fd1bbaa0b53cff1f"
+    },
+    {
+      "name": "clipper-projection-bsp-bounds-chunk1464",
+      "bucket": "conversion",
+      "note": "Port perspective and orthographic pseudoangle projection and BSP bounding-box checks.",
+      "auditSeams": "The caller supplies camera and viewport state. Uses the existing angular interval clipper. The pitch approximation supports both native scalar and SSE2 precision. Live renderer integration remains unverified.",
+      "auditRationale": "Eight complete, previously uncredited functions in hw_clipper.cpp.",
+      "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+      "auditPaddingReview": "Clipper::AngleToPseudo maps to hw_clipper.cpp 347-358; Clipper::PitchToPseudo maps to hw_clipper.cpp 366-369; Clipper::PointToPseudoAngle maps to hw_clipper.cpp 384-411; Clipper::PointToPseudoPitch maps to hw_clipper.cpp 414-448; Clipper::PointToPseudoOrthoAngle maps to hw_clipper.cpp 451-472; Clipper::PointToPseudoOrthoPitch maps to hw_clipper.cpp 475-495; Clipper::CheckBox maps to hw_clipper.cpp 520-558; Clipper::CheckBoxOrthoPitch maps to hw_clipper.cpp 560-581",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmClipperProjection1464Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::AngleToPseudo",
+          "start": 347,
+          "end": 358,
+          "tests": [
+            "VmClipperProjection1464SliceTests.PerspectiveYawAndPitchUseTheNativeUnsignedAngleCircle",
+            "VmClipperProjection1464SliceTests.RadarUsesTheOffsetOriginAndOrthographicClampsAtViewEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::PitchToPseudo",
+          "start": 366,
+          "end": 369,
+          "tests": [
+            "VmClipperProjection1464SliceTests.PerspectiveYawAndPitchUseTheNativeUnsignedAngleCircle",
+            "VmClipperProjection1464SliceTests.RadarUsesTheOffsetOriginAndOrthographicClampsAtViewEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::PointToPseudoAngle",
+          "start": 384,
+          "end": 411,
+          "tests": [
+            "VmClipperProjection1464SliceTests.PerspectiveYawAndPitchUseTheNativeUnsignedAngleCircle",
+            "VmClipperProjection1464SliceTests.RadarUsesTheOffsetOriginAndOrthographicClampsAtViewEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::PointToPseudoPitch",
+          "start": 414,
+          "end": 448,
+          "tests": [
+            "VmClipperProjection1464SliceTests.PerspectiveYawAndPitchUseTheNativeUnsignedAngleCircle",
+            "VmClipperProjection1464SliceTests.PitchRetainsTheNativePrecisionOfTheSelectedPath"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::PointToPseudoOrthoAngle",
+          "start": 451,
+          "end": 472,
+          "tests": [
+            "VmClipperProjection1464SliceTests.RadarUsesTheOffsetOriginAndOrthographicClampsAtViewEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::PointToPseudoOrthoPitch",
+          "start": 475,
+          "end": 495,
+          "tests": [
+            "VmClipperProjection1464SliceTests.RadarUsesTheOffsetOriginAndOrthographicClampsAtViewEdges",
+            "VmClipperProjection1464SliceTests.BoundingBoxesUseVisibleAngularSpansAndOrthographicPitchExtent"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::CheckBox",
+          "start": 520,
+          "end": 558,
+          "tests": [
+            "VmClipperProjection1464SliceTests.BoundingBoxesUseVisibleAngularSpansAndOrthographicPitchExtent"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+          "symbol": "Clipper::CheckBoxOrthoPitch",
+          "start": 560,
+          "end": 581,
+          "tests": [
+            "VmClipperProjection1464SliceTests.BoundingBoxesUseVisibleAngularSpansAndOrthographicPitchExtent"
+          ]
+        }
+      ],
+      "nativeLoc": 183,
+      "managedLoc": 159,
+      "conversionManagedCommit": "635c8651a15e644d714eb5b5936db22155164a0d"
     }
   ],
   "behaviorNativeChecksum": 508086,
