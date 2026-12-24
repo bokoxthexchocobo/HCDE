@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 339654
+    "managedCSharpLoc": 340035
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 158158,
+    "convertedThisRunNative": 158541,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 196692,
+    "convertedThisRunManaged": 197073,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 330714,
+    "remainingNative": 330331,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 176685,
+    "convertedBehaviorNative": 177068,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 177372,
-    "convertedBehaviorManaged": 206363,
+    "combinedBehaviorNative": 177755,
+    "convertedBehaviorManaged": 206744,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -50403,7 +50403,7 @@
           }
         ],
         "nativeLoc": 176,
-        "managedLoc": 204,
+        "managedLoc": 211,
         "conversionManagedCommit": "2c5f753cd14f94dcd7b3e1063c750d8751ced9d3"
       },
       {
@@ -50984,6 +50984,92 @@
         "managedLoc": 279,
         "conversionManagedCommit": "c2a6cef09d0c2bdf6be5d672167d25325c563b6f",
         "auditManagedLocJustification": "The managed port declares the typed OpenAL setup operations alongside an AudioStream adapter, shared worker synchronization, and rollback for partial initialization. It also validates source and buffer requests and guards new managed callback entry points against reentrant lifecycle changes."
+      },
+      {
+        "name": "openal-renderer-lifecycle-chunk1435",
+        "bucket": "conversion",
+        "note": "Port OpenAL renderer startup, extension loading, source allocation, EFX setup and teardown.",
+        "auditSeams": "Typed backend supplies device, context and OpenAL operations. Existing stream and effect owners can be disposed in renderer order. Source ownership uses the shared channel pool. Live OpenAL binding remains outside this tested scope.",
+        "auditRationale": "Seven complete functions in oalsound.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges checked before tally insertion.",
+        "auditPaddingReview": "_wrap_DeferUpdatesSOFT maps to oalsound.cpp 226-229; _wrap_ProcessUpdatesSOFT maps to oalsound.cpp 231-234; OpenALSoundRenderer::InitDevice maps to oalsound.cpp 602-631; LoadALFunc maps to oalsound.cpp 635-638; LoadALCFunc maps to oalsound.cpp 641-644; OpenALSoundRenderer::OpenALSoundRenderer maps to oalsound.cpp 648-937; OpenALSoundRenderer::~OpenALSoundRenderer maps to oalsound.cpp 941-987",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmOpenAlRenderer1435Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "_wrap_DeferUpdatesSOFT",
+            "start": 226,
+            "end": 229,
+            "tests": [
+              "VmOpenAlRenderer1435SliceTests.OpensFallbackDeviceAndConfiguresSourcesAndResampler"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "_wrap_ProcessUpdatesSOFT",
+            "start": 231,
+            "end": 234,
+            "tests": [
+              "VmOpenAlRenderer1435SliceTests.OpensFallbackDeviceAndConfiguresSourcesAndResampler"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::InitDevice",
+            "start": 602,
+            "end": 631,
+            "tests": [
+              "VmOpenAlRenderer1435SliceTests.OpensFallbackDeviceAndConfiguresSourcesAndResampler",
+              "VmOpenAlRenderer1435SliceTests.ContextFailureAndUnavailableRuntimeLeaveNoLiveResources"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "LoadALFunc",
+            "start": 635,
+            "end": 638,
+            "tests": [
+              "VmOpenAlRenderer1435SliceTests.OpensFallbackDeviceAndConfiguresSourcesAndResampler",
+              "VmOpenAlRenderer1435SliceTests.DisposalStopsDependentsAndReleasesContextInOrder"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "LoadALCFunc",
+            "start": 641,
+            "end": 644,
+            "tests": [
+              "VmOpenAlRenderer1435SliceTests.DisposalStopsDependentsAndReleasesContextInOrder"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::OpenALSoundRenderer",
+            "start": 648,
+            "end": 937,
+            "tests": [
+              "VmOpenAlRenderer1435SliceTests.OpensFallbackDeviceAndConfiguresSourcesAndResampler",
+              "VmOpenAlRenderer1435SliceTests.DisposalStopsDependentsAndReleasesContextInOrder",
+              "VmOpenAlRenderer1435SliceTests.ContextFailureAndUnavailableRuntimeLeaveNoLiveResources",
+              "VmOpenAlRenderer1435SliceTests.LowPassSetupFailureDropsOptionalEffectsAndKeepsTheDevice"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::~OpenALSoundRenderer",
+            "start": 941,
+            "end": 987,
+            "tests": [
+              "VmOpenAlRenderer1435SliceTests.DisposalStopsDependentsAndReleasesContextInOrder",
+              "VmOpenAlRenderer1435SliceTests.ContextFailureAndUnavailableRuntimeLeaveNoLiveResources"
+            ]
+          }
+        ],
+        "nativeLoc": 383,
+        "managedLoc": 374,
+        "conversionManagedCommit": "2144a159441685826233ac71e7b249613bfc8563"
       }
     ],
     "behaviorNativeChecksum": 508086,
