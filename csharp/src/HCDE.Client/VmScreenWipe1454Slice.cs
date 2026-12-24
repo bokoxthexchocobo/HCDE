@@ -179,9 +179,21 @@ public static class VmScreenWipe1454Slice
         }
         finally
         {
-            if (timeFrozen) host.FreezeTime(false);
-            if (effectsPaused) host.PauseEffects(false, 1);
-            if (timeFrozen) host.ClearPreviousTime();
+            try
+            {
+                if (timeFrozen) host.FreezeTime(false);
+            }
+            finally
+            {
+                try
+                {
+                    if (effectsPaused) host.PauseEffects(false, 1);
+                }
+                finally
+                {
+                    if (timeFrozen) host.ClearPreviousTime();
+                }
+            }
         }
     }
 }

@@ -14,3 +14,9 @@ The burn effect and live renderer integration remain outside the
 verified scope.
 
 Port coverage and the strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Wipe cleanup now attempts to resume sound and clear the previous frame
+time even when releasing the clock freeze fails. The regression test
+injects an unfreeze failure and checks that both cleanup steps run.

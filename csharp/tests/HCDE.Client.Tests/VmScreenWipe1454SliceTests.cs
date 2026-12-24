@@ -17,6 +17,7 @@ public class VmScreenWipe1454SliceTests
         public List<string> Events { get; } = [];
         public List<Wipe.Layer> Layers { get; } = [];
         public bool CapFps { get; init; }
+        public bool FailUnfreeze { get; init; }
         public bool FlipY => true;
         public ulong Milliseconds => clock.Dequeue();
         public void WaitVbl(int ticks) => Events.Add($"wait {ticks}");
@@ -25,7 +26,11 @@ public class VmScreenWipe1454SliceTests
         public void Draw(Wipe.Layer layer) => Layers.Add(layer);
         public void UpdateScreen() => Events.Add("update");
         public void FrameDone() => Events.Add("done");
-        public void FreezeTime(bool frozen) => Events.Add($"freeze {frozen}");
+        public void FreezeTime(bool frozen)
+        {
+            Events.Add($"freeze {frozen}");
+            if (!frozen && FailUnfreeze) throw new InvalidOperationException("Clock failed to unfreeze.");
+        }
         public void PauseEffects(bool paused, int slot) => Events.Add($"pause {paused} {slot}");
         public void ClearPreviousTime() => Events.Add("reset time");
     }
@@ -92,6 +97,16 @@ public class VmScreenWipe1454SliceTests
         Assert.False(effect.RunInterpolated(0, start, end, host));
         Assert.Equal(321, host.Layers.Count);
         Assert.Equal(0, host.Layers[1].Y);
+    }
+
+    [Fact]
+    public void FailedClockCleanupStillResumesSoundAndClearsPreviousTime()
+    {
+        var host = new Host(0, 800) { FailUnfreeze = true };
+        Assert.Throws<InvalidOperationException>(() => Wipe.Perform(host,
+            () => new Texture("old", host.Events), () => new Texture("new", host.Events),
+            () => new Wipe.Crossfade()));
+        Assert.Equal(new[] { "freeze False", "pause False 1", "reset time" }, host.Events.TakeLast(3));
     }
 
     [Fact]
