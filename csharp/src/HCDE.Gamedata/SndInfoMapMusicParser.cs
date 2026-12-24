@@ -33,16 +33,22 @@ public sealed record SndInfoData(IReadOnlyDictionary<int, string> MapMusic, IRea
 /// <summary>Reads SNDINFO map music and logical sound mappings; unsupported directives fail explicitly.</summary>
 public static class SndInfoMapMusicParser
 {
-    internal static bool TryTokenize(string text, ISndInfoGameFilter? games, out List<string> tokens)
+    internal static bool TryTokenize(string text, ISndInfoGameFilter? games, out List<string> tokens,
+        bool classicScanner = false)
     {
         tokens = [];
         var position = 0;
-        foreach (Match match in Regex.Matches(text, "\\s+|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/|\"[^\"]*\"|[^\\s\"/={}]+(?:/(?![/*])[^\\s\"/={}]+)*|[={} ]"))
+        var pattern = classicScanner
+            ? """\s+|(?://|;|\#(?:end)?region)[^\r\n]*|/\*[\s\S]*?\*/|"(?:\\"|[^"\r\n\\]|\\(?!"))*"|[^\s"/;={}|]+(?:/(?![/*])[^\s"/;={}|]+)*|[={}|]|/(?![/*])"""
+            : "\\s+|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/|\"[^\"]*\"|[^\\s\"/={}]+(?:/(?![/*])[^\\s\"/={}]+)*|[={} ]";
+        foreach (Match match in Regex.Matches(text, pattern))
         {
             if (match.Index != position) return false;
             position = match.Index + match.Length;
             var token = match.Value;
             if (char.IsWhiteSpace(token[0]) || token.StartsWith("//") || token.StartsWith("/*")) continue;
+            if (classicScanner && (token.StartsWith(';') || token.StartsWith("#region", StringComparison.Ordinal) ||
+                token.StartsWith("#endregion", StringComparison.Ordinal))) continue;
             tokens.Add(token);
         }
         if (position != text.Length) return false;

@@ -75,6 +75,28 @@ public class VmGameAnnouncer1452SliceTests
     }
 
     [Fact]
+    public void ClassicScannerAcceptsSemicolonCommentsAndEscapedQuotes()
+    {
+        var fixture = new Fixture
+        {
+            Lumps = ["""
+                ; legacy comment
+                {
+                    name = "Announcer \"Classic\""
+                    fight = "voice/ready;now" ; trailing comment
+                }
+                """]
+        };
+        var announcer = fixture.Create();
+        announcer.SkulltagEnabled = announcer.Deathmatch = true;
+
+        announcer.AnnounceGameStart();
+
+        Assert.Equal("voice/ready;now", Assert.Single(fixture.Sounds));
+        Assert.Empty(fixture.Reports);
+    }
+
+    [Fact]
     public void KillAndTelefragKeepSelectionAudienceAndObituaryIndependent()
     {
         var fixture = new Fixture { Random = 2, Lumps = ["{ firstfrag = first }"] };

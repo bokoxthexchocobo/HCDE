@@ -66,11 +66,14 @@ public sealed class VmGameAnnouncer1452Slice(VmGameAnnouncer1452Slice.Host host)
         infoLoaded = true;
         foreach (var lump in host.ReadAncrInfo())
         {
-            if (!SndInfoMapMusicParser.TryTokenize(lump, null, out var tokens))
+            if (!SndInfoMapMusicParser.TryTokenize(lump, null, out var tokens, classicScanner: true))
                 throw new FormatException("Invalid ANCRINFO token or unterminated comment/string.");
+            for (var index = 0; index < tokens.Count; index++)
+                if (tokens[index].StartsWith('"'))
+                    tokens[index] = tokens[index][1..^1].Replace("\\\"", "\"", StringComparison.Ordinal);
             for (var index = 0; index < tokens.Count;)
             {
-                var start = tokens[index++].Trim('"');
+                var start = tokens[index++];
                 if (start != "{")
                 {
                     host.Report($"Bad ANCRINFO format: expected '{{', got '{start}'.");
@@ -79,9 +82,9 @@ public sealed class VmGameAnnouncer1452Slice(VmGameAnnouncer1452Slice.Host host)
                 }
                 while (index < tokens.Count)
                 {
-                    var key = tokens[index++].Trim('"');
+                    var key = tokens[index++];
                     if (key == "}") break;
-                    if (index == tokens.Count || !tokens[index++].Trim('"').StartsWith('='))
+                    if (index == tokens.Count || !tokens[index++].StartsWith('='))
                     {
                         host.Report($"Bad ANCRINFO format: expected '=' after '{key}'.");
                         SkipBlock(tokens, ref index);
@@ -92,7 +95,7 @@ public sealed class VmGameAnnouncer1452Slice(VmGameAnnouncer1452Slice.Host host)
                         host.Report($"Bad ANCRINFO format: '{key}' has no sound.");
                         break;
                     }
-                    var sound = tokens[index++].Trim('"');
+                    var sound = tokens[index++];
                     if (events.ContainsKey(key)) events[key] = sound;
                 }
             }
@@ -104,7 +107,7 @@ public sealed class VmGameAnnouncer1452Slice(VmGameAnnouncer1452Slice.Host host)
         var depth = 0;
         while (cursor < tokens.Count)
         {
-            var token = tokens[cursor++].Trim('"');
+            var token = tokens[cursor++];
             if (token == "{") depth++;
             if (token == "}" && --depth < 0) return;
         }
