@@ -49,6 +49,7 @@ public sealed class VmOpenAlChannels1426Slice(VmOpenAlChannels1426Slice.Backend 
     public float SfxVolume { get; set; } = 1;
     public bool WasInWater { get; set; }
     public IReadOnlyList<uint> FreeSources => free.AsReadOnly();
+    public IReadOnlyList<uint> ActiveSources => group.AsReadOnly();
     public IReadOnlyList<uint> ReverbSources => reverb.AsReadOnly();
 
     public void TrackSource(uint source, bool canPause, bool usesReverb)
