@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 157210,
+  "convertedThisRunNative": 157373,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 195683,
+  "convertedThisRunManaged": 195806,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 331662,
+  "remainingNative": 331499,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 175737,
+  "convertedBehaviorNative": 175900,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 176424,
-  "convertedBehaviorManaged": 205354,
+  "combinedBehaviorNative": 176587,
+  "convertedBehaviorManaged": 205477,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -50641,6 +50641,44 @@
       "nativeLoc": 165,
       "managedLoc": 177,
       "conversionManagedCommit": "701c8043ac65590fa4fc759ff6d1ff955f5a185c"
+    },
+    {
+      "name": "openal-listener-environment-chunk1430",
+      "bucket": "conversion",
+      "note": "Port listener orientation, environment profile selection and water transitions.",
+      "auditSeams": "Uses the managed reverb catalog and shared channel water state. The backend supplies OpenAL listener, filter, pitch and reverb calls, modified flags and active-channel enumeration. Live device and EFX integration remain outside the tested scope.",
+      "auditRationale": "Two complete functions in oalsound.cpp.",
+      "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+      "auditPaddingReview": "HCDE_SelectEnvironmentProfile maps to oalsound.cpp 1769-1792; OpenALSoundRenderer::UpdateListener maps to oalsound.cpp 1794-1932",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmOpenAlListener1430Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "HCDE_SelectEnvironmentProfile",
+          "start": 1769,
+          "end": 1792,
+          "tests": [
+            "VmOpenAlListener1430SliceTests.ForcedAndModifiedEnvironmentsFollowNativeSelectionRules",
+            "VmOpenAlListener1430SliceTests.SoftwareWaterBypassesProfileAndStillChangesPitchWithoutEffects"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::UpdateListener",
+          "start": 1794,
+          "end": 1932,
+          "tests": [
+            "VmOpenAlListener1430SliceTests.ForcedAndModifiedEnvironmentsFollowNativeSelectionRules",
+            "VmOpenAlListener1430SliceTests.WaterTransitionsApplyFiltersAndRestorePitchWithoutTouchingUi",
+            "VmOpenAlListener1430SliceTests.SoftwareWaterBypassesProfileAndStillChangesPitchWithoutEffects"
+          ]
+        }
+      ],
+      "nativeLoc": 163,
+      "managedLoc": 123,
+      "conversionManagedCommit": "69fb688863845ed717683ebd8ba200b1568cd4b1"
     }
   ],
   "behaviorNativeChecksum": 508086,
