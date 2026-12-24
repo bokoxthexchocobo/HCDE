@@ -11,7 +11,7 @@ public static class VmScreenWipe1454Slice
     }
 
     public readonly record struct Layer(Texture Texture, bool FlipY, double Y = 0, float Alpha = 1,
-        int? ClipLeft = null, int? ClipRight = null);
+        int? ClipLeft = null, int? ClipRight = null, bool Burn = false);
 
     public interface Host
     {
@@ -133,8 +133,9 @@ public static class VmScreenWipe1454Slice
         var timeFrozen = false;
         try
         {
-            using var start = makeStart();
-            using var end = makeEnd();
+            using var textures = new VmScreenBurn1455Slice.OwnedTextures(makeStart, makeEnd);
+            var start = textures.Start;
+            var end = textures.End;
             var effect = createEffect();
             // Some effects own renderer resources beyond the two frame textures.
             using var effectResources = effect as IDisposable;
@@ -143,6 +144,7 @@ public static class VmScreenWipe1454Slice
             effectsPaused = true;
             host.FreezeTime(true);
             timeFrozen = true;
+            if (effect is VmScreenBurn1455Slice.Setup setup) setup.SetTextures(start, end);
             var previous = host.Milliseconds;
             bool done;
             do

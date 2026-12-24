@@ -120,7 +120,7 @@ public class VmScreenWipe1454SliceTests
             "end", "pause True 1", "freeze True",
             "begin", "overlay", "end", "update", "done",
             "begin", "overlay", "end", "update", "done",
-            "dispose new", "dispose old", "freeze False", "pause False 1", "reset time"
+            "dispose old", "dispose new", "freeze False", "pause False 1", "reset time"
         }, host.Events);
 
         var capped = new Host(0, 24, 60) { CapFps = true };
