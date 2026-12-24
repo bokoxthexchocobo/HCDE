@@ -14,3 +14,11 @@ corrupted commands. The interpreter also caps non-yielding work per
 tick. Live renderer playback remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Checked SNDSEQ opcode decoding, playback and delay waits, mode selection,
+child completion, script mutation, and destruction against the native
+interpreter. No new behavioral findings in the reviewed scope. Coverage,
+strict re-audit, and all 14 test projects passed. Live playback remains
+unverified.
