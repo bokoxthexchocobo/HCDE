@@ -20,3 +20,10 @@ and zero soft warnings. Live OpenAL and EFX integration remain outside
 the tested scope.
 
 All 14 solution test projects passed with zero failures.
+
+## Follow-up audit
+
+Reviewed error retrieval and reporting, effect fallback and cache behavior,
+parameter clamps, and removal of adjacent stopped sources against the native
+functions. No new findings in the reviewed scope. Port coverage and strict
+re-audit passed. The full gate passed all 14 projects with zero failures.
