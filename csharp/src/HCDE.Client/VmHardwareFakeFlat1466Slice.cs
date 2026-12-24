@@ -125,7 +125,11 @@ public sealed class VmHardwareFakeFlat1466Slice(int skyFlat, int pipelineCount)
 
     private static Sector ApplyTransferColors(Sector destination, Sector control)
     {
-        var result = destination with { Colormap = control.Colormap, SpecialColors = control.SpecialColors };
+        var result = destination with
+        {
+            Colormap = control.Colormap,
+            SpecialColors = Array.AsReadOnly(control.SpecialColors.ToArray())
+        };
         if (control.NoFakeLight) return result;
         return result with
         {

@@ -12,3 +12,10 @@ clipped fake floors, pipeline height sources, and cache reset.
 Live hardware renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Fake-flat color transfers now snapshot the control sector's special
+colors. Regression coverage verifies that a cached sector retains its
+colors and picks up changes after the cache clears. Port coverage,
+strict re-audit, and all 14 projects passed.

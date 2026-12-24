@@ -73,6 +73,21 @@ public class VmHardwareFakeFlat1466SliceTests
     }
 
     [Fact]
+    public void CachedTransferColorsDoNotAliasTheControlSector()
+    {
+        uint[] colors = [0xff112233];
+        var control = Sector(2, 32, 96, 20, 21) with { SpecialColors = colors };
+        var source = Sector(1, 0, 128, 10, 11) with { HeightSector = control };
+        var resolver = new Fake(Sky, 2);
+        var result = resolver.GetSector(source, Fake.Area.Below);
+        colors[0] = 0xffabcdef;
+        Assert.Equal(0xff112233u, Assert.Single(result.SpecialColors));
+        Assert.Same(result, resolver.GetSector(source, Fake.Area.Below));
+        resolver.Clear();
+        Assert.Equal(0xffabcdefu, Assert.Single(resolver.GetSector(source, Fake.Area.Below).SpecialColors));
+    }
+
+    [Fact]
     public void OverlappingBackSectorReusesItsCopyUntilTheCacheClears()
     {
         var source = Sector(1, 32, 16, 10, 11) with { Overlapping = true };
