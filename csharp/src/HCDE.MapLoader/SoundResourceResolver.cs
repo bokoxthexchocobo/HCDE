@@ -25,32 +25,7 @@ public static class SoundResourceResolver
 
     public static bool TryResolvePlayerSound(PlayLevel level, string sound, string className,
         out string resolved, out string? error, int gender = 0, Func<string, bool>? isAvailable = null)
-    {
-        if (gender is < 0 or > 2) throw new ArgumentOutOfRangeException(nameof(gender));
-        resolved = sound; error = null;
-        var definitions = level.PlayerSounds;
-        if (definitions.Count == 0) return true;
-        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        while (true)
-        {
-            var slot = resolved;
-            if (!definitions.Any(p => p.Slot.Equals(slot, StringComparison.OrdinalIgnoreCase))) return true;
-            if (!visited.Add(slot)) { error = "sound-player-alias-cycle"; return false; }
-            HCDE.Gamedata.SndInfoPlayerSound? Find(string name)
-            {
-                var entries = definitions.Where(p => p.ClassName.Equals(name, StringComparison.OrdinalIgnoreCase)).ToArray();
-                if (entries.Length == 0) return null;
-                var selectedGender = entries.Any(p => p.Gender == gender) ? gender : entries.Min(p => p.Gender);
-                bool Matches(HCDE.Gamedata.SndInfoPlayerSound p) => p.Slot.Equals(slot, StringComparison.OrdinalIgnoreCase)
-                    && (isAvailable?.Invoke(p.Target) ?? true);
-                return entries.FirstOrDefault(p => p.Gender == selectedGender && Matches(p))
-                    ?? (selectedGender != 0 ? entries.FirstOrDefault(p => p.Gender == 0 && Matches(p)) : null);
-            }
-            var definition = Find(className) ?? Find(definitions[0].ClassName);
-            if (definition is null) { resolved = ""; return true; }
-            resolved = definition.Target;
-        }
-    }
+        => VmDoomPlayerSound1448Slice.TryResolveSlot(level, sound, className, out resolved, out error, gender, isAvailable);
 
     /// <summary>Native player lookup considers linked sounds available without picking random replacements.</summary>
     public static bool IsPlayerSoundAvailable(PlayLevel level, string target, IReadOnlySet<string> resources)
@@ -65,7 +40,7 @@ public static class SoundResourceResolver
             || resources.Contains(resource);
     }
 
-    private static bool TryGetNamedValue<T>(IReadOnlyDictionary<string, T> values, string name, out T value)
+    internal static bool TryGetNamedValue<T>(IReadOnlyDictionary<string, T> values, string name, out T value)
     {
         if (values.TryGetValue(name, out value!)) return true;
         foreach (var pair in values)
