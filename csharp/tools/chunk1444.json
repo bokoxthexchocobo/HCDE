@@ -1,0 +1,244 @@
+[
+  {
+    "name": "doom-sound-emitter-dispatch-chunk1444",
+    "bucket": "conversion",
+    "note": "Port Doom gameplay sound dispatch, source controls, and compatibility filtering.",
+    "auditSeams": "Typed host supplies gameplay state and playback or control operations. Existing sound flag values and spatial axis conversion are reused. Live actor and renderer binding remain outside the tested scope.",
+    "auditRationale": "Twenty-five complete functions in s_doomsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "S_SoundPitch maps to s_doomsound.cpp 443-446; S_Sound(non-positional) maps to s_doomsound.cpp 448-451; VerifyActorSound maps to s_doomsound.cpp 539-558; DoomSoundEngine::StopChannel maps to s_doomsound.cpp 566-573; S_SoundPitchActor maps to s_doomsound.cpp 581-611; S_Sound(AActor*) maps to s_doomsound.cpp 613-616; S_SoundMinMaxDist maps to s_doomsound.cpp 626-637; S_Sound(FPolyObj*) maps to s_doomsound.cpp 645-649; S_Sound(FLevelLocals*) maps to s_doomsound.cpp 657-663; S_Sound(sector_t*) maps to s_doomsound.cpp 671-675; S_PlaySoundPitch maps to s_doomsound.cpp 685-707; S_PlaySound maps to s_doomsound.cpp 709-712; A_StartSound maps to s_doomsound.cpp 714-717; A_PlaySound maps to s_doomsound.cpp 719-724; S_StopSound(AActor*) maps to s_doomsound.cpp 734-737; S_StopActorSounds maps to s_doomsound.cpp 747-750; S_StopSound(sector_t*) maps to s_doomsound.cpp 760-763; S_StopSound(FPolyObj*) maps to s_doomsound.cpp 773-776; S_RelinkSound maps to s_doomsound.cpp 786-791; S_ChangeActorSoundVolume maps to s_doomsound.cpp 799-802; S_ChangeActorSoundPitch maps to s_doomsound.cpp 810-813; S_GetSoundPlayingInfo(AActor*) maps to s_doomsound.cpp 822-825; S_GetSoundPlayingInfo(sector_t*) maps to s_doomsound.cpp 827-830; S_GetSoundPlayingInfo(FPolyObj*) maps to s_doomsound.cpp 832-835; S_IsActorPlayingSomething maps to s_doomsound.cpp 843-850",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmDoomSoundDispatch1444Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_SoundPitch",
+        "start": 443,
+        "end": 446,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LocalAndLegacyActionsResolveChannelAndCheckNoStopBeforePlaying"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Sound(non-positional)",
+        "start": 448,
+        "end": 451,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LocalAndLegacyActionsResolveChannelAndCheckNoStopBeforePlaying"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "VerifyActorSound",
+        "start": 539,
+        "end": 558,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.ActorDispatchAppliesPickupCompatibilityAndRumblePrecedence"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::StopChannel",
+        "start": 566,
+        "end": 573,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_SoundPitchActor",
+        "start": 581,
+        "end": 611,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.ActorDispatchAppliesPickupCompatibilityAndRumblePrecedence"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Sound(AActor*)",
+        "start": 613,
+        "end": 616,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.ActorDispatchAppliesPickupCompatibilityAndRumblePrecedence"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_SoundMinMaxDist",
+        "start": 626,
+        "end": 637,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LevelDispatchAndActorDistanceOverridePreserveEmitterData"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Sound(FPolyObj*)",
+        "start": 645,
+        "end": 649,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LevelDispatchAndActorDistanceOverridePreserveEmitterData"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Sound(FLevelLocals*)",
+        "start": 657,
+        "end": 663,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LevelDispatchAndActorDistanceOverridePreserveEmitterData"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_Sound(sector_t*)",
+        "start": 671,
+        "end": 675,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LevelDispatchAndActorDistanceOverridePreserveEmitterData"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_PlaySoundPitch",
+        "start": 685,
+        "end": 707,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LocalAndLegacyActionsResolveChannelAndCheckNoStopBeforePlaying"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_PlaySound",
+        "start": 709,
+        "end": 712,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LocalAndLegacyActionsResolveChannelAndCheckNoStopBeforePlaying"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "A_StartSound",
+        "start": 714,
+        "end": 717,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LocalAndLegacyActionsResolveChannelAndCheckNoStopBeforePlaying"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "A_PlaySound",
+        "start": 719,
+        "end": 724,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LocalAndLegacyActionsResolveChannelAndCheckNoStopBeforePlaying"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_StopSound(AActor*)",
+        "start": 734,
+        "end": 737,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_StopActorSounds",
+        "start": 747,
+        "end": 750,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_StopSound(sector_t*)",
+        "start": 760,
+        "end": 763,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_StopSound(FPolyObj*)",
+        "start": 773,
+        "end": 776,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_RelinkSound",
+        "start": 786,
+        "end": 791,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_ChangeActorSoundVolume",
+        "start": 799,
+        "end": 802,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_ChangeActorSoundPitch",
+        "start": 810,
+        "end": 813,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_GetSoundPlayingInfo(AActor*)",
+        "start": 822,
+        "end": 825,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_GetSoundPlayingInfo(sector_t*)",
+        "start": 827,
+        "end": 830,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_GetSoundPlayingInfo(FPolyObj*)",
+        "start": 832,
+        "end": 835,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.StopRelinkAndChangeUseTheirOwnCompatibilityRules"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_IsActorPlayingSomething",
+        "start": 843,
+        "end": 850,
+        "tests": [
+          "VmDoomSoundDispatch1444SliceTests.LocalAndLegacyActionsResolveChannelAndCheckNoStopBeforePlaying"
+        ]
+      }
+    ],
+    "nativeLoc": 187,
+    "managedLoc": 175,
+    "conversionManagedCommit": "e146f2e83ce89c661a3c5f17ad12bdc9afaca410"
+  }
+]
