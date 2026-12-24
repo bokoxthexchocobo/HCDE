@@ -1,0 +1,39 @@
+[
+  {
+    "name": "wall-decal-clipping-vertices-chunk1465",
+    "bucket": "conversion",
+    "note": "Port wall decal placement, edge clipping, UV flips, lighting data, vertex upload and batch dispatch.",
+    "auditSeams": "The host supplies texture metadata, vertex upload and draw-list submission. Managed vertex types keep world and packed renderer axis order explicit. Live decal rendering remains unverified.",
+    "auditRationale": "Two complete, previously uncredited functions in hw_decal.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "HWWall::ProcessDecal maps to hw_decal.cpp 190-422; HWWall::ProcessDecals maps to hw_decal.cpp 430-445",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmWallDecal1465Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_decal.cpp",
+        "symbol": "HWWall::ProcessDecal",
+        "start": 190,
+        "end": 422,
+        "tests": [
+          "VmWallDecal1465SliceTests.ClippingPreservesUvCoordinatesAndUploadsRendererAxisOrder",
+          "VmWallDecal1465SliceTests.PeggingAndFlipsUseTheSelectedSectorAndPreserveMirrorLighting",
+          "VmWallDecal1465SliceTests.BatchComputesOneNormalAndRejectsUnmatchedOrInvisibleDecals"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_decal.cpp",
+        "symbol": "HWWall::ProcessDecals",
+        "start": 430,
+        "end": 445,
+        "tests": [
+          "VmWallDecal1465SliceTests.BatchComputesOneNormalAndRejectsUnmatchedOrInvisibleDecals"
+        ]
+      }
+    ],
+    "nativeLoc": 249,
+    "managedLoc": 164,
+    "conversionManagedCommit": "aad472debb848a140ed8a99bf007dad70fe85b45"
+  }
+]

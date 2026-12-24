@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 344831
+    "managedCSharpLoc": 344995
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 164189,
+    "convertedThisRunNative": 164438,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 201900,
+    "convertedThisRunManaged": 202064,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 324683,
+    "remainingNative": 324434,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 182716,
+    "convertedBehaviorNative": 182965,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 183403,
-    "convertedBehaviorManaged": 211571,
+    "combinedBehaviorNative": 183652,
+    "convertedBehaviorManaged": 211735,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -54417,6 +54417,43 @@
         "nativeLoc": 183,
         "managedLoc": 160,
         "conversionManagedCommit": "635c8651a15e644d714eb5b5936db22155164a0d"
+      },
+      {
+        "name": "wall-decal-clipping-vertices-chunk1465",
+        "bucket": "conversion",
+        "note": "Port wall decal placement, edge clipping, UV flips, lighting data, vertex upload and batch dispatch.",
+        "auditSeams": "The host supplies texture metadata, vertex upload and draw-list submission. Managed vertex types keep world and packed renderer axis order explicit. Live decal rendering remains unverified.",
+        "auditRationale": "Two complete, previously uncredited functions in hw_decal.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "HWWall::ProcessDecal maps to hw_decal.cpp 190-422; HWWall::ProcessDecals maps to hw_decal.cpp 430-445",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmWallDecal1465Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_decal.cpp",
+            "symbol": "HWWall::ProcessDecal",
+            "start": 190,
+            "end": 422,
+            "tests": [
+              "VmWallDecal1465SliceTests.ClippingPreservesUvCoordinatesAndUploadsRendererAxisOrder",
+              "VmWallDecal1465SliceTests.PeggingAndFlipsUseTheSelectedSectorAndPreserveMirrorLighting",
+              "VmWallDecal1465SliceTests.BatchComputesOneNormalAndRejectsUnmatchedOrInvisibleDecals"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_decal.cpp",
+            "symbol": "HWWall::ProcessDecals",
+            "start": 430,
+            "end": 445,
+            "tests": [
+              "VmWallDecal1465SliceTests.BatchComputesOneNormalAndRejectsUnmatchedOrInvisibleDecals"
+            ]
+          }
+        ],
+        "nativeLoc": 249,
+        "managedLoc": 164,
+        "conversionManagedCommit": "aad472debb848a140ed8a99bf007dad70fe85b45"
       }
     ],
     "behaviorNativeChecksum": 508086,
