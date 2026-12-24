@@ -12,3 +12,9 @@ the time limit, renderer call order, and resource disposal. Live
 renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+The heat kernel now wraps only at the row edges. A non-power-of-two
+fixture verifies that interior pixels use their immediate neighbors.
+Port coverage, strict re-audit, and all 14 test projects passed.

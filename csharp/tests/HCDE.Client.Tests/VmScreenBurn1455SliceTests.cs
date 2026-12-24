@@ -67,6 +67,16 @@ public class VmScreenBurn1455SliceTests
     }
 
     [Fact]
+    public void HeatWrapsRowsWhoseWidthIsNotAPowerOfTwo()
+    {
+        var controller = new Burn(() => 0, new Host());
+        var heat = new byte[21];
+        heat[7] = 80;
+        Assert.Equal(10, controller.Calculate(heat, 3, 2, 0));
+        Assert.Equal(new byte[] { 19, 19, 19, 9, 9, 9 }, heat[..6]);
+    }
+
+    [Fact]
     public void HeatStopsWhenEveryVisiblePixelMeetsTheNativeThreshold()
     {
         var controller = new Burn(() => throw new InvalidOperationException("Density has no sparks."), new Host());

@@ -111,8 +111,9 @@ public sealed class VmScreenBurn1455Slice(Func<byte> nextRandom, VmScreenBurn145
             for (var x = 0; x < width; x++)
             {
                 var bottom = heat[lower + x];
-                var value = (heat[upper + ((x - 1) & rowMask)] + heat[upper + x]
-                    + heat[upper + ((x + 1) & rowMask)] + bottom) >> 2;
+                var left = x == 0 ? width - 1 : x - 1;
+                var right = x == width - 1 ? 0 : x + 1;
+                var value = (heat[upper + left] + heat[upper + x] + heat[upper + right] + bottom) >> 2;
                 if (value > 1) value--;
                 heat[y + x] = (byte)value;
                 heat[y + width + x] = (byte)((value + bottom) >> 1);
