@@ -125,6 +125,28 @@ public class VmVideoMode1456SliceTests
     }
 
     [Fact]
+    public void ResolutionReplacementKeepsTheLiveFrameUntilACandidateSucceeds()
+    {
+        var host = new Host();
+        var mode = new Video(host);
+        mode.InitializeScreen();
+        var previous = mode.Screen;
+        host.Candidates.Enqueue(() => new Frame("bad", new(800, 600), host.Events, fail: true));
+        host.Candidates.Enqueue(() => null);
+        host.Candidates.Enqueue(() => null);
+        Assert.False(mode.SetResolution());
+        Assert.Same(previous, mode.Screen);
+        Assert.Contains("dispose bad", host.Events);
+        Assert.DoesNotContain("dispose dummy", host.Events);
+
+        var winner = new Frame("winner", new(800, 600), host.Events);
+        host.Candidates.Enqueue(() => winner);
+        Assert.True(mode.SetResolution());
+        Assert.Same(winner, mode.Screen);
+        Assert.Equal(new[] { "init winner", "dispose dummy" }, host.Events.TakeLast(2));
+    }
+
+    [Fact]
     public void UnavailableRenderersLeaveStartupWithoutAFramebuffer()
     {
         var host = new Host { HasVulkan = false, HasSoftwareRenderer = false };

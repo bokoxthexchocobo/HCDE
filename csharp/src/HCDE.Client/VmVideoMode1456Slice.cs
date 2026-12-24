@@ -166,6 +166,7 @@ public sealed class VmVideoMode1456Slice(VmVideoMode1456Slice.Host host)
         }
         if (candidate is null) return false;
 
+        var previous = Screen;
         Screen = candidate;
         var ready = false;
         try
@@ -187,8 +188,12 @@ public sealed class VmVideoMode1456Slice(VmVideoMode1456Slice.Host host)
         {
             if (!ready)
             {
-                Screen = null;
+                Screen = previous;
                 candidate.Dispose();
+            }
+            else if (!ReferenceEquals(previous, candidate))
+            {
+                previous?.Dispose();
             }
         }
     }

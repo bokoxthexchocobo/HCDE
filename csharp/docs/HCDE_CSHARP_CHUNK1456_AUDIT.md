@@ -12,3 +12,10 @@ the Vulkan, OpenGL and software fallback sequence, and startup
 failure. Live platform renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Resolution replacement now keeps the current framebuffer through failed
+candidate initialization and disposes it only after a replacement
+initializes. The regression test checks both transitions.
+Port coverage, strict re-audit, and all 14 test projects passed.
