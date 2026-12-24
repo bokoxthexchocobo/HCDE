@@ -28,6 +28,17 @@ public class VmDoomLevelMesh1469SliceTests
     }
 
     [Fact]
+    public void WallPlaneUsesTheNativeDoubleReciprocalBeforeRounding()
+    {
+        var sector = Sector(0, 1);
+        var side = new Mesh.Side(0, sector, sector, null, Vector2.Zero, new(4, 1), 0, 0);
+        var surface = Assert.Single(new Mesh(Sky, _ => false).Build([side], []).Surfaces);
+        var reciprocal = (float)(1 / Math.Sqrt(17));
+        Assert.Equal((double)reciprocal, surface.Plane.Normal.X);
+        Assert.Equal((double)(-4 * reciprocal), surface.Plane.Normal.Y);
+    }
+
+    [Fact]
     public void TwoSidedWallsOmitSharedFloorSidesAndKeepSkyUpperWallsWithoutTextures()
     {
         var shared = new Mesh.Floor3D(Sector(8, 12));

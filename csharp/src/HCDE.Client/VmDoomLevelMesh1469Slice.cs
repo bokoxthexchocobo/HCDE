@@ -175,10 +175,10 @@ public sealed class VmDoomLevelMesh1469Slice(int skyFlat, Func<int, bool> isText
     private static Sky.PlaneEquation ToWallPlane(Vector3 first, Vector3 second, Vector3 third)
     {
         var normal = Vector3.Cross(second - first, third - second);
-        var length = normal.Length();
-        if (length != 0)
-            normal *= 1 / length;
-        return new(new(normal.X, normal.Y, normal.Z), Vector3.Dot(first, normal));
+        var length = Math.Sqrt(normal.X * normal.X + normal.Y * normal.Y + normal.Z * normal.Z);
+        if (length != 0) normal *= (float)(1 / length);
+        var distance = first.X * normal.X + first.Y * normal.Y + first.Z * normal.Z;
+        return new(new(normal.X, normal.Y, normal.Z), distance);
     }
 
     private bool IsSky(Sector sector) => sector.CeilingTexture == skyFlat;
@@ -187,5 +187,5 @@ public sealed class VmDoomLevelMesh1469Slice(int skyFlat, Func<int, bool> isText
         new(HeightAt(plane, a), HeightAt(plane, b));
 
     private static float HeightAt(Sky.PlaneEquation plane, Vector2 point) =>
-        (float)plane.HeightAt(new(point.X, point.Y, 0));
+        (float)((plane.D + plane.Normal.X * point.X + plane.Normal.Y * point.Y) * (-1.0 / plane.Normal.Z));
 }

@@ -13,3 +13,7 @@ surfaces use a deterministic false sky flag. Live renderer integration
 remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit aligned the wall-plane normalization and distance arithmetic with
+the native float and double intermediate types. Height evaluation now multiplies
+by the plane's negative reciprocal, matching native evaluation order.
