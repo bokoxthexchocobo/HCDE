@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 341108
+    "managedCSharpLoc": 341257
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 159836,
+    "convertedThisRunNative": 160042,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 198146,
+    "convertedThisRunManaged": 198295,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 329036,
+    "remainingNative": 328830,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 178363,
+    "convertedBehaviorNative": 178569,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 179050,
-    "convertedBehaviorManaged": 207817,
+    "combinedBehaviorNative": 179256,
+    "convertedBehaviorManaged": 207966,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -52292,6 +52292,142 @@
         "nativeLoc": 208,
         "managedLoc": 122,
         "conversionManagedCommit": "d0c49e1b4d6339593e95d7ac06ae999310a8ffab"
+      },
+      {
+        "name": "sound-sequence-save-state-chunk1442",
+        "bucket": "conversion",
+        "note": "Port sound sequence save state, node data updates, choices and mode comparisons.",
+        "auditSeams": "The managed snapshot stores typed source identifiers, list order and parent-child relationships. Restore resolves sequence and choice names through the current catalog and reapplies attenuation. Invalid offsets and cyclic relationships are reported. Native save archive interoperability and live renderer playback remain outside the tested scope.",
+        "auditRationale": "Thirteen complete functions in s_sndseq.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "DSeqNode::Serialize maps to s_sndseq.cpp 308-389; DSeqNode::AddChoice maps to s_sndseq.cpp 428-434; DSeqNode::GetSequenceName maps to s_sndseq.cpp 446-449; DSeqActorNode::Serialize maps to s_sndseq.cpp 463-467; DSeqPolyNode::Serialize maps to s_sndseq.cpp 471-475; DSeqSectorNode::Serialize maps to s_sndseq.cpp 479-484; SN_GetSequenceOffset maps to s_sndseq.cpp 1405-1408; SN_ChangeNodeData maps to s_sndseq.cpp 1477-1495; DSeqNode::ChangeData maps to s_sndseq.cpp 1497-1511; FindMode maps to s_sndseq.cpp 1521-1543; FindModeDeep maps to s_sndseq.cpp 1553-1563; SN_AreModesSame(int) maps to s_sndseq.cpp 1573-1587; SN_AreModesSame(FName) maps to s_sndseq.cpp 1598-1607",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSoundSequenceState1442Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "DSeqNode::Serialize",
+            "start": 308,
+            "end": 389,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.SnapshotRestoresChildLinksSourceOrderAndChoicesByName",
+              "VmSoundSequenceState1442SliceTests.RestoresAllSourceKindsAndAppliesRelativeDataChanges"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "DSeqNode::AddChoice",
+            "start": 428,
+            "end": 434,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.SnapshotRestoresChildLinksSourceOrderAndChoicesByName"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "DSeqNode::GetSequenceName",
+            "start": 446,
+            "end": 449,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.SnapshotRestoresChildLinksSourceOrderAndChoicesByName"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "DSeqActorNode::Serialize",
+            "start": 463,
+            "end": 467,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.RestoresAllSourceKindsAndAppliesRelativeDataChanges"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "DSeqPolyNode::Serialize",
+            "start": 471,
+            "end": 475,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.RestoresAllSourceKindsAndAppliesRelativeDataChanges"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "DSeqSectorNode::Serialize",
+            "start": 479,
+            "end": 484,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.SnapshotRestoresChildLinksSourceOrderAndChoicesByName",
+              "VmSoundSequenceState1442SliceTests.RestoresAllSourceKindsAndAppliesRelativeDataChanges"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_GetSequenceOffset",
+            "start": 1405,
+            "end": 1408,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.RestoresAllSourceKindsAndAppliesRelativeDataChanges"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_ChangeNodeData",
+            "start": 1477,
+            "end": 1495,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.RestoresAllSourceKindsAndAppliesRelativeDataChanges"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "DSeqNode::ChangeData",
+            "start": 1497,
+            "end": 1511,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.RestoresAllSourceKindsAndAppliesRelativeDataChanges"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "FindMode",
+            "start": 1521,
+            "end": 1543,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.ModeComparisonsFollowNestedSelectionsAndDetectCycles"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "FindModeDeep",
+            "start": 1553,
+            "end": 1563,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.ModeComparisonsFollowNestedSelectionsAndDetectCycles"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_AreModesSame(int)",
+            "start": 1573,
+            "end": 1587,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.ModeComparisonsFollowNestedSelectionsAndDetectCycles"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_AreModesSame(FName)",
+            "start": 1598,
+            "end": 1607,
+            "tests": [
+              "VmSoundSequenceState1442SliceTests.ModeComparisonsFollowNestedSelectionsAndDetectCycles"
+            ]
+          }
+        ],
+        "nativeLoc": 206,
+        "managedLoc": 149,
+        "conversionManagedCommit": "2dfe8efa98eb6ab773fb66e3f598e89b7fcc0f64"
       }
     ],
     "behaviorNativeChecksum": 508086,
