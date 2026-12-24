@@ -13,3 +13,10 @@ new streams, and rollback order. The caller supplies the name CRC.
 Live engine save and rewind bindings remain unverified.
 
 Port coverage passed. Strict re-audit reported zero hard failures and zero soft warnings. The build completed with zero warnings and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Save loading preserves the current seed when rngseed is absent and
+reseeds the registry when rngs is absent. A partial state array replaces
+only the words it supplies. Regression coverage loads both forms.
+Port coverage, strict re-audit, and all 14 solution test projects passed.

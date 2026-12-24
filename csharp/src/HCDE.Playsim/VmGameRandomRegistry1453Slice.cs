@@ -23,8 +23,8 @@ public sealed class VmGameRandomRegistry1453Slice
     }
 
     public sealed record SavedStream([property: JsonPropertyName("crc")] uint NameCrc,
-        [property: JsonPropertyName("u")] IReadOnlyList<uint> Words);
-    public sealed record SavedState([property: JsonPropertyName("rngseed")] uint Seed,
+        [property: JsonPropertyName("u")] IReadOnlyList<uint>? Words);
+    public sealed record SavedState([property: JsonPropertyName("rngseed")] uint? Seed,
         [property: JsonPropertyName("rngs")] IReadOnlyList<SavedStream> Streams);
 
     private sealed class Domain
@@ -99,20 +99,20 @@ public sealed class VmGameRandomRegistry1453Slice
         return new(Seed, Array.AsReadOnly(streams));
     }
 
+    /// <summary>
+    /// Reseeds the registry, then overlays the fields present in the native save.
+    /// A short state array leaves the unprovided words at their current values.
+    /// </summary>
     public void ReadSave(SavedState save)
     {
-        var restored = new List<(Stream Stream, ulong State)>();
-        foreach (var entry in save.Streams)
+        Reset(save.Seed ?? Seed);
+        foreach (var entry in save.Streams ?? [])
         {
             var stream = entry.NameCrc == 0 ? authority.Unnamed.FirstOrDefault() : authority.Named.GetValueOrDefault(entry.NameCrc);
-            if (stream is null) continue;
-            if (entry.Words.Count != 2)
-                throw new ArgumentException("A saved random stream must have two state words.", nameof(save));
-            restored.Add((stream, entry.Words[0] | ((ulong)entry.Words[1] << 32)));
+            if (stream is null || entry.Words is not { Count: > 0 } words) continue;
+            var high = words.Count >= 2 ? words[1] : (uint)(stream.State >> 32);
+            stream.State = words[0] | ((ulong)high << 32);
         }
-        Reset(save.Seed);
-        foreach (var (stream, state) in restored)
-            stream.State = state;
     }
 
     public IReadOnlyList<ulong> WriteRollback() =>

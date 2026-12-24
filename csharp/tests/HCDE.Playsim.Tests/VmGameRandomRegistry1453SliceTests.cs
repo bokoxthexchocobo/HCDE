@@ -58,6 +58,23 @@ public class VmGameRandomRegistry1453SliceTests
     }
 
     [Fact]
+    public void SavePreservesTheSeedAndUntouchedWordsWhenFieldsAreAbsent()
+    {
+        var registry = Create();
+        var state = registry.Find("StateTics");
+        registry.Reset(Seed);
+        state.NextUInt32();
+        registry.ReadSave(JsonSerializer.Deserialize<VmGameRandomRegistry1453Slice.SavedState>("{}")!);
+        Assert.Equal(Seed, registry.Seed);
+        Assert.Equal(0xae23eb382b97a39bUL, state.State);
+
+        var partial = JsonSerializer.Deserialize<VmGameRandomRegistry1453Slice.SavedState>(
+            """{"rngs":[{"crc":3990451828,"u":[305419896]},{"crc":3990451828}]}""")!;
+        registry.ReadSave(partial);
+        Assert.Equal(0xae23eb3812345678UL, state.State);
+    }
+
+    [Fact]
     public void RollbackIncludesNamelessStreamsAndLeavesClientStateAlone()
     {
         var registry = Create();
