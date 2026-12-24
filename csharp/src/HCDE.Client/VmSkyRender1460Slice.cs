@@ -41,6 +41,8 @@ public sealed class VmSkyRender1460Slice(VmSkyGeometry1459Slice geometry, VmSkyR
         if (host.ReadBitmap(texture) is { } bitmap)
         {
             var pixels = bitmap.Pixels.Span;
+            if (bitmap.Width <= 0 || bitmap.Height <= 0 || (long)bitmap.Width * bitmap.Height > pixels.Length)
+                throw new InvalidOperationException($"Sky texture {texture.Id} has invalid bitmap dimensions or pixel data.");
             var top = VmPaletteBlend1396Slice.AverageColor(pixels[..checked(bitmap.Width * Math.Min(30, bitmap.Height))]);
             var bottom = bitmap.Height <= 30 ? top :
                 VmPaletteBlend1396Slice.AverageColor(pixels.Slice(checked((bitmap.Height - 30) * bitmap.Width),

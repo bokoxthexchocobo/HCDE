@@ -12,3 +12,10 @@ order, skybox face selection, and vertical stretch. Missing bitmaps
 use white caps. Live renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Cap-color sampling now rejects invalid bitmap dimensions or truncated
+pixel data before indexing or caching. A regression test verifies that
+a corrected bitmap can be read after the failed attempt. Port coverage,
+strict re-audit, and all 14 solution test projects passed.

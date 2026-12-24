@@ -85,6 +85,19 @@ public class VmSkyRender1460SliceTests
     }
 
     [Fact]
+    public void InvalidBitmapIsRejectedWithoutCachingCapColors()
+    {
+        using var geometry = new Geo(() => new Buffer());
+        var host = new Host { Bitmap = new(2, 60, new uint[60]) };
+        var renderer = new Sky(geometry, host);
+        var texture = new Sky.Texture(7, 2, 60);
+        Assert.Throws<InvalidOperationException>(() => renderer.GetCapColors(texture));
+        host.Bitmap = new(1, 1, new uint[] { 0xff123456 });
+        Assert.Equal(new Sky.CapColors(0xff123456, 0xff123456), renderer.GetCapColors(texture));
+        Assert.Equal(2, host.Reads);
+    }
+
+    [Fact]
     public void SkyboxesChooseSeparateFacesOrWrappedSidesAndFlipOnlyTheTop()
     {
         using var geometry = new Geo(() => new Buffer());
