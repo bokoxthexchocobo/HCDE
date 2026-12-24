@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 345457
+    "managedCSharpLoc": 345648
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 165009,
+    "convertedThisRunNative": 165375,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 202526,
+    "convertedThisRunManaged": 202717,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 323863,
+    "remainingNative": 323497,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 183536,
+    "convertedBehaviorNative": 183902,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 184223,
-    "convertedBehaviorManaged": 212197,
+    "combinedBehaviorNative": 184589,
+    "convertedBehaviorManaged": 212388,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -54686,6 +54686,118 @@
         "nativeLoc": 177,
         "managedLoc": 146,
         "conversionManagedCommit": "69bd41fad00656ed993901182d48e90c00efb880"
+      },
+      {
+        "name": "hardware-level-mesh-surfaces-chunk1469",
+        "bucket": "conversion",
+        "note": "Port wall and subsector plane construction, surface UV indices, and triangle emission.",
+        "auditSeams": "The caller supplies map sectors, sidedefs, subsectors and resolved texture visibility. Undefined native sky flags on non-sky surfaces default to false. Live renderer integration remains unverified.",
+        "auditRationale": "Ten complete, previously uncredited functions in doom_levelmesh.cpp. The native control-sector stub is excluded.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "DoomLevelMesh::DoomLevelMesh maps to doom_levelmesh.cpp 22-74; DoomLevelMesh::CreateSideSurfaces maps to doom_levelmesh.cpp 76-259; DoomLevelMesh::CreateFloorSurface maps to doom_levelmesh.cpp 261-295; DoomLevelMesh::CreateCeilingSurface maps to doom_levelmesh.cpp 297-332; DoomLevelMesh::CreateSubsectorSurfaces maps to doom_levelmesh.cpp 334-358; DoomLevelMesh::IsTopSideSky maps to doom_levelmesh.cpp 360-363; DoomLevelMesh::IsTopSideVisible maps to doom_levelmesh.cpp 365-369; DoomLevelMesh::IsBottomSideVisible maps to doom_levelmesh.cpp 371-375; DoomLevelMesh::IsSkySector maps to doom_levelmesh.cpp 377-380; DoomLevelMesh::IsDegenerate maps to doom_levelmesh.cpp 388-402",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmDoomLevelMesh1469Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::DoomLevelMesh",
+            "start": 22,
+            "end": 74,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.OneSidedWallsEmitNativeQuadOrderPlaneAndTriangleIndices",
+              "VmDoomLevelMesh1469SliceTests.SubsectorPlanesKeepWindingAndFlipTheControlPlanes",
+              "VmDoomLevelMesh1469SliceTests.DegenerateWallTrianglesAreSkippedWithoutChangingSurfaceOffsets"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::CreateSideSurfaces",
+            "start": 76,
+            "end": 259,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.OneSidedWallsEmitNativeQuadOrderPlaneAndTriangleIndices",
+              "VmDoomLevelMesh1469SliceTests.TwoSidedWallsOmitSharedFloorSidesAndKeepSkyUpperWallsWithoutTextures",
+              "VmDoomLevelMesh1469SliceTests.DegenerateWallTrianglesAreSkippedWithoutChangingSurfaceOffsets"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::CreateFloorSurface",
+            "start": 261,
+            "end": 295,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.SubsectorPlanesKeepWindingAndFlipTheControlPlanes"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::CreateCeilingSurface",
+            "start": 297,
+            "end": 332,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.SubsectorPlanesKeepWindingAndFlipTheControlPlanes"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::CreateSubsectorSurfaces",
+            "start": 334,
+            "end": 358,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.SubsectorPlanesKeepWindingAndFlipTheControlPlanes"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::IsTopSideSky",
+            "start": 360,
+            "end": 363,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.TwoSidedWallsOmitSharedFloorSidesAndKeepSkyUpperWallsWithoutTextures"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::IsTopSideVisible",
+            "start": 365,
+            "end": 369,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.TwoSidedWallsOmitSharedFloorSidesAndKeepSkyUpperWallsWithoutTextures"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::IsBottomSideVisible",
+            "start": 371,
+            "end": 375,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.TwoSidedWallsOmitSharedFloorSidesAndKeepSkyUpperWallsWithoutTextures"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::IsSkySector",
+            "start": 377,
+            "end": 380,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.TwoSidedWallsOmitSharedFloorSidesAndKeepSkyUpperWallsWithoutTextures",
+              "VmDoomLevelMesh1469SliceTests.SubsectorPlanesKeepWindingAndFlipTheControlPlanes"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/doom_levelmesh.cpp",
+            "symbol": "DoomLevelMesh::IsDegenerate",
+            "start": 388,
+            "end": 402,
+            "tests": [
+              "VmDoomLevelMesh1469SliceTests.DegenerateWallTrianglesAreSkippedWithoutChangingSurfaceOffsets"
+            ]
+          }
+        ],
+        "nativeLoc": 366,
+        "managedLoc": 191,
+        "conversionManagedCommit": "9bb549c13482f474c83858f3b2e5de0a8d300103"
       }
     ],
     "behaviorNativeChecksum": 508086,
