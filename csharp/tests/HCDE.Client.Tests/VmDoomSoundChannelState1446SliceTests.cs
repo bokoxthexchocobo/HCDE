@@ -63,6 +63,9 @@ public class VmDoomSoundChannelState1446SliceTests
         Assert.Equal(new[] { 5, 2 }, backend.Channels.Select(channel => channel.State.Sound));
         Assert.Equal(new[] { 1.5f, 0.5f }, backend.Channels.Select(channel => channel.State.Pitch));
         Assert.All(backend.Channels, channel => Assert.Equal(Evicted | AbsoluteTime, channel.State.Flags));
+        codec.DrawNoiseDebug();
+        Assert.Equal(new[] { "lump2", "lump5" }, backend.Draw
+            .Where(cell => cell.X == 0 && cell.Color == Color.Grey).Select(cell => cell.Text));
     }
 
     [Fact]

@@ -33,7 +33,9 @@ def countable_loc_in_file(path: Path) -> int:
 def physical_loc(path: Path) -> int:
     if not path.is_file():
         return 0
-    return len(path.read_text(encoding="utf-8", errors="replace").splitlines())
+    # Iterate by file newlines so embedded control codes do not count as line breaks.
+    with path.open(encoding="utf-8", errors="replace") as source:
+        return sum(1 for _ in source)
 
 
 def commit_src_additions(sha: str, source_files: list[str] | None = None) -> int:

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "doom-active-sound-channel-state-chunk1446",
+    "bucket": "conversion",
+    "note": "Port Doom live sound channel save and restore and the sound diagnostic overlay.",
+    "auditSeams": "A typed host supplies active channels, sample offsets, restore operations and debug drawing. The managed snapshot preserves original start times and validates sources before restore. Native archive interoperability and live renderer wiring remain outside the tested scope.",
+    "auditRationale": "Four complete functions in s_doomsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "Serialize(FSoundChan) maps to s_doomsound.cpp 918-952; S_SerializeSounds maps to s_doomsound.cpp 960-1014; DoomSoundEngine::NoiseDebug maps to s_doomsound.cpp 1297-1416; sounddebug maps to s_doomsound.cpp 1418-1422",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmDoomSoundChannelState1446Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "Serialize(FSoundChan)",
+        "start": 918,
+        "end": 952,
+        "tests": [
+          "VmDoomSoundChannelState1446SliceTests.CaptureUsesSampleOffsetsAndRestorePreservesOrderAndLegacyPitch",
+          "VmDoomSoundChannelState1446SliceTests.RestoreValidatesBeforeStoppingAndCaptureFailureUnpauses"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "S_SerializeSounds",
+        "start": 960,
+        "end": 1014,
+        "tests": [
+          "VmDoomSoundChannelState1446SliceTests.CaptureUsesSampleOffsetsAndRestorePreservesOrderAndLegacyPitch",
+          "VmDoomSoundChannelState1446SliceTests.RestoreValidatesBeforeStoppingAndCaptureFailureUnpauses"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::NoiseDebug",
+        "start": 1297,
+        "end": 1416,
+        "tests": [
+          "VmDoomSoundChannelState1446SliceTests.DebugDrawShowsOldestFirstWithMapAxisOrderAndScreenLimit",
+          "VmDoomSoundChannelState1446SliceTests.CaptureUsesSampleOffsetsAndRestorePreservesOrderAndLegacyPitch"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "sounddebug",
+        "start": 1418,
+        "end": 1422,
+        "tests": [
+          "VmDoomSoundChannelState1446SliceTests.DebugDrawShowsOldestFirstWithMapAxisOrderAndScreenLimit"
+        ]
+      }
+    ],
+    "nativeLoc": 215,
+    "managedLoc": 155,
+    "conversionManagedCommit": "160048ce5849b5405f7408bb001bdd928b928ab9"
+  }
+]
