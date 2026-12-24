@@ -19,7 +19,10 @@ public sealed class VmSkyPortal1461Slice(VmSkyPortal1461Slice.Level level, VmSky
 
     public sealed record Portal(int Id, PortalKind Kind, bool InSkybox = false, bool HasSkybox = false);
     public sealed record Surface(int Flat, PlaneEquation Equation, int PrimarySky = 0, int SecondarySky = 0,
-        double Reflectivity = 0, Portal? ValidatedPortal = null, int? PortalGroup = null, bool BlocksView = false);
+        double Reflectivity = 0, Portal? ValidatedPortal = null, int? PortalGroup = null, bool BlocksView = false)
+    {
+        public PortalKind? RawPortalKind { get; init; }
+    }
     public sealed record Sector(Surface Floor, Surface Ceiling, int SkyTransfer = 0)
     {
         public Surface GetSurface(PlaneSide side) => side == PlaneSide.Floor ? Floor : Ceiling;
@@ -43,7 +46,7 @@ public sealed class VmSkyPortal1461Slice(VmSkyPortal1461Slice.Level level, VmSky
     public sealed record View(Point Position, Point Direction, bool DoOutOfBounds = false, bool Orthographic = false,
         bool InFloorStack = false, bool InCeilingStack = false);
     public readonly record struct Heights(float Left, float Right);
-    public readonly record struct WallSpan(Heights Top, Heights Bottom);
+    public readonly record struct WallSpan(Heights Top, Heights Bottom, bool SkyHack = false);
     public readonly record struct SkyLayer(Texture? Texture, float XOffset);
     public sealed record SkyInfo(SkyLayer Main, SkyLayer Overlay, SkyLayer Mist, int TextureId, float YOffset,
         bool Mirrored, bool DoubleSky, bool Secondary, uint FadeColor);
