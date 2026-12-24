@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 340702
+    "managedCSharpLoc": 340984
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 159337,
+    "convertedThisRunNative": 159628,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 197740,
+    "convertedThisRunManaged": 198022,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 329535,
+    "remainingNative": 329244,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 177864,
+    "convertedBehaviorNative": 178155,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 178551,
-    "convertedBehaviorManaged": 207411,
+    "combinedBehaviorNative": 178842,
+    "convertedBehaviorManaged": 207693,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -52026,6 +52026,74 @@
         "nativeLoc": 267,
         "managedLoc": 257,
         "conversionManagedCommit": "790411429847d9c8139aecbc5db06a3029e8600a"
+      },
+      {
+        "name": "sndseq-compiler-chunk1440",
+        "bucket": "conversion",
+        "note": "Port the SNDSEQ compiler, override and legacy translation behavior.",
+        "auditSeams": "Uses the managed FScanner and a host sound-ID resolver, compiles ordinary and level-specific lumps, and creates a fresh chunk 1439 runtime from the resulting catalog. The compiler diagnoses unterminated first definitions as well as later ones. Live renderer playback remains outside the tested scope.",
+        "auditRationale": "Five complete functions in s_sndseq.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "AssignTranslations maps to s_sndseq.cpp 492-504; AssignHexenTranslations maps to s_sndseq.cpp 512-542; S_ClearSndSeq maps to s_sndseq.cpp 550-560; S_ParseSndSeq maps to s_sndseq.cpp 568-794; AddSequence maps to s_sndseq.cpp 796-804",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSoundSequenceCompiler1440Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "AssignTranslations",
+            "start": 492,
+            "end": 504,
+            "tests": [
+              "VmSoundSequenceCompiler1440SliceTests.CompilesOpcodeOperandsAndStopMetadata",
+              "VmSoundSequenceCompiler1440SliceTests.LevelOverrideRetainsSequenceIdAndSelectionRunsCompiledTarget",
+              "VmSoundSequenceCompiler1440SliceTests.HexenTranslationsOverrideExplicitIdsAndEachCompileStartsFresh"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "AssignHexenTranslations",
+            "start": 512,
+            "end": 542,
+            "tests": [
+              "VmSoundSequenceCompiler1440SliceTests.HexenTranslationsOverrideExplicitIdsAndEachCompileStartsFresh"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "S_ClearSndSeq",
+            "start": 550,
+            "end": 560,
+            "tests": [
+              "VmSoundSequenceCompiler1440SliceTests.HexenTranslationsOverrideExplicitIdsAndEachCompileStartsFresh"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "S_ParseSndSeq",
+            "start": 568,
+            "end": 794,
+            "tests": [
+              "VmSoundSequenceCompiler1440SliceTests.CompilesOpcodeOperandsAndStopMetadata",
+              "VmSoundSequenceCompiler1440SliceTests.LevelOverrideRetainsSequenceIdAndSelectionRunsCompiledTarget",
+              "VmSoundSequenceCompiler1440SliceTests.HexenTranslationsOverrideExplicitIdsAndEachCompileStartsFresh",
+              "VmSoundSequenceCompiler1440SliceTests.RejectsMalformedDefinitionsWithScannerDiagnostics"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "AddSequence",
+            "start": 796,
+            "end": 804,
+            "tests": [
+              "VmSoundSequenceCompiler1440SliceTests.CompilesOpcodeOperandsAndStopMetadata",
+              "VmSoundSequenceCompiler1440SliceTests.LevelOverrideRetainsSequenceIdAndSelectionRunsCompiledTarget"
+            ]
+          }
+        ],
+        "nativeLoc": 291,
+        "managedLoc": 282,
+        "conversionManagedCommit": "b6ade643be5c243045d39cc7f5295060aa474b47"
       }
     ],
     "behaviorNativeChecksum": 508086,
