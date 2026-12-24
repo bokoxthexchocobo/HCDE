@@ -13,3 +13,11 @@ sequence updates while running or paused. Live engine and renderer
 integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Compared renderer and engine lifecycle order, level-specific definition
+reloads, actor and level precaching, and listener and sequence updates
+with the native functions. No new behavioral findings in the reviewed
+scope. Port coverage, strict re-audit, and all 14 test projects passed.
+Live engine and renderer integration remains unverified.
