@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 340985
+    "managedCSharpLoc": 341100
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 159628,
+    "convertedThisRunNative": 159836,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 198023,
+    "convertedThisRunManaged": 198138,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 329244,
+    "remainingNative": 329036,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 178155,
+    "convertedBehaviorNative": 178363,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 178842,
-    "convertedBehaviorManaged": 207694,
+    "combinedBehaviorNative": 179050,
+    "convertedBehaviorManaged": 207809,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -52024,7 +52024,7 @@
           }
         ],
         "nativeLoc": 267,
-        "managedLoc": 257,
+        "managedLoc": 258,
         "conversionManagedCommit": "790411429847d9c8139aecbc5db06a3029e8600a"
       },
       {
@@ -52095,6 +52095,202 @@
         "nativeLoc": 291,
         "managedLoc": 283,
         "conversionManagedCommit": "b6ade643be5c243045d39cc7f5295060aa474b47"
+      },
+      {
+        "name": "sound-sequence-source-control-chunk1441",
+        "bucket": "conversion",
+        "note": "Port source-level sound sequence starts, stops, lookup, slot and precache queries.",
+        "auditSeams": "Existing compiler catalog supplies named and translated definitions. The host uses the chunk 1439 runtime for lifecycle and playback. Tests exercise typed actor, sector and polyobject sources. Live renderer integration remains outside the tested scope.",
+        "auditRationale": "Nineteen complete functions in s_sndseq.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "TwiddleSeqNum maps to s_sndseq.cpp 864-881; SN_StartSequence(AActor*, int) maps to s_sndseq.cpp 883-894; SN_StartSequence(sector_t*, int) maps to s_sndseq.cpp 906-917; SN_StartSequence(FPolyObj*, int) maps to s_sndseq.cpp 930-941; SN_StartSequence(AActor*, const char*) maps to s_sndseq.cpp 949-957; SN_StartSequence(AActor*, FName) maps to s_sndseq.cpp 959-967; SN_StartSequence(sector_t*, const char*) maps to s_sndseq.cpp 978-986; SN_StartSequence(sector_t*, FName) maps to s_sndseq.cpp 988-996; SN_StartSequence(FPolyObj*, const char*) maps to s_sndseq.cpp 1007-1015; FindSequence(const char*) maps to s_sndseq.cpp 1017-1026; FindSequence(FName) maps to s_sndseq.cpp 1028-1038; SN_CheckSequence maps to s_sndseq.cpp 1049-1066; SN_StopSequence(AActor*) maps to s_sndseq.cpp 1081-1084; SN_StopSequence(sector_t*) maps to s_sndseq.cpp 1093-1100; SN_StopSequence(FPolyObj*) maps to s_sndseq.cpp 1111-1114; SN_DoStop maps to s_sndseq.cpp 1116-1129; SN_IsMakingLoopingSound maps to s_sndseq.cpp 1164-1178; SN_GetSequenceSlot maps to s_sndseq.cpp 1416-1423; SN_MarkPrecacheSounds maps to s_sndseq.cpp 1442-1458",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSoundSequenceControl1441Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "TwiddleSeqNum",
+            "start": 864,
+            "end": 881,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.SlotAndPrecacheQueriesResolveNumericTranslations"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(AActor*, int)",
+            "start": 883,
+            "end": 894,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(sector_t*, int)",
+            "start": 906,
+            "end": 917,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SectorQueriesMaskStoredChannelFlagsAndStopOnlyTheNewestMatch"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(FPolyObj*, int)",
+            "start": 930,
+            "end": 941,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(AActor*, const char*)",
+            "start": 949,
+            "end": 957,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(AActor*, FName)",
+            "start": 959,
+            "end": 967,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(sector_t*, const char*)",
+            "start": 978,
+            "end": 986,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SectorQueriesMaskStoredChannelFlagsAndStopOnlyTheNewestMatch"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(sector_t*, FName)",
+            "start": 988,
+            "end": 996,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SectorQueriesMaskStoredChannelFlagsAndStopOnlyTheNewestMatch"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StartSequence(FPolyObj*, const char*)",
+            "start": 1007,
+            "end": 1015,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "FindSequence(const char*)",
+            "start": 1017,
+            "end": 1026,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "FindSequence(FName)",
+            "start": 1028,
+            "end": 1038,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_CheckSequence",
+            "start": 1049,
+            "end": 1066,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SectorQueriesMaskStoredChannelFlagsAndStopOnlyTheNewestMatch"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StopSequence(AActor*)",
+            "start": 1081,
+            "end": 1084,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StopSequence(sector_t*)",
+            "start": 1093,
+            "end": 1100,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SectorQueriesMaskStoredChannelFlagsAndStopOnlyTheNewestMatch"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_StopSequence(FPolyObj*)",
+            "start": 1111,
+            "end": 1114,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_DoStop",
+            "start": 1116,
+            "end": 1129,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.NumericReplacementStopsBeforeLookupWhileAnUnknownNameLeavesPlayback",
+              "VmSoundSequenceControl1441SliceTests.PolyobjectAndActorSharingAnIdKeepSeparateLifetimes"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_IsMakingLoopingSound",
+            "start": 1164,
+            "end": 1178,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SectorQueriesMaskStoredChannelFlagsAndStopOnlyTheNewestMatch"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_GetSequenceSlot",
+            "start": 1416,
+            "end": 1423,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SlotAndPrecacheQueriesResolveNumericTranslations"
+            ]
+          },
+          {
+            "file": "src/sound/s_sndseq.cpp",
+            "symbol": "SN_MarkPrecacheSounds",
+            "start": 1442,
+            "end": 1458,
+            "tests": [
+              "VmSoundSequenceControl1441SliceTests.SlotAndPrecacheQueriesResolveNumericTranslations"
+            ]
+          }
+        ],
+        "nativeLoc": 208,
+        "managedLoc": 114,
+        "conversionManagedCommit": "d0c49e1b4d6339593e95d7ac06ae999310a8ffab"
       }
     ],
     "behaviorNativeChecksum": 508086,
