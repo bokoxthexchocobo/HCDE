@@ -13,3 +13,10 @@ shader call order, and restoration after a draw failure. Live OpenGL
 integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Interleaved setup rejects invalid render-buffer dimensions before
+uploading uniforms. The regression test verifies that saved GL state
+is restored and no uniform upload occurs. Mode dispatch also uses a
+single mode sample. All 14 solution test projects passed.

@@ -52,7 +52,8 @@ public sealed class VmStereoInterleaved1458Slice(VmStereoInterleaved1458Slice.Ho
         if (host.GetEyeCount(allowVr: true) > 1)
             host.BlitToEyeTexture(host.CurrentEye, invalidate: false);
 
-        switch (host.CurrentMode)
+        var mode = host.CurrentMode;
+        switch (mode)
         {
             case Mode.GreenMagenta: stereo.PresentAnaglyph(false, true, false); break;
             case Mode.RedCyan: stereo.PresentAnaglyph(true, false, false); break;
@@ -60,7 +61,7 @@ public sealed class VmStereoInterleaved1458Slice(VmStereoInterleaved1458Slice.Ho
             case Mode.SideBySideFull:
             case Mode.SideBySideSquished:
             case Mode.SideBySideLetterbox:
-                stereo.PresentSideBySide((Stereo.SideBySideMode)host.CurrentMode);
+                stereo.PresentSideBySide((Stereo.SideBySideMode)mode);
                 break;
             case Mode.TopBottom: stereo.PresentTopBottom(); break;
             case Mode.Row: PresentInterleaved(Mode.Row); break;
@@ -72,6 +73,10 @@ public sealed class VmStereoInterleaved1458Slice(VmStereoInterleaved1458Slice.Ho
 
     private Uniforms Prepare(Shader shader)
     {
+        var (width, height) = host.RenderBufferSize;
+        if (width <= 0 || height <= 0)
+            throw new InvalidOperationException("Interleaved stereo requires a positive render buffer size.");
+
         host.BindOutputFramebuffer();
         host.ClearBorders();
         host.BindEyeTexture(0, 0);
@@ -87,7 +92,6 @@ public sealed class VmStereoInterleaved1458Slice(VmStereoInterleaved1458Slice.Ho
         var hardwareGamma = host.HardwareGammaActive;
         var colors = host.Colors;
         var viewport = host.ScreenViewport;
-        var (width, height) = host.RenderBufferSize;
         var uniforms = new Uniforms(
             hardwareGamma ? 1 : 1 / Math.Clamp(colors.Gamma, 0.1f, 4f),
             hardwareGamma ? 1 : Math.Clamp(colors.Contrast, 0.1f, 3f),

@@ -38,7 +38,7 @@ public class VmStereoInterleaved1458SliceTests
         public bool HardwareGammaActive { get; set; }
         public Present.ColorControls Colors { get; set; } = new(0, 4, -20, -1, 7, 3, 5);
         public Stereo.Rectangle ScreenViewport => new(0, 0, 750, 300);
-        public (int Width, int Height) RenderBufferSize => (1000, 500);
+        public (int Width, int Height) RenderBufferSize { get; set; } = (1000, 500);
         public int EyeCount { get; set; } = 2;
         public bool FailRender { get; set; }
         public Host() => Program = new Shader(Calls);
@@ -101,6 +101,16 @@ public class VmStereoInterleaved1458SliceTests
         Assert.Equal("restore", host.Calls[^1]);
         Assert.Equal(new Present.Uniforms(1, 1, 1, 0, 1, 8, 0, 255, .75f, .6f, 0, 0, 1),
             host.Program.Uploads[^1]);
+    }
+
+    [Fact]
+    public void InvalidRenderBufferSizeAbortsBeforeUploadingUniforms()
+    {
+        var host = new Host { CurrentMode = Present.Mode.Row, RenderBufferSize = (1000, 0) };
+        Assert.Throws<InvalidOperationException>(() => new Present(host).PresentStereo());
+        Assert.Empty(host.Program.Uploads);
+        Assert.DoesNotContain("output", host.Calls);
+        Assert.Equal("restore", host.Calls[^1]);
     }
 
     [Fact]
