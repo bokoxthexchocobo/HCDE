@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 337771
+    "managedCSharpLoc": 337932
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 156330,
+    "convertedThisRunNative": 156549,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 194809,
+    "convertedThisRunManaged": 194970,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 332542,
+    "remainingNative": 332323,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 174857,
+    "convertedBehaviorNative": 175076,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 175544,
-    "convertedBehaviorManaged": 204480,
+    "combinedBehaviorNative": 175763,
+    "convertedBehaviorManaged": 204641,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -50206,6 +50206,115 @@
         "nativeLoc": 196,
         "managedLoc": 149,
         "conversionManagedCommit": "c753c9a0dddc9454fce5ca991e82e2217a062e2e"
+      },
+      {
+        "name": "reverb-editor-fields-export-chunk1425",
+        "bucket": "conversion",
+        "note": "Port field editing, menu actions, save selection and reverb export.",
+        "auditSeams": "Reuses the managed registry and editor selection. Typed menu factories and a writer factory represent live VM and file services. Managed export uses the shifted Boolean mask, preserves negative fractional signs, and validates presets before opening output. Save indexes use strict bounds. Live menu binding is outside this scope.",
+        "auditRationale": "Ten complete functions in s_reverbedit.cpp.",
+        "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+        "auditPaddingReview": "ExportEnvironments maps to s_reverbedit.cpp 215-276; GetValue maps to s_reverbedit.cpp 278-301; SetValue maps to s_reverbedit.cpp 303-328; GrayCheck maps to s_reverbedit.cpp 330-334; GetSelectedEnvironment maps to s_reverbedit.cpp 336-349; FillSelectMenu maps to s_reverbedit.cpp 351-375; FillSaveMenu maps to s_reverbedit.cpp 379-407; GetSaveSelection maps to s_reverbedit.cpp 409-419; ToggleSaveSelection maps to s_reverbedit.cpp 421-430; savereverbs maps to s_reverbedit.cpp 433-445",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmReverbEditing1425Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "ExportEnvironments",
+            "start": 215,
+            "end": 276,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides",
+              "VmReverbEditing1425SliceTests.MenuFactoryControlsRowsAndExportChecksPresetBeforeOpening"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "GetValue",
+            "start": 278,
+            "end": 301,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "SetValue",
+            "start": 303,
+            "end": 328,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "GrayCheck",
+            "start": 330,
+            "end": 334,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "GetSelectedEnvironment",
+            "start": 336,
+            "end": 349,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides",
+              "VmReverbEditing1425SliceTests.MenuFactoryControlsRowsAndExportChecksPresetBeforeOpening"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "FillSelectMenu",
+            "start": 351,
+            "end": 375,
+            "tests": [
+              "VmReverbEditing1425SliceTests.MenuFactoryControlsRowsAndExportChecksPresetBeforeOpening"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "FillSaveMenu",
+            "start": 379,
+            "end": 407,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "GetSaveSelection",
+            "start": 409,
+            "end": 419,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "ToggleSaveSelection",
+            "start": 421,
+            "end": 430,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/s_reverbedit.cpp",
+            "symbol": "savereverbs",
+            "start": 433,
+            "end": 445,
+            "tests": [
+              "VmReverbEditing1425SliceTests.EditsAndSaveMenuExportOnlySelectedOverrides"
+            ]
+          }
+        ],
+        "nativeLoc": 219,
+        "managedLoc": 161,
+        "conversionManagedCommit": "e4ff9474f62027844c92ac9e8b78ccfd41df864c"
       }
     ],
     "behaviorNativeChecksum": 508086,
