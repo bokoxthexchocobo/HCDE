@@ -19,3 +19,13 @@ failures and zero soft warnings. Live decoding, OpenAL device calls and
 clock integration remain outside the tested scope.
 
 All 14 solution test projects passed with zero failures.
+
+## Follow-up audit
+
+Compared the eight credited functions with the native renderer and the
+recording backend tests. Reviewed PCM format selection, decoder disposal,
+read sizes, upload cleanup, loop scaling and bounds, disconnect recovery,
+clock conversion and audibility. No new findings within the tested scope.
+The managed byte-count guard and exception cleanup remain intentional.
+Coverage and strict re-audit passed.
+The fresh full gate passed all 14 projects with zero failures.
