@@ -15,6 +15,13 @@ public sealed class VmReverb1423Slice
         public float GetFloat(int index) => floats[index];
         public void SetInteger(int index, int value) => integers[index] = value;
         public void SetFloat(int index, float value) => floats[index] = value;
+        internal void Restore(Properties source)
+        {
+            source.integers.CopyTo(integers, 0);
+            source.floats.CopyTo(floats, 0);
+            Instance = source.Instance;
+            Flags = source.Flags;
+        }
         public Properties Copy()
         {
             var copy = new Properties { Instance = Instance, Flags = Flags };
