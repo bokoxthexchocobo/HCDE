@@ -1,0 +1,79 @@
+[
+  {
+    "name": "ambient-sound-lifecycle-chunk1438",
+    "bucket": "conversion",
+    "note": "Port ambient sound actor activation, ticking, deactivation and sound precache marks.",
+    "auditSeams": "Existing parsed SNDINFO ambient records feed the managed runtime. Host supplies actor hooks, sound resolution, playback, and randomness. Live playback remains outside the tested scope.",
+    "auditRationale": "Six complete functions in s_advsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native function ranges verified before tally insertion.",
+    "auditPaddingReview": "AAmbientSound::MarkAmbientSounds maps to s_advsound.cpp 1832-1842; GetTicker maps to s_advsound.cpp 1850-1866; AAmbientSound::Tick maps to s_advsound.cpp 1874-1943; AAmbientSound::Activate maps to s_advsound.cpp 1953-1986; AAmbientSound::Deactivate maps to s_advsound.cpp 1997-2013; DObject::MarkSound maps to s_advsound.cpp 2056-2062",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmAmbientSound1438Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "AAmbientSound::MarkAmbientSounds",
+        "start": 1832,
+        "end": 1842,
+        "tests": [
+          "VmAmbientSound1438SliceTests.ContinuousActorMarksLoopsAndStopsTheBodyChannel",
+          "VmAmbientSound1438SliceTests.LengthFallbackIsCachedPerSlotAndMissingSoundsAreHandled"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "GetTicker",
+        "start": 1850,
+        "end": 1866,
+        "tests": [
+          "VmAmbientSound1438SliceTests.RandomActorReschedulesAndAppliesScaledRolloffWhenOneDistanceIsZero"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "AAmbientSound::Tick",
+        "start": 1874,
+        "end": 1943,
+        "tests": [
+          "VmAmbientSound1438SliceTests.ContinuousActorMarksLoopsAndStopsTheBodyChannel",
+          "VmAmbientSound1438SliceTests.RandomActorReschedulesAndAppliesScaledRolloffWhenOneDistanceIsZero",
+          "VmAmbientSound1438SliceTests.LengthFallbackIsCachedPerSlotAndMissingSoundsAreHandled"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "AAmbientSound::Activate",
+        "start": 1953,
+        "end": 1986,
+        "tests": [
+          "VmAmbientSound1438SliceTests.ContinuousActorMarksLoopsAndStopsTheBodyChannel",
+          "VmAmbientSound1438SliceTests.RandomActorReschedulesAndAppliesScaledRolloffWhenOneDistanceIsZero",
+          "VmAmbientSound1438SliceTests.LengthFallbackIsCachedPerSlotAndMissingSoundsAreHandled"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "AAmbientSound::Deactivate",
+        "start": 1997,
+        "end": 2013,
+        "tests": [
+          "VmAmbientSound1438SliceTests.ContinuousActorMarksLoopsAndStopsTheBodyChannel",
+          "VmAmbientSound1438SliceTests.RandomActorReschedulesAndAppliesScaledRolloffWhenOneDistanceIsZero"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "DObject::MarkSound",
+        "start": 2056,
+        "end": 2062,
+        "tests": [
+          "VmAmbientSound1438SliceTests.ContinuousActorMarksLoopsAndStopsTheBodyChannel"
+        ]
+      }
+    ],
+    "nativeLoc": 156,
+    "managedLoc": 145,
+    "conversionManagedCommit": "51641be96d50dbf956ca6fed3b8785f6c1fcd6d5"
+  }
+]
