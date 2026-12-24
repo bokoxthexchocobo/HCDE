@@ -12,7 +12,7 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 339653
+    "managedCSharpLoc": 339654
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
@@ -20,7 +20,7 @@
     "runStartConvertedBehaviorManaged": 9671,
     "convertedThisRunNative": 158158,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 196691,
+    "convertedThisRunManaged": 196692,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
@@ -30,7 +30,7 @@
     "convertedBehaviorNative": 176685,
     "recognitionBehaviorNative": 687,
     "combinedBehaviorNative": 177372,
-    "convertedBehaviorManaged": 206362,
+    "convertedBehaviorManaged": 206363,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -50981,7 +50981,7 @@
           }
         ],
         "nativeLoc": 156,
-        "managedLoc": 278,
+        "managedLoc": 279,
         "conversionManagedCommit": "c2a6cef09d0c2bdf6be5d672167d25325c563b6f",
         "auditManagedLocJustification": "The managed port declares the typed OpenAL setup operations alongside an AudioStream adapter, shared worker synchronization, and rollback for partial initialization. It also validates source and buffer requests and guards new managed callback entry points against reentrant lifecycle changes."
       }

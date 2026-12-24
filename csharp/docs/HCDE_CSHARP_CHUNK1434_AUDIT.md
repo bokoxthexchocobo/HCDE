@@ -15,3 +15,12 @@ frame alignment, initialization rollback, and worker shutdown. Live OpenAL
 device integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Reviewed source borrowing, initialization rollback, callback dispatch, and
+worker shutdown against the native stream lifecycle. Cleanup previously
+returned a source to the free pool before checking whether OpenAL reset it.
+The fix reports reset errors and keeps the affected source out of the free
+pool. Buffer deletion is still attempted and any error is reported.
+A recording-backend regression test covers the failed reset.

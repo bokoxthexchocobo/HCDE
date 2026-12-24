@@ -246,13 +246,14 @@ public sealed class VmOpenAlStreamHost1434Slice : IDisposable
         {
             backend.Rewind(source);
             backend.ClearQueue(source);
-            channels.RegisterFreeSource(source);
+            if (backend.GetError() is { } error) backend.Report($"Could not reset stream source {source}: {error}");
+            else channels.RegisterFreeSource(source);
         }
         finally
         {
             var allocated = buffers.Where(id => id != 0).Distinct().ToArray();
             if (allocated.Length != 0) backend.DeleteBuffers(allocated);
-            backend.GetError();
+            if (backend.GetError() is { } error) backend.Report($"Could not release stream buffers: {error}");
         }
     }
 

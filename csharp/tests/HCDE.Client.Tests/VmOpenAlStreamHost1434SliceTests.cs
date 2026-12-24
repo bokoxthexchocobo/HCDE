@@ -19,6 +19,7 @@ public class VmOpenAlStreamHost1434SliceTests
         private readonly Queue<uint> queue = new();
         public Channel? Lowest { get; set; }
         public bool FailAllocation { get; set; }
+        public bool FailClear { get; set; }
         private bool error;
         public override float MusicVolume => 1;
         public override bool SupportsUhj => true;
@@ -58,7 +59,12 @@ public class VmOpenAlStreamHost1434SliceTests
         public override void Report(string message) => Calls.Add(message);
         public override void SetGain(uint source, float gain) => Calls.Add(FormattableString.Invariant($"gain:{gain}"));
         public override void SetStereoWidth(uint source, float width) => Calls.Add(FormattableString.Invariant($"width:{width}"));
-        public override void ClearQueue(uint source) { Calls.Add("clear"); queue.Clear(); }
+        public override void ClearQueue(uint source)
+        {
+            Calls.Add("clear");
+            if (FailClear) error = true;
+            else queue.Clear();
+        }
         public override void Upload(uint buffer, Format format, ReadOnlySpan<byte> data, int rate) =>
             Calls.Add($"upload:{buffer}:{format}:{data.Length}:{rate}");
         public override void Queue(uint source, uint buffer) => queue.Enqueue(buffer);
@@ -76,7 +82,7 @@ public class VmOpenAlStreamHost1434SliceTests
         {
             if (!error) return null;
             error = false;
-            return "allocation failed";
+            return "OpenAL error";
         }
     }
 
@@ -116,6 +122,20 @@ public class VmOpenAlStreamHost1434SliceTests
         Assert.Null(host.CreateStream(EmptyRequest with { Channels = (Channels)42 }));
         Assert.Equal(9u, Assert.Single(channels.FreeSources));
         Assert.Contains("Unhandled audio format: 42, Int16", backend.Calls);
+        Assert.Equal("delete:101,102,103,104", backend.Calls[^1]);
+    }
+
+    [Fact]
+    public void FailedResetKeepsTheSourceOutOfTheFreePool()
+    {
+        var channels = new VmOpenAlChannels1426Slice(new VmOpenAlChannels1426SliceTests.Capture());
+        channels.RegisterFreeSource(9);
+        var backend = new Capture { FailClear = true };
+        using var host = new VmOpenAlStreamHost1434Slice(backend, channels);
+        var stream = Assert.IsType<CallbackStream>(host.CreateStream(EmptyRequest));
+        stream.Dispose();
+        Assert.Empty(channels.FreeSources);
+        Assert.Contains("Could not reset stream source 9: OpenAL error", backend.Calls);
         Assert.Equal("delete:101,102,103,104", backend.Calls[^1]);
     }
 
