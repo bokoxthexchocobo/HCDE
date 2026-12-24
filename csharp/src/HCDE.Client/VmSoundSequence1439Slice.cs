@@ -66,6 +66,7 @@ public sealed class VmSoundSequence1439Slice(VmSoundSequence1439Slice.Backend ba
     private readonly Dictionary<int, Script> scripts = [];
     private readonly Dictionary<int, Script> names = [];
     private readonly LinkedList<Node> active = [];
+    internal IEnumerable<Node> ActiveNodes => active;
 
     public void AddDefinition(Definition definition)
     {
