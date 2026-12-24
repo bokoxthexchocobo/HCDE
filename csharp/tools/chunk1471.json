@@ -1,0 +1,56 @@
+[
+  {
+    "name": "hardware-flat-render-submission-chunk1471",
+    "bucket": "conversion",
+    "note": "Port flat render dispatch, render-list submission, model-plane preparation, and 3D-floor lighting and style setup.",
+    "auditSeams": "The host supplies textures, render-list allocation, render state, plane-light lookup, and dynamic-light upload. The native debug breakpoint hook is excluded from behavior. Live renderer integration remains unverified.",
+    "auditRationale": "Four complete uncredited functions from hw_flats.cpp. HWFlat::ProcessSector remains outside this slice.",
+    "auditUncreditedRangeCheck": "The hull 303-480 in hw_flats.cpp was checked for prior credit before tally insertion.",
+    "auditPaddingReview": "HWFlat::DrawFlat maps to hw_flats.cpp 303-374; HWFlat::PutFlat maps to hw_flats.cpp 384-398; HWFlat::Process maps to hw_flats.cpp 407-445; HWFlat::SetFrom3DFloor maps to hw_flats.cpp 453-480",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHwFlat1471Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::DrawFlat",
+        "start": 303,
+        "end": 374,
+        "tests": [
+          "VmHwFlat1471SliceTests.DrawFlatSelectsTranslucentTextureStateAndRestoresDrawState",
+          "VmHwFlat1471SliceTests.PlaneHackTakesPrecedenceOverFloodAndTranslucency"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::PutFlat",
+        "start": 384,
+        "end": 398,
+        "tests": [
+          "VmHwFlat1471SliceTests.PutFlatUploadsLightsForNonPersistentBuffersAndClearsFullbrightColormap"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::Process",
+        "start": 407,
+        "end": 445,
+        "tests": [
+          "VmHwFlat1471SliceTests.ProcessCopiesDitherBeforeResetFlipsPlaneAndPreparesSkybox"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_flats.cpp",
+        "symbol": "HWFlat::SetFrom3DFloor",
+        "start": 453,
+        "end": 480,
+        "tests": [
+          "VmHwFlat1471SliceTests.ThreeDFloorUsesSelectedPlaneLightAndPreservesFogRules"
+        ]
+      }
+    ],
+    "nativeLoc": 154,
+    "managedLoc": 227,
+    "conversionManagedCommit": "d670d24cc25515c98035a8046098b029684498b1"
+  }
+]
