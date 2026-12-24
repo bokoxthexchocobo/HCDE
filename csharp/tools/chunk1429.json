@@ -1,0 +1,93 @@
+[
+  {
+    "name": "openal-decoded-loading-updates-chunk1429",
+    "bucket": "conversion",
+    "note": "Port decoded PCM loading, loop handling and renderer updates.",
+    "auditSeams": "Injected decoder, loop tag reader, clock and OpenAL services provide native callees. Managed code rejects invalid decoder byte counts and releases failed uploads on exceptions. Live decoding, device I/O and clock integration are outside tested scope.",
+    "auditRationale": "Eight complete functions in oalsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+    "auditPaddingReview": "SampleTypeSize maps to oalsound.cpp 151-160; ChannelCount maps to oalsound.cpp 162-170; GetFormat maps to oalsound.cpp 172-190; OpenALSoundRenderer::LoadSound maps to oalsound.cpp 1174-1255; OpenALSoundRenderer::UpdateSounds maps to oalsound.cpp 1934-1951; OpenALSoundRenderer::IsValid maps to oalsound.cpp 1953-1956; OpenALSoundRenderer::MarkStartTime maps to oalsound.cpp 1958-1966; OpenALSoundRenderer::GetAudibility maps to oalsound.cpp 1968-1981",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmOpenAlDecoded1429Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "SampleTypeSize",
+        "start": 151,
+        "end": 160,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DecodingClosesReaderBeforeUploadAndScalesLoopTags"
+        ]
+      },
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "ChannelCount",
+        "start": 162,
+        "end": 170,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DecodingClosesReaderBeforeUploadAndScalesLoopTags"
+        ]
+      },
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "GetFormat",
+        "start": 172,
+        "end": 190,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DecodingClosesReaderBeforeUploadAndScalesLoopTags",
+          "VmOpenAlDecoded1429SliceTests.FailedReadsAndUploadsReleaseOwnedResources"
+        ]
+      },
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "OpenALSoundRenderer::LoadSound",
+        "start": 1174,
+        "end": 1255,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DecodingClosesReaderBeforeUploadAndScalesLoopTags",
+          "VmOpenAlDecoded1429SliceTests.FailedReadsAndUploadsReleaseOwnedResources"
+        ]
+      },
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "OpenALSoundRenderer::UpdateSounds",
+        "start": 1934,
+        "end": 1951,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DisconnectResetsBeforePurgingAndAudibilityAppliesRolloff"
+        ]
+      },
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "OpenALSoundRenderer::IsValid",
+        "start": 1953,
+        "end": 1956,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DisconnectResetsBeforePurgingAndAudibilityAppliesRolloff"
+        ]
+      },
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "OpenALSoundRenderer::MarkStartTime",
+        "start": 1958,
+        "end": 1966,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DisconnectResetsBeforePurgingAndAudibilityAppliesRolloff"
+        ]
+      },
+      {
+        "file": "src/common/audio/sound/oalsound.cpp",
+        "symbol": "OpenALSoundRenderer::GetAudibility",
+        "start": 1968,
+        "end": 1981,
+        "tests": [
+          "VmOpenAlDecoded1429SliceTests.DisconnectResetsBeforePurgingAndAudibilityAppliesRolloff"
+        ]
+      }
+    ],
+    "nativeLoc": 165,
+    "managedLoc": 177,
+    "conversionManagedCommit": "701c8043ac65590fa4fc759ff6d1ff955f5a185c"
+  }
+]
