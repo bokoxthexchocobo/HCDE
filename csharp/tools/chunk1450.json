@@ -1,0 +1,109 @@
+[
+  {
+    "name": "sndinfo-player-registry-chunk1450",
+    "bucket": "conversion",
+    "note": "Port player sound registration, skin override replay, and direct sound assignment.",
+    "auditSeams": "Uses typed SNDINFO definitions and resolved resource names. Parser shares assignment and registration helpers. Live archive, skin loading and precache consumers remain outside this slice.",
+    "auditRationale": "Ten complete functions from s_advsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "S_AddSound(int) maps to s_advsound.cpp 416-463; S_AddPlayerSound(int) maps to s_advsound.cpp 484-510; S_AddPlayerSoundExisting maps to s_advsound.cpp 519-531; S_DupPlayerSound maps to s_advsound.cpp 540-544; S_AddPlayerGender maps to s_advsound.cpp 1462-1473; S_ShrinkPlayerSoundLists maps to s_advsound.cpp 1483-1492; SortPlayerClasses maps to s_advsound.cpp 1494-1498; S_SavePlayerSound maps to s_advsound.cpp 1582-1592; S_RestorePlayerSounds maps to s_advsound.cpp 1594-1608; S_MarkPlayerSounds maps to s_advsound.cpp 1742-1759",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Gamedata/VmSndInfoPlayerRegistry1450Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_AddSound(int)",
+        "start": 416,
+        "end": 463,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.DirectAssignmentRedirectsCompatibilityAndResetsInheritedRandomLimits"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_AddPlayerSound(int)",
+        "start": 484,
+        "end": 510,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.SkinReplayKeepsCapturedTargetsAndRegistrationOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_AddPlayerSoundExisting",
+        "start": 519,
+        "end": 531,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.SkinReplayKeepsCapturedTargetsAndRegistrationOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_DupPlayerSound",
+        "start": 540,
+        "end": 544,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.DuplicationCapturesTheChosenTargetAndPrecacheUsesTheDefaultMaleList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_AddPlayerGender",
+        "start": 1462,
+        "end": 1473,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.DuplicationCapturesTheChosenTargetAndPrecacheUsesTheDefaultMaleList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_ShrinkPlayerSoundLists",
+        "start": 1483,
+        "end": 1492,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.DuplicationCapturesTheChosenTargetAndPrecacheUsesTheDefaultMaleList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "SortPlayerClasses",
+        "start": 1494,
+        "end": 1498,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.DuplicationCapturesTheChosenTargetAndPrecacheUsesTheDefaultMaleList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_SavePlayerSound",
+        "start": 1582,
+        "end": 1592,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.SkinReplayKeepsCapturedTargetsAndRegistrationOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_RestorePlayerSounds",
+        "start": 1594,
+        "end": 1608,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.SkinReplayKeepsCapturedTargetsAndRegistrationOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_MarkPlayerSounds",
+        "start": 1742,
+        "end": 1759,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.DuplicationCapturesTheChosenTargetAndPrecacheUsesTheDefaultMaleList"
+        ]
+      }
+    ],
+    "nativeLoc": 164,
+    "managedLoc": 142,
+    "conversionManagedCommit": "b50c6dc4599fdf2ea981c17ff8b417ab37ce8871"
+  }
+]
