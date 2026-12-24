@@ -15,3 +15,12 @@ source errors. Live OpenAL playback remains unverified.
 Port coverage and strict re-audit passed with zero hard failures and zero
 soft warnings. The warnings-as-errors build and all 14 solution test
 projects passed.
+
+## Follow-up audit
+
+Compared queue priming, pause and stop, offset accumulation, latency,
+and underrun recovery against the native functions. No new behavioral
+findings in the reviewed scope. The managed port serializes position
+queries and queue changes under one shared lock. Recording backends
+verify queue ordering and frame positions. Live playback remains
+unverified.
