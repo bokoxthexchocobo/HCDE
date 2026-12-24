@@ -48,6 +48,15 @@ public class VmSectorVertexBuffer1468SliceTests
     }
 
     [Fact]
+    public void ConflictingPositionsForOneVertexIdAreRejected()
+    {
+        var buffer = new Buffer(new(1), new Host());
+        var conflicting = A with { Position = new(128, 128) };
+        Assert.Throws<ArgumentException>(() => buffer.BuildTopology(
+            [new([new([A, B, C]), new([conflicting, C, E])])]));
+    }
+
+    [Fact]
     public void StaticUploadPreservesReservedVerticesAndSameModelFloorBindings()
     {
         var host = new Host();

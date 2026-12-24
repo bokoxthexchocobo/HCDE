@@ -13,3 +13,9 @@ supplies hole triangulation and buffer uploads. Live GPU integration
 remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Topology assembly now rejects conflicting coordinates for a shared map
+vertex ID. Regression coverage verifies the failure across subsectors.
+Port coverage, strict re-audit, and all 14 test projects passed.

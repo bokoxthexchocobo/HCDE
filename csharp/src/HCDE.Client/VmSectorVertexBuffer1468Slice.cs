@@ -45,7 +45,12 @@ public sealed class VmSectorVertexBuffer1468Slice(TopologyBuilder builder, VmSec
 
         int AddVertex(MapVertex vertex)
         {
-            if (byVertex.TryGetValue(vertex.Id, out var index)) return index;
+            if (byVertex.TryGetValue(vertex.Id, out var index))
+            {
+                if (positions[index] != vertex.Position)
+                    throw new ArgumentException($"Map vertex {vertex.Id} has inconsistent coordinates.", nameof(sections));
+                return index;
+            }
             index = positions.Count;
             positions.Add(vertex.Position);
             byVertex.Add(vertex.Id, index);
