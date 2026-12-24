@@ -1,0 +1,76 @@
+[
+  {
+    "name": "screen-wipe-fade-melt-chunk1454",
+    "bucket": "conversion",
+    "note": "Port screen wipe frame timing, fade, melt and lifecycle.",
+    "auditSeams": "The host supplies textures, effect selection, time, rendering, overlay and sound pause operations. The native renderer and burn effect remain outside this slice.",
+    "auditRationale": "Six complete, previously uncredited functions in wipe.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "Wiper_Crossfade::Run maps to wipe.cpp 263-269; Wiper_Crossfade::RunInterpolated maps to wipe.cpp 279-285; Wiper_Melt::Wiper_Melt maps to wipe.cpp 293-300; Wiper_Melt::Run maps to wipe.cpp 310-362; Wiper_Melt::RunInterpolated maps to wipe.cpp 372-433; PerformWipe maps to wipe.cpp 506-562",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmScreenWipe1454Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Crossfade::Run",
+        "start": 263,
+        "end": 269,
+        "tests": [
+          "VmScreenWipe1454SliceTests.CrossfadeDrawsTheNewScreenOverTheOldAtTheNativeAlpha"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Crossfade::RunInterpolated",
+        "start": 279,
+        "end": 285,
+        "tests": [
+          "VmScreenWipe1454SliceTests.CrossfadeDrawsTheNewScreenOverTheOldAtTheNativeAlpha",
+          "VmScreenWipe1454SliceTests.FrameLoopUpdatesOverlaysAndRestoresTimeInBothTimingModes"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Melt::Wiper_Melt",
+        "start": 293,
+        "end": 300,
+        "tests": [
+          "VmScreenWipe1454SliceTests.MeltUsesNativeStripClippingAndFractionalMovement"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Melt::Run",
+        "start": 310,
+        "end": 362,
+        "tests": [
+          "VmScreenWipe1454SliceTests.MeltUsesNativeStripClippingAndFractionalMovement",
+          "VmScreenWipe1454SliceTests.MeltZeroTicksKeepsIntegerAndInterpolatedDrawingDistinct"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Melt::RunInterpolated",
+        "start": 372,
+        "end": 433,
+        "tests": [
+          "VmScreenWipe1454SliceTests.MeltUsesNativeStripClippingAndFractionalMovement",
+          "VmScreenWipe1454SliceTests.MeltZeroTicksKeepsIntegerAndInterpolatedDrawingDistinct"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "PerformWipe",
+        "start": 506,
+        "end": 562,
+        "tests": [
+          "VmScreenWipe1454SliceTests.FrameLoopUpdatesOverlaysAndRestoresTimeInBothTimingModes"
+        ]
+      }
+    ],
+    "nativeLoc": 194,
+    "managedLoc": 187,
+    "conversionManagedCommit": "d3ead17176151686d4dd765350e802257fe43860"
+  }
+]

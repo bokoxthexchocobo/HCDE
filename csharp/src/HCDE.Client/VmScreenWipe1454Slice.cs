@@ -29,7 +29,7 @@ public static class VmScreenWipe1454Slice
         void ClearPreviousTime();
     }
 
-    public abstract class Effect : IDisposable
+    public abstract class Effect
     {
         public abstract bool Interpolatable { get; }
         public abstract bool Run(int ticks, Texture start, Texture end, Host host);
@@ -37,7 +37,6 @@ public static class VmScreenWipe1454Slice
         public virtual bool RunInterpolated(double ticks, Texture start, Texture end, Host host) =>
             throw new InvalidOperationException("This wipe does not support interpolation.");
 
-        public virtual void Dispose() { }
     }
 
     public sealed class Crossfade : Effect
@@ -136,7 +135,9 @@ public static class VmScreenWipe1454Slice
         {
             using var start = makeStart();
             using var end = makeEnd();
-            using var effect = createEffect();
+            var effect = createEffect();
+            // Some effects own renderer resources beyond the two frame textures.
+            using var effectResources = effect as IDisposable;
             if (effect is null) return;
             host.PauseEffects(true, 1);
             effectsPaused = true;
