@@ -4,7 +4,7 @@ namespace HCDE.Client.Tests;
 
 public class VmOpenAlChannels1426SliceTests
 {
-    private sealed class Capture : Backend
+    internal sealed class Capture : Backend
     {
         public List<string> Calls { get; } = [];
         public bool Error { get; set; }
