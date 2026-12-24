@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 343849
+    "managedCSharpLoc": 344012
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 162998,
+    "convertedThisRunNative": 163221,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 200918,
+    "convertedThisRunManaged": 201081,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 325874,
+    "remainingNative": 325651,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 181525,
+    "convertedBehaviorNative": 181748,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 182212,
-    "convertedBehaviorManaged": 210589,
+    "combinedBehaviorNative": 182435,
+    "convertedBehaviorManaged": 210752,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -53972,6 +53972,88 @@
         "nativeLoc": 169,
         "managedLoc": 119,
         "conversionManagedCommit": "2dc3e29eb669e663a7b45bf110a1eb4f8889177b"
+      },
+      {
+        "name": "sky-geometry-vertex-buffer-chunk1459",
+        "bucket": "conversion",
+        "note": "Port fog geometry, Doom and Build sky domes, skybox faces, and static vertex buffer lifecycle.",
+        "auditSeams": "The host supplies the vertex buffer implementation. Dome vertices use deterministic default lightmap coordinates. Live renderer binding remains unverified.",
+        "auditRationale": "Seven complete, previously uncredited functions in hw_skydome.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "FSkyVertexBuffer::FSkyVertexBuffer maps to hw_skydome.cpp 91-104; FSkyVertexBuffer::~FSkyVertexBuffer maps to hw_skydome.cpp 106-109; FSkyVertexBuffer::SkyVertexDoom maps to hw_skydome.cpp 117-152; FSkyVertexBuffer::SkyVertexBuild maps to hw_skydome.cpp 160-184; FSkyVertexBuffer::CreateSkyHemisphereDoom maps to hw_skydome.cpp 192-215; FSkyVertexBuffer::CreateSkyHemisphereBuild maps to hw_skydome.cpp 223-246; FSkyVertexBuffer::CreateDome maps to hw_skydome.cpp 254-349",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSkyGeometry1459Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+            "symbol": "FSkyVertexBuffer::FSkyVertexBuffer",
+            "start": 91,
+            "end": 104,
+            "tests": [
+              "VmSkyGeometry1459SliceTests.SkyboxFacesAndUploadLayoutMatchTheNativeBuffer",
+              "VmSkyGeometry1459SliceTests.FailedUploadReleasesTheBuffer"
+            ]
+          },
+          {
+            "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+            "symbol": "FSkyVertexBuffer::~FSkyVertexBuffer",
+            "start": 106,
+            "end": 109,
+            "tests": [
+              "VmSkyGeometry1459SliceTests.SkyboxFacesAndUploadLayoutMatchTheNativeBuffer"
+            ]
+          },
+          {
+            "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+            "symbol": "FSkyVertexBuffer::SkyVertexDoom",
+            "start": 117,
+            "end": 152,
+            "tests": [
+              "VmSkyGeometry1459SliceTests.DomeGeometryPreservesPrimitiveOffsetsAndHemisphereTextureWinding"
+            ]
+          },
+          {
+            "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+            "symbol": "FSkyVertexBuffer::SkyVertexBuild",
+            "start": 160,
+            "end": 184,
+            "tests": [
+              "VmSkyGeometry1459SliceTests.DomeGeometryPreservesPrimitiveOffsetsAndHemisphereTextureWinding"
+            ]
+          },
+          {
+            "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+            "symbol": "FSkyVertexBuffer::CreateSkyHemisphereDoom",
+            "start": 192,
+            "end": 215,
+            "tests": [
+              "VmSkyGeometry1459SliceTests.DomeGeometryPreservesPrimitiveOffsetsAndHemisphereTextureWinding"
+            ]
+          },
+          {
+            "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+            "symbol": "FSkyVertexBuffer::CreateSkyHemisphereBuild",
+            "start": 223,
+            "end": 246,
+            "tests": [
+              "VmSkyGeometry1459SliceTests.DomeGeometryPreservesPrimitiveOffsetsAndHemisphereTextureWinding"
+            ]
+          },
+          {
+            "file": "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+            "symbol": "FSkyVertexBuffer::CreateDome",
+            "start": 254,
+            "end": 349,
+            "tests": [
+              "VmSkyGeometry1459SliceTests.DomeGeometryPreservesPrimitiveOffsetsAndHemisphereTextureWinding",
+              "VmSkyGeometry1459SliceTests.SkyboxFacesAndUploadLayoutMatchTheNativeBuffer"
+            ]
+          }
+        ],
+        "nativeLoc": 223,
+        "managedLoc": 163,
+        "conversionManagedCommit": "a845803641e3fbe4123a93b963bbd831e7bb42b4"
       }
     ],
     "behaviorNativeChecksum": 508086,
