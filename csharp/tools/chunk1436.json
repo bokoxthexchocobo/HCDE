@@ -1,0 +1,393 @@
+[
+  {
+    "name": "software-synth-config-chunk1436",
+    "bucket": "conversion",
+    "note": "Port FluidSynth, GUS and TiMidity setting callbacks, including FluidSynth replay gain.",
+    "auditSeams": "Existing CVar declarations and conversion implement typed setting callbacks. The host supplies the current song, replay gain state, a ZMusic setting backend, and the existing MIDI restart path. Live synth binding remains outside the tested scope.",
+    "auditRationale": "Forty-one complete custom CVar callback functions in music_config.cpp.",
+    "auditUncreditedRangeCheck": "Exact callback ranges verified before tally insertion.",
+    "auditPaddingReview": "fluid_lib maps to music_config.cpp 132-135; fluid_patchset maps to music_config.cpp 137-140; fluid_gain maps to music_config.cpp 142-154; fluid_reverb maps to music_config.cpp 156-159; fluid_chorus maps to music_config.cpp 161-164; fluid_voices maps to music_config.cpp 166-169; fluid_interp maps to music_config.cpp 171-174; fluid_samplerate maps to music_config.cpp 176-179; fluid_threads maps to music_config.cpp 181-184; fluid_reverb_roomsize maps to music_config.cpp 186-189; fluid_reverb_damping maps to music_config.cpp 191-194; fluid_reverb_width maps to music_config.cpp 196-199; fluid_reverb_level maps to music_config.cpp 201-204; fluid_chorus_voices maps to music_config.cpp 206-209; fluid_chorus_level maps to music_config.cpp 211-214; fluid_chorus_speed maps to music_config.cpp 216-219; fluid_chorus_depth maps to music_config.cpp 222-225; fluid_chorus_type maps to music_config.cpp 227-230; midi_config maps to music_config.cpp 341-344; midi_dmxgus maps to music_config.cpp 346-349; gus_patchdir maps to music_config.cpp 351-354; midi_voices maps to music_config.cpp 356-359; gus_memsize maps to music_config.cpp 361-364; timidity_modulation_wheel maps to music_config.cpp 372-375; timidity_portamento maps to music_config.cpp 377-380; timidity_reverb maps to music_config.cpp 382-385; timidity_reverb_level maps to music_config.cpp 387-390; timidity_chorus maps to music_config.cpp 392-395; timidity_surround_chorus maps to music_config.cpp 397-400; timidity_channel_pressure maps to music_config.cpp 402-405; timidity_lpf_def maps to music_config.cpp 407-410; timidity_temper_control maps to music_config.cpp 412-415; timidity_modulation_envelope maps to music_config.cpp 417-420; timidity_overlap_voice_allow maps to music_config.cpp 422-425; timidity_drum_effect maps to music_config.cpp 427-430; timidity_pan_delay maps to music_config.cpp 432-435; timidity_drum_power maps to music_config.cpp 437-440; timidity_key_adjust maps to music_config.cpp 442-445; timidity_tempo_adjust maps to music_config.cpp 447-450; timidity_min_sustain_time maps to music_config.cpp 452-455; timidity_config maps to music_config.cpp 458-461",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmMusicSynthConfig1436Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_lib",
+        "start": 132,
+        "end": 135,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_patchset",
+        "start": 137,
+        "end": 140,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_gain",
+        "start": 142,
+        "end": 154,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability",
+          "VmMusicSynthConfig1436SliceTests.FluidReplayGainForwardsDefaultWithoutOverwritingPreferenceOrRestarting"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_reverb",
+        "start": 156,
+        "end": 159,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_chorus",
+        "start": 161,
+        "end": 164,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_voices",
+        "start": 166,
+        "end": 169,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_interp",
+        "start": 171,
+        "end": 174,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_samplerate",
+        "start": 176,
+        "end": 179,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_threads",
+        "start": 181,
+        "end": 184,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_reverb_roomsize",
+        "start": 186,
+        "end": 189,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_reverb_damping",
+        "start": 191,
+        "end": 194,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_reverb_width",
+        "start": 196,
+        "end": 199,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_reverb_level",
+        "start": 201,
+        "end": 204,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_chorus_voices",
+        "start": 206,
+        "end": 209,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_chorus_level",
+        "start": 211,
+        "end": 214,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_chorus_speed",
+        "start": 216,
+        "end": 219,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_chorus_depth",
+        "start": 222,
+        "end": 225,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "fluid_chorus_type",
+        "start": 227,
+        "end": 230,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "midi_config",
+        "start": 341,
+        "end": 344,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability",
+          "VmMusicSynthConfig1436SliceTests.ForwardsAliasesAndStoresNormalizedValuesBeforeRestart"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "midi_dmxgus",
+        "start": 346,
+        "end": 349,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability",
+          "VmMusicSynthConfig1436SliceTests.ForwardsAliasesAndStoresNormalizedValuesBeforeRestart"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "gus_patchdir",
+        "start": 351,
+        "end": 354,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "midi_voices",
+        "start": 356,
+        "end": 359,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability",
+          "VmMusicSynthConfig1436SliceTests.ForwardsAliasesAndStoresNormalizedValuesBeforeRestart"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "gus_memsize",
+        "start": 361,
+        "end": 364,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_modulation_wheel",
+        "start": 372,
+        "end": 375,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_portamento",
+        "start": 377,
+        "end": 380,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_reverb",
+        "start": 382,
+        "end": 385,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_reverb_level",
+        "start": 387,
+        "end": 390,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_chorus",
+        "start": 392,
+        "end": 395,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_surround_chorus",
+        "start": 397,
+        "end": 400,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_channel_pressure",
+        "start": 402,
+        "end": 405,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_lpf_def",
+        "start": 407,
+        "end": 410,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_temper_control",
+        "start": 412,
+        "end": 415,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_modulation_envelope",
+        "start": 417,
+        "end": 420,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_overlap_voice_allow",
+        "start": 422,
+        "end": 425,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_drum_effect",
+        "start": 427,
+        "end": 430,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_pan_delay",
+        "start": 432,
+        "end": 435,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_drum_power",
+        "start": 437,
+        "end": 440,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_key_adjust",
+        "start": 442,
+        "end": 445,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_tempo_adjust",
+        "start": 447,
+        "end": 450,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability",
+          "VmMusicSynthConfig1436SliceTests.ForwardsAliasesAndStoresNormalizedValuesBeforeRestart"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_min_sustain_time",
+        "start": 452,
+        "end": 455,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      },
+      {
+        "file": "src/common/audio/music/music_config.cpp",
+        "symbol": "timidity_config",
+        "start": 458,
+        "end": 461,
+        "tests": [
+          "VmMusicSynthConfig1436SliceTests.RegistersNativeDefaultsAndPreservesLiteAvailability"
+        ]
+      }
+    ],
+    "nativeLoc": 173,
+    "managedLoc": 160,
+    "conversionManagedCommit": "bf776169f3ee4dd9136754768ab77f2479439d7c"
+  }
+]
