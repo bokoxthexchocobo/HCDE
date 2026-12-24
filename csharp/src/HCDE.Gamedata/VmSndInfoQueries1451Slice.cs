@@ -29,7 +29,8 @@ public sealed class VmSndInfoQueries1451Slice(SndInfoData definitions)
         }
 
         uint Load(string? name) => name is not null && definitions.Sounds.TryGetValue(name, out var resource)
-            && resource.Length != 0 ? loadDuration(resource) : 0;
+            && resource.Length != 0 && !Names.Equals(resource, VmSndInfoLifecycle1449Slice.SilentResource)
+            ? loadDuration(resource) : 0;
     }
 
     public double GetSeconds(string sound, Func<string, string?> resolvePlayerSound, Func<string, uint> loadDuration) =>

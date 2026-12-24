@@ -27,6 +27,21 @@ public class VmSndInfoQueries1451SliceTests
     }
 
     [Fact]
+    public void SilentResourcesDoNotReachTheDurationLoader()
+    {
+        var data = Parse("""
+            silent dsempty
+            $alias linked silent
+            $playersound player male *death DSEMPTY
+            """);
+        var queries = new VmSndInfoQueries1451Slice(data);
+        string Player(string _) => data.PlayerSounds[0].Target;
+        uint Load(string resource) => throw new InvalidOperationException($"Unexpected resource {resource}");
+        Assert.Equal(0u, queries.GetMilliseconds("linked", Player, Load));
+        Assert.Equal(0u, queries.GetMilliseconds("*death", Player, Load));
+    }
+
+    [Fact]
     public void ReportsAliasesAndAllReservedSlotsForEachRegisteredList()
     {
         var queries = new VmSndInfoQueries1451Slice(Parse("""

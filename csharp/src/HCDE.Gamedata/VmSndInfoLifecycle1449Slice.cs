@@ -7,7 +7,8 @@ public sealed class VmSndInfoLifecycle1449Slice(
     public enum Namespace { Global, StrifeVoices, Other }
     public sealed record Lump(string Name, Namespace Namespace, string Text = "", string? ResourceName = null);
 
-    private const string SilentSound = "{ no sound }";
+    internal const string SilentSound = "{ no sound }";
+    internal const string SilentResource = "DSEMPTY";
     private static readonly StringComparer Names = StringComparer.OrdinalIgnoreCase;
     private bool localLocked;
     public SndInfoData Current { get; private set; } = Empty();
@@ -26,7 +27,7 @@ public sealed class VmSndInfoLifecycle1449Slice(
         if (redefine && localLocked) return true;
         var data = Empty() with
         {
-            Sounds = new Dictionary<string, string>(Names) { [SilentSound] = "DSEMPTY" }
+            Sounds = new Dictionary<string, string>(Names) { [SilentSound] = SilentResource }
         };
         foreach (var lump in lumps)
         {
@@ -85,7 +86,7 @@ public sealed class VmSndInfoLifecycle1449Slice(
         }
         if (broken.Count == 0) return data;
 
-        var sounds = new Dictionary<string, string>(data.Sounds, Names) { [SilentSound] = "DSEMPTY" };
+        var sounds = new Dictionary<string, string>(data.Sounds, Names) { [SilentSound] = SilentResource };
         foreach (var name in broken)
         {
             report($"Sound {name} has been disabled");
