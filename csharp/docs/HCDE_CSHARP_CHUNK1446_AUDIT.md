@@ -18,3 +18,11 @@ The coverage tool counts physical file lines so embedded console color
 markers agree with the C# migration integrity check.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Reviewed snapshot ordering, sample offsets, legacy pitch conversion,
+restored flags, sync cleanup, and debug placement against the native
+functions. No new behavioral findings in the reviewed scope. Coverage,
+strict re-audit, and all 14 test projects passed. Live playback and native
+save archive compatibility remain unverified.
