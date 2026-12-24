@@ -57,6 +57,13 @@ public sealed class VmOpenAlChannels1426Slice(VmOpenAlChannels1426Slice.Backend 
             throw new ArgumentException("Expected a new OpenAL source.", nameof(source));
         free.Add(source);
     }
+    internal uint TakeFreeSource()
+    {
+        if (free.Count == 0) return 0;
+        var source = free[^1];
+        free.RemoveAt(free.Count - 1);
+        return source;
+    }
     public IReadOnlyList<uint> FreeSources => free.AsReadOnly();
     public IReadOnlyList<uint> ActiveSources => group.AsReadOnly();
     public IReadOnlyList<uint> ReverbSources => reverb.AsReadOnly();
