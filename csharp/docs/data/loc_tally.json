@@ -4,7 +4,7 @@
   "runStartConvertedBehaviorManaged": 9671,
   "convertedThisRunNative": 159836,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 198138,
+  "convertedThisRunManaged": 198146,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
@@ -14,7 +14,7 @@
   "convertedBehaviorNative": 178363,
   "recognitionBehaviorNative": 687,
   "combinedBehaviorNative": 179050,
-  "convertedBehaviorManaged": 207809,
+  "convertedBehaviorManaged": 207817,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -52268,12 +52268,13 @@
           "start": 1442,
           "end": 1458,
           "tests": [
-            "VmSoundSequenceControl1441SliceTests.SlotAndPrecacheQueriesResolveNumericTranslations"
+            "VmSoundSequenceControl1441SliceTests.SlotAndPrecacheQueriesResolveNumericTranslations",
+            "VmSoundSequenceControl1441SliceTests.PrecacheDoesNotInterpretOperandsAsEndOrPlayCommands"
           ]
         }
       ],
       "nativeLoc": 208,
-      "managedLoc": 114,
+      "managedLoc": 122,
       "conversionManagedCommit": "d0c49e1b4d6339593e95d7ac06ae999310a8ffab"
     }
   ],

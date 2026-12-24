@@ -88,13 +88,21 @@ public sealed class VmSoundSequenceControl1441Slice(Catalog catalog, Backend bac
         var entry = Resolve(number, translation);
         if (entry is null) return;
         markUsed(entry.Definition.StopSound);
-        foreach (var word in entry.Definition.Words)
+        var words = entry.Definition.Words;
+        for (var index = 0; index < words.Count;)
         {
-            // The native precache pass scans words, independently of the interpreter's control flow.
+            var word = words[index];
             var command = (Command)(word & 255);
             if (command == Command.End) break;
             if (command is Command.Play or Command.PlayRepeat or Command.PlayLoop)
                 markUsed((int)word >> 8);
+            // Operands can contain values that look like playback or end commands.
+            index += command switch
+            {
+                Command.PlayLoop or Command.DelayRandom or Command.VolumeRandom => 2,
+                Command.Select => 1 + 2 * Math.Max(0, (int)word >> 8),
+                _ => 1
+            };
         }
     }
 

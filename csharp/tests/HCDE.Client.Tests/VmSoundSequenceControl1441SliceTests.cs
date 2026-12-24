@@ -94,6 +94,22 @@ public class VmSoundSequenceControl1441SliceTests
         Assert.Equal(new[] { 14, 11, 12, 13 }, marked);
     }
 
+    [Fact]
+    public void PrecacheDoesNotInterpretOperandsAsEndOrPlayCommands()
+    {
+        var catalog = Compile([new("SNDSEQ", """
+            :Engine
+            delayrand 0 16
+            playloop first 257
+            play second
+            end
+            """)], null, false, name => name == "first" ? 11 : 12);
+        var control = new VmSoundSequenceControl1441Slice(catalog, new Capture());
+        var marked = new List<int>();
+        control.MarkPrecacheSounds(0, null, marked.Add);
+        Assert.Equal(new[] { 0, 11, 12 }, marked);
+    }
+
     private static Catalog CreateCatalog() => Compile([new("SNDSEQ", """
         :Engine
         slot motor

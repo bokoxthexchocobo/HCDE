@@ -13,3 +13,10 @@ and interpreter tests also passed. Live renderer integration remains
 unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Precache scanning previously treated operand words as opcodes. A delay
+range could end the scan early, and a loop duration could mark an unrelated
+sound. The managed scan now skips operands while marking the configured
+stop and playback sounds. A regression test exercises both cases.
