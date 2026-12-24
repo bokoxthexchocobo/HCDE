@@ -17,12 +17,18 @@ public sealed class VmIndexedSectorVertices1467Slice(int pipelineCount)
 
     public sealed class PlaneState(Sky.PlaneEquation equation, double textureZ)
     {
-        public Sky.PlaneEquation Equation { get; } = equation;
-        public double TextureZ { get; } = textureZ;
+        public Sky.PlaneEquation Equation { get; private set; } = equation;
+        public double TextureZ { get; private set; } = textureZ;
         public int VertexStart { get; internal set; }
         public int VertexCount { get; internal set; }
         public int IndexStart { get; internal set; }
         public IReadOnlyList<double> PipelineHeights { get; internal set; } = [];
+
+        public void SetGeometry(Sky.PlaneEquation updatedEquation, double updatedTextureZ)
+        {
+            Equation = updatedEquation;
+            TextureZ = updatedTextureZ;
+        }
     }
 
     public sealed class Sector(PlaneState floor, PlaneState ceiling, Topology topology)
@@ -30,7 +36,7 @@ public sealed class VmIndexedSectorVertices1467Slice(int pipelineCount)
         private readonly int[] fakeIndexStarts = new int[2];
         public PlaneState Floor { get; } = floor;
         public PlaneState Ceiling { get; } = ceiling;
-        public Topology Topology { get; } = topology;
+        public Topology Topology { get; internal set; } = topology;
         public bool TransparentDoor { get; init; }
         public bool HasLightmaps { get; init; }
         public IReadOnlyList<Subsector> Subsectors { get; init; } = [];
@@ -56,6 +62,16 @@ public sealed class VmIndexedSectorVertices1467Slice(int pipelineCount)
 
     public IReadOnlyList<Vertex> Vertices => vertices.AsReadOnly();
     public IReadOnlyList<uint> Indices => indices.AsReadOnly();
+
+    internal void Reset(ReadOnlySpan<Vertex> reserved)
+    {
+        vertices.Clear();
+        foreach (var vertex in reserved) vertices.Add(vertex);
+        indices.Clear();
+    }
+
+    internal Span<Vertex> VertexSpan => System.Runtime.InteropServices.CollectionsMarshal.AsSpan(vertices);
+    internal ReadOnlySpan<uint> IndexSpan => System.Runtime.InteropServices.CollectionsMarshal.AsSpan(indices);
 
     public int AppendPlane(Sector sector, Side side)
     {
