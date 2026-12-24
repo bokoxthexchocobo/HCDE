@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 156134,
+  "convertedThisRunNative": 156330,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 194653,
+  "convertedThisRunManaged": 194809,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 332738,
+  "remainingNative": 332542,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 174661,
+  "convertedBehaviorNative": 174857,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 175348,
-  "convertedBehaviorManaged": 204324,
+  "combinedBehaviorNative": 175544,
+  "convertedBehaviorManaged": 204480,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -50107,8 +50107,89 @@
         }
       ],
       "nativeLoc": 178,
-      "managedLoc": 159,
+      "managedLoc": 166,
       "conversionManagedCommit": "a2c49642a45ab06dd2129949cee8a6c318cb8823"
+    },
+    {
+      "name": "reverb-editor-selection-chunk1424",
+      "bucket": "conversion",
+      "note": "Port editor selection, suggested identifiers and names, creation, and revert.",
+      "auditSeams": "Uses the chunk 1423 registry and property copy. UI messages use an injected sink. Bounds the native full-group search, handles UTF-8 name boundaries and validates ID components. Live editor and renderer wiring remain outside the port.",
+      "auditRationale": "Seven complete functions in s_reverbedit.cpp.",
+      "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+      "auditPaddingReview": "FirstFreeID maps to s_reverbedit.cpp 86-159; SuggestNewName maps to s_reverbedit.cpp 161-213; SelectEnvironment maps to s_reverbedit.cpp 447-470; InitReverbMenu maps to s_reverbedit.cpp 472-476; selectenvironment maps to s_reverbedit.cpp 478-487; revertenvironment maps to s_reverbedit.cpp 489-495; createenvironment maps to s_reverbedit.cpp 497-519",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmReverbEditor1424Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/s_reverbedit.cpp",
+          "symbol": "FirstFreeID",
+          "start": 86,
+          "end": 159,
+          "tests": [
+            "VmReverbEditor1424SliceTests.IdSearchFindsNativeGapAndTerminatesWhenGroupIsFull",
+            "VmReverbEditor1424SliceTests.SelectionAndCreationPreserveCasePreviewAndPropertySnapshots"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_reverbedit.cpp",
+          "symbol": "SuggestNewName",
+          "start": 161,
+          "end": 213,
+          "tests": [
+            "VmReverbEditor1424SliceTests.SelectionAndCreationPreserveCasePreviewAndPropertySnapshots"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_reverbedit.cpp",
+          "symbol": "SelectEnvironment",
+          "start": 447,
+          "end": 470,
+          "tests": [
+            "VmReverbEditor1424SliceTests.SelectionAndCreationPreserveCasePreviewAndPropertySnapshots"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_reverbedit.cpp",
+          "symbol": "InitReverbMenu",
+          "start": 472,
+          "end": 476,
+          "tests": [
+            "VmReverbEditor1424SliceTests.SelectionAndCreationPreserveCasePreviewAndPropertySnapshots"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_reverbedit.cpp",
+          "symbol": "selectenvironment",
+          "start": 478,
+          "end": 487,
+          "tests": [
+            "VmReverbEditor1424SliceTests.SelectionAndCreationPreserveCasePreviewAndPropertySnapshots"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_reverbedit.cpp",
+          "symbol": "revertenvironment",
+          "start": 489,
+          "end": 495,
+          "tests": [
+            "VmReverbEditor1424SliceTests.SelectionAndCreationPreserveCasePreviewAndPropertySnapshots"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/s_reverbedit.cpp",
+          "symbol": "createenvironment",
+          "start": 497,
+          "end": 519,
+          "tests": [
+            "VmReverbEditor1424SliceTests.SelectionAndCreationPreserveCasePreviewAndPropertySnapshots"
+          ]
+        }
+      ],
+      "nativeLoc": 196,
+      "managedLoc": 149,
+      "conversionManagedCommit": "c753c9a0dddc9454fce5ca991e82e2217a062e2e"
     }
   ],
   "behaviorNativeChecksum": 508086,
