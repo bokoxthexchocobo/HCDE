@@ -143,7 +143,7 @@ public class VmHwFlat1471SliceTests
         Assert.Null(fog.TextureFx);
     }
 
-    private sealed class RecordingHost : Flat.Host, FlatDraw.DynamicLights
+    internal class RecordingHost : Flat.Host, FlatDraw.DynamicLights
     {
         public RecordingHost()
         {
@@ -152,7 +152,7 @@ public class VmHwFlat1471SliceTests
             FloodSegments = new(new Dictionary<int, IReadOnlyList<int>>(), new Dictionary<int, IReadOnlyList<int>>());
         }
 
-        public Flat.Texture AvailableTexture { get; } = new(9, new(64, 64, false), true, true, false);
+        public virtual Flat.Texture AvailableTexture { get; } = new(9, new(64, 64, false), true, true, false);
         public bool Fullbright { get; set; }
         public bool PersistentBuffers => false;
         public bool HasDynamicLights { get; init; }
