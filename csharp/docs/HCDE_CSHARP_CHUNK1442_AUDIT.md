@@ -14,3 +14,11 @@ nodes, source types, invalid snapshot data, and nested or cyclic modes.
 Native save archive interoperability and live playback remain unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Reviewed source and link restoration, name-based choice resolution,
+relative offset changes, loop flags, and nested mode queries. No new
+behavioral findings in the reviewed scope. Port coverage, strict re-audit,
+and all 14 test projects passed. Native save archive interoperability
+and live playback remain unverified.
