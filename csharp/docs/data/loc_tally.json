@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 162829,
+  "convertedThisRunNative": 162998,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 200799,
+  "convertedThisRunManaged": 200914,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 326043,
+  "remainingNative": 325874,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 181356,
+  "convertedBehaviorNative": 181525,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 182043,
-  "convertedBehaviorManaged": 210470,
+  "combinedBehaviorNative": 182212,
+  "convertedBehaviorManaged": 210585,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -53891,6 +53891,71 @@
       "nativeLoc": 163,
       "managedLoc": 147,
       "conversionManagedCommit": "165f25f382ce4c1ac2330449168d7beae9d23bab"
+    },
+    {
+      "name": "interleaved-stereo-dispatch-chunk1458",
+      "bucket": "conversion",
+      "note": "Port interleaved shader preparation, row, column and checker presentation, and stereo mode dispatch.",
+      "auditSeams": "The host supplies OpenGL state capture, shader resources, eye textures and drawing. Dispatch reuses the existing stereo presentation port. Live OpenGL integration remains unverified.",
+      "auditRationale": "Five complete, previously uncredited functions in gl_stereo3d.cpp.",
+      "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+      "auditPaddingReview": "FGLRenderer::prepareInterleavedPresent maps to gl_stereo3d.cpp 193-244; FGLRenderer::PresentColumnInterleaved maps to gl_stereo3d.cpp 252-271; FGLRenderer::PresentRowInterleaved maps to gl_stereo3d.cpp 279-298; FGLRenderer::PresentCheckerInterleaved maps to gl_stereo3d.cpp 306-330; FGLRenderer::PresentStereo maps to gl_stereo3d.cpp 398-449",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmStereoInterleaved1458Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+          "symbol": "FGLRenderer::prepareInterleavedPresent",
+          "start": 193,
+          "end": 244,
+          "tests": [
+            "VmStereoInterleaved1458SliceTests.InterleavedModesPreserveNativeUniformOrderAndParity",
+            "VmStereoInterleaved1458SliceTests.HardwareGammaKeepsTheShaderFormulaAndRestoresStateOnDrawFailure"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+          "symbol": "FGLRenderer::PresentColumnInterleaved",
+          "start": 252,
+          "end": 271,
+          "tests": [
+            "VmStereoInterleaved1458SliceTests.InterleavedModesPreserveNativeUniformOrderAndParity"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+          "symbol": "FGLRenderer::PresentRowInterleaved",
+          "start": 279,
+          "end": 298,
+          "tests": [
+            "VmStereoInterleaved1458SliceTests.InterleavedModesPreserveNativeUniformOrderAndParity",
+            "VmStereoInterleaved1458SliceTests.HardwareGammaKeepsTheShaderFormulaAndRestoresStateOnDrawFailure"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+          "symbol": "FGLRenderer::PresentCheckerInterleaved",
+          "start": 306,
+          "end": 330,
+          "tests": [
+            "VmStereoInterleaved1458SliceTests.InterleavedModesPreserveNativeUniformOrderAndParity"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_stereo3d.cpp",
+          "symbol": "FGLRenderer::PresentStereo",
+          "start": 398,
+          "end": 449,
+          "tests": [
+            "VmStereoInterleaved1458SliceTests.InterleavedModesPreserveNativeUniformOrderAndParity",
+            "VmStereoInterleaved1458SliceTests.DispatchUsesExistingStereoEffectsAndBlitsOnlyWithMultipleEyes"
+          ]
+        }
+      ],
+      "nativeLoc": 169,
+      "managedLoc": 115,
+      "conversionManagedCommit": "2dc3e29eb669e663a7b45bf110a1eb4f8889177b"
     }
   ],
   "behaviorNativeChecksum": 508086,
