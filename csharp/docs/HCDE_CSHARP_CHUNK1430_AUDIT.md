@@ -18,3 +18,12 @@ zero soft warnings. Live OpenAL and EFX integration remain outside the
 tested scope.
 
 All 14 solution test projects passed with zero failures.
+
+## Follow-up audit
+
+Reviewed both native functions against the managed controller. Checked
+listener transforms, forced and profile selection, dry mode, modified
+presets, shared water state, filter order and pitch restoration for
+non-UI sources. No new findings in the tested scope. Coverage and strict
+re-audit passed.
+The fresh full gate passed all 14 projects with zero failures.
