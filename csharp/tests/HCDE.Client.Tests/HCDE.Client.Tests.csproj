@@ -35,6 +35,7 @@
     <None Update="Fixtures/music-change1420-native.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/replay-gain1421-native.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures/sound-backend1422-native.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/reverb1423-native.json" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="../../../wadsrc_extra/static/iwadinfo.txt" LogicalName="native-iwadinfo.txt" />
     <EmbeddedResource Include="Fixtures/scripts-solid.7z" />
     <EmbeddedResource Include="Fixtures/scripts-encrypted.7z" />
