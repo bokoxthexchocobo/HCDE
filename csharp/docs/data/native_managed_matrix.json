@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 338293
+    "managedCSharpLoc": 338468
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 156892,
+    "convertedThisRunNative": 157045,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 195331,
+    "convertedThisRunManaged": 195506,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 331980,
+    "remainingNative": 331827,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 175419,
+    "convertedBehaviorNative": 175572,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 176106,
-    "convertedBehaviorManaged": 205002,
+    "combinedBehaviorNative": 176259,
+    "convertedBehaviorManaged": 205177,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -50495,6 +50495,77 @@
         "nativeLoc": 167,
         "managedLoc": 174,
         "conversionManagedCommit": "17f6b165caa39911d89aae29f45fa82767e74a62"
+      },
+      {
+        "name": "openal-diagnostics-device-options-chunk1428",
+        "bucket": "conversion",
+        "note": "Port OpenAL diagnostics, device and resampler options, and eviction ranking.",
+        "auditSeams": "Typed backend supplies OpenAL queries, active channels and source counts. Managed code handles missing resampler entry points and names. Live OpenAL and menu binding remain outside scope.",
+        "auditRationale": "Six complete functions in oalsound.cpp.",
+        "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+        "auditPaddingReview": "OpenALSoundRenderer::PrintStatus maps to oalsound.cpp 1984-2021; OpenALSoundRenderer::GatherStats maps to oalsound.cpp 2023-2038; OpenALSoundRenderer::PrintDriversList maps to oalsound.cpp 2040-2071; OpenALSoundRenderer::FindLowestChannel maps to oalsound.cpp 2204-2220; I_BuildALDeviceList maps to oalsound.cpp 2226-2250; I_BuildALResamplersList maps to oalsound.cpp 2252-2276",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmOpenAlDiagnostics1428Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::PrintStatus",
+            "start": 1984,
+            "end": 2021,
+            "tests": [
+              "VmOpenAlDiagnostics1428SliceTests.StatusChecksCoreAndEfxErrorsIndependentlyAndReportsStats"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::GatherStats",
+            "start": 2023,
+            "end": 2038,
+            "tests": [
+              "VmOpenAlDiagnostics1428SliceTests.StatusChecksCoreAndEfxErrorsIndependentlyAndReportsStats"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::PrintDriversList",
+            "start": 2040,
+            "end": 2071,
+            "tests": [
+              "VmOpenAlDiagnostics1428SliceTests.DriverListFallsBackAndStopsAtDoubleNull"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "OpenALSoundRenderer::FindLowestChannel",
+            "start": 2204,
+            "end": 2220,
+            "tests": [
+              "VmOpenAlDiagnostics1428SliceTests.LowestChannelSkipsUnboundEntriesAndPrefersFarthestTie"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "I_BuildALDeviceList",
+            "start": 2226,
+            "end": 2250,
+            "tests": [
+              "VmOpenAlDiagnostics1428SliceTests.DriverListFallsBackAndStopsAtDoubleNull"
+            ]
+          },
+          {
+            "file": "src/common/audio/sound/oalsound.cpp",
+            "symbol": "I_BuildALResamplersList",
+            "start": 2252,
+            "end": 2276,
+            "tests": [
+              "VmOpenAlDiagnostics1428SliceTests.ResamplerOptionsResetAndRespectAvailability"
+            ]
+          }
+        ],
+        "nativeLoc": 153,
+        "managedLoc": 175,
+        "conversionManagedCommit": "7ee7df10524a733c16096e7299e49a26117b14b4"
       }
     ],
     "behaviorNativeChecksum": 508086,
