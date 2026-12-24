@@ -1,0 +1,40 @@
+[
+  {
+    "name": "two-sided-sky-wall-boundaries-chunk1462",
+    "bucket": "conversion",
+    "note": "Port upper and lower sky wall spans, transparent-door handling, and stacked-portal boundary checks.",
+    "auditSeams": "Reuses the sky-plane portal selector. The host supplies wall textures, sector geometry, portal group identity, and submission. Sky-hack state is carried on submitted spans. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete, previously uncredited functions in hw_sky.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "HWWall::SkyTop maps to hw_sky.cpp 258-347; HWWall::SkyBottom maps to hw_sky.cpp 356-429",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSkyWall1462Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_sky.cpp",
+        "symbol": "HWWall::SkyTop",
+        "start": 258,
+        "end": 347,
+        "tests": [
+          "VmSkyWall1462SliceTests.UpperSkyDrawsClosedBoundariesAndHonorsTransparentDoorsAndSkyFlags",
+          "VmSkyWall1462SliceTests.OneUnitDoorHackUsesMiddleOffsetAndSecondVertexHeight",
+          "VmSkyWall1462SliceTests.MatchingStackGroupsSuppressBothBoundariesUnlessBackBlocksView"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_sky.cpp",
+        "symbol": "HWWall::SkyBottom",
+        "start": 356,
+        "end": 429,
+        "tests": [
+          "VmSkyWall1462SliceTests.LowerSkyUsesBackFloorOnlyForClosedUntexturedSkyBoundaries",
+          "VmSkyWall1462SliceTests.MatchingStackGroupsSuppressBothBoundariesUnlessBackBlocksView"
+        ]
+      }
+    ],
+    "nativeLoc": 164,
+    "managedLoc": 114,
+    "conversionManagedCommit": "1506b551b23b98628b0f1daf473294f1f708001a"
+  }
+]
