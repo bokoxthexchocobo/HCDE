@@ -36,7 +36,7 @@ public sealed class VmHwFlat1470Slice(VmHwFlat1470Slice.RenderState state)
     public sealed record PlaneLists<T>(IReadOnlyDictionary<int, IReadOnlyList<T>> Floors,
         IReadOnlyDictionary<int, IReadOnlyList<T>> Ceilings);
 
-    public int LightIndex { get; private set; } = -1;
+    public int LightIndex { get; internal set; } = -1;
     public int IteratedLights { get; private set; }
     public int DrawnLights { get; private set; }
     public int FlatVertices { get; private set; }
