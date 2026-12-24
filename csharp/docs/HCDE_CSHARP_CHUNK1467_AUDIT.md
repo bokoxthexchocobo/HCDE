@@ -12,3 +12,10 @@ lightmap selection, and attached-plane index ranges. Live renderer
 upload and frame updates remain unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Shared sector topology now rejects out-of-range indices before adding
+that sector's vertices or rebased indices. Regression coverage checks
+negative and too-large indices against a populated buffer. Port
+coverage, strict re-audit, and all 14 test projects passed.

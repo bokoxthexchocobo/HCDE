@@ -102,6 +102,9 @@ public sealed class VmIndexedSectorVertices1467Slice(int pipelineCount)
         if (sector.HasLightmaps && lightmapSlot != -1)
             return AppendLightmappedSector(sector, equation, side, lightmapSlot, offset);
 
+        if (sector.Topology.Indices.Any(index => (uint)index >= sector.Topology.Vertices.Count))
+            throw new ArgumentException("Sector topology contains an out-of-range vertex index.", nameof(sector));
+
         var firstVertex = vertices.Count;
         foreach (var point in sector.Topology.Vertices)
             vertices.Add(MakeVertex(point, equation, offset));

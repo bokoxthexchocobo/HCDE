@@ -28,6 +28,19 @@ public class VmIndexedSectorVertices1467SliceTests
         Assert.Equal(64, builder.Vertices[6].Z);
     }
 
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(3)]
+    public void InvalidSharedTopologyCannotAppendAnOutOfRangeIndex(int invalid)
+    {
+        var builder = new Builder(1);
+        builder.AppendPlane(new(Floor(), Ceiling(), Topology), Builder.Side.Floor);
+        var sector = new Builder.Sector(Floor(), Ceiling(), new(Triangle, [0, 1, invalid]));
+        Assert.Throws<ArgumentException>(() => builder.AppendPlane(sector, Builder.Side.Floor));
+        Assert.Equal(3, builder.Vertices.Count);
+        Assert.Equal(new uint[] { 0, 1, 2 }, builder.Indices);
+    }
+
     [Fact]
     public void LightmapsUseUnsharedSubsectorVerticesAndTheirOwnTriangleFans()
     {
