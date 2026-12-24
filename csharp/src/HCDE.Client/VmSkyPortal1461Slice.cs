@@ -74,7 +74,7 @@ public sealed class VmSkyPortal1461Slice(VmSkyPortal1461Slice.Level level, VmSky
         var second = false;
         var doubleSky = false;
         var transferIndex = transfer & (SkyFlatTransfer - 1);
-        if ((transfer & SkyFlatTransfer) != 0 && transferIndex != 0)
+        if ((transfer & SkyFlatTransfer) != 0 && transferIndex > 0 && transferIndex <= level.Transfers.Count)
         {
             var line = level.Transfers[transferIndex - 1];
             var wall = level.SwapSkies && line.Bottom.Id > 0 ? line.Bottom : line.Top;

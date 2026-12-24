@@ -53,6 +53,16 @@ public class VmSkyPortal1461SliceTests
     }
 
     [Fact]
+    public void MissingTransferLineFallsBackToTheSectorSky()
+    {
+        var host = new Host();
+        var renderer = new Sky(MakeLevel(), host);
+        var info = renderer.CreateSkyInfo(new(Floor, Ceiling), Sky.PlaneSide.Ceiling, Sky.SkyFlatTransfer | 2, 0);
+        Assert.Equal(10, info.Main.Texture!.Id);
+        Assert.Equal(new[] { (10, true), (30, true) }, host.Lookups);
+    }
+
+    [Fact]
     public void DoubleSkyRetainsPrimaryOverlayAndAvoidsDuplicatingTheSameSky()
     {
         var host = new Host();
