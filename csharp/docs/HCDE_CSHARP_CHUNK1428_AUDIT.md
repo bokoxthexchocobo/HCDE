@@ -19,3 +19,12 @@ binding remain outside the tested scope. Coverage passed on the port
 commit. Strict re-audit reported zero hard failures and zero soft warnings.
 
 All 14 solution test projects passed with zero failures.
+
+## Follow-up audit
+
+Compared the six native functions with the managed diagnostics and recording
+backend tests. Reviewed query ordering, independent core and EFX errors,
+current-device fallback, the device-list terminator, resampler availability,
+and priority and distance tie-breaking. No new findings in the tested scope.
+Coverage and strict re-audit passed.
+The fresh full gate passed all 14 projects with zero failures.
