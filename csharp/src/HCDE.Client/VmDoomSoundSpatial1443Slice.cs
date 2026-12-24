@@ -122,7 +122,7 @@ public sealed class VmDoomSoundSpatial1443Slice(VmDoomSoundSpatial1443Slice.Geom
     private static MapPoint Shift(MapPoint point, Point2 offset, int direction) =>
         new(point.X + direction * offset.X, point.Y + direction * offset.Y, point.Z);
 
-    private static Vector3 ToSound(MapPoint point) => new((float)point.X, (float)point.Z, (float)point.Y);
+    internal static Vector3 ToSound(MapPoint point) => new((float)point.X, (float)point.Z, (float)point.Y);
 
     private static Vector3 RemoveDisplacement(Vector3 point, Point2 offset) =>
         new(point.X - (float)offset.X, point.Y, point.Z - (float)offset.Y);
