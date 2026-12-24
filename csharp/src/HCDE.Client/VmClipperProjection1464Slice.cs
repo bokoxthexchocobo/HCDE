@@ -126,6 +126,7 @@ public sealed class VmClipperProjection1464Slice(VmVisibilityClipper1463Slice cl
     {
         if (!view.Orthographic) return true;
         var padding = 1 / view.ScreenProjection / view.PitchCos;
+        if (!double.IsFinite(padding)) return true;
         var low = view.CameraZ - padding;
         var high = low + 2 * padding;
         var min = PointToPseudoPitch(view, box.Left, box.Top, low);

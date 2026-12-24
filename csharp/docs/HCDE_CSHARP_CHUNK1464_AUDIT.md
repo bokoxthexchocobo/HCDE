@@ -12,3 +12,11 @@ both native pitch precision paths, and bounding-box visibility.
 Live renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+A singular orthographic pitch projection now keeps the BSP bounding box
+visible. Regression coverage exercises both a zero projection scale and
+a zero pitch cosine. Coverage, strict re-audit, and all 14 projects passed.
+The dedicated-server bootstrap test passed after an isolated retry and
+a complete suite rerun.

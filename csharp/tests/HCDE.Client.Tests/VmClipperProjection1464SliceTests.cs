@@ -56,6 +56,16 @@ public class VmClipperProjection1464SliceTests
     }
 
     [Fact]
+    public void OrthographicBoundsStayVisibleWhenPitchProjectionIsSingular()
+    {
+        var projection = new Projection(new());
+        var view = Forward with { Orthographic = true, CameraOffsetLength = 1 };
+        var box = new Projection.Box(2, -2, 8, 12);
+        Assert.True(projection.CheckBoxOrthoPitch(view with { ScreenProjection = 0 }, box));
+        Assert.True(projection.CheckBoxOrthoPitch(view with { PitchCos = 0 }, box));
+    }
+
+    [Fact]
     public void PitchRetainsTheNativePrecisionOfTheSelectedPath()
     {
         var floatProjection = new Projection(new()) { SinglePrecisionPitch = true };
