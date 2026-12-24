@@ -16,6 +16,8 @@ public sealed class VmOpenAlChannels1426Slice(VmOpenAlChannels1426Slice.Backend 
         public bool ManualRolloff { get; set; }
         public float DistanceScale { get; set; } = 1;
         public float DistanceSquared { get; internal set; }
+        public VmOpenAlStart1432Slice.Rolloff Rolloff { get; internal set; }
+        public long StartTime { get; set; }
     }
 
     public abstract class Backend
@@ -48,6 +50,13 @@ public sealed class VmOpenAlChannels1426Slice(VmOpenAlChannels1426Slice.Backend 
     private uint pausedSlots;
     public float SfxVolume { get; set; } = 1;
     public bool WasInWater { get; set; }
+    internal bool SfxPaused => pausedSlots != 0;
+    public void RegisterFreeSource(uint source)
+    {
+        if (source == 0 || group.Contains(source) || free.Contains(source))
+            throw new ArgumentException("Expected a new OpenAL source.", nameof(source));
+        free.Add(source);
+    }
     public IReadOnlyList<uint> FreeSources => free.AsReadOnly();
     public IReadOnlyList<uint> ActiveSources => group.AsReadOnly();
     public IReadOnlyList<uint> ReverbSources => reverb.AsReadOnly();

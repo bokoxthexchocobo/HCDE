@@ -5,7 +5,7 @@ namespace HCDE.Client.Tests;
 
 public class VmOpenAlBuffers1427SliceTests
 {
-    private sealed class Capture(List<string> trace) : Backend
+    internal sealed class Capture(List<string> trace) : Backend
     {
         public List<ActiveChannel>? Active { get; set; } = [];
         public bool FailUpload { get; set; }
