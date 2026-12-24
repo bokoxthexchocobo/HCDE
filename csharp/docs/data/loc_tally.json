@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 157373,
+  "convertedThisRunNative": 157528,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 195806,
+  "convertedThisRunManaged": 195972,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 331499,
+  "remainingNative": 331344,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 175900,
+  "convertedBehaviorNative": 176055,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 176587,
-  "convertedBehaviorManaged": 205477,
+  "combinedBehaviorNative": 176742,
+  "convertedBehaviorManaged": 205643,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -50387,7 +50387,7 @@
         }
       ],
       "nativeLoc": 176,
-      "managedLoc": 187,
+      "managedLoc": 188,
       "conversionManagedCommit": "2c5f753cd14f94dcd7b3e1063c750d8751ced9d3"
     },
     {
@@ -50679,6 +50679,60 @@
       "nativeLoc": 163,
       "managedLoc": 123,
       "conversionManagedCommit": "69fb688863845ed717683ebd8ba200b1568cd4b1"
+    },
+    {
+      "name": "openal-effects-source-purge-chunk1431",
+      "bucket": "conversion",
+      "note": "Port reverb effects, AL/ALC error reporting and stopped-source cleanup.",
+      "auditSeams": "Typed backend supplies OpenAL calls. The channel controller exposes its active source view. Purging uses a snapshot to prevent skipped adjacent stopped sources. Managed disposal owns accepted effects and cleanup deletes failed allocations. Live OpenAL and EFX calls remain outside the tested scope.",
+      "auditRationale": "Four complete functions in oalsound.cpp.",
+      "auditUncreditedRangeCheck": "Exact function ranges verified before tally insertion.",
+      "auditPaddingReview": "checkALError maps to oalsound.cpp 192-204; checkALCError maps to oalsound.cpp 207-219; OpenALSoundRenderer::PurgeStoppedSources maps to oalsound.cpp 2073-2096; OpenALSoundRenderer::LoadReverb maps to oalsound.cpp 2098-2202",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmOpenAlEffects1431Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "checkALError",
+          "start": 192,
+          "end": 204,
+          "tests": [
+            "VmOpenAlEffects1431SliceTests.PurgeStopsAdjacentSourcesAndReportsErrorsWithNativeBasename"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "checkALCError",
+          "start": 207,
+          "end": 219,
+          "tests": [
+            "VmOpenAlEffects1431SliceTests.PurgeStopsAdjacentSourcesAndReportsErrorsWithNativeBasename"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::PurgeStoppedSources",
+          "start": 2073,
+          "end": 2096,
+          "tests": [
+            "VmOpenAlEffects1431SliceTests.PurgeStopsAdjacentSourcesAndReportsErrorsWithNativeBasename"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::LoadReverb",
+          "start": 2098,
+          "end": 2202,
+          "tests": [
+            "VmOpenAlEffects1431SliceTests.EaxFallbackClampsStandardParametersAndCachesUntilModified",
+            "VmOpenAlEffects1431SliceTests.EaxWritesPanAndFailedEffectTypesAttachNull"
+          ]
+        }
+      ],
+      "nativeLoc": 155,
+      "managedLoc": 165,
+      "conversionManagedCommit": "2d8ba3dae7c0c1696985beb549d4b3689fe28938"
     }
   ],
   "behaviorNativeChecksum": 508086,
