@@ -61,9 +61,8 @@ public sealed class VmSndInfoPlayerRegistry1450Slice(SndInfoData initial)
         if (!sounds.Any(entry => Names.Equals(entry.ClassName, className)))
             className = DefaultClass ?? "";
         // The native precache pass reads the male list for each gender iteration.
-        foreach (var entry in sounds)
-            if (entry.Gender == 0 && Names.Equals(entry.ClassName, className) && entry.Target.Length != 0)
-                markUsed(entry.Target);
+        var maleSounds = sounds.Where(entry => entry.Gender == 0 && Names.Equals(entry.ClassName, className));
+        new VmPlayerSoundTable1451(maleSounds).MarkUsed(markUsed);
     }
 
     private static SndInfoData ApplyPlayerMapping(SndInfoData data, SkinMapping mapping, out string target)

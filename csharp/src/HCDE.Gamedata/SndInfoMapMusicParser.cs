@@ -33,6 +33,24 @@ public sealed record SndInfoData(IReadOnlyDictionary<int, string> MapMusic, IRea
 /// <summary>Reads SNDINFO map music and logical sound mappings; unsupported directives fail explicitly.</summary>
 public static class SndInfoMapMusicParser
 {
+    internal static bool TryTokenize(string text, ISndInfoGameFilter? games, out List<string> tokens)
+    {
+        tokens = [];
+        var position = 0;
+        foreach (Match match in Regex.Matches(text, "\\s+|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/|\"[^\"]*\"|[^\\s\"/={}]+(?:/(?![/*])[^\\s\"/={}]+)*|[={} ]"))
+        {
+            if (match.Index != position) return false;
+            position = match.Index + match.Length;
+            var token = match.Value;
+            if (char.IsWhiteSpace(token[0]) || token.StartsWith("//") || token.StartsWith("/*")) continue;
+            tokens.Add(token);
+        }
+        if (position != text.Length) return false;
+        if (games is not null)
+            tokens = VmSndInfoPreprocessor.FilterGameBlocks(tokens, games);
+        return true;
+    }
+
     public static bool TryParse(string text, out IReadOnlyDictionary<int, string> music, out string? error,
         IReadOnlyDictionary<int, string>? previous = null)
     {
@@ -62,19 +80,8 @@ public static class SndInfoMapMusicParser
         bool IsRandomCompatibility(string name) => compatibility.ContainsKey(name) && groups.ContainsKey(name);
         data = new(new Dictionary<int, string>(), new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase));
         error = null;
-        var tokens = new List<string>();
-        var position = 0;
-        foreach (Match match in Regex.Matches(text, "\\s+|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/|\"[^\"]*\"|[^\\s\"/={}]+(?:/(?![/*])[^\\s\"/={}]+)*|[={} ]"))
-        {
-            if (match.Index != position) { error = "Invalid SNDINFO token or unterminated comment/string."; return false; }
-            position = match.Index + match.Length;
-            var token = match.Value;
-            if (char.IsWhiteSpace(token[0]) || token.StartsWith("//") || token.StartsWith("/*")) continue;
-            tokens.Add(token);
-        }
-        if (position != text.Length) { error = "Invalid SNDINFO token or unterminated comment/string."; return false; }
-        if (games is not null)
-            tokens = VmSndInfoPreprocessor.FilterGameBlocks(tokens, games);
+        if (!TryTokenize(text, games, out var tokens))
+        { error = "Invalid SNDINFO token or unterminated comment/string."; return false; }
         var ambients = previous?.Ambients.ToList() ?? new List<SndInfoAmbientSound>();
         var musicVolumes = previous?.MusicVolumes.ToList() ?? new List<SndInfoMusicVolume>();
         var musicAliases = previous?.MusicAliases.ToList() ?? new List<SndInfoMusicAlias>();
