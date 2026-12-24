@@ -75,6 +75,7 @@ public sealed class VmVsMatrix
         var y2 = y * y;
         var z2 = z * z;
         Span<float> rotation = stackalloc float[16];
+        rotation.Clear();
         rotation[0] = co + x2 * (1 - co);
         rotation[4] = x * y * (1 - co) - z * si;
         rotation[8] = x * z * (1 - co) + y * si;

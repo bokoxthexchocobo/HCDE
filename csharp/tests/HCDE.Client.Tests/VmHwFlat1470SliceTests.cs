@@ -22,6 +22,10 @@ public class VmHwFlat1470SliceTests
         Assert.Equal(-0.75f, matrix[13]);
         Assert.Equal(6, matrix[1], 5);
         Assert.Equal(1, matrix[4], 5);
+        Assert.Equal(0, matrix[3]);
+        Assert.Equal(0, matrix[7]);
+        Assert.Equal(0, matrix[11]);
+        Assert.Equal(1, matrix[15]);
         Assert.Equal(["matrix:True"], state.Calls);
     }
 

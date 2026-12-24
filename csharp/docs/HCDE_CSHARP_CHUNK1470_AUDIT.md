@@ -14,3 +14,7 @@ state restoration. The host supplies render state, light upload, and
 ordered map data. Live renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+The follow-up audit found that the shared matrix rotation left six
+stack-allocated entries unwritten. The rotation now clears those entries
+before multiplying, matching the native matrix's homogeneous coordinates.

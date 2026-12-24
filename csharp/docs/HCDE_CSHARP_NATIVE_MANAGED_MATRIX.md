@@ -6,7 +6,7 @@ Generated: 2026-12-24. Machine-readable: [`data/native_managed_matrix.json`](dat
 
 - Native engine scope: `src/` `*.cpp` / `*.c` only → **508,086** lines.
 - Excluded from engine scope: libraries/ (vendored deps), tools/ (build utilities), protocol/ (shared constants; mirrored in HCDE.Protocol).
-- Managed implementation: `csharp/src/**/*.cs` → **345,841** lines.
+- Managed implementation: `csharp/src/**/*.cs` → **345,842** lines.
 
 ### Run tally
 
