@@ -1,0 +1,75 @@
+[
+  {
+    "name": "doom-spatial-sound-chunk1443",
+    "bucket": "conversion",
+    "note": "Port Doom sound origin, velocity and actor vector validation.",
+    "auditSeams": "Typed geometry host resolves sectors, portal displacement, boundaries and height planes. The managed port preserves audio axes, sector channel behavior and actor diagnostics. Live map geometry and renderer wiring remain outside the tested scope.",
+    "auditRationale": "Six complete functions in s_doomsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "CalcSectorSoundOrg maps to s_doomsound.cpp 1026-1065; CalcPolyobjSoundOrg maps to s_doomsound.cpp 1078-1089; DoomSoundEngine::CalcPosVel maps to s_doomsound.cpp 1099-1204; Validate(float) maps to s_doomsound.cpp 1212-1215; Validate(FVector3) maps to s_doomsound.cpp 1217-1240; DoomSoundEngine::ValidatePosVel maps to s_doomsound.cpp 1242-1253",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmDoomSoundSpatial1443Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "CalcSectorSoundOrg",
+        "start": 1026,
+        "end": 1065,
+        "tests": [
+          "VmDoomSoundSpatial1443SliceTests.SectorOriginSelectsBoundaryInteriorAndLegacyCenter"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "CalcPolyobjSoundOrg",
+        "start": 1078,
+        "end": 1089,
+        "tests": [
+          "VmDoomSoundSpatial1443SliceTests.PolyobjectAlwaysUsesWallAndClampsToTheWallSector"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::CalcPosVel",
+        "start": 1099,
+        "end": 1204,
+        "tests": [
+          "VmDoomSoundSpatial1443SliceTests.ActorAndDetachedOriginsUsePortalOffsetsAndSoundAxes",
+          "VmDoomSoundSpatial1443SliceTests.SectorOriginSelectsBoundaryInteriorAndLegacyCenter",
+          "VmDoomSoundSpatial1443SliceTests.PolyobjectAlwaysUsesWallAndClampsToTheWallSector"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "Validate(float)",
+        "start": 1212,
+        "end": 1215,
+        "tests": [
+          "VmDoomSoundSpatial1443SliceTests.ActorValidationReportsBothInvalidVectorsInMapOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "Validate(FVector3)",
+        "start": 1217,
+        "end": 1240,
+        "tests": [
+          "VmDoomSoundSpatial1443SliceTests.ActorValidationReportsBothInvalidVectorsInMapOrder"
+        ]
+      },
+      {
+        "file": "src/sound/s_doomsound.cpp",
+        "symbol": "DoomSoundEngine::ValidatePosVel",
+        "start": 1242,
+        "end": 1253,
+        "tests": [
+          "VmDoomSoundSpatial1443SliceTests.ActorValidationReportsBothInvalidVectorsInMapOrder"
+        ]
+      }
+    ],
+    "nativeLoc": 198,
+    "managedLoc": 146,
+    "conversionManagedCommit": "3bb4e481e06f41ad0ce18cd34c5f7d8d237de577"
+  }
+]

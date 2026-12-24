@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 341257
+    "managedCSharpLoc": 341403
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 160042,
+    "convertedThisRunNative": 160240,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 198295,
+    "convertedThisRunManaged": 198441,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 328830,
+    "remainingNative": 328632,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 178569,
+    "convertedBehaviorNative": 178767,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 179256,
-    "convertedBehaviorManaged": 207966,
+    "combinedBehaviorNative": 179454,
+    "convertedBehaviorManaged": 208112,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -52428,6 +52428,79 @@
         "nativeLoc": 206,
         "managedLoc": 149,
         "conversionManagedCommit": "2dfe8efa98eb6ab773fb66e3f598e89b7fcc0f64"
+      },
+      {
+        "name": "doom-spatial-sound-chunk1443",
+        "bucket": "conversion",
+        "note": "Port Doom sound origin, velocity and actor vector validation.",
+        "auditSeams": "Typed geometry host resolves sectors, portal displacement, boundaries and height planes. The managed port preserves audio axes, sector channel behavior and actor diagnostics. Live map geometry and renderer wiring remain outside the tested scope.",
+        "auditRationale": "Six complete functions in s_doomsound.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "CalcSectorSoundOrg maps to s_doomsound.cpp 1026-1065; CalcPolyobjSoundOrg maps to s_doomsound.cpp 1078-1089; DoomSoundEngine::CalcPosVel maps to s_doomsound.cpp 1099-1204; Validate(float) maps to s_doomsound.cpp 1212-1215; Validate(FVector3) maps to s_doomsound.cpp 1217-1240; DoomSoundEngine::ValidatePosVel maps to s_doomsound.cpp 1242-1253",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmDoomSoundSpatial1443Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/sound/s_doomsound.cpp",
+            "symbol": "CalcSectorSoundOrg",
+            "start": 1026,
+            "end": 1065,
+            "tests": [
+              "VmDoomSoundSpatial1443SliceTests.SectorOriginSelectsBoundaryInteriorAndLegacyCenter"
+            ]
+          },
+          {
+            "file": "src/sound/s_doomsound.cpp",
+            "symbol": "CalcPolyobjSoundOrg",
+            "start": 1078,
+            "end": 1089,
+            "tests": [
+              "VmDoomSoundSpatial1443SliceTests.PolyobjectAlwaysUsesWallAndClampsToTheWallSector"
+            ]
+          },
+          {
+            "file": "src/sound/s_doomsound.cpp",
+            "symbol": "DoomSoundEngine::CalcPosVel",
+            "start": 1099,
+            "end": 1204,
+            "tests": [
+              "VmDoomSoundSpatial1443SliceTests.ActorAndDetachedOriginsUsePortalOffsetsAndSoundAxes",
+              "VmDoomSoundSpatial1443SliceTests.SectorOriginSelectsBoundaryInteriorAndLegacyCenter",
+              "VmDoomSoundSpatial1443SliceTests.PolyobjectAlwaysUsesWallAndClampsToTheWallSector"
+            ]
+          },
+          {
+            "file": "src/sound/s_doomsound.cpp",
+            "symbol": "Validate(float)",
+            "start": 1212,
+            "end": 1215,
+            "tests": [
+              "VmDoomSoundSpatial1443SliceTests.ActorValidationReportsBothInvalidVectorsInMapOrder"
+            ]
+          },
+          {
+            "file": "src/sound/s_doomsound.cpp",
+            "symbol": "Validate(FVector3)",
+            "start": 1217,
+            "end": 1240,
+            "tests": [
+              "VmDoomSoundSpatial1443SliceTests.ActorValidationReportsBothInvalidVectorsInMapOrder"
+            ]
+          },
+          {
+            "file": "src/sound/s_doomsound.cpp",
+            "symbol": "DoomSoundEngine::ValidatePosVel",
+            "start": 1242,
+            "end": 1253,
+            "tests": [
+              "VmDoomSoundSpatial1443SliceTests.ActorValidationReportsBothInvalidVectorsInMapOrder"
+            ]
+          }
+        ],
+        "nativeLoc": 198,
+        "managedLoc": 146,
+        "conversionManagedCommit": "3bb4e481e06f41ad0ce18cd34c5f7d8d237de577"
       }
     ],
     "behaviorNativeChecksum": 508086,
