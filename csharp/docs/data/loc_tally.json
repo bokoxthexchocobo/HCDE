@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 158002,
+  "convertedThisRunNative": 158158,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 196406,
+  "convertedThisRunManaged": 196691,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 330870,
+  "remainingNative": 330714,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 176529,
+  "convertedBehaviorNative": 176685,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 177216,
-  "convertedBehaviorManaged": 206077,
+  "combinedBehaviorNative": 177372,
+  "convertedBehaviorManaged": 206362,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -50387,7 +50387,7 @@
         }
       ],
       "nativeLoc": 176,
-      "managedLoc": 197,
+      "managedLoc": 204,
       "conversionManagedCommit": "2c5f753cd14f94dcd7b3e1063c750d8751ced9d3"
     },
     {
@@ -50872,6 +50872,102 @@
       "nativeLoc": 198,
       "managedLoc": 226,
       "conversionManagedCommit": "aca4c4bd8b443665aa5c85b3f7fc0811e04895cb"
+    },
+    {
+      "name": "openal-stream-host-chunk1434",
+      "bucket": "conversion",
+      "note": "Port creation, source and buffer ownership, and the callback refill worker.",
+      "auditSeams": "Typed backend provides source setup and allocation. The host adapts music stream requests to the chunk 1433 playback controller, starts the worker on first successful creation, and publishes only initialized streams. Live OpenAL device wiring is outside the tested scope.",
+      "auditRationale": "Eight complete functions in oalsound.cpp.",
+      "auditUncreditedRangeCheck": "Exact native ranges checked before tally insertion.",
+      "auditPaddingReview": "OpenALSoundStream::SetupSource maps to oalsound.cpp 262-314; OpenALSoundStream::OpenALSoundStream maps to oalsound.cpp 317-322; OpenALSoundStream::~OpenALSoundStream maps to oalsound.cpp 324-343; OpenALSoundStream::Init maps to oalsound.cpp 553-577; OpenALSoundRenderer::BackgroundProc maps to oalsound.cpp 989-1007; OpenALSoundRenderer::AddStream maps to oalsound.cpp 1009-1016; OpenALSoundRenderer::RemoveStream maps to oalsound.cpp 1018-1024; OpenALSoundRenderer::CreateStream maps to oalsound.cpp 1286-1303",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmOpenAlStreamHost1434Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::SetupSource",
+          "start": 262,
+          "end": 314,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.SetupEvictsAnEffectAndDisposalReturnsTheSourceAndBuffers",
+            "VmOpenAlStreamHost1434SliceTests.AllocationAndFormatFailuresReleaseAllAcquiredResources"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::OpenALSoundStream",
+          "start": 317,
+          "end": 322,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.SetupEvictsAnEffectAndDisposalReturnsTheSourceAndBuffers"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::~OpenALSoundStream",
+          "start": 324,
+          "end": 343,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.SetupEvictsAnEffectAndDisposalReturnsTheSourceAndBuffers",
+            "VmOpenAlStreamHost1434SliceTests.WorkerRefillsAFrameAlignedStreamAndStopsBeforeRelease"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::Init",
+          "start": 553,
+          "end": 577,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.AllocationAndFormatFailuresReleaseAllAcquiredResources",
+            "VmOpenAlStreamHost1434SliceTests.WorkerRefillsAFrameAlignedStreamAndStopsBeforeRelease"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::BackgroundProc",
+          "start": 989,
+          "end": 1007,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.WorkerRefillsAFrameAlignedStreamAndStopsBeforeRelease"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::AddStream",
+          "start": 1009,
+          "end": 1016,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.WorkerRefillsAFrameAlignedStreamAndStopsBeforeRelease"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::RemoveStream",
+          "start": 1018,
+          "end": 1024,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.SetupEvictsAnEffectAndDisposalReturnsTheSourceAndBuffers",
+            "VmOpenAlStreamHost1434SliceTests.WorkerRefillsAFrameAlignedStreamAndStopsBeforeRelease"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundRenderer::CreateStream",
+          "start": 1286,
+          "end": 1303,
+          "tests": [
+            "VmOpenAlStreamHost1434SliceTests.SetupEvictsAnEffectAndDisposalReturnsTheSourceAndBuffers",
+            "VmOpenAlStreamHost1434SliceTests.AllocationAndFormatFailuresReleaseAllAcquiredResources",
+            "VmOpenAlStreamHost1434SliceTests.WorkerRefillsAFrameAlignedStreamAndStopsBeforeRelease"
+          ]
+        }
+      ],
+      "nativeLoc": 156,
+      "managedLoc": 278,
+      "conversionManagedCommit": "c2a6cef09d0c2bdf6be5d672167d25325c563b6f",
+      "auditManagedLocJustification": "The managed port declares the typed OpenAL setup operations alongside an AudioStream adapter, shared worker synchronization, and rollback for partial initialization. It also validates source and buffer requests and guards new managed callback entry points against reentrant lifecycle changes."
     }
   ],
   "behaviorNativeChecksum": 508086,
