@@ -6,7 +6,7 @@ using Song = HCDE.Client.VmMusicStreams1418Slice.Song;
 namespace HCDE.Client;
 
 /// <summary>FluidSynth, GUS and TiMidity settings forwarded to ZMusic.</summary>
-public sealed class VmMusicSynthConfig1436Slice(
+public sealed partial class VmMusicSynthConfig1436Slice(
     VmMusicSynthConfig1436Slice.Backend backend,
     Func<Song?> currentSong,
     Func<bool> useReplayGain,
@@ -30,7 +30,7 @@ public sealed class VmMusicSynthConfig1436Slice(
         [
             Text("fluid_lib", ""),
             Text("fluid_patchset", gameNameLowercase),
-            Real("fluid_gain", 0.5f, ApplyFluidGain),
+            Gain("fluid_gain", 0.5f, 0.5f),
             Boolean("fluid_reverb", false),
             Boolean("fluid_chorus", false),
             Integer("fluid_voices", 128),
@@ -79,12 +79,13 @@ public sealed class VmMusicSynthConfig1436Slice(
         return declarations;
     }
 
-    private Decl Text(string name, string initial, string? key = null) => new()
+    private Decl Text(string name, string initial, string? key = null,
+        int flags = SavedSetting | SystemOnly) => new()
     {
         Name = name,
         Type = Kind.String,
         StringDefault = initial,
-        Flags = SavedSetting | SystemOnly,
+        Flags = flags,
         Callback = (cvar, _) =>
         {
             if (backend.ChangeString(key ?? name, currentSong(), cvar.GenericString ?? ""))
@@ -92,12 +93,12 @@ public sealed class VmMusicSynthConfig1436Slice(
         }
     };
 
-    private Decl Boolean(string name, bool initial, string? key = null) => new()
+    private Decl Boolean(string name, bool initial, string? key = null, int flags = SavedSetting) => new()
     {
         Name = name,
         Type = Kind.Bool,
         BoolDefault = initial,
-        Flags = SavedSetting,
+        Flags = flags,
         Callback = (cvar, _) =>
         {
             var requested = conversion.ToBool(new() { Text = cvar.GenericString ?? "" }, VmCVarConvert1332.String);
@@ -106,17 +107,17 @@ public sealed class VmMusicSynthConfig1436Slice(
         }
     };
 
-    private Decl Integer(string name, int initial, string? key = null) => new()
+    private Decl Integer(string name, int initial, string? key = null, int flags = SavedSetting,
+        Action<CVar>? apply = null) => new()
     {
         Name = name,
         Type = Kind.Int,
         IntDefault = initial,
-        Flags = SavedSetting,
+        Flags = flags,
         Callback = (cvar, _) =>
         {
-            var requested = conversion.ToInt(new() { Text = cvar.GenericString ?? "" }, VmCVarConvert1332.String);
-            var restart = backend.ChangeInteger(key ?? name, currentSong(), requested, out var actual);
-            SetEffectiveValue(cvar, actual.ToString(CultureInfo.InvariantCulture), restart);
+            if (apply is null) ApplyInteger(cvar, key ?? name, ReadInteger(cvar));
+            else apply(cvar);
         }
     };
 
@@ -132,17 +133,6 @@ public sealed class VmMusicSynthConfig1436Slice(
             else apply(cvar);
         }
     };
-
-    private void ApplyFluidGain(CVar cvar)
-    {
-        if (useReplayGain())
-        {
-            // Leave the archived user preference in place while replay gain is active.
-            backend.ChangeFloat("fluid_gain", currentSong(), 0.5f, out _);
-            return;
-        }
-        ApplyFloat(cvar, "fluid_gain");
-    }
 
     private void ApplyFloat(CVar cvar, string key)
     {
