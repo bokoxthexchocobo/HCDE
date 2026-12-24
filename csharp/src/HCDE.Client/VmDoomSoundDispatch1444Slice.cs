@@ -104,9 +104,13 @@ public sealed class VmDoomSoundDispatch1444Slice(VmDoomSoundDispatch1444Slice.Ba
     public void SoundAt(int level, MapPoint position, int channel, Flags flags, int sound, float volume, float attenuation)
     {
         if (level == backend.PrimaryLevel)
-            backend.Start(new(new(SourceKind.Detached), channel, flags, sound, volume, attenuation,
-                Position: VmDoomSoundSpatial1443Slice.ToSound(position)));
+            SoundPitchAt(position, channel, flags, sound, volume, attenuation, 0, 0);
     }
+
+    internal void SoundPitchAt(MapPoint position, int channel, Flags flags, int sound, float volume, float attenuation,
+        float pitch, float startTime) =>
+        backend.Start(new(new(SourceKind.Detached), channel, flags, sound, volume, attenuation, pitch, startTime,
+            Position: VmDoomSoundSpatial1443Slice.ToSound(position)));
 
     public void PlaySound(Actor? actor, int channel, Flags flags, int sound, float volume, float attenuation) =>
         PlaySoundPitch(actor, channel, flags, sound, volume, attenuation, 0, 0);

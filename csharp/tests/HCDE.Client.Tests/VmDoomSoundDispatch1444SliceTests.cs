@@ -7,7 +7,7 @@ namespace HCDE.Client.Tests;
 
 public class VmDoomSoundDispatch1444SliceTests
 {
-    private sealed class Capture : Backend
+    internal sealed class Capture : Backend
     {
         public List<Request> Starts { get; } = [];
         public List<(Source Source, int Channel, int Sound)> Queries { get; } = [];
