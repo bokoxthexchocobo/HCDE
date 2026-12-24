@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 345148
+    "managedCSharpLoc": 345292
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 164665,
+    "convertedThisRunNative": 164832,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 202217,
+    "convertedThisRunManaged": 202361,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 324207,
+    "remainingNative": 324040,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 183192,
+    "convertedBehaviorNative": 183359,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 183879,
-    "convertedBehaviorManaged": 211888,
+    "combinedBehaviorNative": 184046,
+    "convertedBehaviorManaged": 212032,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -54501,6 +54501,80 @@
         "nativeLoc": 227,
         "managedLoc": 148,
         "conversionManagedCommit": "3bdfefaa051b96541ca2adf15d6d5125b893198e"
+      },
+      {
+        "name": "indexed-sector-plane-vertices-chunk1467",
+        "bucket": "conversion",
+        "note": "Port indexed flat vertices, lightmap subsector fans, and height-transfer and attached 3D floor bindings.",
+        "auditSeams": "The caller supplies sector topology, lightmaps and plane relationships. Managed vertex and index collections hold the generated geometry. Live renderer upload and frame updates remain unverified.",
+        "auditRationale": "Six complete, previously uncredited functions in hw_vertexbuilder.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "Find3DFloor maps to hw_vertexbuilder.cpp 150-163; SetFlatVertex maps to hw_vertexbuilder.cpp 171-179; SetFlatVertex(lightmap) maps to hw_vertexbuilder.cpp 181-191; CreateIndexedSectorVerticesLM maps to hw_vertexbuilder.cpp 200-264; CreateIndexedSectorVertices maps to hw_vertexbuilder.cpp 266-291; CreateIndexedVertices maps to hw_vertexbuilder.cpp 299-340",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmIndexedSectorVertices1467Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+            "symbol": "Find3DFloor",
+            "start": 150,
+            "end": 163,
+            "tests": [
+              "VmIndexedSectorVertices1467SliceTests.HeightTransfersAndAttachedFloorsReceiveIndependentIndexStarts"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+            "symbol": "SetFlatVertex",
+            "start": 171,
+            "end": 179,
+            "tests": [
+              "VmIndexedSectorVertices1467SliceTests.IndexedPlanesOffsetDoorFloorsAndRebaseSharedTopology"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+            "symbol": "SetFlatVertex(lightmap)",
+            "start": 181,
+            "end": 191,
+            "tests": [
+              "VmIndexedSectorVertices1467SliceTests.LightmapsUseUnsharedSubsectorVerticesAndTheirOwnTriangleFans"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+            "symbol": "CreateIndexedSectorVerticesLM",
+            "start": 200,
+            "end": 264,
+            "tests": [
+              "VmIndexedSectorVertices1467SliceTests.LightmapsUseUnsharedSubsectorVerticesAndTheirOwnTriangleFans",
+              "VmIndexedSectorVertices1467SliceTests.HeightTransfersAndAttachedFloorsReceiveIndependentIndexStarts"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+            "symbol": "CreateIndexedSectorVertices",
+            "start": 266,
+            "end": 291,
+            "tests": [
+              "VmIndexedSectorVertices1467SliceTests.IndexedPlanesOffsetDoorFloorsAndRebaseSharedTopology",
+              "VmIndexedSectorVertices1467SliceTests.LightmapsUseUnsharedSubsectorVerticesAndTheirOwnTriangleFans"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+            "symbol": "CreateIndexedVertices",
+            "start": 299,
+            "end": 340,
+            "tests": [
+              "VmIndexedSectorVertices1467SliceTests.IndexedPlanesOffsetDoorFloorsAndRebaseSharedTopology",
+              "VmIndexedSectorVertices1467SliceTests.HeightTransfersAndAttachedFloorsReceiveIndependentIndexStarts"
+            ]
+          }
+        ],
+        "nativeLoc": 167,
+        "managedLoc": 144,
+        "conversionManagedCommit": "f69d772666cd5fac3a4aaf6e087f853dda6d7a44"
       }
     ],
     "behaviorNativeChecksum": 508086,
