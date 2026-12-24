@@ -1,0 +1,113 @@
+[
+  {
+    "name": "sector-topology-vbo-updates-chunk1468",
+    "bucket": "conversion",
+    "note": "Port subsector topology assembly, static vertex and index upload, and incremental plane updates.",
+    "auditSeams": "The host supplies hole triangulation, reserved vertices, pipeline position, and buffer uploads. The port reuses the indexed sector builder. Live GPU integration remains unverified.",
+    "auditRationale": "Ten complete, previously uncredited functions in hw_vertexbuilder.cpp. The unused native section triangulation stub is excluded.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "CreateVerticesForSubsector maps to hw_vertexbuilder.cpp 30-72; CreateVerticesForSection maps to hw_vertexbuilder.cpp 94-110; CreateVerticesForSector maps to hw_vertexbuilder.cpp 118-125; BuildVertices maps to hw_vertexbuilder.cpp 128-136; CreateIndexedFlatVertices maps to hw_vertexbuilder.cpp 349-398; UpdatePlaneVertices maps to hw_vertexbuilder.cpp 406-421; CreateVertices maps to hw_vertexbuilder.cpp 429-433; CheckPlanes maps to hw_vertexbuilder.cpp 441-453; CheckUpdate maps to hw_vertexbuilder.cpp 462-469; CreateVBO maps to hw_vertexbuilder.cpp 477-484",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSectorVertexBuffer1468Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CreateVerticesForSubsector",
+        "start": 30,
+        "end": 72,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.TopologyTracksSectionRangesAndDelegatesConcaveHoles"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CreateVerticesForSection",
+        "start": 94,
+        "end": 110,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.TopologyTracksSectionRangesAndDelegatesConcaveHoles"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CreateVerticesForSector",
+        "start": 118,
+        "end": 125,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.TopologyTracksSectionRangesAndDelegatesConcaveHoles",
+          "VmSectorVertexBuffer1468SliceTests.StaticUploadPreservesReservedVerticesAndSameModelFloorBindings"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "BuildVertices",
+        "start": 128,
+        "end": 136,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.StaticUploadPreservesReservedVerticesAndSameModelFloorBindings",
+          "VmSectorVertexBuffer1468SliceTests.PlaneUpdatesTouchOnlyChangedRangesForTheCurrentPipelineAndItsDependencies"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CreateIndexedFlatVertices",
+        "start": 349,
+        "end": 398,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.StaticUploadPreservesReservedVerticesAndSameModelFloorBindings",
+          "VmSectorVertexBuffer1468SliceTests.PlaneUpdatesTouchOnlyChangedRangesForTheCurrentPipelineAndItsDependencies"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "UpdatePlaneVertices",
+        "start": 406,
+        "end": 421,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.PlaneUpdatesTouchOnlyChangedRangesForTheCurrentPipelineAndItsDependencies"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CreateVertices",
+        "start": 429,
+        "end": 433,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.StaticUploadPreservesReservedVerticesAndSameModelFloorBindings"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CheckPlanes",
+        "start": 441,
+        "end": 453,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.PlaneUpdatesTouchOnlyChangedRangesForTheCurrentPipelineAndItsDependencies"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CheckUpdate",
+        "start": 462,
+        "end": 469,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.PlaneUpdatesTouchOnlyChangedRangesForTheCurrentPipelineAndItsDependencies"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_vertexbuilder.cpp",
+        "symbol": "CreateVBO",
+        "start": 477,
+        "end": 484,
+        "tests": [
+          "VmSectorVertexBuffer1468SliceTests.StaticUploadPreservesReservedVerticesAndSameModelFloorBindings",
+          "VmSectorVertexBuffer1468SliceTests.PlaneUpdatesTouchOnlyChangedRangesForTheCurrentPipelineAndItsDependencies"
+        ]
+      }
+    ],
+    "nativeLoc": 177,
+    "managedLoc": 141,
+    "conversionManagedCommit": "69bd41fad00656ed993901182d48e90c00efb880"
+  }
+]
