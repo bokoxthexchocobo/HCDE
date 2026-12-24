@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 162440,
+  "convertedThisRunNative": 162666,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 200421,
+  "convertedThisRunManaged": 200647,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 326432,
+  "remainingNative": 326206,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 180967,
+  "convertedBehaviorNative": 181193,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 181654,
-  "convertedBehaviorManaged": 210092,
+  "combinedBehaviorNative": 181880,
+  "convertedBehaviorManaged": 210318,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -53725,6 +53725,98 @@
       "nativeLoc": 154,
       "managedLoc": 158,
       "conversionManagedCommit": "27d9671cc3469ba44f81a7104173d83ca5f59c1f"
+    },
+    {
+      "name": "canvas-video-startup-chunk1456",
+      "bucket": "conversion",
+      "note": "Port software canvas pitch, display and menu sizing, output resize and framebuffer startup.",
+      "auditSeams": "The host supplies framebuffer allocation, renderer initialization, graphics capabilities, drawing and UI callbacks. The managed fallback policy is reused. Live platform renderer integration remains unverified.",
+      "auditRationale": "Eight complete, previously uncredited functions in v_video.cpp.",
+      "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+      "auditPaddingReview": "DCanvas::DCanvas maps to v_video.cpp 212-219; DCanvas::Resize maps to v_video.cpp 237-267; V_UpdateModeSize maps to v_video.cpp 276-321; V_OutputResized maps to v_video.cpp 323-333; IVideo::SetResolution maps to v_video.cpp 335-395; V_InitScreenSize maps to v_video.cpp 401-433; V_InitScreen maps to v_video.cpp 435-438; V_Init2 maps to v_video.cpp 440-471",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmVideoMode1456Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "DCanvas::DCanvas",
+          "start": 212,
+          "end": 219,
+          "tests": [
+            "VmVideoMode1456SliceTests.CanvasResizesWithNativePitchAndClearsReusedStorage"
+          ]
+        },
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "DCanvas::Resize",
+          "start": 237,
+          "end": 267,
+          "tests": [
+            "VmVideoMode1456SliceTests.CanvasResizesWithNativePitchAndClearsReusedStorage"
+          ]
+        },
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "V_UpdateModeSize",
+          "start": 276,
+          "end": 321,
+          "tests": [
+            "VmVideoMode1456SliceTests.ModeSizeUsesSafeFramebufferDimensionsAndKeepsTheReportedDisplaySize"
+          ]
+        },
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "V_OutputResized",
+          "start": 323,
+          "end": 333,
+          "tests": [
+            "VmVideoMode1456SliceTests.ModeSizeUsesSafeFramebufferDimensionsAndKeepsTheReportedDisplaySize"
+          ]
+        },
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "IVideo::SetResolution",
+          "start": 335,
+          "end": 395,
+          "tests": [
+            "VmVideoMode1456SliceTests.StartupTriesVulkanThenOpenGlThenSoftwareAndConfiguresTheWinningFrame",
+            "VmVideoMode1456SliceTests.UnavailableRenderersLeaveStartupWithoutAFramebuffer"
+          ]
+        },
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "V_InitScreenSize",
+          "start": 401,
+          "end": 433,
+          "tests": [
+            "VmVideoMode1456SliceTests.ModeSizeUsesSafeFramebufferDimensionsAndKeepsTheReportedDisplaySize"
+          ]
+        },
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "V_InitScreen",
+          "start": 435,
+          "end": 438,
+          "tests": [
+            "VmVideoMode1456SliceTests.ModeSizeUsesSafeFramebufferDimensionsAndKeepsTheReportedDisplaySize",
+            "VmVideoMode1456SliceTests.StartupTriesVulkanThenOpenGlThenSoftwareAndConfiguresTheWinningFrame"
+          ]
+        },
+        {
+          "file": "src/common/rendering/v_video.cpp",
+          "symbol": "V_Init2",
+          "start": 440,
+          "end": 471,
+          "tests": [
+            "VmVideoMode1456SliceTests.StartupTriesVulkanThenOpenGlThenSoftwareAndConfiguresTheWinningFrame",
+            "VmVideoMode1456SliceTests.UnavailableRenderersLeaveStartupWithoutAFramebuffer"
+          ]
+        }
+      ],
+      "nativeLoc": 226,
+      "managedLoc": 226,
+      "conversionManagedCommit": "f7614a9f57ee9c2bff6b02c6847e7d54269b4d13"
     }
   ],
   "behaviorNativeChecksum": 508086,
