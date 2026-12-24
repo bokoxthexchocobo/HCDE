@@ -308,6 +308,8 @@ def require_explicit_conversion_buckets(chunks: list[dict]) -> None:
 
 def write_text_atomic(path: Path, text: str) -> None:
     """Atomic replace so parallel readers never parse a partial file."""
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
     tmp = path.with_name(f".{path.name}.tmp")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(path)

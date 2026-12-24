@@ -1,0 +1,112 @@
+[
+  {
+    "name": "advanced-sound-queries-and-musinfo-chunk1451",
+    "bucket": "conversion",
+    "note": "Port sound duration, archive name registration, player sound table operations, console inspection and MUSINFO map entries.",
+    "auditSeams": "The host supplies sound namespace lookup, player slot resolution, duration loading, map existence and diagnostics. Console output is returned as lines. Live engine bindings remain outside the tested scope.",
+    "auditRationale": "Ten complete, previously uncredited functions from s_advsound.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "FPlayerSoundHashTable::AddSound maps to s_advsound.cpp 65-68; FPlayerSoundHashTable::LookupSound maps to s_advsound.cpp 69-73; FPlayerSoundHashTable::MarkUsed maps to s_advsound.cpp 74-83; S_GetMSLength maps to s_advsound.cpp 355-393; DObject::S_GetLength maps to s_advsound.cpp 395-400; S_AddSound(const char*) maps to s_advsound.cpp 410-414; S_AddPlayerSound(const char*) maps to s_advsound.cpp 472-482; CCMD soundlinks maps to s_advsound.cpp 1767-1782; CCMD playersounds maps to s_advsound.cpp 1790-1824; S_ParseMusInfo maps to s_advsound.cpp 2022-2054",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Gamedata/VmMusInfo1451.cs",
+      "csharp/src/HCDE.Gamedata/VmPlayerSoundTable1451.cs",
+      "csharp/src/HCDE.Gamedata/VmSndInfoArchiveSounds1451.cs",
+      "csharp/src/HCDE.Gamedata/VmSndInfoQueries1451Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "FPlayerSoundHashTable::AddSound",
+        "start": 65,
+        "end": 68,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.ReportsAliasesAndAllReservedSlotsForEachRegisteredList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "FPlayerSoundHashTable::LookupSound",
+        "start": 69,
+        "end": 73,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.ReportsAliasesAndAllReservedSlotsForEachRegisteredList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "FPlayerSoundHashTable::MarkUsed",
+        "start": 74,
+        "end": 83,
+        "tests": [
+          "VmSndInfoPlayerRegistry1450SliceTests.DuplicationCapturesTheChosenTargetAndPrecacheUsesTheDefaultMaleList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_GetMSLength",
+        "start": 355,
+        "end": 393,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.DurationLoadsTheLongestRandomChoiceAndResolvesPlayerSlots"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "DObject::S_GetLength",
+        "start": 395,
+        "end": 400,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.DurationLoadsTheLongestRandomChoiceAndResolvesPlayerSlots"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_AddSound(const char*)",
+        "start": 410,
+        "end": 414,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.ArchiveRegistrationResolvesFullNamesAndMissingLumps"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_AddPlayerSound(const char*)",
+        "start": 472,
+        "end": 482,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.ArchiveRegistrationResolvesFullNamesAndMissingLumps"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "CCMD soundlinks",
+        "start": 1767,
+        "end": 1782,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.ReportsAliasesAndAllReservedSlotsForEachRegisteredList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "CCMD playersounds",
+        "start": 1790,
+        "end": 1824,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.ReportsAliasesAndAllReservedSlotsForEachRegisteredList"
+        ]
+      },
+      {
+        "file": "src/sound/s_advsound.cpp",
+        "symbol": "S_ParseMusInfo",
+        "start": 2022,
+        "end": 2054,
+        "tests": [
+          "VmSndInfoQueries1451SliceTests.MusInfoAppliesOrderedPositiveEntriesAndReportsUnknownMaps"
+        ]
+      }
+    ],
+    "nativeLoc": 164,
+    "managedLoc": 175,
+    "conversionManagedCommit": "4971dd12054e790bcc66516ad1519ab0f31952c3"
+  }
+]
