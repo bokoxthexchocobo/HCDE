@@ -67,6 +67,20 @@ public class VmWallDecal1465SliceTests
     }
 
     [Fact]
+    public void NonFiniteScaleOrPositionCannotReachVertexUpload()
+    {
+        var host = new Host();
+        var renderer = new Decals(host);
+        var decal = new Decals.Decal(1, Decals.Placement.Middle, 10, 0);
+        Assert.Throws<ArgumentException>(() => renderer.ProcessDecal(
+            MakeWall(), decal with { ScaleY = double.PositiveInfinity }, Vector3.UnitY));
+        Assert.Throws<ArgumentException>(() => renderer.ProcessDecal(
+            MakeWall(), decal with { LeftDistance = double.NaN }, Vector3.UnitY));
+        Assert.Empty(host.Vertices);
+        Assert.Empty(host.Draws);
+    }
+
+    [Fact]
     public void BatchComputesOneNormalAndRejectsUnmatchedOrInvisibleDecals()
     {
         var host = new Host();

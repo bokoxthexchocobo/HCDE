@@ -13,3 +13,9 @@ edge derives its UV from the original decal height. Live rendering
 remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+## Follow-up audit
+
+Decal placement now rejects non-finite dimensions and positions before
+vertex upload. Regression coverage exercises infinite scale and a NaN
+position. Port coverage, strict re-audit, and all 14 test projects passed.

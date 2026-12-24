@@ -85,8 +85,13 @@ public sealed class VmWallDecal1465Slice(VmWallDecal1465Slice.Host host)
         var topOffset = (float)(texture.TopOffset * decal.ScaleY);
         var leftEdge = wall.LeftFraction * wall.TexelLength;
         var length = wall.RightFraction * wall.TexelLength - leftEdge;
+        if (!float.IsFinite(width) || !float.IsFinite(height) || !float.IsFinite(length) ||
+            !float.IsFinite(z) || !float.IsFinite(leftOffset) || !float.IsFinite(topOffset))
+            throw new ArgumentException("Wall decal dimensions and offsets must be finite.", nameof(decal));
         if (!(width > 0 && height > 0 && length > 0)) return;
         var pixel = (float)(wall.TexelLength * decal.LeftDistance - (decal.FlipX ? width - leftOffset : leftOffset) - leftEdge);
+        if (!float.IsFinite(pixel))
+            throw new ArgumentException("Wall decal placement must be finite.", nameof(decal));
         var left = Math.Max(0, pixel);
         var right = Math.Min(length, pixel + width);
         if (right <= left) return;
