@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 344504
+    "managedCSharpLoc": 344667
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 163752,
+    "convertedThisRunNative": 164006,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 201573,
+    "convertedThisRunManaged": 201736,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 325120,
+    "remainingNative": 324866,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 182279,
+    "convertedBehaviorNative": 182533,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 182966,
-    "convertedBehaviorManaged": 211244,
+    "combinedBehaviorNative": 183220,
+    "convertedBehaviorManaged": 211407,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -54229,6 +54229,100 @@
         "nativeLoc": 164,
         "managedLoc": 119,
         "conversionManagedCommit": "1506b551b23b98628b0f1daf473294f1f708001a"
+      },
+      {
+        "name": "angular-visibility-clipper-chunk1463",
+        "bucket": "conversion",
+        "note": "Port angular visibility checks, occlusion range updates, and protected silhouettes.",
+        "auditSeams": "Managed interval storage replaces the native node allocator. Public operations handle wrapping at the angle boundary. Live renderer integration and world-to-angle projection remain outside the verified scope.",
+        "auditRationale": "Eight complete, previously uncredited functions in hw_clipper.cpp.",
+        "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+        "auditPaddingReview": "Clipper::Clipper maps to hw_clipper.cpp 35-38; Clipper::RemoveRange maps to hw_clipper.cpp 46-59; Clipper::Clear maps to hw_clipper.cpp 67-91; Clipper::SetSilhouette maps to hw_clipper.cpp 99-113; Clipper::IsRangeVisible maps to hw_clipper.cpp 121-138; Clipper::AddClipRange maps to hw_clipper.cpp 146-247; Clipper::RemoveClipRange maps to hw_clipper.cpp 256-282; Clipper::DoRemoveClipRange maps to hw_clipper.cpp 290-338",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmVisibilityClipper1463Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::Clipper",
+            "start": 35,
+            "end": 38,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.SilhouetteIsProtectedFromLaterRemovalsUntilClear"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::RemoveRange",
+            "start": 46,
+            "end": 59,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.AddingRangesMergesTouchesAndBothOverlappingEdges",
+              "VmVisibilityClipper1463SliceTests.RemovalSplitsAndTrimsWhilePreservingNativeEndpoints"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::Clear",
+            "start": 67,
+            "end": 91,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.SilhouetteIsProtectedFromLaterRemovalsUntilClear"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::SetSilhouette",
+            "start": 99,
+            "end": 113,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.SilhouetteIsProtectedFromLaterRemovalsUntilClear"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::IsRangeVisible",
+            "start": 121,
+            "end": 138,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.WrappingAtZeroTestsBothPartsOfTheAngleRange",
+              "VmVisibilityClipper1463SliceTests.RemovalSplitsAndTrimsWhilePreservingNativeEndpoints"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::AddClipRange",
+            "start": 146,
+            "end": 247,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.AddingRangesMergesTouchesAndBothOverlappingEdges",
+              "VmVisibilityClipper1463SliceTests.WrappingAtZeroTestsBothPartsOfTheAngleRange"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::RemoveClipRange",
+            "start": 256,
+            "end": 282,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.WrappingAtZeroTestsBothPartsOfTheAngleRange",
+              "VmVisibilityClipper1463SliceTests.SilhouetteIsProtectedFromLaterRemovalsUntilClear"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_clipper.cpp",
+            "symbol": "Clipper::DoRemoveClipRange",
+            "start": 290,
+            "end": 338,
+            "tests": [
+              "VmVisibilityClipper1463SliceTests.WrappingAtZeroTestsBothPartsOfTheAngleRange",
+              "VmVisibilityClipper1463SliceTests.RemovalSplitsAndTrimsWhilePreservingNativeEndpoints"
+            ]
+          }
+        ],
+        "nativeLoc": 254,
+        "managedLoc": 163,
+        "conversionManagedCommit": "13b25010d6f16ba54e9da547fd1bbaa0b53cff1f"
       }
     ],
     "behaviorNativeChecksum": 508086,
