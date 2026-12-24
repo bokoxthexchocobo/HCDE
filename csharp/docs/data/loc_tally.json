@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 157804,
+  "convertedThisRunNative": 158002,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 196180,
+  "convertedThisRunManaged": 196406,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 331068,
+  "remainingNative": 330870,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 176331,
+  "convertedBehaviorNative": 176529,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 177018,
-  "convertedBehaviorManaged": 205851,
+  "combinedBehaviorNative": 177216,
+  "convertedBehaviorManaged": 206077,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -50770,6 +50770,108 @@
       "nativeLoc": 276,
       "managedLoc": 199,
       "conversionManagedCommit": "4e2fec603599a2bb6f28ccb5c049ec13eb554cc3"
+    },
+    {
+      "name": "openal-callback-stream-chunk1433",
+      "bucket": "conversion",
+      "note": "Port OpenAL callback stream playback, buffer refills, and playback queries.",
+      "auditSeams": "Typed backend supplies OpenAL queue and source operations. Host supplies the initialized source, buffers, callback, and a shared stream lock. Source allocation, destruction, and live OpenAL remain outside this chunk.",
+      "auditRationale": "Nine complete OpenALSoundStream functions in oalsound.cpp.",
+      "auditUncreditedRangeCheck": "Native lines 346-551 verified uncredited before tally insertion.",
+      "auditPaddingReview": "Play maps to oalsound.cpp 346-377; Stop maps to oalsound.cpp 379-391; SetVolume maps to oalsound.cpp 393-397; UpdateParams maps to oalsound.cpp 399-405; SetPaused maps to oalsound.cpp 407-414; IsEnded maps to oalsound.cpp 416-419; GetPlayPosition maps to oalsound.cpp 421-457; GetStats maps to oalsound.cpp 459-496; Process maps to oalsound.cpp 498-551",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmOpenAlStream1433Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::Play",
+          "start": 346,
+          "end": 377,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PlayQueuesPartialDataAndLiveVolumeChangesDoNotResetPlayback",
+            "VmOpenAlStream1433SliceTests.ExhaustedUnderrunEndsAndSourceErrorsAreReported"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::Stop",
+          "start": 379,
+          "end": 391,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PlayQueuesPartialDataAndLiveVolumeChangesDoNotResetPlayback"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::SetVolume",
+          "start": 393,
+          "end": 397,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PlayQueuesPartialDataAndLiveVolumeChangesDoNotResetPlayback"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::UpdateParams",
+          "start": 399,
+          "end": 405,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PlayQueuesPartialDataAndLiveVolumeChangesDoNotResetPlayback"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::SetPaused",
+          "start": 407,
+          "end": 414,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PlayQueuesPartialDataAndLiveVolumeChangesDoNotResetPlayback"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::IsEnded",
+          "start": 416,
+          "end": 419,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.ExhaustedUnderrunEndsAndSourceErrorsAreReported"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::GetPlayPosition",
+          "start": 421,
+          "end": 457,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PositionsTrackQueueHeadUnderrunsAndLatency",
+            "VmOpenAlStream1433SliceTests.ExhaustedUnderrunEndsAndSourceErrorsAreReported"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::GetStats",
+          "start": 459,
+          "end": 496,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PlayQueuesPartialDataAndLiveVolumeChangesDoNotResetPlayback",
+            "VmOpenAlStream1433SliceTests.ExhaustedUnderrunEndsAndSourceErrorsAreReported"
+          ]
+        },
+        {
+          "file": "src/common/audio/sound/oalsound.cpp",
+          "symbol": "OpenALSoundStream::Process",
+          "start": 498,
+          "end": 551,
+          "tests": [
+            "VmOpenAlStream1433SliceTests.PositionsTrackQueueHeadUnderrunsAndLatency",
+            "VmOpenAlStream1433SliceTests.ExhaustedUnderrunEndsAndSourceErrorsAreReported"
+          ]
+        }
+      ],
+      "nativeLoc": 198,
+      "managedLoc": 226,
+      "conversionManagedCommit": "aca4c4bd8b443665aa5c85b3f7fc0811e04895cb"
     }
   ],
   "behaviorNativeChecksum": 508086,
