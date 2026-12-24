@@ -1,0 +1,74 @@
+[
+  {
+    "name": "screen-wipe-burn-factory-chunk1455",
+    "bucket": "conversion",
+    "note": "Port burn heat propagation, effect selection, mask uploads and owned texture cleanup.",
+    "auditSeams": "The host supplies a client random byte stream, burn material and mask operations, texture wrappers and drawing. One factory retains the phase across burns. Live renderer binding remains unverified.",
+    "auditRationale": "Six complete, previously uncredited functions in wipe.cpp.",
+    "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+    "auditPaddingReview": "wipe_CalcBurn maps to wipe.cpp 63-145; Wiper::Create maps to wipe.cpp 214-230; Wiper::~Wiper maps to wipe.cpp 243-247; Wiper_Burn::SetTextures maps to wipe.cpp 441-449; Wiper_Burn::~Wiper_Burn maps to wipe.cpp 457-460; Wiper_Burn::Run maps to wipe.cpp 468-503",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmScreenBurn1455Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "wipe_CalcBurn",
+        "start": 63,
+        "end": 145,
+        "tests": [
+          "VmScreenBurn1455SliceTests.HeatWrapsAcrossEdgesAndKeepsTheGeneratorPhaseAcrossBuffers",
+          "VmScreenBurn1455SliceTests.HeatStopsWhenEveryVisiblePixelMeetsTheNativeThreshold"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper::Create",
+        "start": 214,
+        "end": 230,
+        "tests": [
+          "VmScreenBurn1455SliceTests.BurnAttachesAndUpdatesItsMaskThenReleasesItBeforeTheFrameTextures"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper::~Wiper",
+        "start": 243,
+        "end": 247,
+        "tests": [
+          "VmScreenBurn1455SliceTests.BurnAttachesAndUpdatesItsMaskThenReleasesItBeforeTheFrameTextures"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Burn::SetTextures",
+        "start": 441,
+        "end": 449,
+        "tests": [
+          "VmScreenBurn1455SliceTests.BurnAttachesAndUpdatesItsMaskThenReleasesItBeforeTheFrameTextures"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Burn::~Wiper_Burn",
+        "start": 457,
+        "end": 460,
+        "tests": [
+          "VmScreenBurn1455SliceTests.BurnAttachesAndUpdatesItsMaskThenReleasesItBeforeTheFrameTextures"
+        ]
+      },
+      {
+        "file": "src/common/2d/wipe.cpp",
+        "symbol": "Wiper_Burn::Run",
+        "start": 468,
+        "end": 503,
+        "tests": [
+          "VmScreenBurn1455SliceTests.BurnAttachesAndUpdatesItsMaskThenReleasesItBeforeTheFrameTextures"
+        ]
+      }
+    ],
+    "nativeLoc": 154,
+    "managedLoc": 157,
+    "conversionManagedCommit": "27d9671cc3469ba44f81a7104173d83ca5f59c1f"
+  }
+]
