@@ -14,3 +14,11 @@ and the channel rules for stopping and changing sounds. Live actor and
 renderer wiring remain unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. The warnings-as-errors build and all 14 solution test projects passed.
+
+## Follow-up audit
+
+Compared actor and level filtering, local playback, no-stop checks,
+rumble flag precedence, channel compatibility, and relink behavior with
+the native dispatch functions. No new behavioral findings in the reviewed
+scope. Port coverage, strict re-audit, and all 14 test projects passed.
+Live actor and renderer wiring remain unverified.
