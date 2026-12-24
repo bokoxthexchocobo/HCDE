@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 161139,
+  "convertedThisRunNative": 161304,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 199234,
+  "convertedThisRunManaged": 199386,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 327733,
+  "remainingNative": 327568,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 179666,
+  "convertedBehaviorNative": 179831,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 180353,
-  "convertedBehaviorManaged": 208905,
+  "combinedBehaviorNative": 180518,
+  "convertedBehaviorManaged": 209057,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -53070,6 +53070,90 @@
       "nativeLoc": 157,
       "managedLoc": 139,
       "conversionManagedCommit": "3ecfb6069ecbfcda5e97f5b01567f27e94621deb"
+    },
+    {
+      "name": "sndinfo-lifecycle-integrity-chunk1449",
+      "bucket": "conversion",
+      "note": "Port SNDINFO loading, local compatibility locking, Strife voice registration and sound link integrity.",
+      "auditSeams": "Reuses the existing SNDINFO parser and definition data. A host supplies namespaced lumps, diagnostics and rumble callbacks. Failed parsing preserves the prior catalog. Game-level wiring remains outside the tested scope.",
+      "auditRationale": "Seven complete functions in s_advsound.cpp.",
+      "auditUncreditedRangeCheck": "Exact native ranges verified before tally insertion.",
+      "auditPaddingReview": "S_CheckSound maps to s_advsound.cpp 258-318; S_CheckIntegrity maps to s_advsound.cpp 320-344; S_ClearSoundData maps to s_advsound.cpp 555-575; S_ParseSndInfo maps to s_advsound.cpp 585-619; S_LockLocalSndinfo maps to s_advsound.cpp 621-624; S_AddLocalSndInfo maps to s_advsound.cpp 632-644; S_AddStrifeVoice maps to s_advsound.cpp 1333-1338",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Gamedata/VmSndInfoLifecycle1449Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/sound/s_advsound.cpp",
+          "symbol": "S_CheckSound",
+          "start": 258,
+          "end": 318,
+          "tests": [
+            "VmSndInfoLifecycle1449SliceTests.GlobalLoadResetsDefinitionsAndRegistersOnlyRelevantNamespaces",
+            "VmSndInfoLifecycle1449SliceTests.MixedCyclesDisableOnlyTheirOwnersAfterAllLumpsLoad"
+          ]
+        },
+        {
+          "file": "src/sound/s_advsound.cpp",
+          "symbol": "S_CheckIntegrity",
+          "start": 320,
+          "end": 344,
+          "tests": [
+            "VmSndInfoLifecycle1449SliceTests.GlobalLoadResetsDefinitionsAndRegistersOnlyRelevantNamespaces",
+            "VmSndInfoLifecycle1449SliceTests.MixedCyclesDisableOnlyTheirOwnersAfterAllLumpsLoad"
+          ]
+        },
+        {
+          "file": "src/sound/s_advsound.cpp",
+          "symbol": "S_ClearSoundData",
+          "start": 555,
+          "end": 575,
+          "tests": [
+            "VmSndInfoLifecycle1449SliceTests.GlobalLoadResetsDefinitionsAndRegistersOnlyRelevantNamespaces"
+          ]
+        },
+        {
+          "file": "src/sound/s_advsound.cpp",
+          "symbol": "S_ParseSndInfo",
+          "start": 585,
+          "end": 619,
+          "tests": [
+            "VmSndInfoLifecycle1449SliceTests.GlobalLoadResetsDefinitionsAndRegistersOnlyRelevantNamespaces",
+            "VmSndInfoLifecycle1449SliceTests.MixedCyclesDisableOnlyTheirOwnersAfterAllLumpsLoad",
+            "VmSndInfoLifecycle1449SliceTests.LocalReloadIsTransactionalAndHonorsTheCompatibilityLock"
+          ]
+        },
+        {
+          "file": "src/sound/s_advsound.cpp",
+          "symbol": "S_LockLocalSndinfo",
+          "start": 621,
+          "end": 624,
+          "tests": [
+            "VmSndInfoLifecycle1449SliceTests.LocalReloadIsTransactionalAndHonorsTheCompatibilityLock"
+          ]
+        },
+        {
+          "file": "src/sound/s_advsound.cpp",
+          "symbol": "S_AddLocalSndInfo",
+          "start": 632,
+          "end": 644,
+          "tests": [
+            "VmSndInfoLifecycle1449SliceTests.LocalReloadIsTransactionalAndHonorsTheCompatibilityLock"
+          ]
+        },
+        {
+          "file": "src/sound/s_advsound.cpp",
+          "symbol": "S_AddStrifeVoice",
+          "start": 1333,
+          "end": 1338,
+          "tests": [
+            "VmSndInfoLifecycle1449SliceTests.GlobalLoadResetsDefinitionsAndRegistersOnlyRelevantNamespaces"
+          ]
+        }
+      ],
+      "nativeLoc": 165,
+      "managedLoc": 152,
+      "conversionManagedCommit": "1389de499776343061c22dd132258f2d0ae96483"
     }
   ],
   "behaviorNativeChecksum": 508086,

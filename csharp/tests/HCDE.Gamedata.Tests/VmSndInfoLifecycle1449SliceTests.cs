@@ -12,11 +12,12 @@ public class VmSndInfoLifecycle1449SliceTests
         Assert.True(loader.TryParseGlobal([
             new("SNDINFO", Namespace.Other, "ignore DSIGNORE"),
             new("SNDINFO", Namespace.Global, "motor DSOLD"),
-            new("SNDINFO", Namespace.Global, "MOTOR DSNEW"),
+            new("SNDINFO", Namespace.Global, "MOTOR DSNEW\n$alias ordinary motor"),
             new("VOICE1", Namespace.StrifeVoices, ResourceName: "voices/VOICE1")
         ], false, out var error), error);
         Assert.Equal("DSEMPTY", loader.Current.Sounds["{ no sound }"]);
         Assert.Equal("DSNEW", loader.Current.Sounds["motor"]);
+        Assert.Equal("motor", loader.Current.Aliases["ordinary"]);
         Assert.Equal("voices/VOICE1", loader.Current.Sounds["svox/voice1"]);
         Assert.False(loader.Current.Sounds.ContainsKey("ignore"));
         Assert.Equal(new[] { "reset", "ready" }, calls);
