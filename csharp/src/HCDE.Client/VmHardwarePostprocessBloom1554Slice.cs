@@ -7,8 +7,8 @@ public sealed class VmHardwarePostprocessBloom1554Slice(VmHardwarePostprocessBlo
 {
     public readonly record struct Viewport(int Left, int Top, int Width, int Height);
     public enum Filter { Nearest, Linear }
-    public enum Blend { Replace, Add }
-    public enum PixelFormat { Rgba16f }
+    public enum Blend { Replace, Add, Alpha }
+    public enum PixelFormat { Rgba16f, R32f }
     public enum InputKind { Current, Texture }
 
     public sealed class Texture(int width, int height, PixelFormat format)
@@ -18,11 +18,11 @@ public sealed class VmHardwarePostprocessBloom1554Slice(VmHardwarePostprocessBlo
         public PixelFormat Format { get; } = format;
     }
 
-    public readonly record struct Shader(string Path, string Defines = "");
+    public readonly record struct Shader(string Path, string Defines = "", int Version = 330);
     public readonly record struct Input(InputKind Kind, Filter Filter, Texture? Texture = null);
-    public readonly record struct Output(Texture? Texture)
+    public readonly record struct Output(Texture? Texture, bool Next = false)
     {
-        public bool Current => Texture is null;
+        public bool Current => Texture is null && !Next;
     }
 
     public abstract record Uniforms;
