@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 363663
+    "managedCSharpLoc": 363999
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 185516,
+    "convertedThisRunNative": 185746,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 220731,
+    "convertedThisRunManaged": 221067,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 303356,
+    "remainingNative": 303126,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 204043,
+    "convertedBehaviorNative": 204273,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 204730,
-    "convertedBehaviorManaged": 230402,
+    "combinedBehaviorNative": 204960,
+    "convertedBehaviorManaged": 230738,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -65557,6 +65557,99 @@
         "nativeLoc": 228,
         "managedLoc": 312,
         "conversionManagedCommit": "002f95c5d4e390233364efd56542d892eb725117"
+      },
+      {
+        "name": "opengl-shader-deferred-render-state-chunk1563",
+        "bucket": "conversion",
+        "note": "Port OpenGL shader selection, shader uniforms, deferred state and buffer binding.",
+        "auditSeams": "GL uniforms, buffer operations, blend mode, material application and texture mode flags are host operations. Live GPU integration remains unverified.",
+        "auditRationale": "Six complete functions from gl_renderstate.cpp. Credit omits comment-only lines and the unused zero vector.",
+        "auditUncreditedRangeCheck": "Checked gl_renderstate.cpp 40-296. Material binding and draw operations start at line 304.",
+        "auditPaddingReview": "matrixToGL maps to gl_renderstate.cpp 40-43; FGLRenderState::Reset maps to gl_renderstate.cpp 52-73; FGLRenderState::ApplyShader maps to gl_renderstate.cpp 81-82; FGLRenderState::ApplyShader maps to gl_renderstate.cpp 84-190; FGLRenderState::ApplyShader maps to gl_renderstate.cpp 192-221; FGLRenderState::ApplyState maps to gl_renderstate.cpp 230-272; FGLRenderState::ApplyBuffers maps to gl_renderstate.cpp 274-289; FGLRenderState::Apply maps to gl_renderstate.cpp 291-296",
+        "auditManagedLocJustification": "Typed shader uniforms and buffer host contracts replace C++ renderer pointers and OpenGL globals. Managed state includes reset defaults, GL matrix packing and inverse-transpose normal matrix computation.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmGlRenderState1563Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "matrixToGL",
+            "start": 40,
+            "end": 43,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ShaderClearsCachedFeaturesAndMatricesOnce"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "FGLRenderState::Reset",
+            "start": 52,
+            "end": 73,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ShaderClearsCachedFeaturesAndMatricesOnce"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "FGLRenderState::ApplyShader",
+            "start": 81,
+            "end": 82,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ShaderSelectsFogAndRemapsFallbackBuffers",
+              "VmGlRenderState1563SliceTests.ShaderClearsCachedFeaturesAndMatricesOnce"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "FGLRenderState::ApplyShader",
+            "start": 84,
+            "end": 190,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ShaderSelectsFogAndRemapsFallbackBuffers",
+              "VmGlRenderState1563SliceTests.ShaderClearsCachedFeaturesAndMatricesOnce"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "FGLRenderState::ApplyShader",
+            "start": 192,
+            "end": 221,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ShaderSelectsFogAndRemapsFallbackBuffers",
+              "VmGlRenderState1563SliceTests.ShaderClearsCachedFeaturesAndMatricesOnce"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "FGLRenderState::ApplyState",
+            "start": 230,
+            "end": 272,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ApplyFlushesDirtyStateThenBuffersBeforeShader"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "FGLRenderState::ApplyBuffers",
+            "start": 274,
+            "end": 289,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ApplyFlushesDirtyStateThenBuffersBeforeShader"
+            ]
+          },
+          {
+            "file": "src/common/rendering/gl/gl_renderstate.cpp",
+            "symbol": "FGLRenderState::Apply",
+            "start": 291,
+            "end": 296,
+            "tests": [
+              "VmGlRenderState1563SliceTests.ApplyFlushesDirtyStateThenBuffersBeforeShader"
+            ]
+          }
+        ],
+        "nativeLoc": 230,
+        "managedLoc": 336,
+        "conversionManagedCommit": "288d1451509aefedbcd210291433b9b77c68e2e8"
       }
     ],
     "behaviorNativeChecksum": 508086,
