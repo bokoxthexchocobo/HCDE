@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 353276
+    "managedCSharpLoc": 353389
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 175414,
+    "convertedThisRunNative": 175602,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 210344,
+    "convertedThisRunManaged": 210457,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 313458,
+    "remainingNative": 313270,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 193941,
+    "convertedBehaviorNative": 194129,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 194628,
-    "convertedBehaviorManaged": 220015,
+    "combinedBehaviorNative": 194816,
+    "convertedBehaviorManaged": 220128,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57512,6 +57512,47 @@
         "nativeLoc": 156,
         "managedLoc": 103,
         "conversionManagedCommit": "4270020f212da2aaa6c14e31e585af268b9169ae"
+      },
+      {
+        "name": "software-truecolor-tilted-spans-chunk1519",
+        "bucket": "conversion",
+        "note": "Port truecolor tilted perspective sampling, plane light interpolation, and dynamic lighting.",
+        "auditSeams": "Uses managed truecolor shading and tilted lighting. The caller supplies the texture, framebuffer and projection state. Live renderer integration remains unverified.",
+        "auditRationale": "One complete previously uncredited function in r_draw_rgba.cpp. Commented-out span size alternatives are excluded.",
+        "auditUncreditedRangeCheck": "Checked r_draw_rgba.cpp 560-751 before tally insertion.",
+        "auditPaddingReview": "Draw maps to r_draw_rgba.cpp 560-572 and r_draw_rgba.cpp 577-751.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwTruecolorTiltedSpans1519Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawTiltedSpan",
+            "start": 560,
+            "end": 572,
+            "tests": [
+              "VmSwTruecolorTiltedSpans1519SliceTests.FullBlockAndTailUseOffsetsAndWrapColumnMajorSource",
+              "VmSwTruecolorTiltedSpans1519SliceTests.PlaneShadeInterpolatesFromTheEndBeyondTheLastPixel",
+              "VmSwTruecolorTiltedSpans1519SliceTests.ComplexShadePreservesTextureAlphaAndUsesFogConstants",
+              "VmSwTruecolorTiltedSpans1519SliceTests.DynamicLightReceivesOriginalTextureAndPerPixelViewPosition"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawTiltedSpan",
+            "start": 577,
+            "end": 751,
+            "tests": [
+              "VmSwTruecolorTiltedSpans1519SliceTests.FullBlockAndTailUseOffsetsAndWrapColumnMajorSource",
+              "VmSwTruecolorTiltedSpans1519SliceTests.PlaneShadeInterpolatesFromTheEndBeyondTheLastPixel",
+              "VmSwTruecolorTiltedSpans1519SliceTests.ComplexShadePreservesTextureAlphaAndUsesFogConstants",
+              "VmSwTruecolorTiltedSpans1519SliceTests.DynamicLightReceivesOriginalTextureAndPerPixelViewPosition"
+            ]
+          }
+        ],
+        "nativeLoc": 188,
+        "managedLoc": 113,
+        "conversionManagedCommit": "9b668c62f229a1277431de735d61a7d323dd4c89"
       }
     ],
     "behaviorNativeChecksum": 508086,

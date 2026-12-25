@@ -1,0 +1,43 @@
+[
+  {
+    "name": "software-truecolor-tilted-spans-chunk1519",
+    "bucket": "conversion",
+    "note": "Port truecolor tilted perspective sampling, plane light interpolation, and dynamic lighting.",
+    "auditSeams": "Uses managed truecolor shading and tilted lighting. The caller supplies the texture, framebuffer and projection state. Live renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function in r_draw_rgba.cpp. Commented-out span size alternatives are excluded.",
+    "auditUncreditedRangeCheck": "Checked r_draw_rgba.cpp 560-751 before tally insertion.",
+    "auditPaddingReview": "Draw maps to r_draw_rgba.cpp 560-572 and r_draw_rgba.cpp 577-751.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwTruecolorTiltedSpans1519Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "SWTruecolorDrawers::DrawTiltedSpan",
+        "start": 560,
+        "end": 572,
+        "tests": [
+          "VmSwTruecolorTiltedSpans1519SliceTests.FullBlockAndTailUseOffsetsAndWrapColumnMajorSource",
+          "VmSwTruecolorTiltedSpans1519SliceTests.PlaneShadeInterpolatesFromTheEndBeyondTheLastPixel",
+          "VmSwTruecolorTiltedSpans1519SliceTests.ComplexShadePreservesTextureAlphaAndUsesFogConstants",
+          "VmSwTruecolorTiltedSpans1519SliceTests.DynamicLightReceivesOriginalTextureAndPerPixelViewPosition"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "SWTruecolorDrawers::DrawTiltedSpan",
+        "start": 577,
+        "end": 751,
+        "tests": [
+          "VmSwTruecolorTiltedSpans1519SliceTests.FullBlockAndTailUseOffsetsAndWrapColumnMajorSource",
+          "VmSwTruecolorTiltedSpans1519SliceTests.PlaneShadeInterpolatesFromTheEndBeyondTheLastPixel",
+          "VmSwTruecolorTiltedSpans1519SliceTests.ComplexShadePreservesTextureAlphaAndUsesFogConstants",
+          "VmSwTruecolorTiltedSpans1519SliceTests.DynamicLightReceivesOriginalTextureAndPerPixelViewPosition"
+        ]
+      }
+    ],
+    "nativeLoc": 188,
+    "managedLoc": 113,
+    "conversionManagedCommit": "9b668c62f229a1277431de735d61a7d323dd4c89"
+  }
+]
