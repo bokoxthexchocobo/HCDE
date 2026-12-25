@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 350456
+    "managedCSharpLoc": 350657
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 170900,
+    "convertedThisRunNative": 171133,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 207524,
+    "convertedThisRunManaged": 207725,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 317972,
+    "remainingNative": 317739,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 189427,
+    "convertedBehaviorNative": 189660,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 190114,
-    "convertedBehaviorManaged": 217195,
+    "combinedBehaviorNative": 190347,
+    "convertedBehaviorManaged": 217396,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56372,6 +56372,143 @@
         "nativeLoc": 202,
         "managedLoc": 162,
         "conversionManagedCommit": "1d37bd4f57fde39313b196eea9ca3b7a990e8b55"
+      },
+      {
+        "name": "software-wall-tiers-and-clip-updates-chunk1496",
+        "bucket": "conversion",
+        "note": "Port opaque wall tier selection, fog boundaries, plane span updates, fake-back and opaque clipping, and texture draw dispatch.",
+        "auditSeams": "The host supplies textures, visible-plane ranges, and opaque wall drawing. The port reuses managed texture-coordinate projection. Live renderer integration remains unverified.",
+        "auditRationale": "Thirteen complete previously uncredited functions in r_line.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_line.cpp 655-899 before tally insertion.",
+        "auditPaddingReview": "SetTextures maps to r_line.cpp 655-674; SetTopTexture maps to r_line.cpp 676-687; SetMiddleTexture maps to r_line.cpp 689-701; SetBottomTexture maps to r_line.cpp 703-711; IsFogBoundary maps to r_line.cpp 713-718; ClipSegmentTopBottom maps to r_line.cpp 720-736; MarkCeilingPlane maps to r_line.cpp 738-760; MarkFloorPlane maps to r_line.cpp 762-784; Mark3DFloors maps to r_line.cpp 786-821; MarkOpaquePassClip maps to r_line.cpp 823-861; RenderTopTexture maps to r_line.cpp 863-874; RenderMiddleTexture maps to r_line.cpp 876-886; RenderBottomTexture maps to r_line.cpp 888-899",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwWallTiers1496Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::SetTextures",
+            "start": 655,
+            "end": 674,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips",
+              "VmSwWallTiers1496SliceTests.MiddleWallOccludesBothClipsAndHorizonSkipsTexture"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::SetTopTexture",
+            "start": 676,
+            "end": 687,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::SetMiddleTexture",
+            "start": 689,
+            "end": 701,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.MiddleWallOccludesBothClipsAndHorizonSkipsTexture"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::SetBottomTexture",
+            "start": 703,
+            "end": 711,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::IsFogBoundary",
+            "start": 713,
+            "end": 718,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::ClipSegmentTopBottom",
+            "start": 720,
+            "end": 736,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips",
+              "VmSwWallTiers1496SliceTests.FakePassMarksPlaneAndClipsBackEdges"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::MarkCeilingPlane",
+            "start": 738,
+            "end": 760,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.FakePassMarksPlaneAndClipsBackEdges"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::MarkFloorPlane",
+            "start": 762,
+            "end": 784,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.FakePassMarksPlaneAndClipsBackEdges"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::Mark3DFloors",
+            "start": 786,
+            "end": 821,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.FakePassMarksPlaneAndClipsBackEdges"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::MarkOpaquePassClip",
+            "start": 823,
+            "end": 861,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips",
+              "VmSwWallTiers1496SliceTests.MiddleWallOccludesBothClipsAndHorizonSkipsTexture"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::RenderTopTexture",
+            "start": 863,
+            "end": 874,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::RenderMiddleTexture",
+            "start": 876,
+            "end": 886,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.MiddleWallOccludesBothClipsAndHorizonSkipsTexture"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::RenderBottomTexture",
+            "start": 888,
+            "end": 899,
+            "tests": [
+              "VmSwWallTiers1496SliceTests.TwoSidedWallDrawsUpperAndLowerAfterUpdatingOpaqueClips"
+            ]
+          }
+        ],
+        "nativeLoc": 233,
+        "managedLoc": 201,
+        "conversionManagedCommit": "1b7681e1f0358078c5aefad58254d3783c5bbe69"
       }
     ],
     "behaviorNativeChecksum": 508086,
