@@ -1,0 +1,58 @@
+[
+  {
+    "name": "software-paletted-particles-voxels-and-wall-setup-chunk1516",
+    "bucket": "conversion",
+    "note": "Port particle columns, voxel block drawing, wall coordinate projection, and texture wrap dispatch.",
+    "auditSeams": "The caller supplies palette tables and framebuffer. The wall host supplies dynamic lights and consumes projected column requests. Live renderer integration remains unverified.",
+    "auditRationale": "Four complete previously uncredited functions in r_draw_pal.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2987-3249 before tally insertion.",
+    "auditPaddingReview": "DrawParticleColumn maps to r_draw_pal.cpp 2987-3025; DrawVoxelBlocks maps to r_draw_pal.cpp 3029-3113; DrawWallColumns maps to r_draw_pal.cpp 3115-3197; DrawWallColumn8 maps to r_draw_pal.cpp 3199-3249",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwPalGeometryDraw1516Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawParticleColumn",
+        "start": 2987,
+        "end": 3025,
+        "tests": [
+          "VmSwPalGeometryDraw1516SliceTests.ParticleColumnUsesClampedStyleAndMidpointVerticalAlphaSamples"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawVoxelBlocks",
+        "start": 3029,
+        "end": 3113,
+        "tests": [
+          "VmSwPalGeometryDraw1516SliceTests.VoxelBlockFillsRequestedWidthUsingSignedVerticalSampling",
+          "VmSwPalGeometryDraw1516SliceTests.VoxelBlocksApplyTheirOwnTextureOffsetsAndDrawInSubmissionOrder"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawWallColumns",
+        "start": 3115,
+        "end": 3197,
+        "tests": [
+          "VmSwPalGeometryDraw1516SliceTests.WallDrawPreparesLightAndSplitsNonPowerOfTwoTextureAtVerticalWraps",
+          "VmSwPalGeometryDraw1516SliceTests.WallSkipsEmptyColumnsAndKeepsLightGradientAligned"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawWallColumn8",
+        "start": 3199,
+        "end": 3249,
+        "tests": [
+          "VmSwPalGeometryDraw1516SliceTests.WallDrawPreparesLightAndSplitsNonPowerOfTwoTextureAtVerticalWraps",
+          "VmSwPalGeometryDraw1516SliceTests.WallSkipsEmptyColumnsAndKeepsLightGradientAligned"
+        ]
+      }
+    ],
+    "nativeLoc": 258,
+    "managedLoc": 156,
+    "conversionManagedCommit": "a9b792a919781ef08ff18c8993093c96b7ed294a"
+  }
+]

@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 174829,
+  "convertedThisRunNative": 175087,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 209994,
+  "convertedThisRunManaged": 210150,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 314043,
+  "remainingNative": 313785,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 193356,
+  "convertedBehaviorNative": 193614,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 194043,
-  "convertedBehaviorManaged": 219665,
+  "combinedBehaviorNative": 194301,
+  "convertedBehaviorManaged": 219821,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -57348,6 +57348,62 @@
       "nativeLoc": 221,
       "managedLoc": 123,
       "conversionManagedCommit": "3eeaab8eba83ad3698b7c3ce34003ecde67f243f"
+    },
+    {
+      "name": "software-paletted-particles-voxels-and-wall-setup-chunk1516",
+      "bucket": "conversion",
+      "note": "Port particle columns, voxel block drawing, wall coordinate projection, and texture wrap dispatch.",
+      "auditSeams": "The caller supplies palette tables and framebuffer. The wall host supplies dynamic lights and consumes projected column requests. Live renderer integration remains unverified.",
+      "auditRationale": "Four complete previously uncredited functions in r_draw_pal.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2987-3249 before tally insertion.",
+      "auditPaddingReview": "DrawParticleColumn maps to r_draw_pal.cpp 2987-3025; DrawVoxelBlocks maps to r_draw_pal.cpp 3029-3113; DrawWallColumns maps to r_draw_pal.cpp 3115-3197; DrawWallColumn8 maps to r_draw_pal.cpp 3199-3249",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwPalGeometryDraw1516Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawParticleColumn",
+          "start": 2987,
+          "end": 3025,
+          "tests": [
+            "VmSwPalGeometryDraw1516SliceTests.ParticleColumnUsesClampedStyleAndMidpointVerticalAlphaSamples"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawVoxelBlocks",
+          "start": 3029,
+          "end": 3113,
+          "tests": [
+            "VmSwPalGeometryDraw1516SliceTests.VoxelBlockFillsRequestedWidthUsingSignedVerticalSampling",
+            "VmSwPalGeometryDraw1516SliceTests.VoxelBlocksApplyTheirOwnTextureOffsetsAndDrawInSubmissionOrder"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawWallColumns",
+          "start": 3115,
+          "end": 3197,
+          "tests": [
+            "VmSwPalGeometryDraw1516SliceTests.WallDrawPreparesLightAndSplitsNonPowerOfTwoTextureAtVerticalWraps",
+            "VmSwPalGeometryDraw1516SliceTests.WallSkipsEmptyColumnsAndKeepsLightGradientAligned"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawWallColumn8",
+          "start": 3199,
+          "end": 3249,
+          "tests": [
+            "VmSwPalGeometryDraw1516SliceTests.WallDrawPreparesLightAndSplitsNonPowerOfTwoTextureAtVerticalWraps",
+            "VmSwPalGeometryDraw1516SliceTests.WallSkipsEmptyColumnsAndKeepsLightGradientAligned"
+          ]
+        }
+      ],
+      "nativeLoc": 258,
+      "managedLoc": 156,
+      "conversionManagedCommit": "a9b792a919781ef08ff18c8993093c96b7ed294a"
     }
   ],
   "behaviorNativeChecksum": 508086,
