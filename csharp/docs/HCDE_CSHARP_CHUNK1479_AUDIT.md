@@ -13,3 +13,5 @@ supplies the texture source, palette conversion, and BGRA mipmap generation.
 Live software renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit added size checks before caching indexed or BGRA pixels. Truncated source data now fails explicitly and can be retried without reusing the failed buffer.

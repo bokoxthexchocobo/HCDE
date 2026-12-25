@@ -69,6 +69,17 @@ public class VmSwTexture1479SliceTests
         Assert.Equal(1, source.BitmapCalls);
     }
 
+    [Fact]
+    public void TruncatedIndexedPixelsCannotPoisonTheNextUpdate()
+    {
+        var source = new Source { Width = 2, Height = 2, TexelWidth = 2, IndexedPixels = [1], Masked = true };
+        var texture = new Texture(source);
+        Assert.Throws<InvalidDataException>(() => texture.UpdatePixels(Texture.Style.Paletted, 0));
+        source.IndexedPixels = [1, 0, 0, 1];
+        Assert.Equal(source.IndexedPixels, texture.UpdatePixels(Texture.Style.Paletted, 0).Indexed.ToArray());
+        Assert.Equal(2, source.IndexedCalls);
+    }
+
     private sealed class Source : Texture.Source
     {
         public int Width { get; init; }

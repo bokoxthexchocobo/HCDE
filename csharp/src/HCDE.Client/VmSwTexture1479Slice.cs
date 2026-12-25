@@ -102,11 +102,14 @@ public sealed class VmSwTexture1479Slice
             return _indexed;
         if (PhysicalScale == 1)
         {
-            _indexed = _source.GetIndexedPixels(style);
+            var basePixels = _source.GetIndexedPixels(style);
+            RequireBasePixels(basePixels.Length);
+            _indexed = basePixels;
             return _indexed;
         }
 
         var source = _source.CreateTextureBuffer(Flags).Pixels.Span;
+        RequireBasePixels(source.Length);
         var pixels = new byte[checked(Width * Height)];
         for (var y = 0; y < Height; y++)
         {
@@ -128,13 +131,16 @@ public sealed class VmSwTexture1479Slice
         var source = PhysicalScale == 1
             ? _source.GetBgraBitmap()
             : _source.CreateTextureBuffer(Flags).Pixels;
+        RequireBasePixels(source.Length);
         var pixels = new uint[checked(Width * Height)];
         for (var x = 0; x < Width; x++)
         {
             for (var y = 0; y < Height; y++)
                 pixels[y + x * Height] = source.Span[x + y * Width];
         }
-        _bgra = _source.AddBgraMipmaps(pixels, Width, Height);
+        var mipmaps = _source.AddBgraMipmaps(pixels, Width, Height);
+        RequireBasePixels(mipmaps.Length);
+        _bgra = mipmaps;
         return _bgra;
     }
 
@@ -171,6 +177,12 @@ public sealed class VmSwTexture1479Slice
             }
         }
         return Array.AsReadOnly(columns);
+    }
+
+    private void RequireBasePixels(int count)
+    {
+        if (count < checked(Width * Height))
+            throw new InvalidDataException("Texture pixel data is shorter than its physical dimensions.");
     }
 
     private static byte Luminance(uint color)
