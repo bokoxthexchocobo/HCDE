@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 182926,
+  "convertedThisRunNative": 183293,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 217975,
+  "convertedThisRunManaged": 218283,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 305946,
+  "remainingNative": 305579,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 201453,
+  "convertedBehaviorNative": 201820,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 202140,
-  "convertedBehaviorManaged": 227646,
+  "combinedBehaviorNative": 202507,
+  "convertedBehaviorManaged": 227954,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -63149,6 +63149,560 @@
       "nativeLoc": 311,
       "managedLoc": 223,
       "conversionManagedCommit": "42ec67e9727d24322177add6ff0ffe6ea972eb24"
+    },
+    {
+      "name": "hardware-wall-segment-processing-chunk1553",
+      "bucket": "conversion",
+      "note": "Port hardware wall segment dispatch, plane projection, tier lighting, and missing texture repair routing.",
+      "auditSeams": "Composes the managed wall texture, middle texture, 3D-floor block, and portal ports. The host supplies sector resolution, material lookup, sky dispatch, and missing texture repair. Live renderer integration remains unverified.",
+      "auditRationale": "Two complete functions from hw_walls.cpp. Credit omits whitespace, comment-only lines, debugging code, and assignments overwritten or discarded before use.",
+      "auditUncreditedRangeCheck": "Checked hw_walls.cpp 2113-2563 before insertion.",
+      "auditPaddingReview": "CalcRelLight maps to hw_walls.cpp 2113-2127; HWWall::Process maps to hw_walls.cpp 2138-2149; HWWall::Process maps to hw_walls.cpp 2158-2158; HWWall::Process maps to hw_walls.cpp 2162-2166; HWWall::Process maps to hw_walls.cpp 2168-2169; HWWall::Process maps to hw_walls.cpp 2171-2175; HWWall::Process maps to hw_walls.cpp 2177-2183; HWWall::Process maps to hw_walls.cpp 2185-2194; HWWall::Process maps to hw_walls.cpp 2196-2219; HWWall::Process maps to hw_walls.cpp 2221-2221; HWWall::Process maps to hw_walls.cpp 2224-2225; HWWall::Process maps to hw_walls.cpp 2227-2234; HWWall::Process maps to hw_walls.cpp 2236-2238; HWWall::Process maps to hw_walls.cpp 2240-2242; HWWall::Process maps to hw_walls.cpp 2245-2245; HWWall::Process maps to hw_walls.cpp 2247-2250; HWWall::Process maps to hw_walls.cpp 2252-2257; HWWall::Process maps to hw_walls.cpp 2259-2259; HWWall::Process maps to hw_walls.cpp 2263-2264; HWWall::Process maps to hw_walls.cpp 2266-2266; HWWall::Process maps to hw_walls.cpp 2268-2282; HWWall::Process maps to hw_walls.cpp 2284-2306; HWWall::Process maps to hw_walls.cpp 2309-2311; HWWall::Process maps to hw_walls.cpp 2315-2317; HWWall::Process maps to hw_walls.cpp 2323-2323; HWWall::Process maps to hw_walls.cpp 2325-2325; HWWall::Process maps to hw_walls.cpp 2331-2331; HWWall::Process maps to hw_walls.cpp 2333-2341; HWWall::Process maps to hw_walls.cpp 2344-2348; HWWall::Process maps to hw_walls.cpp 2350-2355; HWWall::Process maps to hw_walls.cpp 2357-2366; HWWall::Process maps to hw_walls.cpp 2368-2405; HWWall::Process maps to hw_walls.cpp 2407-2414; HWWall::Process maps to hw_walls.cpp 2418-2418; HWWall::Process maps to hw_walls.cpp 2420-2434; HWWall::Process maps to hw_walls.cpp 2436-2456; HWWall::Process maps to hw_walls.cpp 2458-2465; HWWall::Process maps to hw_walls.cpp 2467-2474; HWWall::Process maps to hw_walls.cpp 2476-2480; HWWall::Process maps to hw_walls.cpp 2482-2488; HWWall::Process maps to hw_walls.cpp 2492-2497; HWWall::Process maps to hw_walls.cpp 2499-2526; HWWall::Process maps to hw_walls.cpp 2528-2540; HWWall::Process maps to hw_walls.cpp 2544-2553; HWWall::Process maps to hw_walls.cpp 2555-2563",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareWallSegment1553Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "CalcRelLight",
+          "start": 2113,
+          "end": 2127,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2138,
+          "end": 2149,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2158,
+          "end": 2158,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2162,
+          "end": 2166,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2168,
+          "end": 2169,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2171,
+          "end": 2175,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2177,
+          "end": 2183,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2185,
+          "end": 2194,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2196,
+          "end": 2219,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2221,
+          "end": 2221,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2224,
+          "end": 2225,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2227,
+          "end": 2234,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2236,
+          "end": 2238,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2240,
+          "end": 2242,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2245,
+          "end": 2245,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2247,
+          "end": 2250,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2252,
+          "end": 2257,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2259,
+          "end": 2259,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2263,
+          "end": 2264,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2266,
+          "end": 2266,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2268,
+          "end": 2282,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2284,
+          "end": 2306,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2309,
+          "end": 2311,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2315,
+          "end": 2317,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2323,
+          "end": 2323,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2325,
+          "end": 2325,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2331,
+          "end": 2331,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2333,
+          "end": 2341,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2344,
+          "end": 2348,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2350,
+          "end": 2355,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2357,
+          "end": 2366,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2368,
+          "end": 2405,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2407,
+          "end": 2414,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2418,
+          "end": 2418,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2420,
+          "end": 2434,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2436,
+          "end": 2456,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2458,
+          "end": 2465,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2467,
+          "end": 2474,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2476,
+          "end": 2480,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2482,
+          "end": 2488,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2492,
+          "end": 2497,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2499,
+          "end": 2526,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2528,
+          "end": 2540,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2544,
+          "end": 2553,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+          "symbol": "HWWall::Process",
+          "start": 2555,
+          "end": 2563,
+          "tests": [
+            "VmHardwareWallSegment1553SliceTests.TwoSidedSegmentDispatchesUpperMiddleAndLowerWithTierLighting",
+            "VmHardwareWallSegment1553SliceTests.PolyobjectUsesSegmentFractionsAndActualSectorForAlignment",
+            "VmHardwareWallSegment1553SliceTests.OneSidedPortalBypassesTextureAndUsesFullFrontSpan",
+            "VmHardwareWallSegment1553SliceTests.MissingTexturesQueueRepairsOnlyForAValidPartner"
+          ]
+        }
+      ],
+      "nativeLoc": 367,
+      "managedLoc": 308,
+      "conversionManagedCommit": "f7c3353df0fad43da69df2f6db5021b871685715"
     }
   ],
   "behaviorNativeChecksum": 508086,
