@@ -57,7 +57,7 @@ public sealed class VmGlPostprocess1560Slice(Buffers buffers, VmGlPostprocess156
     private readonly ConditionalWeakTable<Texture, TextureBackend> _textureLookup = new();
     private readonly List<TextureBackend> _textures = [];
     private readonly Dictionary<(Shader Shader, string Block), Program> _programs = [];
-    private int _currentEye;
+    public int CurrentEye { get; internal set; }
     private bool _disposed;
     public bool Vulkan => false;
     public Viewport CurrentViewport { get; private set; }
@@ -236,13 +236,13 @@ public sealed class VmGlPostprocess1560Slice(Buffers buffers, VmGlPostprocess156
     public int NextEye(int eyeCount)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(eyeCount);
-        int next = (_currentEye + 1) % eyeCount;
-        if (next == _currentEye)
-            return _currentEye;
-        buffers.BlitToEyeTexture(_currentEye, allowInvalidate: true);
-        _currentEye = next;
-        buffers.BlitFromEyeTexture(_currentEye);
-        return _currentEye;
+        int next = (CurrentEye + 1) % eyeCount;
+        if (next == CurrentEye)
+            return CurrentEye;
+        buffers.BlitToEyeTexture(CurrentEye, allowInvalidate: true);
+        CurrentEye = next;
+        buffers.BlitFromEyeTexture(CurrentEye);
+        return CurrentEye;
     }
 
     private void DeleteTexture(TextureBackend texture)

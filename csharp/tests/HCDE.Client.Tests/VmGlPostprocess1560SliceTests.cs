@@ -96,7 +96,7 @@ public class VmGlPostprocess1560SliceTests
         Assert.Equal((buffers.EyeFramebuffers[0].Id, buffers.PipelineFramebuffers[0].Id), host.Blits[^1]);
     }
 
-    private sealed class Recorder : VmGlPostprocess1560Slice.Host
+    internal sealed class Recorder : VmGlPostprocess1560Slice.Host
     {
         private int _next = 1;
         private int _read;

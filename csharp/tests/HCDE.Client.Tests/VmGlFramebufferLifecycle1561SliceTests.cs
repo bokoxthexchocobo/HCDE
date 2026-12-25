@@ -102,7 +102,7 @@ public class VmGlFramebufferLifecycle1561SliceTests
         public void SetUpdated(bool updated) => Updated = updated;
     }
 
-    private sealed class Recorder : Host
+    internal sealed class Recorder : Host
     {
         public int Width => 320;
         public int Height => 200;
