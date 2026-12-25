@@ -17,7 +17,7 @@ public sealed class VmHardwareSubsector1523Slice(Lines lines, Dispatch dispatch,
     public const int NoParticle = ushort.MaxValue;
 
     [Flags]
-    public enum RenderFlags { Seen = 1, Processed = 2, RenderAll = 4 }
+    public enum RenderFlags { RenderAll = 7, Processed = 8, Seen = 16 }
     public enum Job { Particle, Sprite, Flat, Portal }
     public enum Setup { Sprite, Flat }
     public sealed record Particle(Projection.Point Position, int Next = NoParticle);

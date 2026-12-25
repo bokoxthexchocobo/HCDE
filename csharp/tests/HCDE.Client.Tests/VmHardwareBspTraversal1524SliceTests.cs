@@ -43,6 +43,8 @@ public class VmHardwareBspTraversal1524SliceTests
         traversal.RenderBsp(scene, new() { Index = 0 }, Fixture.View, new(), Fixture.Options, false);
         Assert.True(near.Section.Processed);
         Assert.Equal(seen || portalCoverage, far.Section.Processed);
+        if (scene.PortalCoverage is { } coverage)
+            Assert.Equal((byte)(Sub.RenderFlags.Processed | Sub.RenderFlags.RenderAll), coverage.SubsectorFlags[0]);
     }
 
     [Fact]

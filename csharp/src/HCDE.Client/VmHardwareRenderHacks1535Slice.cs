@@ -32,6 +32,8 @@ public sealed partial class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHard
         public IReadOnlyList<Segment> Segments { get; set; } = [];
         public uint? ValidCount { get; set; }
         public bool Degenerate { get; init; }
+        public int Index { get; init; }
+        public int HackFlags { get; init; }
     }
     public sealed record Segment(Subsector Subsector, Lines.Vertex First, Sector Front, Sector? Back)
     {

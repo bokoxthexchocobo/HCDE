@@ -115,16 +115,13 @@ public sealed class VmHardwareBspTraversal1524Slice(Sub subsectors, Dispatch spr
         {
             var leaf = scene.Leaves[index];
             if (scene.PortalCoverage is { } coverage)
-            {
-                if ((coverage.SubsectorFlags[index] & VmHardwarePlanePortals1534Slice.Seen) != 0)
-                    leaf.Subsector.Flags |= Sub.RenderFlags.Seen;
-                else
-                    leaf.Subsector.Flags &= ~Sub.RenderFlags.Seen;
-            }
+                leaf.Subsector.Flags = (Sub.RenderFlags)coverage.SubsectorFlags[index];
             if (queue is not null)
                 state.SubmitWall = segment => queue.Add(new(WorkKind.Wall, null, segment));
             subsectors.DoSubsector(leaf.Subsector, view, state, options, scene.Particles, _targets,
                 queue is null ? null : SubmitSubsectorJob);
+            if (scene.PortalCoverage is { } drawInfo)
+                drawInfo.SubsectorFlags[index] = (byte)leaf.Subsector.Flags;
         }
 
         void SubmitSubsectorJob(Sub.Job job, Sub.Subsector sub, int? portal)
