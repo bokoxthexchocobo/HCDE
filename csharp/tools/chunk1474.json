@@ -1,0 +1,48 @@
+[
+  {
+    "name": "hardware-viewpoint-shadow-light-collection-chunk1474",
+    "bucket": "conversion",
+    "note": "Port shadow-light scoring, upload selection, and stereo viewpoint dispatch.",
+    "auditSeams": "The render host supplies frame setup, portal offsets, device capabilities, the shadow tree, eye projection, and scene operations. Live GPU integration remains unverified.",
+    "auditRationale": "Three complete previously uncredited functions from hw_entrypoint.cpp.",
+    "auditUncreditedRangeCheck": "Checked hw_entrypoint.cpp 82-90 and 299-499 before inserting tally credit.",
+    "auditPaddingReview": "ShadowLightPriorityScore maps to hw_entrypoint.cpp 82-90; CollectLights maps to hw_entrypoint.cpp 299-383; RenderViewpoint maps to hw_entrypoint.cpp 392-499",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHwViewpoint1474Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+        "symbol": "ShadowLightPriorityScore",
+        "start": 82,
+        "end": 90,
+        "tests": [
+          "VmHwViewpoint1474SliceTests.CollectionScoresPortalRelativePositionsAndKeepsStableTiesAndWorldRows"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+        "symbol": "CollectLights",
+        "start": 299,
+        "end": 383,
+        "tests": [
+          "VmHwViewpoint1474SliceTests.CollectionScoresPortalRelativePositionsAndKeepsStableTiesAndWorldRows",
+          "VmHwViewpoint1474SliceTests.MainScreenViewCollectsLightListAndRunsStereoPassesWithSeparateProjections"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+        "symbol": "RenderViewpoint",
+        "start": 392,
+        "end": 499,
+        "tests": [
+          "VmHwViewpoint1474SliceTests.MainScreenViewCollectsLightListAndRunsStereoPassesWithSeparateProjections",
+          "VmHwViewpoint1474SliceTests.OffscreenMainViewRunsPostprocessingWithoutClosingTheScreenScene"
+        ]
+      }
+    ],
+    "nativeLoc": 202,
+    "managedLoc": 210,
+    "conversionManagedCommit": "b527d1dec7b64e17334a69bd07a872aa39cadf54"
+  }
+]

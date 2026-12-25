@@ -112,7 +112,12 @@ public class VmHwViewpoint1474SliceTests
 
         public Point PortalOffset(int from, int to) => from == to ? default : new(-100, 0, 0);
         public Render.View SetupFrame(Render.View view, Render.Camera camera) { Calls.Add("frame"); return view; }
-        public void SetShadowTree(object? tree) { Tree = tree; Calls.Add("tree"); }
+        public void SetShadowTree(object? tree)
+        {
+            map.NewTree = tree is not null && !ReferenceEquals(Tree, tree);
+            Tree = tree;
+            Calls.Add("tree");
+        }
         public void UpdateShadowMap() { Calls.Add("upload"); Assert.True(map.PerformUpdate()); }
         public void SetLevelMesh(object? mesh) { Mesh = mesh; Calls.Add("mesh"); }
         public void SetAttenuation(bool enabled) => Calls.Add($"attenuate:{enabled}");
