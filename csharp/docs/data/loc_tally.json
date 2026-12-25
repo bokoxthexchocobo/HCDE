@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 172022,
+  "convertedThisRunNative": 172288,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 208494,
+  "convertedThisRunManaged": 208630,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 316850,
+  "remainingNative": 316584,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 190549,
+  "convertedBehaviorNative": 190815,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 191236,
-  "convertedBehaviorManaged": 218165,
+  "combinedBehaviorNative": 191502,
+  "convertedBehaviorManaged": 218301,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -56694,6 +56694,73 @@
       "nativeLoc": 165,
       "managedLoc": 145,
       "conversionManagedCommit": "2a8e409ea6775979dc884deafd31854933e321d6"
+    },
+    {
+      "name": "software-paletted-wall-columns-chunk1502",
+      "bucket": "conversion",
+      "note": "Port paletted wall sampling, masked transparency, dynamic lighting and additive blend modes.",
+      "auditSeams": "The caller supplies framebuffer, colormap, palette and blend tables. Live renderer integration remains unverified.",
+      "auditRationale": "Five complete previously uncredited functions from r_draw_pal.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 86-355 before tally insertion.",
+      "auditPaddingReview": "AddLightsColumn maps to r_draw_pal.cpp 86-137; DrawWallColumn<DrawWallModeNormal> maps to r_draw_pal.cpp 139-180; DrawWallColumn<DrawWallModeMasked> maps to r_draw_pal.cpp 182-231; DrawWallColumn<DrawWallModeAdd> maps to r_draw_pal.cpp 233-288; DrawWallColumn<DrawWallModeAddClamp> maps to r_draw_pal.cpp 290-355",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwPalWallColumns1502Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::AddLightsColumn",
+          "start": 86,
+          "end": 137,
+          "tests": [
+            "VmSwPalWallColumns1502SliceTests.PaletteAddIgnoresDynamicLightAndClampUsesLitMaterial",
+            "VmSwPalWallColumns1502SliceTests.MaskedLightingUsesAccumulatedDepthAfterTransparentPixel"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawWallColumn<DrawWallModeNormal>",
+          "start": 139,
+          "end": 180,
+          "tests": [
+            "VmSwPalWallColumns1502SliceTests.NormalAndMaskedUseUnsignedSamplingAndRespectFramebufferPitch",
+            "VmSwPalWallColumns1502SliceTests.PaletteAddIgnoresDynamicLightAndClampUsesLitMaterial"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawWallColumn<DrawWallModeMasked>",
+          "start": 182,
+          "end": 231,
+          "tests": [
+            "VmSwPalWallColumns1502SliceTests.NormalAndMaskedUseUnsignedSamplingAndRespectFramebufferPitch",
+            "VmSwPalWallColumns1502SliceTests.MaskedLightingUsesAccumulatedDepthAfterTransparentPixel"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawWallColumn<DrawWallModeAdd>",
+          "start": 233,
+          "end": 288,
+          "tests": [
+            "VmSwPalWallColumns1502SliceTests.PackedAddClampSaturatesCarryWherePlainAddWraps",
+            "VmSwPalWallColumns1502SliceTests.PaletteAddIgnoresDynamicLightAndClampUsesLitMaterial"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawWallColumn<DrawWallModeAddClamp>",
+          "start": 290,
+          "end": 355,
+          "tests": [
+            "VmSwPalWallColumns1502SliceTests.PackedAddClampSaturatesCarryWherePlainAddWraps",
+            "VmSwPalWallColumns1502SliceTests.PaletteAddIgnoresDynamicLightAndClampUsesLitMaterial"
+          ]
+        }
+      ],
+      "nativeLoc": 266,
+      "managedLoc": 136,
+      "conversionManagedCommit": "bca8f3a095601333aefe7ab6e905359c186a8c6d"
     }
   ],
   "behaviorNativeChecksum": 508086,
