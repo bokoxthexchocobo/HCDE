@@ -13,3 +13,5 @@ rounding, and rebuild behavior. The host supplies the base palette and
 color matcher. Live software renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit fixed normal shade rebuilds so they preserve any trailing BOOM tables. Only the first 32 shade rows are regenerated, matching the native write range.

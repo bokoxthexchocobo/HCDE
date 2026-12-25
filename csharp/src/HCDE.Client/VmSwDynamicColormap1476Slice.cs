@@ -150,7 +150,8 @@ public sealed class VmSwDynamicColormap1476Slice
         var fadeRed = Channel(table.Fade, 16);
         var fadeGreen = Channel(table.Fade, 8);
         var fadeBlue = Channel(table.Fade, 0);
-        var maps = new byte[ShadeCount * PaletteSize];
+        var maps = table.Maps is { Length: > ShadeCount * PaletteSize } previous
+            ? previous.ToArray() : new byte[ShadeCount * PaletteSize];
         Span<uint> colors = stackalloc uint[PaletteSize];
         colors.Clear();
         for (var shade = 0; shade < ShadeCount; shade++)

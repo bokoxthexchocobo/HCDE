@@ -37,6 +37,19 @@ public class VmSwDynamicColormap1476SliceTests
     }
 
     [Fact]
+    public void RebuildingNormalShadesPreservesTrailingBoomTables()
+    {
+        var original = new byte[2 * Maps.ShadeCount * Maps.PaletteSize];
+        Array.Fill(original, (byte)73, Maps.ShadeCount * Maps.PaletteSize, Maps.ShadeCount * Maps.PaletteSize);
+        var cache = new Maps(new uint[256], (_, _, _) => 12, new(0x00ffffff, 0, 0, original));
+        cache.Normal.ChangeFade(0x00ffffff);
+        var rebuilt = cache.Normal.Current.Maps!.Value.Span;
+        Assert.Equal(12, rebuilt[8191]);
+        Assert.Equal(73, rebuilt[8192]);
+        Assert.Equal(73, rebuilt[^1]);
+    }
+
+    [Fact]
     public void ChangesUseNativeClampingAndRebuildOnlyAllocatedOrMissingTables()
     {
         var picks = 0;
