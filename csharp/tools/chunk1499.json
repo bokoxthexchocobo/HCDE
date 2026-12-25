@@ -1,0 +1,47 @@
+[
+  {
+    "name": "software-opaque-subsector-rendering-chunk1499",
+    "bucket": "conversion",
+    "note": "Port subsector depth tracking, polyobject and fake-wall dispatch, visible planes, sprites, particles and wall culling.",
+    "auditSeams": "Uses the managed BSP scene state and software fake-flat resolver. The host supplies mini-BSP traversal, scene lookups and draw dispatch. Live renderer integration remains unverified.",
+    "auditRationale": "Three complete previously uncredited functions from r_opaque_pass.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 435-639 before tally insertion.",
+    "auditPaddingReview": "AddPolyobjs maps to r_opaque_pass.cpp 435-447; FakeDrawLoop maps to r_opaque_pass.cpp 450-466; RenderSubsector maps to r_opaque_pass.cpp 468-639",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwOpaqueSubsector1499Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::AddPolyobjs",
+        "start": 435,
+        "end": 447,
+        "tests": [
+          "VmSwOpaqueSubsector1499SliceTests.PolyobjectLeafInheritsOuterSubsectorAndSkipsParticleLookup"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::FakeDrawLoop",
+        "start": 450,
+        "end": 466,
+        "tests": [
+          "VmSwOpaqueSubsector1499SliceTests.FakeLoopOnlyDispatchesSidedNonpolyobjectSegments"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::RenderSubsector",
+        "start": 468,
+        "end": 639,
+        "tests": [
+          "VmSwOpaqueSubsector1499SliceTests.PolyobjectLeafInheritsOuterSubsectorAndSkipsParticleLookup",
+          "VmSwOpaqueSubsector1499SliceTests.SubsectorKeepsTransferredSpriteLightAndUsesBandLightForPlanes"
+        ]
+      }
+    ],
+    "nativeLoc": 202,
+    "managedLoc": 169,
+    "conversionManagedCommit": "5185cd0098e067e6cf98cf3cedf600070fbae4b5"
+  }
+]

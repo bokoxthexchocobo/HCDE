@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 171486,
+  "convertedThisRunNative": 171688,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 208034,
+  "convertedThisRunManaged": 208203,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 317386,
+  "remainingNative": 317184,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 190013,
+  "convertedBehaviorNative": 190215,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 190700,
-  "convertedBehaviorManaged": 217705,
+  "combinedBehaviorNative": 190902,
+  "convertedBehaviorManaged": 217874,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -56577,6 +56577,51 @@
       "nativeLoc": 152,
       "managedLoc": 151,
       "conversionManagedCommit": "fde4b43734187af8107bd070c4066e4075e94734"
+    },
+    {
+      "name": "software-opaque-subsector-rendering-chunk1499",
+      "bucket": "conversion",
+      "note": "Port subsector depth tracking, polyobject and fake-wall dispatch, visible planes, sprites, particles and wall culling.",
+      "auditSeams": "Uses the managed BSP scene state and software fake-flat resolver. The host supplies mini-BSP traversal, scene lookups and draw dispatch. Live renderer integration remains unverified.",
+      "auditRationale": "Three complete previously uncredited functions from r_opaque_pass.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 435-639 before tally insertion.",
+      "auditPaddingReview": "AddPolyobjs maps to r_opaque_pass.cpp 435-447; FakeDrawLoop maps to r_opaque_pass.cpp 450-466; RenderSubsector maps to r_opaque_pass.cpp 468-639",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwOpaqueSubsector1499Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+          "symbol": "RenderOpaquePass::AddPolyobjs",
+          "start": 435,
+          "end": 447,
+          "tests": [
+            "VmSwOpaqueSubsector1499SliceTests.PolyobjectLeafInheritsOuterSubsectorAndSkipsParticleLookup"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+          "symbol": "RenderOpaquePass::FakeDrawLoop",
+          "start": 450,
+          "end": 466,
+          "tests": [
+            "VmSwOpaqueSubsector1499SliceTests.FakeLoopOnlyDispatchesSidedNonpolyobjectSegments"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+          "symbol": "RenderOpaquePass::RenderSubsector",
+          "start": 468,
+          "end": 639,
+          "tests": [
+            "VmSwOpaqueSubsector1499SliceTests.PolyobjectLeafInheritsOuterSubsectorAndSkipsParticleLookup",
+            "VmSwOpaqueSubsector1499SliceTests.SubsectorKeepsTransferredSpriteLightAndUsesBandLightForPlanes"
+          ]
+        }
+      ],
+      "nativeLoc": 202,
+      "managedLoc": 169,
+      "conversionManagedCommit": "5185cd0098e067e6cf98cf3cedf600070fbae4b5"
     }
   ],
   "behaviorNativeChecksum": 508086,
