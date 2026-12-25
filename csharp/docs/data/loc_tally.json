@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 177259,
+  "convertedThisRunNative": 177419,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 212351,
+  "convertedThisRunManaged": 212546,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 311613,
+  "remainingNative": 311453,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 195786,
+  "convertedBehaviorNative": 195946,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 196473,
-  "convertedBehaviorManaged": 222022,
+  "combinedBehaviorNative": 196633,
+  "convertedBehaviorManaged": 222217,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -57941,7 +57941,7 @@
         }
       ],
       "nativeLoc": 166,
-      "managedLoc": 280,
+      "managedLoc": 281,
       "conversionManagedCommit": "97ddc79f57d65aaacb385ac7359ccb7820fad013",
       "auditManagedLocJustification": "The managed slice declares the draw-info state, typed viewpoint uniforms, and host and level contracts that native code obtains from headers. It also adds stack validation, value snapshots for inherited uniforms, and pooled scene exception cleanup."
     },
@@ -58136,6 +58136,106 @@
       "nativeLoc": 231,
       "managedLoc": 319,
       "conversionManagedCommit": "b9bb58eea8fb4386a80112245045fff69b281f24"
+    },
+    {
+      "name": "hardware-dither-and-corona-state-chunk1528",
+      "bucket": "conversion",
+      "note": "Port hardware dither tracing, wall and plane marking, view actor filtering and the active corona render-state behavior.",
+      "auditSeams": "The host supplies traces, sector mapping and GPU state. The compile-disabled corona drawing block and unused fade delta receive no credit. Live renderer integration remains unverified.",
+      "auditRationale": "Four complete function ports in hw_drawinfo.cpp. Credited spans omit comment-only lines and disabled code.",
+      "auditUncreditedRangeCheck": "Checked hw_drawinfo.cpp 704-902 before insertion.",
+      "auditPaddingReview": "TraceCallbackForDitherTransparency maps to hw_drawinfo.cpp 704-719; TraceCallbackForDitherTransparency maps to hw_drawinfo.cpp 721-795; HWDrawInfo::SetDitherTransFlags maps to hw_drawinfo.cpp 798-799; HWDrawInfo::SetDitherTransFlags maps to hw_drawinfo.cpp 801-829; HWDrawInfo::SetDitherTransFlags maps to hw_drawinfo.cpp 831-842; CheckForViewpointActor maps to hw_drawinfo.cpp 844-853; HWDrawInfo::DrawCoronas maps to hw_drawinfo.cpp 856-865; HWDrawInfo::DrawCoronas maps to hw_drawinfo.cpp 867-867; HWDrawInfo::DrawCoronas maps to hw_drawinfo.cpp 898-902",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareDither1528Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "TraceCallbackForDitherTransparency",
+          "start": 704,
+          "end": 719,
+          "tests": [
+            "VmHardwareDither1528SliceTests.VisibleWallsMarkExactTiersAndBackVolumeCount",
+            "VmHardwareDither1528SliceTests.PlaneHitsRequireApproachAndSelectFirstMatchingRenderableVolume"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "TraceCallbackForDitherTransparency",
+          "start": 721,
+          "end": 795,
+          "tests": [
+            "VmHardwareDither1528SliceTests.VisibleWallsMarkExactTiersAndBackVolumeCount",
+            "VmHardwareDither1528SliceTests.PlaneHitsRequireApproachAndSelectFirstMatchingRenderableVolume"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "HWDrawInfo::SetDitherTransFlags",
+          "start": 798,
+          "end": 799,
+          "tests": [
+            "VmHardwareDither1528SliceTests.SixRaysUseTwoHeightsPerStartSectorAndMarkActorVolumePlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "HWDrawInfo::SetDitherTransFlags",
+          "start": 801,
+          "end": 829,
+          "tests": [
+            "VmHardwareDither1528SliceTests.SixRaysUseTwoHeightsPerStartSectorAndMarkActorVolumePlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "HWDrawInfo::SetDitherTransFlags",
+          "start": 831,
+          "end": 842,
+          "tests": [
+            "VmHardwareDither1528SliceTests.SixRaysUseTwoHeightsPerStartSectorAndMarkActorVolumePlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "CheckForViewpointActor",
+          "start": 844,
+          "end": 853,
+          "tests": [
+            "VmHardwareDither1528SliceTests.CoronaTraceSkipsOnlyTheIdenticalViewActor"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "HWDrawInfo::DrawCoronas",
+          "start": 856,
+          "end": 865,
+          "tests": [
+            "VmHardwareDither1528SliceTests.CoronaStateBindsHudProjectionThenRestoresSceneViewAndDepth"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "HWDrawInfo::DrawCoronas",
+          "start": 867,
+          "end": 867,
+          "tests": [
+            "VmHardwareDither1528SliceTests.CoronaStateBindsHudProjectionThenRestoresSceneViewAndDepth"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+          "symbol": "HWDrawInfo::DrawCoronas",
+          "start": 898,
+          "end": 902,
+          "tests": [
+            "VmHardwareDither1528SliceTests.CoronaStateBindsHudProjectionThenRestoresSceneViewAndDepth"
+          ]
+        }
+      ],
+      "nativeLoc": 160,
+      "managedLoc": 194,
+      "conversionManagedCommit": "d8c731b19a06e5247408996fd1d95a4806046552"
     }
   ],
   "behaviorNativeChecksum": 508086,
