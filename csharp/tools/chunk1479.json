@@ -1,0 +1,95 @@
+[
+  {
+    "name": "software-texture-pixels-and-spans-chunk1479",
+    "bucket": "conversion",
+    "note": "Port software texture size, pixel conversion, update publication, and transparency spans.",
+    "auditSeams": "The source supplies texture buffers, palette conversion, and BGRA mipmap generation. Live software renderer integration remains unverified.",
+    "auditRationale": "Eight complete previously uncredited functions from r_swtexture.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_swtexture.cpp 53-318 before tally insertion.",
+    "auditPaddingReview": "FSoftwareTexture::FSoftwareTexture maps to r_swtexture.cpp 53-69; FSoftwareTexture::CalcBitSize maps to r_swtexture.cpp 77-102; FSoftwareTexture::GetPixelsLocked maps to r_swtexture.cpp 110-147; FSoftwareTexture::GetPixelsBgraLocked maps to r_swtexture.cpp 149-174; FSoftwareTexture::UpdatePixels maps to r_swtexture.cpp 185-207; isTranslucent maps to r_swtexture.cpp 215-218; isTranslucent maps to r_swtexture.cpp 220-223; FSoftwareTexture::CreateSpans maps to r_swtexture.cpp 225-318",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwTexture1479Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::FSoftwareTexture",
+        "start": 53,
+        "end": 69,
+        "tests": [
+          "VmSwTexture1479SliceTests.ConstructorProbesPhysicalDimensionsAndUsesAsymmetricBitRounding"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::CalcBitSize",
+        "start": 77,
+        "end": 102,
+        "tests": [
+          "VmSwTexture1479SliceTests.ConstructorProbesPhysicalDimensionsAndUsesAsymmetricBitRounding"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::GetPixelsLocked",
+        "start": 110,
+        "end": 147,
+        "tests": [
+          "VmSwTexture1479SliceTests.UpscaledPixelsTransposeAndMaskedSpansUseEachFormatsTransparencyRule",
+          "VmSwTexture1479SliceTests.UpdatePublishesOncePerFrameAndKeepsSpansAcrossPixelChanges"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::GetPixelsBgraLocked",
+        "start": 149,
+        "end": 174,
+        "tests": [
+          "VmSwTexture1479SliceTests.UpscaledPixelsTransposeAndMaskedSpansUseEachFormatsTransparencyRule",
+          "VmSwTexture1479SliceTests.UpdatePublishesOncePerFrameAndKeepsSpansAcrossPixelChanges"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::UpdatePixels",
+        "start": 185,
+        "end": 207,
+        "tests": [
+          "VmSwTexture1479SliceTests.UpscaledPixelsTransposeAndMaskedSpansUseEachFormatsTransparencyRule",
+          "VmSwTexture1479SliceTests.UpdatePublishesOncePerFrameAndKeepsSpansAcrossPixelChanges"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "isTranslucent",
+        "start": 215,
+        "end": 218,
+        "tests": [
+          "VmSwTexture1479SliceTests.UpscaledPixelsTransposeAndMaskedSpansUseEachFormatsTransparencyRule"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "isTranslucent",
+        "start": 220,
+        "end": 223,
+        "tests": [
+          "VmSwTexture1479SliceTests.UpscaledPixelsTransposeAndMaskedSpansUseEachFormatsTransparencyRule"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::CreateSpans",
+        "start": 225,
+        "end": 318,
+        "tests": [
+          "VmSwTexture1479SliceTests.UpscaledPixelsTransposeAndMaskedSpansUseEachFormatsTransparencyRule",
+          "VmSwTexture1479SliceTests.UpdatePublishesOncePerFrameAndKeepsSpansAcrossPixelChanges"
+        ]
+      }
+    ],
+    "nativeLoc": 232,
+    "managedLoc": 183,
+    "conversionManagedCommit": "8137d421c38792f2d2ca1ae8cee906e4ed023f31"
+  }
+]
