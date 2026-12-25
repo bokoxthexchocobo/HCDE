@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 184898,
+  "convertedThisRunNative": 185099,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 219742,
+  "convertedThisRunManaged": 220117,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 303974,
+  "remainingNative": 303773,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 203425,
+  "convertedBehaviorNative": 203626,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 204112,
-  "convertedBehaviorManaged": 229413,
+  "combinedBehaviorNative": 204313,
+  "convertedBehaviorManaged": 229788,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -64911,6 +64911,194 @@
       "nativeLoc": 273,
       "managedLoc": 271,
       "conversionManagedCommit": "f95a4dfb9eb64e9c2d1d2a5d10034581c92365fb"
+    },
+    {
+      "name": "opengl-postprocess-execution-chunk1560",
+      "bucket": "conversion",
+      "note": "Port OpenGL postprocess texture and program realization, draw execution, history copies, and stereo eye advance.",
+      "auditSeams": "Connects managed passes and render buffers with a GL command host. The native OpenGL path rejects post-process shadow output, which uses its separate renderer. Live GPU integration remains unverified.",
+      "auditRationale": "Seven complete functions from gl_renderbuffers.cpp. Credit omits comment-only lines.",
+      "auditUncreditedRangeCheck": "Checked gl_renderbuffers.cpp 794-1024 before insertion.",
+      "auditPaddingReview": "GLPPRenderState::GetGLTexture maps to gl_renderbuffers.cpp 794-821; GLPPRenderState::GetGLShader maps to gl_renderbuffers.cpp 829-851; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 859-862; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 864-904; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 906-931; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 933-938; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 940-947; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 949-952; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 954-961; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 963-977; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 979-980; GLPPRenderState::Draw maps to gl_renderbuffers.cpp 982-986; GLPPRenderState::CopyToTexture maps to gl_renderbuffers.cpp 988-1001; GLPPRenderState::PushGroup maps to gl_renderbuffers.cpp 1003-1006; GLPPRenderState::PopGroup maps to gl_renderbuffers.cpp 1008-1011; FGLRenderBuffers::NextEye maps to gl_renderbuffers.cpp 1016-1024",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmGlPostprocess1560Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::GetGLTexture",
+          "start": 794,
+          "end": 821,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::GetGLShader",
+          "start": 829,
+          "end": 851,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 859,
+          "end": 862,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 864,
+          "end": 904,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 906,
+          "end": 931,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 933,
+          "end": 938,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 940,
+          "end": 947,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 949,
+          "end": 952,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 954,
+          "end": 961,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 963,
+          "end": 977,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 979,
+          "end": 980,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::Draw",
+          "start": 982,
+          "end": 986,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::CopyToTexture",
+          "start": 988,
+          "end": 1001,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::PushGroup",
+          "start": 1003,
+          "end": 1006,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "GLPPRenderState::PopGroup",
+          "start": 1008,
+          "end": 1011,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.DrawCompilesUniformPrologOnceAndAdvancesPipelineAfterScreenQuad",
+            "VmGlPostprocess1560SliceTests.TextureOutputIsAllocatedOnceAndHistoryCopiesFromCurrentFramebuffer",
+            "VmGlPostprocess1560SliceTests.DrawBindsSparseInputsAndSceneOutputAndSkipsUnsupportedShadowTarget"
+          ]
+        },
+        {
+          "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+          "symbol": "FGLRenderBuffers::NextEye",
+          "start": 1016,
+          "end": 1024,
+          "tests": [
+            "VmGlPostprocess1560SliceTests.EyeAdvanceSavesCurrentImageAndLoadsPreviouslyAllocatedEye"
+          ]
+        }
+      ],
+      "nativeLoc": 201,
+      "managedLoc": 375,
+      "conversionManagedCommit": "eabc0d7a13fb281d633b5ea3b042562817d9a985",
+      "auditManagedLocJustification": "The managed executor packs typed post-process uniforms into the native field layout and owns lazily realized GL textures, framebuffers, and shader resources. Native code uses shared typed C++ layouts and resource backends for these duties."
     }
   ],
   "behaviorNativeChecksum": 508086,
