@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 177419,
+  "convertedThisRunNative": 177652,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 212546,
+  "convertedThisRunManaged": 212819,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 311453,
+  "remainingNative": 311220,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 195946,
+  "convertedBehaviorNative": 196179,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 196633,
-  "convertedBehaviorManaged": 222217,
+  "combinedBehaviorNative": 196866,
+  "convertedBehaviorManaged": 222490,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -58236,6 +58236,197 @@
       "nativeLoc": 160,
       "managedLoc": 194,
       "conversionManagedCommit": "d8c731b19a06e5247408996fd1d95a4806046552"
+    },
+    {
+      "name": "hardware-draw-list-plane-sorting-chunk1529",
+      "bucket": "conversion",
+      "note": "Port sort-node allocation and chains, plane and wall pivot selection, and plane-based wall and sprite splitting.",
+      "auditSeams": "Uses managed per-list sort-node reuse in place of native shared arena indexing. The host supplies hardware clip-plane capability and wall vertex rebuilding. Full sort traversal and live renderer integration remain unverified.",
+      "auditRationale": "Thirteen complete function ports in hw_drawlist.cpp. Credited spans omit comment-only lines.",
+      "auditUncreditedRangeCheck": "Checked hw_drawlist.cpp 53-372 before insertion.",
+      "auditPaddingReview": "StaticSortNodeArray::GetNew maps to hw_drawlist.cpp 53-60; HWDrawList::Reset maps to hw_drawlist.cpp 70-78; SortNode::UnlinkFromChain maps to hw_drawlist.cpp 85-90; SortNode::Link maps to hw_drawlist.cpp 97-106; SortNode::AddToEqual maps to hw_drawlist.cpp 113-118; SortNode::AddToLeft maps to hw_drawlist.cpp 125-130; SortNode::AddToRight maps to hw_drawlist.cpp 137-142; HWDrawList::MakeSortList maps to hw_drawlist.cpp 150-175; HWDrawList::FindSortPlane maps to hw_drawlist.cpp 183-189; HWDrawList::FindSortWall maps to hw_drawlist.cpp 197-234; HWDrawList::SortPlaneIntoPlane maps to hw_drawlist.cpp 241-252; HWDrawList::SortWallIntoPlane maps to hw_drawlist.cpp 260-268; HWDrawList::SortWallIntoPlane maps to hw_drawlist.cpp 270-273; HWDrawList::SortWallIntoPlane maps to hw_drawlist.cpp 275-280; HWDrawList::SortWallIntoPlane maps to hw_drawlist.cpp 284-316; HWDrawList::SortSpriteIntoPlane maps to hw_drawlist.cpp 323-334; HWDrawList::SortSpriteIntoPlane maps to hw_drawlist.cpp 336-338; HWDrawList::SortSpriteIntoPlane maps to hw_drawlist.cpp 341-372; the internal `Node` constructor restricts allocation to the draw-list pool mapped at hw_drawlist.cpp 53-60.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareDrawList1529Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "StaticSortNodeArray::GetNew",
+          "start": 53,
+          "end": 60,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::Reset",
+          "start": 70,
+          "end": 78,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "SortNode::UnlinkFromChain",
+          "start": 85,
+          "end": 90,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes",
+            "VmHardwareDrawList1529SliceTests.PlanesRespectSurfaceDirectionAndInsertEqualItemsAtFront"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "SortNode::Link",
+          "start": 97,
+          "end": 106,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "SortNode::AddToEqual",
+          "start": 113,
+          "end": 118,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.PlanesRespectSurfaceDirectionAndInsertEqualItemsAtFront"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "SortNode::AddToLeft",
+          "start": 125,
+          "end": 130,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes",
+            "VmHardwareDrawList1529SliceTests.PlanesRespectSurfaceDirectionAndInsertEqualItemsAtFront",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "SortNode::AddToRight",
+          "start": 137,
+          "end": 142,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.PlanesRespectSurfaceDirectionAndInsertEqualItemsAtFront",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::MakeSortList",
+          "start": 150,
+          "end": 175,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::FindSortPlane",
+          "start": 183,
+          "end": 189,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::FindSortWall",
+          "start": 197,
+          "end": 234,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.SortChainPreservesInputOrderAndReusesClearedNodes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortPlaneIntoPlane",
+          "start": 241,
+          "end": 252,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.PlanesRespectSurfaceDirectionAndInsertEqualItemsAtFront"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortWallIntoPlane",
+          "start": 260,
+          "end": 268,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.CpuWallSplitInterpolatesTextureAndLightmapAndRebuildsBothHalves",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortWallIntoPlane",
+          "start": 270,
+          "end": 273,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.CpuWallSplitInterpolatesTextureAndLightmapAndRebuildsBothHalves",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortWallIntoPlane",
+          "start": 275,
+          "end": 280,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.CpuWallSplitInterpolatesTextureAndLightmapAndRebuildsBothHalves",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortWallIntoPlane",
+          "start": 284,
+          "end": 316,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.CpuWallSplitInterpolatesTextureAndLightmapAndRebuildsBothHalves",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortSpriteIntoPlane",
+          "start": 323,
+          "end": 334,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.CpuSpriteSplitInterpolatesVerticalTextureCoordinateAndPlacesFarHalfFirst",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortSpriteIntoPlane",
+          "start": 336,
+          "end": 338,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.CpuSpriteSplitInterpolatesVerticalTextureCoordinateAndPlacesFarHalfFirst",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+          "symbol": "HWDrawList::SortSpriteIntoPlane",
+          "start": 341,
+          "end": 372,
+          "tests": [
+            "VmHardwareDrawList1529SliceTests.CpuSpriteSplitInterpolatesVerticalTextureCoordinateAndPlacesFarHalfFirst",
+            "VmHardwareDrawList1529SliceTests.ShaderSplitCopiesGeometryAndLeavesVertexWorkForClipPlanes"
+          ]
+        }
+      ],
+      "nativeLoc": 233,
+      "managedLoc": 273,
+      "conversionManagedCommit": "26c38c7fb57e09866a32c1dea869319788e36edb"
     }
   ],
   "behaviorNativeChecksum": 508086,
