@@ -1,0 +1,35 @@
+[
+  {
+    "name": "hardware-bsp-subsector-rendering-chunk1523",
+    "bucket": "conversion",
+    "note": "Port hardware subsector visibility, particles, wall and sprite dispatch, flat jobs, dither targeting and portal coverage.",
+    "auditSeams": "Reuses managed clipping, fake-flat and hardware line and sprite dispatch. The host supplies renderer jobs, particle drawing, vertex updates and portal storage. Segment vertices are required by the managed map representation. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete functions in hw_bsp.cpp.",
+    "auditUncreditedRangeCheck": "Checked hw_bsp.cpp 661-690 and 702-955 before insertion.",
+    "auditPaddingReview": "HWDrawInfo::RenderParticles maps to hw_bsp.cpp 661-690; HWDrawInfo::DoSubsector maps to hw_bsp.cpp 702-955",
+    "managedSourceFiles": ["csharp/src/HCDE.Client/VmHardwareSubsector1523Slice.cs"],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::RenderParticles",
+        "start": 661,
+        "end": 690,
+        "tests": ["VmHardwareSubsector1523SliceTests.ParticlesTraverseThinkersThenLinkedListAndClipBoth"]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::DoSubsector",
+        "start": 702,
+        "end": 955,
+        "tests": [
+          "VmHardwareSubsector1523SliceTests.WorkerJobsRespectSectorAndSectionDeduplicationAndPortalOrder",
+          "VmHardwareSubsector1523SliceTests.RadarCullPrecedesDrawingAndVisibleSectorCollectsOnlyEligibleDitherTargets",
+          "VmHardwareSubsector1523SliceTests.SeenPortalSubsectorUnblocksClipperAndOnlySubmitsBoundaryWalls"
+        ]
+      }
+    ],
+    "nativeLoc": 284,
+    "managedLoc": 238,
+    "conversionManagedCommit": "eebf0d1f2ffdcb9c233a7cbc97e7c32df06fb177"
+  }
+]

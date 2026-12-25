@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 176158,
+  "convertedThisRunNative": 176442,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 210944,
+  "convertedThisRunManaged": 211185,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 312714,
+  "remainingNative": 312430,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 194685,
+  "convertedBehaviorNative": 194969,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 195372,
-  "convertedBehaviorManaged": 220615,
+  "combinedBehaviorNative": 195656,
+  "convertedBehaviorManaged": 220856,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -57722,8 +57722,45 @@
         }
       ],
       "nativeLoc": 181,
-      "managedLoc": 174,
+      "managedLoc": 177,
       "conversionManagedCommit": "714a3443015bbf6682eb4653aa8c2b3de0a70a53"
+    },
+    {
+      "name": "hardware-bsp-subsector-rendering-chunk1523",
+      "bucket": "conversion",
+      "note": "Port hardware subsector visibility, particles, wall and sprite dispatch, flat jobs, dither targeting and portal coverage.",
+      "auditSeams": "Reuses managed clipping, fake-flat and hardware line and sprite dispatch. The host supplies renderer jobs, particle drawing, vertex updates and portal storage. Segment vertices are required by the managed map representation. Live renderer integration remains unverified.",
+      "auditRationale": "Two complete functions in hw_bsp.cpp.",
+      "auditUncreditedRangeCheck": "Checked hw_bsp.cpp 661-690 and 702-955 before insertion.",
+      "auditPaddingReview": "HWDrawInfo::RenderParticles maps to hw_bsp.cpp 661-690; HWDrawInfo::DoSubsector maps to hw_bsp.cpp 702-955",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareSubsector1523Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+          "symbol": "HWDrawInfo::RenderParticles",
+          "start": 661,
+          "end": 690,
+          "tests": [
+            "VmHardwareSubsector1523SliceTests.ParticlesTraverseThinkersThenLinkedListAndClipBoth"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+          "symbol": "HWDrawInfo::DoSubsector",
+          "start": 702,
+          "end": 955,
+          "tests": [
+            "VmHardwareSubsector1523SliceTests.WorkerJobsRespectSectorAndSectionDeduplicationAndPortalOrder",
+            "VmHardwareSubsector1523SliceTests.RadarCullPrecedesDrawingAndVisibleSectorCollectsOnlyEligibleDitherTargets",
+            "VmHardwareSubsector1523SliceTests.SeenPortalSubsectorUnblocksClipperAndOnlySubmitsBoundaryWalls"
+          ]
+        }
+      ],
+      "nativeLoc": 284,
+      "managedLoc": 238,
+      "conversionManagedCommit": "eebf0d1f2ffdcb9c233a7cbc97e7c32df06fb177"
     }
   ],
   "behaviorNativeChecksum": 508086,
