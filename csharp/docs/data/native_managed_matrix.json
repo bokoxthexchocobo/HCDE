@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 351952
+    "managedCSharpLoc": 352047
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 172980,
+    "convertedThisRunNative": 173161,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 209020,
+    "convertedThisRunManaged": 209115,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 315892,
+    "remainingNative": 315711,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 191507,
+    "convertedBehaviorNative": 191688,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 192194,
-    "convertedBehaviorManaged": 218691,
+    "combinedBehaviorNative": 192375,
+    "convertedBehaviorManaged": 218786,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56936,6 +56936,62 @@
         "nativeLoc": 190,
         "managedLoc": 118,
         "conversionManagedCommit": "18acf9a7507963777c3512360f932f1cd56d425d"
+      },
+      {
+        "name": "software-paletted-translated-and-shaded-columns-chunk1506",
+        "bucket": "conversion",
+        "note": "Port paletted additive, translated, translated-additive and shaded sprite columns.",
+        "auditSeams": "The caller supplies framebuffer, texture spans, translation and palette tables. Live renderer integration remains unverified.",
+        "auditRationale": "Four complete previously uncredited functions in r_draw_pal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 1064-1247 before tally insertion.",
+        "auditPaddingReview": "DrawAddColumn maps to r_draw_pal.cpp 1064-1114; DrawTranslatedColumn maps to r_draw_pal.cpp 1116-1140; DrawTranslatedAddColumn maps to r_draw_pal.cpp 1142-1193; DrawShadedColumn maps to r_draw_pal.cpp 1195-1247",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalTranslatedColumns1506Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawAddColumn",
+            "start": 1064,
+            "end": 1114,
+            "tests": [
+              "VmSwPalTranslatedColumns1506SliceTests.AdditivePackedModesUseLitSourceAndBackground",
+              "VmSwPalTranslatedColumns1506SliceTests.AdditiveRgbModesUseExplicitAlphaWeightsAndClampHighChannels"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawTranslatedColumn",
+            "start": 1116,
+            "end": 1140,
+            "tests": [
+              "VmSwPalTranslatedColumns1506SliceTests.TranslatedColumnAppliesRemapBeforeColormapWithReverseTextureStepping"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawTranslatedAddColumn",
+            "start": 1142,
+            "end": 1193,
+            "tests": [
+              "VmSwPalTranslatedColumns1506SliceTests.AdditivePackedModesUseLitSourceAndBackground",
+              "VmSwPalTranslatedColumns1506SliceTests.AdditiveRgbModesUseExplicitAlphaWeightsAndClampHighChannels"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawShadedColumn",
+            "start": 1195,
+            "end": 1247,
+            "tests": [
+              "VmSwPalTranslatedColumns1506SliceTests.ShadedPackedUsesColormapAsOpacityAndPreservesZeroCoverage",
+              "VmSwPalTranslatedColumns1506SliceTests.ShadedRgbMixesSolidColorAndDestinationUsingCoverage"
+            ]
+          }
+        ],
+        "nativeLoc": 181,
+        "managedLoc": 95,
+        "conversionManagedCommit": "cc5435276ceb145a2c4ee7892a640edc4007067d"
       }
     ],
     "behaviorNativeChecksum": 508086,
