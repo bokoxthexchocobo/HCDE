@@ -1,0 +1,93 @@
+[
+  {
+    "name": "software-dynamic-light-colormaps-chunk1476",
+    "bucket": "conversion",
+    "note": "Port dynamic lighting colormap construction, lookup, publication, invalidation, and rebuilds.",
+    "auditSeams": "The renderer supplies the base palette and RGB-to-index matcher. Published tables are managed snapshots. Live software renderer integration remains unverified.",
+    "auditRationale": "Eight complete previously uncredited functions from r_swcolormaps.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_swcolormaps.cpp 61-260 before tally insertion.",
+    "auditPaddingReview": "CreateSpecialLights maps to r_swcolormaps.cpp 61-92; GetSpecialLights maps to r_swcolormaps.cpp 94-98; FreeSpecialLights maps to r_swcolormaps.cpp 106-117; FDynamicColormap::BuildLights maps to r_swcolormaps.cpp 125-192; FDynamicColormap::ChangeColor maps to r_swcolormaps.cpp 200-209; FDynamicColormap::ChangeFade maps to r_swcolormaps.cpp 217-224; FDynamicColormap::ChangeColorFade maps to r_swcolormaps.cpp 232-240; FDynamicColormap::RebuildAllLights maps to r_swcolormaps.cpp 248-260",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwDynamicColormap1476Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "CreateSpecialLights",
+        "start": 61,
+        "end": 92,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.ConcurrentLookupsPublishOneCompleteEntryAndFreeUnlinksIt",
+          "VmSwDynamicColormap1476SliceTests.BuildsDesaturatedFadedColoredRowsWithNativeIntegerRounding"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "GetSpecialLights",
+        "start": 94,
+        "end": 98,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.ConcurrentLookupsPublishOneCompleteEntryAndFreeUnlinksIt"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "FreeSpecialLights",
+        "start": 106,
+        "end": 117,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.ConcurrentLookupsPublishOneCompleteEntryAndFreeUnlinksIt"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "FDynamicColormap::BuildLights",
+        "start": 125,
+        "end": 192,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.BuildsDesaturatedFadedColoredRowsWithNativeIntegerRounding",
+          "VmSwDynamicColormap1476SliceTests.ChangesUseNativeClampingAndRebuildOnlyAllocatedOrMissingTables"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "FDynamicColormap::ChangeColor",
+        "start": 200,
+        "end": 209,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.ChangesUseNativeClampingAndRebuildOnlyAllocatedOrMissingTables"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "FDynamicColormap::ChangeFade",
+        "start": 217,
+        "end": 224,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.ChangesUseNativeClampingAndRebuildOnlyAllocatedOrMissingTables"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "FDynamicColormap::ChangeColorFade",
+        "start": 232,
+        "end": 240,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.ChangesUseNativeClampingAndRebuildOnlyAllocatedOrMissingTables"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "FDynamicColormap::RebuildAllLights",
+        "start": 248,
+        "end": 260,
+        "tests": [
+          "VmSwDynamicColormap1476SliceTests.ChangesUseNativeClampingAndRebuildOnlyAllocatedOrMissingTables"
+        ]
+      }
+    ],
+    "nativeLoc": 157,
+    "managedLoc": 175,
+    "conversionManagedCommit": "9312e3dcc4a42cb396f9208a06b101e6afe7270c"
+  }
+]

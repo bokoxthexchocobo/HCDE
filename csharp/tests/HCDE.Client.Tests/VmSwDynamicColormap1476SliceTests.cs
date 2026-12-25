@@ -5,11 +5,11 @@ namespace HCDE.Client.Tests;
 public class VmSwDynamicColormap1476SliceTests
 {
     [Fact]
-    public async Task ConcurrentLookupsPublishOneCompleteEntryAndFreeUnlinksIt()
+    public void ConcurrentLookupsPublishOneCompleteEntryAndFreeUnlinksIt()
     {
         var cache = new Maps(new uint[256], (red, green, blue) => 17);
-        var tasks = Enumerable.Range(0, 16).Select(_ => Task.Run(() => cache.GetSpecialLights(0x00ffffff, 0, 0)));
-        var entries = await Task.WhenAll(tasks);
+        var entries = new Maps.Colormap[16];
+        Parallel.For(0, entries.Length, index => entries[index] = cache.GetSpecialLights(0x00ffffff, 0, 0));
         Assert.All(entries, entry => Assert.Same(entries[0], entry));
         Assert.All(entries[0].Current.Maps!.Value.ToArray(), value => Assert.Equal(17, value));
         Assert.Same(cache.Normal, cache.GetSpecialLights(0xffffffff, 0xff000000, 0));
