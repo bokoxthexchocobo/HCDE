@@ -77,6 +77,7 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
         public int FullbrightFlags { get; set; }
         public int ViewpointIndex { get; set; }
         public int SpriteIndex { get; set; }
+        public ulong LastFrameTime { get; internal set; }
         public Clip Horizontal { get; internal set; } = null!;
         public Clip Vertical { get; internal set; } = null!;
         public Clip Radar { get; internal set; } = null!;
