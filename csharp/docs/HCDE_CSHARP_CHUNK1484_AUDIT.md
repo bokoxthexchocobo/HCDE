@@ -13,3 +13,5 @@ shared water, and one-sided segments. The host supplies floor lists,
 texture lookup, and the wall draw callback. Live integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit verified that an occluded lower candidate suppresses the ascending inside-wall fallback. Added a regression that checks the same inside wall is eligible when the earlier occlusion is absent.

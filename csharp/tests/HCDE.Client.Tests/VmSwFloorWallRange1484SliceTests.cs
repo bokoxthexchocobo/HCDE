@@ -86,6 +86,26 @@ public class VmSwFloorWallRange1484SliceTests
         Assert.Empty(host.TextureRequests);
     }
 
+    [Fact]
+    public void AscendingOcclusionSuppressesLaterInsideWallFallback()
+    {
+        var (segment, host) = Setup();
+        var upper = Floor(90, 98, 11);
+        var lower = Floor(20, 35, 22);
+        var inside = Floor(45, 65, 33, Visible | Range.FloorFlags.BothPlanes);
+        host.Back = [upper, lower];
+        host.Front = [inside, lower];
+        var range = new Range(host);
+        range.Render(segment, new(80, 10, true), host.Draw);
+        Assert.Empty(host.Draws);
+        Assert.Empty(host.TextureRequests);
+
+        host.Back = [upper];
+        host.Front = [inside];
+        range.Render(segment, new(80, 10, true), host.Draw);
+        Assert.Same(inside.Wall, Assert.Single(host.Draws).Wall);
+    }
+
     private static Range.Floor Floor(int bottom, int top, int texture, Range.FloorFlags flags = Visible) =>
         new(new(255, false, new object()), Height(top), Height(bottom), flags, texture);
 
