@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 179921,
+  "convertedThisRunNative": 180169,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 215261,
+  "convertedThisRunManaged": 215545,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 308951,
+  "remainingNative": 308703,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 198448,
+  "convertedBehaviorNative": 198696,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 199135,
-  "convertedBehaviorManaged": 224932,
+  "combinedBehaviorNative": 199383,
+  "convertedBehaviorManaged": 225216,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -58550,7 +58550,7 @@
         }
       ],
       "nativeLoc": 284,
-      "managedLoc": 248,
+      "managedLoc": 249,
       "conversionManagedCommit": "d1bcc384f5b2e2f69a2110cb1d454ec80cfb88cc"
     },
     {
@@ -60657,8 +60657,281 @@
         }
       ],
       "nativeLoc": 237,
-      "managedLoc": 308,
+      "managedLoc": 325,
       "conversionManagedCommit": "011c1e2d3bd4ac510fabcc4def3ad09597060d56"
+    },
+    {
+      "name": "hardware-sprite-vertices-submission-chunk1540",
+      "bucket": "conversion",
+      "note": "Port sprite offset and model transforms, billboard geometry, vertex upload, and sprite submission.",
+      "auditSeams": "Connects typed draw-list items to hardware sprite vertices and drawing. The host supplies model light upload and vertex allocation. Live renderer integration remains unverified.",
+      "auditRationale": "Four complete functions from hw_sprites.cpp. Credited ranges omit comment-only lines, a discarded normalization result, and an identity rotation.",
+      "auditUncreditedRangeCheck": "Checked hw_sprites.cpp 353-639 before insertion.",
+      "auditPaddingReview": "HandleSpriteOffsets maps to hw_sprites.cpp 353-364; HWSprite::CalculateVertices maps to hw_sprites.cpp 366-374; HWSprite::CalculateVertices maps to hw_sprites.cpp 379-381; HWSprite::CalculateVertices maps to hw_sprites.cpp 383-406; HWSprite::CalculateVertices maps to hw_sprites.cpp 408-409; HWSprite::CalculateVertices maps to hw_sprites.cpp 411-411; HWSprite::CalculateVertices maps to hw_sprites.cpp 413-433; HWSprite::CalculateVertices maps to hw_sprites.cpp 435-438; HWSprite::CalculateVertices maps to hw_sprites.cpp 440-442; HWSprite::CalculateVertices maps to hw_sprites.cpp 444-450; HWSprite::CalculateVertices maps to hw_sprites.cpp 452-457; HWSprite::CalculateVertices maps to hw_sprites.cpp 459-461; HWSprite::CalculateVertices maps to hw_sprites.cpp 463-464; HWSprite::CalculateVertices maps to hw_sprites.cpp 467-475; HWSprite::CalculateVertices maps to hw_sprites.cpp 477-479; HWSprite::CalculateVertices maps to hw_sprites.cpp 481-484; HWSprite::CalculateVertices maps to hw_sprites.cpp 486-505; HWSprite::CalculateVertices maps to hw_sprites.cpp 509-530; HWSprite::CalculateVertices maps to hw_sprites.cpp 532-588; HWSprite::PutSprite maps to hw_sprites.cpp 596-597; HWSprite::PutSprite maps to hw_sprites.cpp 599-615; HWSprite::CreateVertices maps to hw_sprites.cpp 623-639",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareSpriteVertices1540Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HandleSpriteOffsets",
+          "start": 353,
+          "end": 364,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 366,
+          "end": 374,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 379,
+          "end": 381,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 383,
+          "end": 406,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 408,
+          "end": 409,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 411,
+          "end": 411,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 413,
+          "end": 433,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 435,
+          "end": 438,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 440,
+          "end": 442,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 444,
+          "end": 450,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 452,
+          "end": 457,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 459,
+          "end": 461,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 463,
+          "end": 464,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 467,
+          "end": 475,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 477,
+          "end": 479,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 481,
+          "end": 484,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 486,
+          "end": 505,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 509,
+          "end": 530,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CalculateVertices",
+          "start": 532,
+          "end": 588,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.TraditionalBillboardUsesSwizzledWorldCoordinatesAndQuaternionOffsets",
+            "VmHardwareSpriteVertices1540SliceTests.FlatSpritesUseFlatStripOrderAndRequestPolygonOffset",
+            "VmHardwareSpriteVertices1540SliceTests.FacingCameraAndXYBillboardApplyDistinctYawAndPitchTransforms",
+            "VmHardwareSpriteVertices1540SliceTests.IsometricTiltPivotsAtBottomOnlyInOrthographicView"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PutSprite",
+          "start": 596,
+          "end": 597,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.SpriteSubmissionAllocatesNonpersistentVerticesAndSelectsNativeDrawList",
+            "VmHardwareSpriteVertices1540SliceTests.PersistentDrawBuildsVerticesFromTheSplitItemAndModelsUploadLightsOnlyWhenEligible"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PutSprite",
+          "start": 599,
+          "end": 615,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.SpriteSubmissionAllocatesNonpersistentVerticesAndSelectsNativeDrawList",
+            "VmHardwareSpriteVertices1540SliceTests.PersistentDrawBuildsVerticesFromTheSplitItemAndModelsUploadLightsOnlyWhenEligible"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::CreateVertices",
+          "start": 623,
+          "end": 639,
+          "tests": [
+            "VmHardwareSpriteVertices1540SliceTests.SpriteSubmissionAllocatesNonpersistentVerticesAndSelectsNativeDrawList",
+            "VmHardwareSpriteVertices1540SliceTests.PersistentDrawBuildsVerticesFromTheSplitItemAndModelsUploadLightsOnlyWhenEligible"
+          ]
+        }
+      ],
+      "nativeLoc": 248,
+      "managedLoc": 266,
+      "conversionManagedCommit": "c1b17d633ca9f3623dff7cca9028be62ee26d148"
     }
   ],
   "behaviorNativeChecksum": 508086,
