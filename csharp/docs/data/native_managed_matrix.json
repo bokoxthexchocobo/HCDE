@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 352141
+    "managedCSharpLoc": 352223
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 173348,
+    "convertedThisRunNative": 173503,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 209209,
+    "convertedThisRunManaged": 209291,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 315524,
+    "remainingNative": 315369,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 191875,
+    "convertedBehaviorNative": 192030,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 192562,
-    "convertedBehaviorManaged": 218880,
+    "combinedBehaviorNative": 192717,
+    "convertedBehaviorManaged": 218962,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57047,6 +57047,53 @@
         "nativeLoc": 187,
         "managedLoc": 94,
         "conversionManagedCommit": "de12c1321dbe1e5dbc7559f9e8248ec8209b9201"
+      },
+      {
+        "name": "software-paletted-translated-and-reverse-subtractive-sprites-chunk1508",
+        "bucket": "conversion",
+        "note": "Port translated subtraction and reverse subtraction for translated and untranslated paletted sprite columns.",
+        "auditSeams": "The caller supplies framebuffer, textures, translations and blend tables. Live renderer integration remains unverified.",
+        "auditRationale": "Three complete previously uncredited functions in r_draw_pal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 1440-1596 before tally insertion.",
+        "auditPaddingReview": "DrawSubClampTranslatedColumn maps to r_draw_pal.cpp 1440-1491; DrawRevSubClampColumn maps to r_draw_pal.cpp 1493-1543; DrawRevSubClampTranslatedColumn maps to r_draw_pal.cpp 1545-1596",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalSubtractiveSprites1508Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawSubClampTranslatedColumn",
+            "start": 1440,
+            "end": 1491,
+            "tests": [
+              "VmSwPalSubtractiveSprites1508SliceTests.PackedSpriteModesApplyRemapThenClampInTheSpecifiedDirection",
+              "VmSwPalSubtractiveSprites1508SliceTests.RgbSpriteModesApplyBothAlphaWeightsBeforeSubtracting"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawRevSubClampColumn",
+            "start": 1493,
+            "end": 1543,
+            "tests": [
+              "VmSwPalSubtractiveSprites1508SliceTests.PackedSpriteModesApplyRemapThenClampInTheSpecifiedDirection",
+              "VmSwPalSubtractiveSprites1508SliceTests.RgbSpriteModesApplyBothAlphaWeightsBeforeSubtracting"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawRevSubClampTranslatedColumn",
+            "start": 1545,
+            "end": 1596,
+            "tests": [
+              "VmSwPalSubtractiveSprites1508SliceTests.PackedSpriteModesApplyRemapThenClampInTheSpecifiedDirection",
+              "VmSwPalSubtractiveSprites1508SliceTests.RgbSpriteModesApplyBothAlphaWeightsBeforeSubtracting"
+            ]
+          }
+        ],
+        "nativeLoc": 155,
+        "managedLoc": 82,
+        "conversionManagedCommit": "cefddd8c6fd9a1e118b9dfab6e22b519343d1c55"
       }
     ],
     "behaviorNativeChecksum": 508086,

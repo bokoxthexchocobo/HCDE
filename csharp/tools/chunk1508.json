@@ -1,0 +1,49 @@
+[
+  {
+    "name": "software-paletted-translated-and-reverse-subtractive-sprites-chunk1508",
+    "bucket": "conversion",
+    "note": "Port translated subtraction and reverse subtraction for translated and untranslated paletted sprite columns.",
+    "auditSeams": "The caller supplies framebuffer, textures, translations and blend tables. Live renderer integration remains unverified.",
+    "auditRationale": "Three complete previously uncredited functions in r_draw_pal.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 1440-1596 before tally insertion.",
+    "auditPaddingReview": "DrawSubClampTranslatedColumn maps to r_draw_pal.cpp 1440-1491; DrawRevSubClampColumn maps to r_draw_pal.cpp 1493-1543; DrawRevSubClampTranslatedColumn maps to r_draw_pal.cpp 1545-1596",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwPalSubtractiveSprites1508Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawSubClampTranslatedColumn",
+        "start": 1440,
+        "end": 1491,
+        "tests": [
+          "VmSwPalSubtractiveSprites1508SliceTests.PackedSpriteModesApplyRemapThenClampInTheSpecifiedDirection",
+          "VmSwPalSubtractiveSprites1508SliceTests.RgbSpriteModesApplyBothAlphaWeightsBeforeSubtracting"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawRevSubClampColumn",
+        "start": 1493,
+        "end": 1543,
+        "tests": [
+          "VmSwPalSubtractiveSprites1508SliceTests.PackedSpriteModesApplyRemapThenClampInTheSpecifiedDirection",
+          "VmSwPalSubtractiveSprites1508SliceTests.RgbSpriteModesApplyBothAlphaWeightsBeforeSubtracting"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawRevSubClampTranslatedColumn",
+        "start": 1545,
+        "end": 1596,
+        "tests": [
+          "VmSwPalSubtractiveSprites1508SliceTests.PackedSpriteModesApplyRemapThenClampInTheSpecifiedDirection",
+          "VmSwPalSubtractiveSprites1508SliceTests.RgbSpriteModesApplyBothAlphaWeightsBeforeSubtracting"
+        ]
+      }
+    ],
+    "nativeLoc": 155,
+    "managedLoc": 82,
+    "conversionManagedCommit": "cefddd8c6fd9a1e118b9dfab6e22b519343d1c55"
+  }
+]
