@@ -17,7 +17,13 @@ public sealed partial class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHard
     private const int Fullbright = 1;
 
     public sealed record Sector(Fake.Sector Geometry, int PortalGroup = 0, double? TransparentDoorHeight = null,
-        uint? FirstVolumeFlags = null);
+        uint? FirstVolumeFlags = null)
+    {
+        public bool TransparentDoor { get; init; }
+        public bool HasFloorPortal { get; init; }
+        public bool HasCeilingPortal { get; init; }
+        public bool IsTransparentDoor => TransparentDoor || TransparentDoorHeight.HasValue;
+    }
     public sealed class Subsector(Sector sector, Sector renderSector, int sectionIndex)
     {
         public Sector Sector { get; } = sector;
@@ -25,6 +31,7 @@ public sealed partial class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHard
         public int SectionIndex { get; } = sectionIndex;
         public IReadOnlyList<Segment> Segments { get; set; } = [];
         public uint? ValidCount { get; set; }
+        public bool Degenerate { get; init; }
     }
     public sealed record Segment(Subsector Subsector, Lines.Vertex First, Sector Front, Sector? Back)
     {
@@ -32,6 +39,8 @@ public sealed partial class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHard
         public bool HasLine { get; init; } = true;
         public int UpperTexture { get; init; }
         public int LowerTexture { get; init; }
+        public GapLine? Line { get; init; }
+        public bool FrontSide { get; init; } = true;
     }
     public sealed record Side(IReadOnlyList<Segment> Segments);
     public sealed record MissingTexture(Subsector Subsector, Segment? Segment, float PlaneZ);
