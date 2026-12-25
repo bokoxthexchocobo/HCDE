@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 359908
+    "managedCSharpLoc": 360110
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 181742,
+    "convertedThisRunNative": 181935,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 216976,
+    "convertedThisRunManaged": 217178,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 307130,
+    "remainingNative": 306937,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 200269,
+    "convertedBehaviorNative": 200462,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 200956,
-    "convertedBehaviorManaged": 226647,
+    "combinedBehaviorNative": 201149,
+    "convertedBehaviorManaged": 226849,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -61929,6 +61929,101 @@
         "nativeLoc": 217,
         "managedLoc": 159,
         "conversionManagedCommit": "9532c3b3dbcc34d532cb718421526d21d9d46faa"
+      },
+      {
+        "name": "hardware-wall-portals-horizon-chunk1548",
+        "bucket": "conversion",
+        "note": "Port wall portal registration and horizon construction.",
+        "auditSeams": "Uses managed portal source lookup, wall geometry, sky plane inputs, and lighting. The host supplies portal allocation, mesh queues, plane lighting, and backend submission. Live renderer integration remains unverified.",
+        "auditRationale": "Two complete functions from hw_walls.cpp. Credit omits comment-only lines.",
+        "auditUncreditedRangeCheck": "Checked hw_walls.cpp 656-775 and 1012-1090 before insertion.",
+        "auditPaddingReview": "HWWall::PutPortal maps to hw_walls.cpp 656-665; HWWall::PutPortal maps to hw_walls.cpp 668-682; HWWall::PutPortal maps to hw_walls.cpp 684-728; HWWall::PutPortal maps to hw_walls.cpp 730-775; HWWall::DoHorizon maps to hw_walls.cpp 1012-1016; HWWall::DoHorizon maps to hw_walls.cpp 1018-1085; HWWall::DoHorizon maps to hw_walls.cpp 1087-1090",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareWallPortal1548Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::PutPortal",
+            "start": 656,
+            "end": 665,
+            "tests": [
+              "VmHardwareWallPortal1548SliceTests.HorizonSlicesAtViewHeightAndRetainsFogWithBandLighting",
+              "VmHardwareWallPortal1548SliceTests.HorizonUsesSkyPathAndDefersWholeSpanWithoutView",
+              "VmHardwareWallPortal1548SliceTests.LinkedPortalProcessesDestinationOnlyOnCreationAndMarksPlaneCaps",
+              "VmHardwareWallPortal1548SliceTests.MirrorsAndSkyboxesFollowTheirRegistrationRules"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::PutPortal",
+            "start": 668,
+            "end": 682,
+            "tests": [
+              "VmHardwareWallPortal1548SliceTests.HorizonSlicesAtViewHeightAndRetainsFogWithBandLighting",
+              "VmHardwareWallPortal1548SliceTests.HorizonUsesSkyPathAndDefersWholeSpanWithoutView",
+              "VmHardwareWallPortal1548SliceTests.LinkedPortalProcessesDestinationOnlyOnCreationAndMarksPlaneCaps",
+              "VmHardwareWallPortal1548SliceTests.MirrorsAndSkyboxesFollowTheirRegistrationRules"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::PutPortal",
+            "start": 684,
+            "end": 728,
+            "tests": [
+              "VmHardwareWallPortal1548SliceTests.HorizonSlicesAtViewHeightAndRetainsFogWithBandLighting",
+              "VmHardwareWallPortal1548SliceTests.HorizonUsesSkyPathAndDefersWholeSpanWithoutView",
+              "VmHardwareWallPortal1548SliceTests.LinkedPortalProcessesDestinationOnlyOnCreationAndMarksPlaneCaps",
+              "VmHardwareWallPortal1548SliceTests.MirrorsAndSkyboxesFollowTheirRegistrationRules"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::PutPortal",
+            "start": 730,
+            "end": 775,
+            "tests": [
+              "VmHardwareWallPortal1548SliceTests.HorizonSlicesAtViewHeightAndRetainsFogWithBandLighting",
+              "VmHardwareWallPortal1548SliceTests.HorizonUsesSkyPathAndDefersWholeSpanWithoutView",
+              "VmHardwareWallPortal1548SliceTests.LinkedPortalProcessesDestinationOnlyOnCreationAndMarksPlaneCaps",
+              "VmHardwareWallPortal1548SliceTests.MirrorsAndSkyboxesFollowTheirRegistrationRules"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::DoHorizon",
+            "start": 1012,
+            "end": 1016,
+            "tests": [
+              "VmHardwareWallPortal1548SliceTests.HorizonSlicesAtViewHeightAndRetainsFogWithBandLighting",
+              "VmHardwareWallPortal1548SliceTests.HorizonUsesSkyPathAndDefersWholeSpanWithoutView"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::DoHorizon",
+            "start": 1018,
+            "end": 1085,
+            "tests": [
+              "VmHardwareWallPortal1548SliceTests.HorizonSlicesAtViewHeightAndRetainsFogWithBandLighting",
+              "VmHardwareWallPortal1548SliceTests.HorizonUsesSkyPathAndDefersWholeSpanWithoutView"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::DoHorizon",
+            "start": 1087,
+            "end": 1090,
+            "tests": [
+              "VmHardwareWallPortal1548SliceTests.HorizonSlicesAtViewHeightAndRetainsFogWithBandLighting",
+              "VmHardwareWallPortal1548SliceTests.HorizonUsesSkyPathAndDefersWholeSpanWithoutView"
+            ]
+          }
+        ],
+        "nativeLoc": 193,
+        "managedLoc": 202,
+        "conversionManagedCommit": "9e77c94669071975ef67da506a27bc3584c2c951"
       }
     ],
     "behaviorNativeChecksum": 508086,
