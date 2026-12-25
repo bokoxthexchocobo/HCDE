@@ -1,0 +1,57 @@
+[
+  {
+    "name": "software-truecolor-fill-fog-and-tilted-lighting-chunk1518",
+    "bucket": "conversion",
+    "note": "Port truecolor fills, simple and colored fog boundaries, and tilted-span dynamic light accumulation.",
+    "auditSeams": "The caller supplies framebuffer, shade constants and light geometry. Live renderer integration remains unverified.",
+    "auditRationale": "Four complete previously uncredited functions in r_draw_rgba.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_rgba.cpp 417-558 and 755-774 before tally insertion.",
+    "auditPaddingReview": "SWTruecolorDrawers::FillSpan maps to r_draw_rgba.cpp 417-432; SWTruecolorDrawers::DrawFogBoundaryLine maps to r_draw_rgba.cpp 436-487; AddTiltedLights maps to r_draw_rgba.cpp 491-558; SWTruecolorDrawers::DrawColoredSpan maps to r_draw_rgba.cpp 755-774",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwTruecolorPostSpans1518Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "SWTruecolorDrawers::FillSpan",
+        "start": 417,
+        "end": 432,
+        "tests": [
+          "VmSwTruecolorPostSpans1518SliceTests.FillLightsPaletteColorAndHonorsInclusiveSpanBounds"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "SWTruecolorDrawers::DrawFogBoundaryLine",
+        "start": 436,
+        "end": 487,
+        "tests": [
+          "VmSwTruecolorPostSpans1518SliceTests.SimpleFogMultipliesChannelsAndSetsAlpha",
+          "VmSwTruecolorPostSpans1518SliceTests.ComplexFogDesaturatesThenFadesThenTints"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "AddTiltedLights",
+        "start": 491,
+        "end": 558,
+        "tests": [
+          "VmSwTruecolorPostSpans1518SliceTests.TiltedSimpleLightsLimitCombinedContributionAndPreserveAlpha",
+          "VmSwTruecolorPostSpans1518SliceTests.TiltedPointLightBehindThePlaneDoesNotContribute"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "SWTruecolorDrawers::DrawColoredSpan",
+        "start": 755,
+        "end": 774,
+        "tests": [
+          "VmSwTruecolorPostSpans1518SliceTests.FillLightsPaletteColorAndHonorsInclusiveSpanBounds"
+        ]
+      }
+    ],
+    "nativeLoc": 156,
+    "managedLoc": 103,
+    "conversionManagedCommit": "4270020f212da2aaa6c14e31e585af268b9169ae"
+  }
+]

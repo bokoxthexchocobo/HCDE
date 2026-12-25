@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 353173
+    "managedCSharpLoc": 353276
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 175258,
+    "convertedThisRunNative": 175414,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 210241,
+    "convertedThisRunManaged": 210344,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 313614,
+    "remainingNative": 313458,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 193785,
+    "convertedBehaviorNative": 193941,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 194472,
-    "convertedBehaviorManaged": 219912,
+    "combinedBehaviorNative": 194628,
+    "convertedBehaviorManaged": 220015,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57457,6 +57457,61 @@
         "nativeLoc": 171,
         "managedLoc": 91,
         "conversionManagedCommit": "810db52abc53d5da64124b12b5256e09a73fb77d"
+      },
+      {
+        "name": "software-truecolor-fill-fog-and-tilted-lighting-chunk1518",
+        "bucket": "conversion",
+        "note": "Port truecolor fills, simple and colored fog boundaries, and tilted-span dynamic light accumulation.",
+        "auditSeams": "The caller supplies framebuffer, shade constants and light geometry. Live renderer integration remains unverified.",
+        "auditRationale": "Four complete previously uncredited functions in r_draw_rgba.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_rgba.cpp 417-558 and 755-774 before tally insertion.",
+        "auditPaddingReview": "SWTruecolorDrawers::FillSpan maps to r_draw_rgba.cpp 417-432; SWTruecolorDrawers::DrawFogBoundaryLine maps to r_draw_rgba.cpp 436-487; AddTiltedLights maps to r_draw_rgba.cpp 491-558; SWTruecolorDrawers::DrawColoredSpan maps to r_draw_rgba.cpp 755-774",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwTruecolorPostSpans1518Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::FillSpan",
+            "start": 417,
+            "end": 432,
+            "tests": [
+              "VmSwTruecolorPostSpans1518SliceTests.FillLightsPaletteColorAndHonorsInclusiveSpanBounds"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawFogBoundaryLine",
+            "start": 436,
+            "end": 487,
+            "tests": [
+              "VmSwTruecolorPostSpans1518SliceTests.SimpleFogMultipliesChannelsAndSetsAlpha",
+              "VmSwTruecolorPostSpans1518SliceTests.ComplexFogDesaturatesThenFadesThenTints"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "AddTiltedLights",
+            "start": 491,
+            "end": 558,
+            "tests": [
+              "VmSwTruecolorPostSpans1518SliceTests.TiltedSimpleLightsLimitCombinedContributionAndPreserveAlpha",
+              "VmSwTruecolorPostSpans1518SliceTests.TiltedPointLightBehindThePlaneDoesNotContribute"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawColoredSpan",
+            "start": 755,
+            "end": 774,
+            "tests": [
+              "VmSwTruecolorPostSpans1518SliceTests.FillLightsPaletteColorAndHonorsInclusiveSpanBounds"
+            ]
+          }
+        ],
+        "nativeLoc": 156,
+        "managedLoc": 103,
+        "conversionManagedCommit": "4270020f212da2aaa6c14e31e585af268b9169ae"
       }
     ],
     "behaviorNativeChecksum": 508086,
