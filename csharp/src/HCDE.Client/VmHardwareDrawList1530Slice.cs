@@ -9,7 +9,8 @@ public sealed partial class VmHardwareDrawList1529Slice
     [Flags]
     public enum SpriteActor
     {
-        ForceY = 1, ForceXY = 2, NoFaceCamera = 4, FaceCamera = 8, Roll = 16, Wall = 32, Flat = 64
+        ForceY = 1, ForceXY = 2, NoFaceCamera = 4, FaceCamera = 8, Roll = 16, Wall = 32, Flat = 64,
+        RollCenter = 128, AngledRoll = 256, Isometric = 512, NoDynamicLighting = 1024
     }
 
     public sealed record SortOptions(double ViewHeight, bool ReverseSpriteTies, int BillboardMode = 0,

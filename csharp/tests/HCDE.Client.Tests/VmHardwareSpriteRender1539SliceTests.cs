@@ -129,7 +129,7 @@ public class VmHardwareSpriteRender1539SliceTests
         FullbrightFlags = fullbright ? 1 : 0
     };
 
-    private sealed class Recorder : Render.Host
+    internal sealed class Recorder : Render.Host
     {
         public bool UseColorBlending => true;
         public bool HasDynamicLights => true;

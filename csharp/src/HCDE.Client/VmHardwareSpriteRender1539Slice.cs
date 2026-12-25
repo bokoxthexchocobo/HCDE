@@ -26,19 +26,19 @@ public sealed class VmHardwareSpriteRender1539Slice(VmHardwareSpriteRender1539Sl
     public sealed record Particle(object Handle, Tint? SectorTint);
     public sealed record LightBand(Plane Plane, Flat.PlaneLight Light, bool HasCaster);
 
-    public sealed class Sprite
+    public sealed record Sprite
     {
         public ActorRenderStyle Style { get; set; }
         public Colormap Colormap { get; set; }
         public IReadOnlyList<LightBand>? Lights { get; set; }
         public int FogLevel { get; set; }
         public int VertexIndex { get; set; } = -1;
-        public int DynamicLightIndex { get; init; } = -1;
+        public int DynamicLightIndex { get; set; } = -1;
         public int LightLevel { get; init; }
         public float Alpha { get; init; } = 1;
         public bool Fullbright { get; init; }
         public bool NoAlphaTest { get; init; }
-        public bool PolygonOffset { get; init; }
+        public bool PolygonOffset { get; set; }
         public uint ThingColor { get; init; } = 0xffffffff;
         public float TopClip { get; init; } = ClipLimit;
         public float BottomClip { get; init; } = -ClipLimit;
@@ -95,7 +95,23 @@ public sealed class VmHardwareSpriteRender1539Slice(VmHardwareSpriteRender1539Sl
         void BindSceneVertexBuffer();
     }
 
+    public void DrawSprite(Draw.DrawInfo info, VmHardwareDrawList1529Slice.Sprite item, bool translucent,
+        VmHardwareSpriteVertices1540Slice vertices)
+    {
+        var submission = item.RenderData as VmHardwareSpriteVertices1540Slice.Submission
+            ?? throw new InvalidOperationException("The draw-list sprite has no hardware vertex submission.");
+        var sprite = submission.Sprite with
+        {
+            VertexIndex = item.VertexIndex,
+            PolygonOffset = submission.Sprite.Actor?.SpriteType == SpriteType.Flat
+        };
+        DrawSprite(info, sprite, translucent, () => vertices.CreateVertices(info, item).VertexIndex);
+    }
+
     public void DrawSprite(Draw.DrawInfo info, Sprite sprite, bool translucent)
+        => DrawSprite(info, sprite, translucent, createVertices: null);
+
+    private void DrawSprite(Draw.DrawInfo info, Sprite sprite, bool translucent, Func<int>? createVertices)
     {
         var additiveFog = false;
         var fogLayer = false;
@@ -206,7 +222,7 @@ public sealed class VmHardwareSpriteRender1539Slice(VmHardwareSpriteRender1539Sl
                     host.SetSplitPlanes(Split(top), Split(bottom));
 
                 if (model is null)
-                    DrawQuad(info, sprite, fogLayer, relative, additiveFog);
+                    DrawQuad(info, sprite, fogLayer, relative, additiveFog, createVertices);
                 else
                     DrawModel(info, sprite, model);
             }
@@ -257,11 +273,12 @@ public sealed class VmHardwareSpriteRender1539Slice(VmHardwareSpriteRender1539Sl
         host.SetSplitPlanes(Split(bandTop), Split(bandBottom));
     }
 
-    private void DrawQuad(Draw.DrawInfo info, Sprite sprite, bool fogLayer, int relative, bool additiveFog)
+    private void DrawQuad(Draw.DrawInfo info, Sprite sprite, bool fogLayer, int relative, bool additiveFog,
+        Func<int>? createVertices)
     {
         host.SetNormal(Vector3.Zero);
         if (host.PersistentBuffers)
-            sprite.VertexIndex = host.CreateVertices(info, sprite);
+            sprite.VertexIndex = createVertices?.Invoke() ?? host.CreateVertices(info, sprite);
         if (sprite.PolygonOffset)
             host.SetDepthBias(-1, -128);
         host.SetLightIndex(-1);
