@@ -88,7 +88,7 @@
       }
     ],
     "nativeLoc": 166,
-    "managedLoc": 282,
+    "managedLoc": 289,
     "conversionManagedCommit": "97ddc79f57d65aaacb385ac7359ccb7820fad013",
     "auditManagedLocJustification": "The managed slice declares the draw-info state, typed viewpoint uniforms, and host and level contracts that native code obtains from headers. It also adds stack validation, value snapshots for inherited uniforms, and pooled scene exception cleanup."
   }

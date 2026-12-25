@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 356590
+    "managedCSharpLoc": 356839
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 178396,
+    "convertedThisRunNative": 178584,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 213658,
+    "convertedThisRunManaged": 213907,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 310476,
+    "remainingNative": 310288,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 196923,
+    "convertedBehaviorNative": 197111,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 197610,
-    "convertedBehaviorManaged": 223329,
+    "combinedBehaviorNative": 197798,
+    "convertedBehaviorManaged": 223578,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57957,7 +57957,7 @@
           }
         ],
         "nativeLoc": 166,
-        "managedLoc": 282,
+        "managedLoc": 289,
         "conversionManagedCommit": "97ddc79f57d65aaacb385ac7359ccb7820fad013",
         "auditManagedLocJustification": "The managed slice declares the draw-info state, typed viewpoint uniforms, and host and level contracts that native code obtains from headers. It also adds stack validation, value snapshots for inherited uniforms, and pooled scene exception cleanup."
       },
@@ -58903,8 +58903,248 @@
           }
         ],
         "nativeLoc": 304,
-        "managedLoc": 401,
+        "managedLoc": 404,
         "conversionManagedCommit": "f71ebdb61650a1c711e6b5e797f7ae330fb6162f"
+      },
+      {
+        "name": "hardware-line-portals-mirrors-chunk1533",
+        "bucket": "conversion",
+        "note": "Port aperture clipping, hardware line portal visibility, mirror setup and linked viewpoint translation.",
+        "auditSeams": "Reuses managed portal translation, clipper, and view setup. The host supplies camera lookup, polyobject destination map sections, and attached actor dispatch. Live renderer integration remains unverified.",
+        "auditRationale": "Eight complete functions from hw_portal.cpp. Credited spans omit comment-only lines.",
+        "auditUncreditedRangeCheck": "Checked hw_portal.cpp 428-683 before insertion.",
+        "auditPaddingReview": "HWScenePortalBase::ClearClipper maps to hw_portal.cpp 428-434; HWScenePortalBase::ClearClipper maps to hw_portal.cpp 436-450; HWScenePortalBase::ClearClipper maps to hw_portal.cpp 452-454; HWScenePortalBase::ClearClipper maps to hw_portal.cpp 456-457; HWLinePortal::ClipSeg maps to hw_portal.cpp 470-478; HWLinePortal::ClipSubsector maps to hw_portal.cpp 480-481; HWLinePortal::ClipSubsector maps to hw_portal.cpp 483-488; HWLinePortal::ClipPoint maps to hw_portal.cpp 490-497; HWMirrorPortal::Setup maps to hw_portal.cpp 516-525; HWMirrorPortal::Setup maps to hw_portal.cpp 527-538; HWMirrorPortal::Setup maps to hw_portal.cpp 540-540; HWMirrorPortal::Setup maps to hw_portal.cpp 542-543; HWMirrorPortal::Setup maps to hw_portal.cpp 545-546; HWMirrorPortal::Setup maps to hw_portal.cpp 548-552; HWMirrorPortal::Setup maps to hw_portal.cpp 554-555; HWMirrorPortal::Setup maps to hw_portal.cpp 557-561; HWMirrorPortal::Setup maps to hw_portal.cpp 564-571; HWMirrorPortal::Setup maps to hw_portal.cpp 573-577; HWMirrorPortal::Setup maps to hw_portal.cpp 579-601; HWMirrorPortal::Shutdown maps to hw_portal.cpp 603-606; HWLineToLinePortal::Setup maps to hw_portal.cpp 625-626; HWLineToLinePortal::Setup maps to hw_portal.cpp 628-678; HWLineToLinePortal::RenderAttached maps to hw_portal.cpp 680-683",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareLinePortal1533Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWScenePortalBase::ClearClipper",
+            "start": 428,
+            "end": 434,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.ClipperRotatesApertureAndProtectsOcclusionWhileRadarUsesOffsetOrigin",
+              "VmHardwareLinePortal1533SliceTests.LinkedPortalTranslatesViewAndPathMarksDestinationsAndHidesCrossingCamera"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWScenePortalBase::ClearClipper",
+            "start": 436,
+            "end": 450,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.ClipperRotatesApertureAndProtectsOcclusionWhileRadarUsesOffsetOrigin",
+              "VmHardwareLinePortal1533SliceTests.LinkedPortalTranslatesViewAndPathMarksDestinationsAndHidesCrossingCamera"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWScenePortalBase::ClearClipper",
+            "start": 452,
+            "end": 454,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.ClipperRotatesApertureAndProtectsOcclusionWhileRadarUsesOffsetOrigin",
+              "VmHardwareLinePortal1533SliceTests.LinkedPortalTranslatesViewAndPathMarksDestinationsAndHidesCrossingCamera"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWScenePortalBase::ClearClipper",
+            "start": 456,
+            "end": 457,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.ClipperRotatesApertureAndProtectsOcclusionWhileRadarUsesOffsetOrigin",
+              "VmHardwareLinePortal1533SliceTests.LinkedPortalTranslatesViewAndPathMarksDestinationsAndHidesCrossingCamera"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWLinePortal::ClipSeg",
+            "start": 470,
+            "end": 478,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.SegmentSubsectorAndPointUsePrecisePortalSides"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWLinePortal::ClipSubsector",
+            "start": 480,
+            "end": 481,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.SegmentSubsectorAndPointUsePrecisePortalSides"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWLinePortal::ClipSubsector",
+            "start": 483,
+            "end": 488,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.SegmentSubsectorAndPointUsePrecisePortalSides"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWLinePortal::ClipPoint",
+            "start": 490,
+            "end": 497,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.SegmentSubsectorAndPointUsePrecisePortalSides"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 516,
+            "end": 525,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 527,
+            "end": 538,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 540,
+            "end": 540,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 542,
+            "end": 543,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 545,
+            "end": 546,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 548,
+            "end": 552,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 554,
+            "end": 555,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 557,
+            "end": 561,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 564,
+            "end": 571,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 573,
+            "end": 577,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Setup",
+            "start": 579,
+            "end": 601,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWMirrorPortal::Shutdown",
+            "start": 603,
+            "end": 606,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.AxialMirrorReflectsWithBiasAndRestoresParityOnShutdown",
+              "VmHardwareLinePortal1533SliceTests.DiagonalMirrorAddsDepthScaledNormalBias"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWLineToLinePortal::Setup",
+            "start": 625,
+            "end": 626,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.LinkedPortalTranslatesViewAndPathMarksDestinationsAndHidesCrossingCamera"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWLineToLinePortal::Setup",
+            "start": 628,
+            "end": 678,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.LinkedPortalTranslatesViewAndPathMarksDestinationsAndHidesCrossingCamera"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+            "symbol": "HWLineToLinePortal::RenderAttached",
+            "start": 680,
+            "end": 683,
+            "tests": [
+              "VmHardwareLinePortal1533SliceTests.LinkedPortalTranslatesViewAndPathMarksDestinationsAndHidesCrossingCamera"
+            ]
+          }
+        ],
+        "nativeLoc": 188,
+        "managedLoc": 239,
+        "conversionManagedCommit": "2abd2022f19e4c56eae83d1bb341f84eae2fd142"
       }
     ],
     "behaviorNativeChecksum": 508086,
