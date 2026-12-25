@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 169537,
+  "convertedThisRunNative": 169706,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 206412,
+  "convertedThisRunManaged": 206587,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 319335,
+  "remainingNative": 319166,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 188064,
+  "convertedBehaviorNative": 188233,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 188751,
-  "convertedBehaviorManaged": 216083,
+  "combinedBehaviorNative": 188920,
+  "convertedBehaviorManaged": 216258,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -55997,6 +55997,51 @@
       "nativeLoc": 198,
       "managedLoc": 194,
       "conversionManagedCommit": "c19d09c8c331cd7d4aca8516ec32e6feb6f5d719"
+    },
+    {
+      "name": "software-player-sprite-lighting-and-dispatch-chunk1489",
+      "bucket": "conversion",
+      "note": "Port player-sprite layer lighting and interpolation, deferred accelerated draws, and software masked draws.",
+      "auditSeams": "The host supplies layer projection, bob interpolation, palette lookup, and accelerated drawing. RenderSprite's projection body remains outside this slice. Live renderer integration remains unverified.",
+      "auditRationale": "Three complete previously uncredited functions from r_playersprite.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_playersprite.cpp 79-525 before tally insertion.",
+      "auditPaddingReview": "RenderPlayerSprites::Render maps to r_playersprite.cpp 84-202; RenderPlayerSprites::RenderRemaining maps to r_playersprite.cpp 472-500; NoAccelPlayerSprite::Render maps to r_playersprite.cpp 504-524",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwPlayerSprites1489Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/things/r_playersprite.cpp",
+          "symbol": "RenderPlayerSprites::Render",
+          "start": 84,
+          "end": 202,
+          "tests": [
+            "VmSwPlayerSprites1489SliceTests.LayersUseNearestLightBandAndInterpolatedWeaponAndSkipOwnedCrosshair",
+            "VmSwPlayerSprites1489SliceTests.DoubleShadowFallsBackToViewSectorAndFixedLightUsesFakeFlat"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/things/r_playersprite.cpp",
+          "symbol": "RenderPlayerSprites::RenderRemaining",
+          "start": 472,
+          "end": 500,
+          "tests": [
+            "VmSwPlayerSprites1489SliceTests.DeferredDrawUsesViewportClipAndConsumesTheQueue"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/things/r_playersprite.cpp",
+          "symbol": "NoAccelPlayerSprite::Render",
+          "start": 504,
+          "end": 524,
+          "tests": [
+            "VmSwPlayerSprites1489SliceTests.SoftwareSpriteUsesMaskedColumnPathAndRejectsInvisibleStyle"
+          ]
+        }
+      ],
+      "nativeLoc": 169,
+      "managedLoc": 175,
+      "conversionManagedCommit": "d438b91c33b7673d6e22863773590c4529909e9b"
     }
   ],
   "behaviorNativeChecksum": 508086,
