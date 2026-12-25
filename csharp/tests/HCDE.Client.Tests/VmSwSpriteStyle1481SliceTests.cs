@@ -9,6 +9,7 @@ public class VmSwSpriteStyle1481SliceTests
     {
         var host = new RecordingHost { Bgra = true };
         var sprite = new Sprite(host);
+        Assert.Equal(Sprite.Drawer.Draw, sprite.ColumnDrawer);
         var style = new Sprite.Style(Sprite.Operation.Add, Sprite.Alpha.Source, Sprite.Alpha.InverseSource, Sprite.Flags.None);
         var light = new Sprite.Light(null, 0);
         Assert.True(sprite.SetStyle(style, 1f, 1, 0, light));

@@ -13,3 +13,5 @@ The host supplies palette translation and lighting state.
 Live software renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit restored the native default column drawer. Newly created style arguments now start with the ordinary draw column before any style has been selected.

@@ -47,7 +47,7 @@ public sealed class VmSwSpriteStyle1481Slice(VmSwSpriteStyle1481Slice.Host host)
     private static readonly Style AddShaded = Shaded with { Destination = Alpha.One };
     private static readonly Style TranslucentStencil = Shaded with { Flags = Flags.FixedColor };
 
-    public Drawer ColumnDrawer { get; private set; }
+    public Drawer ColumnDrawer { get; private set; } = Drawer.Draw;
     public bool NeedsPalettedInput { get; private set; }
     public ReadOnlyMemory<byte>? IndexedTranslation { get; private set; }
     public ReadOnlyMemory<uint>? BgraTranslation { get; private set; }
