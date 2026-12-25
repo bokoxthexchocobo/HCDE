@@ -34,6 +34,21 @@ public class VmSwBgraMipmaps1480SliceTests
         Assert.Equal(4, frame.Columns.Count);
     }
 
+    [Fact]
+    public void TwoDimensionalColorAndAlphaFixtureMatchesNativeFilter()
+    {
+        uint[] source =
+        [
+            0x00000000, 0x112f5317, 0x225ea62e, 0x338df945,
+            0x44bc4c5c, 0x55eb9f73, 0x661af28a, 0x774945a1,
+            0x887898b8, 0x99a7ebcf, 0xaad63ee6, 0xbb0591fd,
+            0xcc34e414, 0xdd63372b, 0xee928a42, 0xffc1dd59
+        ];
+        var result = Mips.Generate(source, 4, 4);
+        Assert.Equal(source, result[..16]);
+        Assert.Equal(new uint[] { 0x69857498, 0x818badb5, 0xc2939f9a, 0xdca69bb9, 0xaa9398a9 }, result[16..]);
+    }
+
     private sealed class BitmapSource : Texture.Source
     {
         public int TexelWidth => 4;
