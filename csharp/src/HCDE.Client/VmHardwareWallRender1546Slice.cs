@@ -36,6 +36,7 @@ public sealed class VmHardwareWallRender1546Slice(VmHardwareWallRender1546Slice.
         public int LightLevel { get; init; }
         public int RelativeLight { get; init; }
         public int LightIndex { get; set; } = -1;
+        public int LightmapIndex { get; init; } = -1;
         public Geometry Vertices { get; set; }
         public bool Glow { get; set; }
         public Vector4 TopGlow { get; init; }
