@@ -121,7 +121,8 @@ public static class VmHardwareWeaponGeometry1544Slice
         return new Quad(texture, host.UploadVertices(vertices));
     }
 
-    public static void PrepareTargeterSprites(ITargeterHost host, TargeterState state, Viewport view, double fraction)
+    public static void PrepareTargeterSprites(ITargeterHost host, TargeterState state, Viewport view, double fraction,
+        Action<Layer, HudSprite>? submit = null)
     {
         if (!state.HasPlayer || !state.DrawPlayerSprites || !state.CameraHasPlayer || state.ChaseCamera ||
             (state.DeathCamera && state.CameraHealth <= 0))
@@ -138,8 +139,12 @@ public static class VmHardwareWeaponGeometry1544Slice
             Quad? quad = GetWeaponRect(host, layer, view, offset, host.ModifyLayerFraction(sprite, fraction));
             if (quad is Quad projected)
             {
-                host.AddHudSprite(new HudSprite(state.Owner, sprite, projected, map, 255, 0xffffffff,
-                    1, ActorRenderStyle.Normal, -1, Vector3.Zero));
+                var hud = new HudSprite(state.Owner, sprite, projected, map, 255, 0xffffffff,
+                    1, ActorRenderStyle.Normal, -1, Vector3.Zero);
+                if (submit is null)
+                    host.AddHudSprite(hud);
+                else
+                    submit(layer, hud);
             }
         }
     }
