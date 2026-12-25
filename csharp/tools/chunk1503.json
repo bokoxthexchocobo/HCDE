@@ -1,0 +1,39 @@
+[
+  {
+    "name": "software-paletted-sky-columns-chunk1503",
+    "bucket": "conversion",
+    "note": "Port single and double paletted sky columns with wrapped texture sampling, transparent overlay and edge fades.",
+    "auditSeams": "The caller supplies framebuffer and palette tables. A zero vertical step preserves the current sample and fade weight. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete previously uncredited functions from r_draw_pal.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 491-765 before tally insertion.",
+    "auditPaddingReview": "DrawSingle maps to r_draw_pal.cpp 491-615; DrawDouble maps to r_draw_pal.cpp 617-765.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwPalSkyColumns1503Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawSingleSkyColumn",
+        "start": 491,
+        "end": 615,
+        "tests": [
+          "VmSwPalSkyColumns1503SliceTests.SingleSkyKeepsZeroAndWrapsAt24FractionBits",
+          "VmSwPalSkyColumns1503SliceTests.SingleSkyUsesDistinctSolidAndFadeQuantizationAndPreservesTexturedCenter"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawDoubleSkyColumn",
+        "start": 617,
+        "end": 765,
+        "tests": [
+          "VmSwPalSkyColumns1503SliceTests.DoubleSkySamplesShorterBackColumnOnlyForTransparentFrontPixels",
+          "VmSwPalSkyColumns1503SliceTests.DoubleSkyFadesUsingBackPaletteColorForAStationaryTransparentSample"
+        ]
+      }
+    ],
+    "nativeLoc": 274,
+    "managedLoc": 147,
+    "conversionManagedCommit": "743787d0799e7a874fdea43853539ad5037c531d"
+  }
+]
