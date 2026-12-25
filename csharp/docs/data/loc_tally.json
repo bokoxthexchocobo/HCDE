@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 180482,
+  "convertedThisRunNative": 180635,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 215805,
+  "convertedThisRunManaged": 215947,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 308390,
+  "remainingNative": 308237,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 199009,
+  "convertedBehaviorNative": 199162,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 199696,
-  "convertedBehaviorManaged": 225476,
+  "combinedBehaviorNative": 199849,
+  "convertedBehaviorManaged": 225618,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -61078,6 +61078,95 @@
       "nativeLoc": 313,
       "managedLoc": 260,
       "conversionManagedCommit": "a5bf06ace0b38f8c7a1f41a91bfebc74146a3163"
+    },
+    {
+      "name": "hardware-weapon-position-bob-chunk1542",
+      "bucket": "conversion",
+      "note": "Port weapon sprite brightness, 2D and 3D positioning, and layer bob transforms.",
+      "auditSeams": "The host supplies layer lookup, texture metadata, fraction adjustment, bob interpolation, and script pivot lookup. Live renderer integration remains unverified.",
+      "auditRationale": "Five complete functions from hw_weapon.cpp. Credit omits comment-only lines and an unused local.",
+      "auditUncreditedRangeCheck": "Checked hw_weapon.cpp 134-305 before insertion.",
+      "auditPaddingReview": "isBright maps to hw_weapon.cpp 134-153; GetWeaponPosition2D maps to hw_weapon.cpp 161-168; GetWeaponPosition2D maps to hw_weapon.cpp 170-190; GetWeaponPosition3D maps to hw_weapon.cpp 192-197; GetWeaponPosition3D maps to hw_weapon.cpp 199-234; BobWeapon2D maps to hw_weapon.cpp 242-265; BobWeapon3D maps to hw_weapon.cpp 267-276; BobWeapon3D maps to hw_weapon.cpp 278-305",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareWeaponBob1542Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "isBright",
+          "start": 134,
+          "end": 153,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.TextureCanForceOrDisableStateFullbright"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "GetWeaponPosition2D",
+          "start": 161,
+          "end": 168,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.FlatPositionUsesSmoothGlobalFractionAndSeparateLayerFraction"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "GetWeaponPosition2D",
+          "start": 170,
+          "end": 190,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.FlatPositionUsesSmoothGlobalFractionAndSeparateLayerFraction"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "GetWeaponPosition3D",
+          "start": 192,
+          "end": 197,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.SpatialPositionUsesFirstTicCoordinatesAndCallerPivot"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "GetWeaponPosition3D",
+          "start": 199,
+          "end": 234,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.SpatialPositionUsesFirstTicCoordinatesAndCallerPivot"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "BobWeapon2D",
+          "start": 242,
+          "end": 265,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.FlatBobResetsFirstTicAndAddsMirroredBobAndWeaponOffset"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "BobWeapon3D",
+          "start": 267,
+          "end": 276,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.SpatialBobMirrorsEachTransformAndSkipsOwnWeaponOffset"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+          "symbol": "BobWeapon3D",
+          "start": 278,
+          "end": 305,
+          "tests": [
+            "VmHardwareWeaponBob1542SliceTests.SpatialBobMirrorsEachTransformAndSkipsOwnWeaponOffset"
+          ]
+        }
+      ],
+      "nativeLoc": 153,
+      "managedLoc": 142,
+      "conversionManagedCommit": "f9ab6ef0ad317aee072f6f42d8e6ea6bcec32098"
     }
   ],
   "behaviorNativeChecksum": 508086,

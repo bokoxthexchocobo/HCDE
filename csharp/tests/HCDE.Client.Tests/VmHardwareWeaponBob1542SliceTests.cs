@@ -5,7 +5,7 @@ using static HCDE.Client.VmHardwareWeaponBob1542Slice;
 
 namespace HCDE.Client.Tests;
 
-public sealed class VmHardwareWeaponBob1542SliceTests
+public class VmHardwareWeaponBob1542SliceTests
 {
     [Fact]
     public void TextureCanForceOrDisableStateFullbright()
