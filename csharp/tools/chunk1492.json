@@ -1,0 +1,84 @@
+[
+  {
+    "name": "software-voxel-coverage-buffers-chunk1492",
+    "bucket": "conversion",
+    "note": "Port voxel offscreen buffer lifecycle, column span merging and reusable span storage.",
+    "auditSeams": "Managed storage replaces manual allocation and release. The live voxel rasterizer is not yet integrated.",
+    "auditRationale": "Seven complete functions in r_voxel.cpp. Standalone globals and comments outside function boundaries are excluded.",
+    "auditUncreditedRangeCheck": "Checked r_voxel.cpp 699-897 before tally insertion.",
+    "auditPaddingReview": "RenderVoxel::Deinit maps to r_voxel.cpp 699-713; RenderVoxel::CheckOffscreenBuffer maps to r_voxel.cpp 715-755; FCoverageBuffer::FCoverageBuffer maps to r_voxel.cpp 764-770; FCoverageBuffer::~FCoverageBuffer maps to r_voxel.cpp 772-778; FCoverageBuffer::Clear maps to r_voxel.cpp 780-785; FCoverageBuffer::InsertSpan maps to r_voxel.cpp 787-880; FCoverageBuffer::AllocSpan maps to r_voxel.cpp 882-896",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwVoxelCoverage1492Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+        "symbol": "RenderVoxel::Deinit",
+        "start": 699,
+        "end": 713,
+        "tests": [
+          "VmSwVoxelCoverage1492SliceTests.OffscreenBufferClearsCoverageAndTracksActualColorAllocation"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+        "symbol": "RenderVoxel::CheckOffscreenBuffer",
+        "start": 715,
+        "end": 755,
+        "tests": [
+          "VmSwVoxelCoverage1492SliceTests.OffscreenBufferClearsCoverageAndTracksActualColorAllocation"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+        "symbol": "FCoverageBuffer::FCoverageBuffer",
+        "start": 764,
+        "end": 770,
+        "tests": [
+          "VmSwVoxelCoverage1492SliceTests.OffscreenBufferClearsCoverageAndTracksActualColorAllocation"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+        "symbol": "FCoverageBuffer::~FCoverageBuffer",
+        "start": 772,
+        "end": 778,
+        "tests": [
+          "VmSwVoxelCoverage1492SliceTests.OffscreenBufferClearsCoverageAndTracksActualColorAllocation"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+        "symbol": "FCoverageBuffer::Clear",
+        "start": 780,
+        "end": 785,
+        "tests": [
+          "VmSwVoxelCoverage1492SliceTests.SpanStorageGrowsAndReusesNodesAfterMergeAndClear",
+          "VmSwVoxelCoverage1492SliceTests.OffscreenBufferClearsCoverageAndTracksActualColorAllocation"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+        "symbol": "FCoverageBuffer::InsertSpan",
+        "start": 787,
+        "end": 880,
+        "tests": [
+          "VmSwVoxelCoverage1492SliceTests.SpansMergeAcrossTouchingAndOverlappingRangesWithoutAffectingOtherColumns",
+          "VmSwVoxelCoverage1492SliceTests.SpanStorageGrowsAndReusesNodesAfterMergeAndClear"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+        "symbol": "FCoverageBuffer::AllocSpan",
+        "start": 882,
+        "end": 896,
+        "tests": [
+          "VmSwVoxelCoverage1492SliceTests.SpanStorageGrowsAndReusesNodesAfterMergeAndClear"
+        ]
+      }
+    ],
+    "nativeLoc": 185,
+    "managedLoc": 129,
+    "conversionManagedCommit": "b4f8a218c25283bf5e2f9abed2acb8e3f57f4b30"
+  }
+]
