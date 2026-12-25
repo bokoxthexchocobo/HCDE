@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 169973,
+  "convertedThisRunNative": 170138,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 206782,
+  "convertedThisRunManaged": 206909,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 318899,
+  "remainingNative": 318734,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 188500,
+  "convertedBehaviorNative": 188665,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 189187,
-  "convertedBehaviorManaged": 216453,
+  "combinedBehaviorNative": 189352,
+  "convertedBehaviorManaged": 216580,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -56070,6 +56070,51 @@
       "nativeLoc": 267,
       "managedLoc": 186,
       "conversionManagedCommit": "1e49c47cd4beb03482847cbf5af5bbca8d4d3e50"
+    },
+    {
+      "name": "software-voxel-projection-and-dispatch-chunk1491",
+      "bucket": "conversion",
+      "note": "Port voxel projection, height-sector clipping, visibility probing and clipped draw dispatch.",
+      "auditSeams": "The host supplies the voxel rasterizer, sprite list, and renderer style and lighting services. Live renderer integration remains unverified.",
+      "auditRationale": "Two complete active function bodies in r_voxel.cpp. Commented-out offscreen paths are excluded from credited ranges.",
+      "auditUncreditedRangeCheck": "Checked r_voxel.cpp 59-275 before insertion.",
+      "auditPaddingReview": "Project maps to r_voxel.cpp 59-202; RenderVoxel maps to r_voxel.cpp 204-215 and r_voxel.cpp 231-239.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwVoxelProjection1491Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+          "symbol": "RenderVoxel::Project",
+          "start": 59,
+          "end": 202,
+          "tests": [
+            "VmSwVoxelProjection1491SliceTests.ProjectionKeepsPortalAndVoxelGeometryAndQueuesMeasuredBounds",
+            "VmSwVoxelProjection1491SliceTests.ProjectionRejectsAboveCeilingVoxelAndEmptyMeasuredBounds"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+          "symbol": "RenderVoxel::Render",
+          "start": 204,
+          "end": 215,
+          "tests": [
+            "VmSwVoxelProjection1491SliceTests.DrawUsesStoredStyleAndClipBoundsAndSkipsInvisibleSprite"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/things/r_voxel.cpp",
+          "symbol": "RenderVoxel::Render",
+          "start": 231,
+          "end": 239,
+          "tests": [
+            "VmSwVoxelProjection1491SliceTests.DrawUsesStoredStyleAndClipBoundsAndSkipsInvisibleSprite"
+          ]
+        }
+      ],
+      "nativeLoc": 165,
+      "managedLoc": 127,
+      "conversionManagedCommit": "473ec90bf3c3a05aec176fc6f18c6d8ccb22abd5"
     }
   ],
   "behaviorNativeChecksum": 508086,
