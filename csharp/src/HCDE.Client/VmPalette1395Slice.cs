@@ -12,7 +12,18 @@ public static class VmPalette1395Slice
             throw new ArgumentOutOfRangeException(nameof(end));
         // A call-local table preserves the native math without shared mutable cache races.
         Span<double> powers = stackalloc double[256];
+        FillPrecisionPowers(powers, exponent);
+        return PrecisionBestColor(palette, r, g, b, reverseLookup, powers, first, end);
+    }
+
+    internal static void FillPrecisionPowers(Span<double> powers, float exponent)
+    {
         for (int i = 0; i < powers.Length; i++) powers[i] = Math.Pow((double)i / 255, exponent);
+    }
+
+    internal static int PrecisionBestColor(ReadOnlySpan<uint> palette, int r, int g, int b,
+        bool reverseLookup, ReadOnlySpan<double> powers, int first, int end)
+    {
         double bestDistance = double.MaxValue;
         int bestColor = 0;
         for (int color = first; color < end; color++)
