@@ -1,0 +1,241 @@
+[
+  {
+    "name": "opengl-framebuffer-attachments-blits-chunk1559",
+    "bucket": "conversion",
+    "note": "Port framebuffer attachments, clear-state restoration, stereo and scene blits, and shadow and pipeline binding.",
+    "auditSeams": "Connects the allocation slice to typed OpenGL attachment and binding commands; a host executes driver calls. Live GPU integration remains unverified.",
+    "auditRationale": "Twenty-four complete functions from gl_renderbuffers.cpp. Credit omits inter-function comment bands and already credited dithering.",
+    "auditUncreditedRangeCheck": "Checked gl_renderbuffers.cpp 371-575 and 605-778 before insertion.",
+    "auditPaddingReview": "FGLRenderBuffers::CreateFrameBuffer maps to gl_renderbuffers.cpp 371-381; FGLRenderBuffers::CreateFrameBuffer maps to gl_renderbuffers.cpp 383-394; FGLRenderBuffers::CreateFrameBuffer maps to gl_renderbuffers.cpp 396-407; FGLRenderBuffers::CreateFrameBuffer maps to gl_renderbuffers.cpp 409-436; FGLRenderBuffers::CheckFrameBufferCompleteness maps to gl_renderbuffers.cpp 444-469; FGLRenderBuffers::ClearFrameBuffer maps to gl_renderbuffers.cpp 477-499; FGLRenderBuffers::BlitSceneToTexture maps to gl_renderbuffers.cpp 507-526; FGLRenderBuffers::BlitToEyeTexture maps to gl_renderbuffers.cpp 534-550; FGLRenderBuffers::BlitFromEyeTexture maps to gl_renderbuffers.cpp 552-568; FGLRenderBuffers::BindEyeTexture maps to gl_renderbuffers.cpp 570-575; FGLRenderBuffers::BindShadowMapFB maps to gl_renderbuffers.cpp 605-609; FGLRenderBuffers::BindShadowMapTexture maps to gl_renderbuffers.cpp 611-616; FGLRenderBuffers::ClearShadowMap maps to gl_renderbuffers.cpp 618-623; FGLRenderBuffers::CreateShadowMap maps to gl_renderbuffers.cpp 625-651; FGLRenderBuffers::BindSceneFB maps to gl_renderbuffers.cpp 659-662; FGLRenderBuffers::BindSceneColorTexture maps to gl_renderbuffers.cpp 670-677; FGLRenderBuffers::BindSceneFogTexture maps to gl_renderbuffers.cpp 685-692; FGLRenderBuffers::BindSceneNormalTexture maps to gl_renderbuffers.cpp 700-707; FGLRenderBuffers::BindSceneDepthTexture maps to gl_renderbuffers.cpp 715-722; FGLRenderBuffers::BindCurrentTexture maps to gl_renderbuffers.cpp 730-733; FGLRenderBuffers::BindCurrentFB maps to gl_renderbuffers.cpp 741-744; FGLRenderBuffers::BindNextFB maps to gl_renderbuffers.cpp 752-756; FGLRenderBuffers::NextTexture maps to gl_renderbuffers.cpp 764-767; FGLRenderBuffers::BindOutputFB maps to gl_renderbuffers.cpp 775-778",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmGlFramebuffer1559Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateFrameBuffer",
+        "start": 371,
+        "end": 381,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation",
+          "VmGlFramebuffer1559SliceTests.ShadowMapReusesSizeThenRecreatesWithNearestSampling"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateFrameBuffer",
+        "start": 383,
+        "end": 394,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState",
+          "VmGlFramebuffer1559SliceTests.IncompleteFramebuffersReportStatusWithoutClearing",
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateFrameBuffer",
+        "start": 396,
+        "end": 407,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.IncompleteFramebuffersReportStatusWithoutClearing"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateFrameBuffer",
+        "start": 409,
+        "end": 436,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState",
+          "VmGlFramebuffer1559SliceTests.IncompleteFramebuffersReportStatusWithoutClearing"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CheckFrameBufferCompleteness",
+        "start": 444,
+        "end": 469,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState",
+          "VmGlFramebuffer1559SliceTests.IncompleteFramebuffersReportStatusWithoutClearing"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::ClearFrameBuffer",
+        "start": 477,
+        "end": 499,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BlitSceneToTexture",
+        "start": 507,
+        "end": 526,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BlitToEyeTexture",
+        "start": 534,
+        "end": 550,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BlitFromEyeTexture",
+        "start": 552,
+        "end": 568,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindEyeTexture",
+        "start": 570,
+        "end": 575,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindShadowMapFB",
+        "start": 605,
+        "end": 609,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ShadowMapReusesSizeThenRecreatesWithNearestSampling"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindShadowMapTexture",
+        "start": 611,
+        "end": 616,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ShadowMapReusesSizeThenRecreatesWithNearestSampling"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::ClearShadowMap",
+        "start": 618,
+        "end": 623,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ShadowMapReusesSizeThenRecreatesWithNearestSampling"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateShadowMap",
+        "start": 625,
+        "end": 651,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ShadowMapReusesSizeThenRecreatesWithNearestSampling"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindSceneFB",
+        "start": 659,
+        "end": 662,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState",
+          "VmGlFramebuffer1559SliceTests.IncompleteFramebuffersReportStatusWithoutClearing"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindSceneColorTexture",
+        "start": 670,
+        "end": 677,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.IncompleteFramebuffersReportStatusWithoutClearing"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindSceneFogTexture",
+        "start": 685,
+        "end": 692,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindSceneNormalTexture",
+        "start": 700,
+        "end": 707,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindSceneDepthTexture",
+        "start": 715,
+        "end": 722,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.FramebufferAttachesMultisampleTexturesAndRestoresClearState"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindCurrentTexture",
+        "start": 730,
+        "end": 733,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindCurrentFB",
+        "start": 741,
+        "end": 744,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindNextFB",
+        "start": 752,
+        "end": 756,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::NextTexture",
+        "start": 764,
+        "end": 767,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindOutputFB",
+        "start": 775,
+        "end": 778,
+        "tests": [
+          "VmGlFramebuffer1559SliceTests.ResolveResetsPingPongAndEyeBlitsRespectInvalidation"
+        ]
+      }
+    ],
+    "nativeLoc": 273,
+    "managedLoc": 271,
+    "conversionManagedCommit": "f95a4dfb9eb64e9c2d1d2a5d10034581c92365fb"
+  }
+]
