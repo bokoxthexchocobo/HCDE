@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 352803
+    "managedCSharpLoc": 352926
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 174608,
+    "convertedThisRunNative": 174829,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 209871,
+    "convertedThisRunManaged": 209994,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 314264,
+    "remainingNative": 314043,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 193135,
+    "convertedBehaviorNative": 193356,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 193822,
-    "convertedBehaviorManaged": 219542,
+    "combinedBehaviorNative": 194043,
+    "convertedBehaviorManaged": 219665,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57315,6 +57315,55 @@
         "nativeLoc": 167,
         "managedLoc": 84,
         "conversionManagedCommit": "feb2fc9ac78121355849e76346126a8f3e31f1ac"
+      },
+      {
+        "name": "software-paletted-tilted-spans-and-lighting-chunk1515",
+        "bucket": "conversion",
+        "note": "Port 16-pixel perspective interpolation, tilted span colormap rows, and dynamic light dispatch.",
+        "auditSeams": "The caller supplies projection coefficients, buffers and light geometry. The port reuses managed tilted dynamic lighting. Live renderer integration remains unverified.",
+        "auditRationale": "Two complete active function bodies from r_draw_pal.cpp. The disabled reference sampler and commented block sizes are excluded.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2706-2952 before tally insertion.",
+        "auditPaddingReview": "DrawTiltedSpan maps to r_draw_pal.cpp 2706-2752; DrawTiltedSpan maps to r_draw_pal.cpp 2774-2922; CalcTiltedLighting maps to r_draw_pal.cpp 2928-2952",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalTiltedSpans1515Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawTiltedSpan",
+            "start": 2706,
+            "end": 2752,
+            "tests": [
+              "VmSwPalTiltedSpans1515SliceTests.FullBlockAndSinglePixelTailUseNativeCoordinateOffsetRules",
+              "VmSwPalTiltedSpans1515SliceTests.RemainderBlockUsesInterpolatedPlaneColormapForEachPixel",
+              "VmSwPalTiltedSpans1515SliceTests.TiltedSpanPassesTheScreenLightPositionToTheLightingPort"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawTiltedSpan",
+            "start": 2774,
+            "end": 2922,
+            "tests": [
+              "VmSwPalTiltedSpans1515SliceTests.FullBlockAndSinglePixelTailUseNativeCoordinateOffsetRules",
+              "VmSwPalTiltedSpans1515SliceTests.RemainderBlockUsesInterpolatedPlaneColormapForEachPixel",
+              "VmSwPalTiltedSpans1515SliceTests.TiltedSpanPassesTheScreenLightPositionToTheLightingPort"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::CalcTiltedLighting",
+            "start": 2928,
+            "end": 2952,
+            "tests": [
+              "VmSwPalTiltedSpans1515SliceTests.PlaneLightingInterpolatesInclusiveRowsAndAppliesTheVisibilityCap",
+              "VmSwPalTiltedSpans1515SliceTests.RemainderBlockUsesInterpolatedPlaneColormapForEachPixel"
+            ]
+          }
+        ],
+        "nativeLoc": 221,
+        "managedLoc": 123,
+        "conversionManagedCommit": "3eeaab8eba83ad3698b7c3ce34003ecde67f243f"
       }
     ],
     "behaviorNativeChecksum": 508086,

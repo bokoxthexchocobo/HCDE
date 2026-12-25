@@ -1,0 +1,51 @@
+[
+  {
+    "name": "software-paletted-tilted-spans-and-lighting-chunk1515",
+    "bucket": "conversion",
+    "note": "Port 16-pixel perspective interpolation, tilted span colormap rows, and dynamic light dispatch.",
+    "auditSeams": "The caller supplies projection coefficients, buffers and light geometry. The port reuses managed tilted dynamic lighting. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete active function bodies from r_draw_pal.cpp. The disabled reference sampler and commented block sizes are excluded.",
+    "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2706-2952 before tally insertion.",
+    "auditPaddingReview": "DrawTiltedSpan maps to r_draw_pal.cpp 2706-2752; DrawTiltedSpan maps to r_draw_pal.cpp 2774-2922; CalcTiltedLighting maps to r_draw_pal.cpp 2928-2952",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwPalTiltedSpans1515Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawTiltedSpan",
+        "start": 2706,
+        "end": 2752,
+        "tests": [
+          "VmSwPalTiltedSpans1515SliceTests.FullBlockAndSinglePixelTailUseNativeCoordinateOffsetRules",
+          "VmSwPalTiltedSpans1515SliceTests.RemainderBlockUsesInterpolatedPlaneColormapForEachPixel",
+          "VmSwPalTiltedSpans1515SliceTests.TiltedSpanPassesTheScreenLightPositionToTheLightingPort"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawTiltedSpan",
+        "start": 2774,
+        "end": 2922,
+        "tests": [
+          "VmSwPalTiltedSpans1515SliceTests.FullBlockAndSinglePixelTailUseNativeCoordinateOffsetRules",
+          "VmSwPalTiltedSpans1515SliceTests.RemainderBlockUsesInterpolatedPlaneColormapForEachPixel",
+          "VmSwPalTiltedSpans1515SliceTests.TiltedSpanPassesTheScreenLightPositionToTheLightingPort"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::CalcTiltedLighting",
+        "start": 2928,
+        "end": 2952,
+        "tests": [
+          "VmSwPalTiltedSpans1515SliceTests.PlaneLightingInterpolatesInclusiveRowsAndAppliesTheVisibilityCap",
+          "VmSwPalTiltedSpans1515SliceTests.RemainderBlockUsesInterpolatedPlaneColormapForEachPixel"
+        ]
+      }
+    ],
+    "nativeLoc": 221,
+    "managedLoc": 123,
+    "conversionManagedCommit": "3eeaab8eba83ad3698b7c3ce34003ecde67f243f"
+  }
+]
