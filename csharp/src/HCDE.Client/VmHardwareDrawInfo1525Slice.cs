@@ -113,7 +113,7 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
         public List<Hacks.MissingSegment> MissingUpperSegments { get; } = [];
         public List<Hacks.MissingSegment> MissingLowerSegments { get; } = [];
         public List<object> SubsectorHacks { get; } = [];
-        public List<object> HandledSubsectors { get; } = [];
+        public List<Hacks.Subsector> HandledSubsectors { get; } = [];
         public List<object> Decals { get; } = [];
         public List<object> MirrorDecals { get; } = [];
     }

@@ -140,6 +140,7 @@ public class VmHardwareRenderHacks1535SliceTests
         public int Clears { get; private set; }
         public int Uploads { get; private set; }
         public Fake.Sector GetSector(int index) => sector;
+        public bool IsTextureValid(int texture) => texture > 0;
         public void Clear() => Clears++;
         public int Add(int portalGroup, Vector3 normal, float distance, Flat.Light light, bool checkSide)
         {

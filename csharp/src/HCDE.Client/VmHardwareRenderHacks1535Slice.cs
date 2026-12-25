@@ -11,7 +11,7 @@ using Sky = HCDE.Client.VmSkyPortal1461Slice;
 namespace HCDE.Client;
 
 /// <summary>Collects missing textures and prepares extra hardware floor and ceiling geometry.</summary>
-public sealed class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHardwareRenderHacks1535Slice.Host host)
+public sealed partial class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHardwareRenderHacks1535Slice.Host host)
 {
     private const uint SeeThrough = 0x02000000;
     private const int Fullbright = 1;
@@ -24,10 +24,17 @@ public sealed class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHardwareRend
         public Sector RenderSector { get; } = renderSector;
         public int SectionIndex { get; } = sectionIndex;
         public IReadOnlyList<Segment> Segments { get; set; } = [];
+        public uint? ValidCount { get; set; }
     }
-    public sealed record Segment(Subsector Subsector, Lines.Vertex First, Sector Front, Sector? Back);
+    public sealed record Segment(Subsector Subsector, Lines.Vertex First, Sector Front, Sector? Back)
+    {
+        public Subsector? PartnerSubsector { get; init; }
+        public bool HasLine { get; init; } = true;
+        public int UpperTexture { get; init; }
+        public int LowerTexture { get; init; }
+    }
     public sealed record Side(IReadOnlyList<Segment> Segments);
-    public sealed record MissingTexture(Subsector Subsector, Segment Segment, float PlaneZ);
+    public sealed record MissingTexture(Subsector Subsector, Segment? Segment, float PlaneZ);
     public sealed record MissingSegment(int TextureIndex, Segment Segment);
     public sealed record PlaneNode(Subsector Subsector, Flat.PlaneDraw Geometry, PlaneNode? Next);
     public sealed record FloodNode(Segment Segment, int VertexIndex, FloodNode? Next);
@@ -37,6 +44,7 @@ public sealed class VmHardwareRenderHacks1535Slice(Fake fakeFlat, VmHardwareRend
         bool HasDynamicLights { get; }
         Flat.DynamicLights Lights { get; }
         Fake.Sector GetSector(int index);
+        bool IsTextureValid(int texture);
         int AllocateVertices(ReadOnlySpan<Flat.Vertex> vertices);
         void ProcessSector(Draw.DrawInfo info, Fake.Sector sector, SectorDraw.Pass plane, FlatRender.Hack hack);
     }
