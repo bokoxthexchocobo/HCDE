@@ -1,0 +1,147 @@
+[
+  {
+    "name": "hardware-player-weapon-preparation-drawing-chunk1545",
+    "bucket": "conversion",
+    "note": "Port 2D and 3D weapon sprite preparation and drawing, including model and targeter dispatch.",
+    "auditSeams": "Composes managed bob, lighting and geometry. The host supplies VM overrides, model lookup, dynamic lighting, and backend drawing. Live renderer integration remains unverified.",
+    "auditRationale": "Five complete functions from hw_weapon.cpp. Credit omits comment-only lines.",
+    "auditUncreditedRangeCheck": "Checked hw_weapon.cpp 58-125 and 679-900 before insertion.",
+    "auditPaddingReview": "HWDrawInfo::DrawPSprite maps to hw_weapon.cpp 58-107; HWDrawInfo::DrawPlayerSprites maps to hw_weapon.cpp 115-125; HWDrawInfo::PreparePlayerSprites2D maps to hw_weapon.cpp 679-705; HWDrawInfo::PreparePlayerSprites2D maps to hw_weapon.cpp 708-717; HWDrawInfo::PreparePlayerSprites2D maps to hw_weapon.cpp 719-744; HWDrawInfo::PreparePlayerSprites2D maps to hw_weapon.cpp 746-755; HWDrawInfo::PreparePlayerSprites3D maps to hw_weapon.cpp 757-793; HWDrawInfo::PreparePlayerSprites3D maps to hw_weapon.cpp 796-804; HWDrawInfo::PreparePlayerSprites3D maps to hw_weapon.cpp 806-846; HWDrawInfo::PreparePlayerSprites3D maps to hw_weapon.cpp 848-860; HWDrawInfo::PreparePlayerSprites3D maps to hw_weapon.cpp 862-868; HWDrawInfo::PreparePlayerSprites maps to hw_weapon.cpp 870-879; HWDrawInfo::PreparePlayerSprites maps to hw_weapon.cpp 881-900",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwarePlayerWeapons1545Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::DrawPSprite",
+        "start": 58,
+        "end": 107,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing",
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::DrawPlayerSprites",
+        "start": 115,
+        "end": 125,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing",
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites2D",
+        "start": 679,
+        "end": 705,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites2D",
+        "start": 708,
+        "end": 717,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites2D",
+        "start": 719,
+        "end": 744,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites2D",
+        "start": 746,
+        "end": 755,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites3D",
+        "start": 757,
+        "end": 793,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass",
+          "VmHardwarePlayerWeapons1545SliceTests.VisibilityAndOwnerLightingFlagsGatePreparation"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites3D",
+        "start": 796,
+        "end": 804,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass",
+          "VmHardwarePlayerWeapons1545SliceTests.VisibilityAndOwnerLightingFlagsGatePreparation"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites3D",
+        "start": 806,
+        "end": 846,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass",
+          "VmHardwarePlayerWeapons1545SliceTests.VisibilityAndOwnerLightingFlagsGatePreparation"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites3D",
+        "start": 848,
+        "end": 860,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass",
+          "VmHardwarePlayerWeapons1545SliceTests.VisibilityAndOwnerLightingFlagsGatePreparation"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites3D",
+        "start": 862,
+        "end": 868,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass",
+          "VmHardwarePlayerWeapons1545SliceTests.VisibilityAndOwnerLightingFlagsGatePreparation"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites",
+        "start": 870,
+        "end": 879,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing",
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass",
+          "VmHardwarePlayerWeapons1545SliceTests.VisibilityAndOwnerLightingFlagsGatePreparation"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PreparePlayerSprites",
+        "start": 881,
+        "end": 900,
+        "tests": [
+          "VmHardwarePlayerWeapons1545SliceTests.FlatPreparationSkipsModelsAppliesLayerBobAndQueuesTargeterForDrawing",
+          "VmHardwarePlayerWeapons1545SliceTests.SpatialPreparationAppliesModelHooksAndDrawsOnlyTheModelPass",
+          "VmHardwarePlayerWeapons1545SliceTests.VisibilityAndOwnerLightingFlagsGatePreparation"
+        ]
+      }
+    ],
+    "nativeLoc": 271,
+    "managedLoc": 247,
+    "conversionManagedCommit": "b33315585d169d4860ff4a173325c333b08fe709"
+  }
+]
