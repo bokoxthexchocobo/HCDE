@@ -1,0 +1,329 @@
+[
+  {
+    "name": "hardware-subsector-anchor-repair-chunk1538",
+    "bucket": "conversion",
+    "note": "Port hacked-subsector registration, anchor detection and connected floor/ceiling repair with lower miniseg submission.",
+    "auditSeams": "Consumes BSP processed flags and uses existing extra-plane registration. The host supplies view subsector lookup and wall drawing. An explicit stack preserves the native traversal and miniseg order. Live renderer integration remains unverified.",
+    "auditRationale": "Seven complete functions from hw_renderhacks.cpp. Credited spans omit comment-only lines.",
+    "auditUncreditedRangeCheck": "Checked hw_renderhacks.cpp 893-1174 before insertion.",
+    "auditPaddingReview": "HWDrawInfo::AddHackedSubsector maps to hw_renderhacks.cpp 893-900; HWDrawInfo::CheckAnchorFloor maps to hw_renderhacks.cpp 908-909; HWDrawInfo::CheckAnchorFloor maps to hw_renderhacks.cpp 911-920; HWDrawInfo::CheckAnchorFloor maps to hw_renderhacks.cpp 922-924; HWDrawInfo::CheckAnchorFloor maps to hw_renderhacks.cpp 927-932; HWDrawInfo::CheckAnchorFloor maps to hw_renderhacks.cpp 935-939; HWDrawInfo::CollectSubsectorsFloor maps to hw_renderhacks.cpp 947-949; HWDrawInfo::CollectSubsectorsFloor maps to hw_renderhacks.cpp 951-953; HWDrawInfo::CollectSubsectorsFloor maps to hw_renderhacks.cpp 957-958; HWDrawInfo::CollectSubsectorsFloor maps to hw_renderhacks.cpp 960-970; HWDrawInfo::CollectSubsectorsFloor maps to hw_renderhacks.cpp 973-979; HWDrawInfo::CollectSubsectorsFloor maps to hw_renderhacks.cpp 981-989; HWDrawInfo::CollectSubsectorsFloor maps to hw_renderhacks.cpp 991-1003; HWDrawInfo::CheckAnchorCeiling maps to hw_renderhacks.cpp 1011-1012; HWDrawInfo::CheckAnchorCeiling maps to hw_renderhacks.cpp 1014-1023; HWDrawInfo::CheckAnchorCeiling maps to hw_renderhacks.cpp 1025-1027; HWDrawInfo::CheckAnchorCeiling maps to hw_renderhacks.cpp 1030-1035; HWDrawInfo::CheckAnchorCeiling maps to hw_renderhacks.cpp 1038-1042; HWDrawInfo::CollectSubsectorsCeiling maps to hw_renderhacks.cpp 1050-1051; HWDrawInfo::CollectSubsectorsCeiling maps to hw_renderhacks.cpp 1053-1055; HWDrawInfo::CollectSubsectorsCeiling maps to hw_renderhacks.cpp 1059-1060; HWDrawInfo::CollectSubsectorsCeiling maps to hw_renderhacks.cpp 1062-1071; HWDrawInfo::CollectSubsectorsCeiling maps to hw_renderhacks.cpp 1074-1080; HWDrawInfo::CollectSubsectorsCeiling maps to hw_renderhacks.cpp 1082-1090; HWDrawInfo::CollectSubsectorsCeiling maps to hw_renderhacks.cpp 1092-1102; HWDrawInfo::ProcessLowerMinisegs maps to hw_renderhacks.cpp 1110-1120; HWDrawInfo::HandleHackedSubsectors maps to hw_renderhacks.cpp 1123-1126; HWDrawInfo::HandleHackedSubsectors maps to hw_renderhacks.cpp 1128-1133; HWDrawInfo::HandleHackedSubsectors maps to hw_renderhacks.cpp 1135-1150; HWDrawInfo::HandleHackedSubsectors maps to hw_renderhacks.cpp 1152-1157; HWDrawInfo::HandleHackedSubsectors maps to hw_renderhacks.cpp 1159-1174",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareRenderHacks1538Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::AddHackedSubsector",
+        "start": 893,
+        "end": 900,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorFloor",
+        "start": 908,
+        "end": 909,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorFloor",
+        "start": 911,
+        "end": 920,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorFloor",
+        "start": 922,
+        "end": 924,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorFloor",
+        "start": 927,
+        "end": 932,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorFloor",
+        "start": 935,
+        "end": 939,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsFloor",
+        "start": 947,
+        "end": 949,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair",
+          "VmHardwareRenderHacks1538SliceTests.DegenerateLinksRemainTraversableButUnprocessedSubsectorsStopTheSearch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsFloor",
+        "start": 951,
+        "end": 953,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair",
+          "VmHardwareRenderHacks1538SliceTests.DegenerateLinksRemainTraversableButUnprocessedSubsectorsStopTheSearch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsFloor",
+        "start": 957,
+        "end": 958,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair",
+          "VmHardwareRenderHacks1538SliceTests.DegenerateLinksRemainTraversableButUnprocessedSubsectorsStopTheSearch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsFloor",
+        "start": 960,
+        "end": 970,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair",
+          "VmHardwareRenderHacks1538SliceTests.DegenerateLinksRemainTraversableButUnprocessedSubsectorsStopTheSearch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsFloor",
+        "start": 973,
+        "end": 979,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair",
+          "VmHardwareRenderHacks1538SliceTests.DegenerateLinksRemainTraversableButUnprocessedSubsectorsStopTheSearch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsFloor",
+        "start": 981,
+        "end": 989,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair",
+          "VmHardwareRenderHacks1538SliceTests.DegenerateLinksRemainTraversableButUnprocessedSubsectorsStopTheSearch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsFloor",
+        "start": 991,
+        "end": 1003,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair",
+          "VmHardwareRenderHacks1538SliceTests.DegenerateLinksRemainTraversableButUnprocessedSubsectorsStopTheSearch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorCeiling",
+        "start": 1011,
+        "end": 1012,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorCeiling",
+        "start": 1014,
+        "end": 1023,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorCeiling",
+        "start": 1025,
+        "end": 1027,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorCeiling",
+        "start": 1030,
+        "end": 1035,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CheckAnchorCeiling",
+        "start": 1038,
+        "end": 1042,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.AnchorsHonorDegenerateHackFlagsRealBoundaryAndEffectivePlaneLight",
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsCeiling",
+        "start": 1050,
+        "end": 1051,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsCeiling",
+        "start": 1053,
+        "end": 1055,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsCeiling",
+        "start": 1059,
+        "end": 1060,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsCeiling",
+        "start": 1062,
+        "end": 1071,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsCeiling",
+        "start": 1074,
+        "end": 1080,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsCeiling",
+        "start": 1082,
+        "end": 1090,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::CollectSubsectorsCeiling",
+        "start": 1092,
+        "end": 1102,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor",
+          "VmHardwareRenderHacks1538SliceTests.ConflictingAnchorRejectsTheConnectedRepair"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::ProcessLowerMinisegs",
+        "start": 1110,
+        "end": 1120,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::HandleHackedSubsectors",
+        "start": 1123,
+        "end": 1126,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::HandleHackedSubsectors",
+        "start": 1128,
+        "end": 1133,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::HandleHackedSubsectors",
+        "start": 1135,
+        "end": 1150,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::HandleHackedSubsectors",
+        "start": 1152,
+        "end": 1157,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+        "symbol": "HWDrawInfo::HandleHackedSubsectors",
+        "start": 1159,
+        "end": 1174,
+        "tests": [
+          "VmHardwareRenderHacks1538SliceTests.HackedSubsectorsRepairBothPlanesAndOnlyDrawLowerMinisegsBelowFloor"
+        ]
+      }
+    ],
+    "nativeLoc": 211,
+    "managedLoc": 171,
+    "conversionManagedCommit": "f6c486054c80f5a73fdf989b6226c563b2c3301a"
+  }
+]
