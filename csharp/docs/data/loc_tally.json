@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 170698,
+  "convertedThisRunNative": 170900,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 207362,
+  "convertedThisRunManaged": 207524,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 318174,
+  "remainingNative": 317972,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 189225,
+  "convertedBehaviorNative": 189427,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 189912,
-  "convertedBehaviorManaged": 217033,
+  "combinedBehaviorNative": 190114,
+  "convertedBehaviorManaged": 217195,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -56300,6 +56300,62 @@
       "nativeLoc": 165,
       "managedLoc": 168,
       "conversionManagedCommit": "819861b4c4259c6329af3b38584a1b4d94048b2b"
+    },
+    {
+      "name": "software-wall-setup-and-plane-marking-chunk1495",
+      "bucket": "conversion",
+      "note": "Port wall edge projection, floor and ceiling marking, portal selection, and shared sky clipping.",
+      "auditSeams": "Uses the managed wall projector. The host supplies texture setup and automap bookkeeping. Live renderer integration remains unverified.",
+      "auditRationale": "Four complete previously uncredited functions from r_line.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_line.cpp 449-653 before tally insertion.",
+      "auditPaddingReview": "ShouldMarkFloor maps to r_line.cpp 449-504; ShouldMarkCeiling maps to r_line.cpp 506-569; ShouldMarkPortal maps to r_line.cpp 571-584; SetWallVariables maps to r_line.cpp 586-653",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwWallSetup1495Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/line/r_line.cpp",
+          "symbol": "SWRenderLine::ShouldMarkFloor",
+          "start": 449,
+          "end": 504,
+          "tests": [
+            "VmSwWallSetup1495SliceTests.HorizonSetsOnlyWallColumnsAndHonorsAutomapSuppression",
+            "VmSwWallSetup1495SliceTests.MiddleClippingAndFrontMirrorMarkBothVisiblePlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_line.cpp",
+          "symbol": "SWRenderLine::ShouldMarkCeiling",
+          "start": 506,
+          "end": 569,
+          "tests": [
+            "VmSwWallSetup1495SliceTests.SharedSkyCopiesUpperEdgeAfterTextureSelectionAndSuppressesUpperTier",
+            "VmSwWallSetup1495SliceTests.MiddleClippingAndFrontMirrorMarkBothVisiblePlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_line.cpp",
+          "symbol": "SWRenderLine::ShouldMarkPortal",
+          "start": 571,
+          "end": 584,
+          "tests": [
+            "VmSwWallSetup1495SliceTests.MiddleClippingAndFrontMirrorMarkBothVisiblePlanes"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_line.cpp",
+          "symbol": "SWRenderLine::SetWallVariables",
+          "start": 586,
+          "end": 653,
+          "tests": [
+            "VmSwWallSetup1495SliceTests.SharedSkyCopiesUpperEdgeAfterTextureSelectionAndSuppressesUpperTier",
+            "VmSwWallSetup1495SliceTests.HorizonSetsOnlyWallColumnsAndHonorsAutomapSuppression"
+          ]
+        }
+      ],
+      "nativeLoc": 202,
+      "managedLoc": 162,
+      "conversionManagedCommit": "1d37bd4f57fde39313b196eea9ca3b7a990e8b55"
     }
   ],
   "behaviorNativeChecksum": 508086,
