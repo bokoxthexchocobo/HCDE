@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 349528
+    "managedCSharpLoc": 349714
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 169706,
+    "convertedThisRunNative": 169973,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 206596,
+    "convertedThisRunManaged": 206782,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 319166,
+    "remainingNative": 318899,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 188233,
+    "convertedBehaviorNative": 188500,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 188920,
-    "convertedBehaviorManaged": 216267,
+    "combinedBehaviorNative": 189187,
+    "convertedBehaviorManaged": 216453,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56058,6 +56058,34 @@
         "nativeLoc": 169,
         "managedLoc": 184,
         "conversionManagedCommit": "d438b91c33b7673d6e22863773590c4529909e9b"
+      },
+      {
+        "name": "software-player-sprite-projection-chunk1490",
+        "bucket": "conversion",
+        "note": "Port player-sprite projection, style and colormap selection, and accelerated or software dispatch.",
+        "auditSeams": "The host supplies texture and view state, style and colormap services, and draw submission. Live renderer integration remains unverified.",
+        "auditRationale": "One complete previously uncredited function from r_playersprite.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_playersprite.cpp 204-470 before tally insertion.",
+        "auditPaddingReview": "RenderPlayerSprites::RenderSprite maps to r_playersprite.cpp 204-470.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPlayerSpriteProjection1490Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/things/r_playersprite.cpp",
+            "symbol": "RenderPlayerSprites::RenderSprite",
+            "start": 204,
+            "end": 470,
+            "tests": [
+              "VmSwPlayerSpriteProjection1490SliceTests.QueuedSpriteKeepsUnclippedOriginAndUsesInterpolatedLighting",
+              "VmSwPlayerSpriteProjection1490SliceTests.InvertedInventoryForcesSoftwareAndHonorsForcedStyleAndAlpha",
+              "VmSwPlayerSpriteProjection1490SliceTests.InvalidFrameLeavesFirstTicIntactAndDoesNotDraw"
+            ]
+          }
+        ],
+        "nativeLoc": 267,
+        "managedLoc": 186,
+        "conversionManagedCommit": "1e49c47cd4beb03482847cbf5af5bbca8d4d3e50"
       }
     ],
     "behaviorNativeChecksum": 508086,
