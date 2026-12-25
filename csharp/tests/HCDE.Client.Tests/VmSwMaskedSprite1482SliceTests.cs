@@ -75,6 +75,23 @@ public class VmSwMaskedSprite1482SliceTests
         Assert.Equal(new[] { 65536u, 74898u, 87381u, 104858u }, host.Columns.Select(column => column.StepY));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void EqualClipBoundsKeepTheNativeFormatSpecificDispatch(bool bgra)
+    {
+        var host = new RecordingHost { Bgra = bgra };
+        var sprite = new Sprite(host, new Style(host));
+        var texture = new Texture(new Pixels(1, 2) { Indexed = [1, 1], Colors = [0xffffffff, 0xffffffff] });
+        sprite.DrawMasked(2, 1, false, false, new(0, 1, 1, 1, 0, 1), 0, 1,
+            new(_ => 0, 0, 0, false, true), new(texture, 2, false), [1], [1], Normal);
+
+        if (bgra)
+            Assert.Equal(0, Assert.Single(host.Columns).Count);
+        else
+            Assert.Empty(host.Columns);
+    }
+
     private sealed class Pixels(int width, int height) : Texture.Source
     {
         public int TexelWidth => width;

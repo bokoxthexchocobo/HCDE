@@ -14,3 +14,5 @@ Live software renderer integration remains unverified.
 
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit confirmed the format-specific equal-clip behavior. A zero-height span dispatches a zero-count BGRA column while the indexed path skips it. Both cases now have regression coverage.
