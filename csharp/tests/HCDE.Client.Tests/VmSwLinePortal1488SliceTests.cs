@@ -85,6 +85,25 @@ public class VmSwLinePortal1488SliceTests
         Assert.Equal(new Point(2, 3, 4), host.Viewpoint.Position);
     }
 
+    [Fact]
+    public void FailedLinkedPortalRestoresTheCameraVisibilityBit()
+    {
+        var host = new LineHost
+        {
+            Viewpoint = new(new(2, 3, 4), 20, 0, 0, 0, 0.5, new object(), 1),
+            PathStart = new(0, 3, 4),
+            PathEnd = new(4, 3, 4),
+            OnOpaque = () => throw new InvalidOperationException("Test portal failure.")
+        };
+        var pass = new Pass(host);
+        host.Pass = pass;
+        var saved = host.Viewpoint;
+        Assert.Throws<InvalidOperationException>(() => new Line(pass, host).Render(Portal(false)));
+        Assert.Equal(VmSwScene1478Slice.MaybeInvisible, Assert.Single(host.Scenes).Flags);
+        Assert.Equal(0u, host.CameraFlags);
+        Assert.Equal(saved, host.Viewpoint);
+    }
+
     private static Pass.LinePortal Portal(bool mirror) =>
         new(new object(), new object(), mirror, 0, 2, new short[] { 0, 0 }, new short[] { 2, 2 });
 

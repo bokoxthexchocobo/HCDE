@@ -52,6 +52,7 @@ public sealed class VmSwLinePortal1488Slice(Pass portals, VmSwLinePortal1488Slic
         var childStart = portals.LinePortalCount;
         var previousPortal = portals.CurrentPortal;
         var previousMirrorFlags = portals.MirrorFlags;
+        var completed = false;
         try
         {
             if (portal.Mirror)
@@ -124,9 +125,12 @@ public sealed class VmSwLinePortal1488Slice(Pass portals, VmSwLinePortal1488Slic
                         portals.CurrentPortalUniq = lastUniq.Value;
                 }
             }
+            completed = true;
         }
         finally
         {
+            if (!completed)
+                SetMaybeInvisible(start.Camera, savedVisibility);
             portals.CurrentPortal = previousPortal;
             portals.MirrorFlags = previousMirrorFlags;
             IsInMirrorRecursively = false;

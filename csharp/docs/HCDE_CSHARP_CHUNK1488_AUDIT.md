@@ -14,3 +14,5 @@ nested draw order, and mirror state. The host supplies scene rasterization
 and linked line transforms. Live renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit fixed a failure path that left the camera visibility bit changed when opaque line portal rendering threw. The incoming bit is now restored on failure, with regression coverage for a linked view crossing its destination line.
