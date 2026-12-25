@@ -12,9 +12,24 @@ public sealed partial class VmHardwareDrawList1529Slice
     public abstract record Item;
     public sealed record Flat(float Height, bool Ceiling) : Item;
     public sealed record Wall(Vector2 First, Vector2 Second, Vector2 Top, Vector2 Bottom, Quad Texture,
-        Quad Lightmap, float ViewDistance, int VertexCount) : Item;
+        Quad Lightmap, float ViewDistance, int VertexCount) : Item
+    {
+        public bool FogBoundary { get; init; }
+        public float LeftFraction { get; init; }
+        public float RightFraction { get; init; } = 1;
+    }
     public sealed record Sprite(Vector2 First, Vector2 Second, float Z1, float Z2, float VTop, float VBottom,
-        bool Model) : Item;
+        bool Model) : Item
+    {
+        public Vector2 Center { get; init; }
+        public float ULeft { get; init; }
+        public float URight { get; init; } = 1;
+        public float Depth { get; init; }
+        public int Index { get; init; }
+        public int VertexIndex { get; init; } = -1;
+        public bool Particle { get; init; }
+        public SpriteActor? Actor { get; init; }
+    }
 
     public readonly record struct Quad(Vector2 LowerLeft, Vector2 UpperLeft, Vector2 UpperRight, Vector2 LowerRight)
     {
@@ -96,12 +111,14 @@ public sealed partial class VmHardwareDrawList1529Slice
 
     public void Reset()
     {
+        Sorted = null;
         _usedNodes = 0;
         _items.Clear();
     }
 
     public Node? MakeSortList()
     {
+        Sorted = null;
         _usedNodes = 0;
         Node? head = null;
         Node? previous = null;
