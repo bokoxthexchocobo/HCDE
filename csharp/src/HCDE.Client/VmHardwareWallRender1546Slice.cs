@@ -43,6 +43,9 @@ public sealed class VmHardwareWallRender1546Slice(VmHardwareWallRender1546Slice.
         public Vector4 BottomGlow { get; init; }
         public int MaterialClamp { get; init; }
         public bool ClampY { get; init; }
+        public bool SkyHack { get; init; }
+        public bool NoSlice { get; init; }
+        public bool NoSplitVertices { get; init; }
         public bool TranslucentGeometry { get; set; }
         public float Alpha { get; init; } = 1;
         public ActorRenderStyle Style { get; init; } = ActorRenderStyle.Normal;
