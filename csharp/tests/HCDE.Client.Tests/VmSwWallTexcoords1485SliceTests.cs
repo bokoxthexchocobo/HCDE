@@ -24,6 +24,14 @@ public class VmSwWallTexcoords1485SliceTests
     }
 
     [Fact]
+    public void ScreenProjectionRoundsAfterApplyingDoublePrecisionViewportValues()
+    {
+        var view = View with { CenterY = 16777217 };
+        var result = Tex.Project(view, 64, Projection, new(64, 32, 1, 1), 0, 8, 2, false);
+        Assert.Equal(12.5f / 208, result.StepY.Y, 6);
+    }
+
+    [Fact]
     public void PeggingUsesTheCorrectSectorAndPairedSkyTextureHeight()
     {
         var texture = new Tex.Texture(64, 32, 1, 1);

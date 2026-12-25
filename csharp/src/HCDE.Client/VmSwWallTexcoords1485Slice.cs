@@ -9,7 +9,7 @@ public static class VmSwWallTexcoords1485Slice
     private const int FracUnit = 1 << 16;
 
     public enum Tier { Top, Middle, Bottom }
-    public readonly record struct View(double Z, float CenterY, float InverseZScale);
+    public readonly record struct View(double Z, double CenterY, double InverseZScale);
     public readonly record struct Sector(double FloorTextureZ, double CeilingTextureZ, bool SkyCeiling = false);
     public readonly record struct Texture(int Width, int Height, double ScaleX, double ScaleY, bool WorldPanning = false);
     public readonly record struct Mapping(double ScaleX, double ScaleY, double OffsetX, double OffsetY);
@@ -175,7 +175,7 @@ public static class VmSwWallTexcoords1485Slice
     private static Vertex ToScreen(Vertex vertex, View view)
     {
         var w = 1f / vertex.W;
-        return vertex with { W = w, Y = view.CenterY - vertex.Y * w * view.InverseZScale };
+        return vertex with { W = w, Y = (float)(view.CenterY - vertex.Y * w * view.InverseZScale) };
     }
 
     private static int Fixed(double value) => (int)Math.Round(value * FracUnit);
