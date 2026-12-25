@@ -92,7 +92,7 @@ public class VmSwMaskedSprite1482SliceTests
             Assert.Empty(host.Columns);
     }
 
-    private sealed class Pixels(int width, int height) : Texture.Source
+    internal sealed class Pixels(int width, int height) : Texture.Source
     {
         public int TexelWidth => width;
         public int TexelHeight => height;
@@ -109,7 +109,7 @@ public class VmSwMaskedSprite1482SliceTests
         public byte MapToPalette(uint pixel) => throw new NotSupportedException();
     }
 
-    private sealed class RecordingHost : Sprite.Host, Style.Host
+    internal sealed class RecordingHost : Sprite.Host, Style.Host
     {
         public int Width => 8;
         public int Height => 8;
