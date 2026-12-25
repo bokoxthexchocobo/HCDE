@@ -81,6 +81,7 @@ public sealed class VmSwPortalPass1487Slice(VmSwPortalPass1487Slice.Host host)
         var saved = host.Viewpoint;
         var savedVisibility = host.Visibility;
         var masked = new Stack<(Point Position, Plane Plane)>();
+        Portal? activePortal = null;
         try
         {
             while (host.PopFirstPortalPlane() is { } plane)
@@ -125,6 +126,7 @@ public sealed class VmSwPortalPass1487Slice(VmSwPortalPass1487Slice.Host host)
                 }
 
                 var partner = portal.Partner > 0 ? host.GetSectorPortal(portal.Partner) : null;
+                activePortal = portal;
                 _inSkybox.Add(portal);
                 if (partner is not null)
                     _inSkybox.Add(partner);
@@ -155,6 +157,7 @@ public sealed class VmSwPortalPass1487Slice(VmSwPortalPass1487Slice.Host host)
                 host.Reset3DClip();
                 host.RenderPlanes();
                 _inSkybox.Remove(portal);
+                activePortal = null;
                 if (partner is not null)
                     _inSkybox.Add(partner);
             }
@@ -171,6 +174,8 @@ public sealed class VmSwPortalPass1487Slice(VmSwPortalPass1487Slice.Host host)
         }
         finally
         {
+            if (activePortal is not null)
+                _inSkybox.Remove(activePortal);
             while (masked.Count != 0)
                 PopMasked(masked);
             host.Viewpoint = host.Viewpoint with { Camera = saved.Camera, Sector = saved.Sector, Position = saved.Position };

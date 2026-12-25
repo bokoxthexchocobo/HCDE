@@ -85,6 +85,21 @@ public class VmSwPortalPass1487SliceTests
         Assert.Equal((4, 20, 0), (renderer.WindowLeft, renderer.WindowRight, renderer.MirrorFlags));
     }
 
+    [Fact]
+    public void FailedOpaquePortalReleasesItsMarkerAndRestoresTheView()
+    {
+        var host = new RecordingHost { FailOpaque = true };
+        var renderer = new Pass(host);
+        var portal = new Pass.Portal(Pass.Kind.Portal, 4, default);
+        var saved = host.Viewpoint;
+        host.Pending.Enqueue(Plane(portal, 11));
+        Assert.Throws<InvalidOperationException>(renderer.RenderPlanePortals);
+        Assert.False(renderer.IsInSkybox(portal));
+        Assert.False(renderer.InSkybox);
+        Assert.Equal(saved, host.Viewpoint);
+        Assert.Equal((0, 0), (host.Sprites, host.DrawSegments));
+    }
+
     private static Pass.Plane Plane(Pass.Portal? portal, int texture) =>
         new(1, 3, new short[] { 0, short.MaxValue, 4 }, new short[] { 0, 17, 18 },
             portal, new(3, 4, 5), 70, 8, 2.5, texture, 128, true);
@@ -99,6 +114,7 @@ public class VmSwPortalPass1487SliceTests
         public bool SkyboxesEnabled { get; init; } = true;
         public bool NoLightFade => true;
         public bool FakePlanesActive { get; init; }
+        public bool FailOpaque { get; init; }
         public bool HasPortalPlanes => Pending.Count != 0;
         public Memory<short> CeilingClip { get; } = new short[4];
         public Memory<short> FloorClip { get; } = new short[4];
@@ -130,7 +146,12 @@ public class VmSwPortalPass1487SliceTests
         public void PopSprites() => Sprites--;
         public void PushSkySilhouette(int portalUniq, int left, int right, ReadOnlySpan<short> ceiling,
             ReadOnlySpan<short> floor) => Silhouettes.Add((portalUniq, ceiling[left..right].ToArray(), floor[left..right].ToArray()));
-        public void RenderOpaqueScene() => OpaqueViews.Add(Viewpoint);
+        public void RenderOpaqueScene()
+        {
+            if (FailOpaque)
+                throw new InvalidOperationException("Test render failure.");
+            OpaqueViews.Add(Viewpoint);
+        }
         public void Reset3DClip() { }
         public void RenderPlanes() { }
         public void RenderTranslucent() => MaskedPositions.Add(Viewpoint.Position);

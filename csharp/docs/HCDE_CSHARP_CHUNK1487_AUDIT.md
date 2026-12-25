@@ -13,3 +13,5 @@ portal-plane queues, and individual line portal rendering.
 Live software renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit fixed an error path that left the active portal marked as inside a skybox after opaque rendering failed. Regression coverage checks the marker, view, and portal list stacks are restored.
