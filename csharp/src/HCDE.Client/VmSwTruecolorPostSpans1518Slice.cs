@@ -72,10 +72,10 @@ public static class VmSwTruecolorPostSpans1518Slice
 
     public static uint LightMultiplier(uint light) => unchecked(FullLight - (light >> 8));
 
-    private static Channels ShadeSimple(Channels source, uint light)
+    internal static Channels ShadeSimple(Channels source, uint light)
         => new(source.Red * light / FullLight, source.Green * light / FullLight, source.Blue * light / FullLight);
 
-    private static Channels ShadeFog(Channels source, uint light, Fog fog)
+    internal static Channels ShadeFog(Channels source, uint light, Fog fog)
     {
         var intensity = ((source.Red * 77 + source.Green * 143 + source.Blue * 37) >> 8) * fog.Desaturate;
         var saturation = FullLight - fog.Desaturate;
@@ -97,7 +97,7 @@ public static class VmSwTruecolorPostSpans1518Slice
     private static uint AddLight(uint source, uint material, uint accumulated)
         => Math.Min(source + ((material * Math.Min(accumulated, FullLight)) >> 8), 255u);
 
-    private static Channels Unpack(uint color) => new((color >> 16) & 255, (color >> 8) & 255, color & 255);
+    internal static Channels Unpack(uint color) => new((color >> 16) & 255, (color >> 8) & 255, color & 255);
 
-    private static uint Pack(Channels color) => 0xff000000u | (color.Red << 16) | (color.Green << 8) | color.Blue;
+    internal static uint Pack(Channels color) => 0xff000000u | (color.Red << 16) | (color.Green << 8) | color.Blue;
 }
