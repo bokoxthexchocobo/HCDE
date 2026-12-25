@@ -29,8 +29,8 @@ public static class VmHardwareWeaponBob1542Slice
         public double OldY { get; set; }
         public bool FirstTic { get; set; }
         public bool InterpolateTic { get; set; }
-        public Vector2[] Vertices { get; init; } = [];
-        public Vector2[] PreviousVertices { get; private set; } = [];
+        public Vector2[] Vertices { get; init; } = new Vector2[4];
+        public Vector2[] PreviousVertices { get; private set; } = new Vector2[4];
         public object? Caller { get; init; }
 
         internal void ResetInterpolation()
