@@ -72,6 +72,15 @@ public sealed class VmSwDynamicColormap1476Slice
             if (!_table.Maps.HasValue)
                 _table = _owner.WithBuiltMaps(_table);
         }
+
+        internal void InstallMaps(ReadOnlyMemory<byte>? maps, bool resetLighting = false)
+        {
+            lock (_owner._gate)
+            {
+                var table = _table with { Maps = maps };
+                _table = resetLighting ? table with { Color = 0x00ffffff, Fade = 0 } : table;
+            }
+        }
     }
 
     private readonly object _gate = new();
