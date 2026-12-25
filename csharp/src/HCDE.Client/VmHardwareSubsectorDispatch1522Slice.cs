@@ -22,6 +22,9 @@ public sealed class VmHardwareSubsectorDispatch1522Slice(Lines lineRenderer, Cli
     public sealed record Actor(Projection.Point Position, int MapSection, bool Secret, bool WasSecret, int? DistanceLimit)
     {
         public uint? ValidCount { get; set; }
+        public bool Monster { get; init; }
+        public bool Corpse { get; init; }
+        public bool Missile { get; init; }
     }
     public sealed record Things(IReadOnlyList<Actor> Touching, IReadOnlyList<Actor> Portal);
     public readonly record struct Boundary(Lines.Vertex Origin, Lines.Vertex Delta);
