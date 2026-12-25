@@ -160,7 +160,7 @@ public sealed class VmWallDecal1465Slice(VmWallDecal1465Slice.Host host)
         return lower with { Z = bottom, V = v };
     }
 
-    private static uint Decolorize(uint argb)
+    internal static uint Decolorize(uint argb)
     {
         var sum = ((argb >> 16) & 255) + ((argb >> 8) & 255) + (argb & 255);
         var value = (255 * 3 + 2 * sum) / 9;
