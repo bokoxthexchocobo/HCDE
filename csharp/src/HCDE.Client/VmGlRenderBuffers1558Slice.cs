@@ -223,7 +223,7 @@ public sealed partial class VmGlRenderBuffers1558Slice(VmGlRenderBuffers1558Slic
     public Resource CreateRenderbuffer(string name, Format format, int width, int height, int samples = 1) =>
         new(host.CreateRenderbuffer(new RenderbufferRequest(name, format, width, height, Math.Max(1, samples))), ResourceKind.Renderbuffer);
 
-    private Resource CreateFramebuffer(string name, Attachments attachments) =>
+    internal Resource CreateFramebuffer(string name, Attachments attachments) =>
         host is FramebufferHost gl ? AttachFramebuffer(gl, name, attachments) : new(host.CreateFramebuffer(name, attachments), ResourceKind.Framebuffer);
 
     public void BindDitherTexture(int unit, VmHardwarePostprocessBloom1554Slice.Texture texture)
