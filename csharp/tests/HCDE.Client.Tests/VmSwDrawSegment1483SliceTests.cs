@@ -25,7 +25,7 @@ public class VmSwDrawSegment1483SliceTests
     }
 
     [Fact]
-    public void DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting()
+    public void DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesOriginalFrontLighting()
     {
         var host = new RecordingHost();
         var renderer = new Draw(host);
@@ -41,7 +41,7 @@ public class VmSwDrawSegment1483SliceTests
         Assert.Equal(new[] { "fog", "Middle", "range", "Top", "decals", "marked" }, host.Calls);
         Assert.Equal(segment.CeilingClip, host.Walls[0].CeilingClip);
         Assert.Equal(segment.FloorClip, host.Walls[0].FloorClip);
-        Assert.Same(segment.Line.Back, host.Walls[1].LightSector);
+        Assert.Same(segment.Line.Front, host.Walls[1].LightSector);
         Assert.Equal(128 * 65536 / 255, host.Walls[1].Alpha);
         Assert.Equal(new[] { 9.0, 3.0 }, host.Heights);
     }

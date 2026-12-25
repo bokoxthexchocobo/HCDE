@@ -13,3 +13,5 @@ rejection, and fog, wall, and decal order. The host supplies projection,
 rasterization, and 3D-floor range traversal. Live integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit corrected front-only 3D-floor wall lighting. The native range swaps sectors before selecting its back sector, which resolves to the original front sector. The managed clip also carries the native traversal direction.

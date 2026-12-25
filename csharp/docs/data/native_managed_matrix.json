@@ -12,7 +12,7 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 348320
+    "managedCSharpLoc": 348321
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
@@ -20,7 +20,7 @@
     "runStartConvertedBehaviorManaged": 9671,
     "convertedThisRunNative": 168209,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 205388,
+    "convertedThisRunManaged": 205389,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
@@ -30,7 +30,7 @@
     "convertedBehaviorNative": 186736,
     "recognitionBehaviorNative": 687,
     "combinedBehaviorNative": 187423,
-    "convertedBehaviorManaged": 215059,
+    "convertedBehaviorManaged": 215060,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55642,7 +55642,7 @@
             "start": 62,
             "end": 83,
             "tests": [
-              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting"
+              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesOriginalFrontLighting"
             ]
           },
           {
@@ -55652,7 +55652,7 @@
             "end": 196,
             "tests": [
               "VmSwDrawSegment1483SliceTests.NonWrappingWallAppliesPeggingWorldPanningAndSkyboxClips",
-              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting",
+              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesOriginalFrontLighting",
               "VmSwDrawSegment1483SliceTests.HiddenNonWrappingTextureAndZeroAlphaFloorDoNotReachTheDrawer"
             ]
           },
@@ -55662,7 +55662,7 @@
             "start": 198,
             "end": 219,
             "tests": [
-              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting",
+              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesOriginalFrontLighting",
               "VmSwDrawSegment1483SliceTests.HiddenNonWrappingTextureAndZeroAlphaFloorDoNotReachTheDrawer"
             ]
           },
@@ -55672,7 +55672,7 @@
             "start": 557,
             "end": 585,
             "tests": [
-              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting"
+              "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesOriginalFrontLighting"
             ]
           },
           {
@@ -55705,7 +55705,7 @@
           }
         ],
         "nativeLoc": 239,
-        "managedLoc": 199,
+        "managedLoc": 200,
         "conversionManagedCommit": "377f1305d8e5f6f1f876f879c8456831aed6cf6d"
       }
     ],

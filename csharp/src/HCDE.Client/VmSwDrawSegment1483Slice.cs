@@ -24,7 +24,7 @@ public sealed class VmSwDrawSegment1483Slice(VmSwDrawSegment1483Slice.Host host)
     public sealed record WallDraw(Segment Segment, Tier Tier, WallTexture Texture, Sector LightSector,
         int Start, int End, ReadOnlyMemory<short> CeilingClip, ReadOnlyMemory<short> FloorClip,
         object TextureCoordinates, bool Additive, int Alpha);
-    public readonly record struct FloorClip(double? Top, double? Bottom);
+    public readonly record struct FloorClip(double? Top, double? Bottom, bool DownToUp = false);
 
     public interface Host
     {
@@ -130,7 +130,8 @@ public sealed class VmSwDrawSegment1483Slice(VmSwDrawSegment1483Slice.Host host)
         if (alpha <= 0)
             return;
 
-        var lightSector = segment.Front3DFloorWall && !segment.Back3DFloorWall ? segment.Line.Back : segment.Line.Front;
+        // The native range swaps the sectors for front-only walls before selecting back lighting.
+        var lightSector = segment.Line.Front;
         var ceiling = ProjectAndClip(segment, top - host.ViewZ, start, end, topEdge: true);
         var floorClip = ProjectAndClip(segment, bottom - host.ViewZ, start, end, topEdge: false);
         var coordinates = host.Get3DFloorCoordinates(segment, floor, texture);
