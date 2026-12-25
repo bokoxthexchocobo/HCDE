@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 349970
+    "managedCSharpLoc": 350126
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 170323,
+    "convertedThisRunNative": 170533,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 207038,
+    "convertedThisRunManaged": 207194,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 318549,
+    "remainingNative": 318339,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 188850,
+    "convertedBehaviorNative": 189060,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 189537,
-    "convertedBehaviorManaged": 216709,
+    "combinedBehaviorNative": 189747,
+    "convertedBehaviorManaged": 216865,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56213,6 +56213,81 @@
         "nativeLoc": 185,
         "managedLoc": 129,
         "conversionManagedCommit": "b4f8a218c25283bf5e2f9abed2acb8e3f57f4b30"
+      },
+      {
+        "name": "software-wall-line-visibility-chunk1493",
+        "bucket": "conversion",
+        "note": "Port software line culling, fake sector setup, closed door and portal checks, and segment clipping dispatch.",
+        "auditSeams": "Calls managed wall projection. The host supplies the portal clipper, fake-flat resolution, and segment clipper; live renderer integration remains unverified.",
+        "auditRationale": "Six complete functions in r_line.cpp, with separators excluded.",
+        "auditUncreditedRangeCheck": "Checked r_line.cpp 66-280 before tally insertion.",
+        "auditPaddingReview": "SWRenderLine maps to r_line.cpp 66-69; Render maps to r_line.cpp 71-171; IsInvisibleLine maps to r_line.cpp 173-212; IsSolid maps to r_line.cpp 214-228; IsDoorClosed maps to r_line.cpp 230-263; SkyboxCompare maps to r_line.cpp 265-280",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwRenderLine1493Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::SWRenderLine",
+            "start": 66,
+            "end": 69,
+            "tests": [
+              "VmSwRenderLine1493SliceTests.IdenticalTriggerAndMinisegMarkDrawnThroughCheckOnly"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::Render",
+            "start": 71,
+            "end": 171,
+            "tests": [
+              "VmSwRenderLine1493SliceTests.IdenticalTriggerAndMinisegMarkDrawnThroughCheckOnly",
+              "VmSwRenderLine1493SliceTests.ShutDoorIsSolidWithBothTexturesButSkyCeilingsPreserveTheOpening",
+              "VmSwRenderLine1493SliceTests.FakeBackSetsClipFlagsAndSkyboxBypassesPortalRejection"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::IsInvisibleLine",
+            "start": 173,
+            "end": 212,
+            "tests": [
+              "VmSwRenderLine1493SliceTests.IdenticalTriggerAndMinisegMarkDrawnThroughCheckOnly",
+              "VmSwRenderLine1493SliceTests.IdenticalPortalValuesStillRequireSharedIdentityForNonmergeablePlanes"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::IsSolid",
+            "start": 214,
+            "end": 228,
+            "tests": [
+              "VmSwRenderLine1493SliceTests.ShutDoorIsSolidWithBothTexturesButSkyCeilingsPreserveTheOpening",
+              "VmSwRenderLine1493SliceTests.FakeBackSetsClipFlagsAndSkyboxBypassesPortalRejection"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::IsDoorClosed",
+            "start": 230,
+            "end": 263,
+            "tests": [
+              "VmSwRenderLine1493SliceTests.ShutDoorIsSolidWithBothTexturesButSkyCeilingsPreserveTheOpening"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::SkyboxCompare",
+            "start": 265,
+            "end": 280,
+            "tests": [
+              "VmSwRenderLine1493SliceTests.IdenticalPortalValuesStillRequireSharedIdentityForNonmergeablePlanes"
+            ]
+          }
+        ],
+        "nativeLoc": 210,
+        "managedLoc": 156,
+        "conversionManagedCommit": "c597b4239166bc64ad708ccd3593bf1d20a12c1c"
       }
     ],
     "behaviorNativeChecksum": 508086,
