@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 349140
+    "managedCSharpLoc": 349340
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 169339,
+    "convertedThisRunNative": 169537,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 206208,
+    "convertedThisRunManaged": 206408,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 319533,
+    "remainingNative": 319335,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 187866,
+    "convertedBehaviorNative": 188064,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 188553,
-    "convertedBehaviorManaged": 215879,
+    "combinedBehaviorNative": 188751,
+    "convertedBehaviorManaged": 216079,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55983,8 +55983,36 @@
           }
         ],
         "nativeLoc": 198,
-        "managedLoc": 241,
+        "managedLoc": 251,
         "conversionManagedCommit": "835a623aa38c585b4aea03a3325e0dce0fdb758d"
+      },
+      {
+        "name": "software-recursive-line-portals-chunk1488",
+        "bucket": "conversion",
+        "note": "Port line portal recursion, mirror reflection, linked viewpoint translation, clipping, and depth-limit fill.",
+        "auditSeams": "The host supplies line translation, scene drawing, camera flags, and viewport state. Depth-limit fills intersect the render target. Disabled debug highlights are excluded from behavior. Live renderer integration remains unverified.",
+        "auditRationale": "One complete previously uncredited function from r_portal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_portal.cpp 278-475 before tally insertion.",
+        "auditPaddingReview": "RenderPortal::RenderLinePortal maps to r_portal.cpp 278-475.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwLinePortal1488Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/scene/r_portal.cpp",
+            "symbol": "RenderPortal::RenderLinePortal",
+            "start": 278,
+            "end": 475,
+            "tests": [
+              "VmSwLinePortal1488SliceTests.RecursionLimitFillsInclusiveRowsInEitherPixelFormat",
+              "VmSwLinePortal1488SliceTests.LinkedPortalTranslatesCameraAndPathAndRestoresParentState",
+              "VmSwLinePortal1488SliceTests.MirrorRecursesOverDiscoveredChildrenAndUsesParentUniqForItsMaskedPass"
+            ]
+          }
+        ],
+        "nativeLoc": 198,
+        "managedLoc": 190,
+        "conversionManagedCommit": "c19d09c8c331cd7d4aca8516ec32e6feb6f5d719"
       }
     ],
     "behaviorNativeChecksum": 508086,

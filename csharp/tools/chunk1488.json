@@ -1,0 +1,30 @@
+[
+  {
+    "name": "software-recursive-line-portals-chunk1488",
+    "bucket": "conversion",
+    "note": "Port line portal recursion, mirror reflection, linked viewpoint translation, clipping, and depth-limit fill.",
+    "auditSeams": "The host supplies line translation, scene drawing, camera flags, and viewport state. Depth-limit fills intersect the render target. Disabled debug highlights are excluded from behavior. Live renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function from r_portal.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_portal.cpp 278-475 before tally insertion.",
+    "auditPaddingReview": "RenderPortal::RenderLinePortal maps to r_portal.cpp 278-475.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwLinePortal1488Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/scene/r_portal.cpp",
+        "symbol": "RenderPortal::RenderLinePortal",
+        "start": 278,
+        "end": 475,
+        "tests": [
+          "VmSwLinePortal1488SliceTests.RecursionLimitFillsInclusiveRowsInEitherPixelFormat",
+          "VmSwLinePortal1488SliceTests.LinkedPortalTranslatesCameraAndPathAndRestoresParentState",
+          "VmSwLinePortal1488SliceTests.MirrorRecursesOverDiscoveredChildrenAndUsesParentUniqForItsMaskedPass"
+        ]
+      }
+    ],
+    "nativeLoc": 198,
+    "managedLoc": 190,
+    "conversionManagedCommit": "c19d09c8c331cd7d4aca8516ec32e6feb6f5d719"
+  }
+]
