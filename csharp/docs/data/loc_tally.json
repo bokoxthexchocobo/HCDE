@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 168889,
+  "convertedThisRunNative": 169141,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 205760,
+  "convertedThisRunManaged": 205964,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 319983,
+  "remainingNative": 319731,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 187416,
+  "convertedBehaviorNative": 187668,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 188103,
-  "convertedBehaviorManaged": 215431,
+  "combinedBehaviorNative": 188355,
+  "convertedBehaviorManaged": 215635,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -55832,6 +55832,80 @@
       "nativeLoc": 345,
       "managedLoc": 184,
       "conversionManagedCommit": "0d60f845d75e22f7dd95e366e4bbed34a5501852"
+    },
+    {
+      "name": "software-wall-endpoint-and-silhouette-projection-chunk1486",
+      "bucket": "conversion",
+      "note": "Port wall endpoint projection, frustum clipping, perspective interpolation, and silhouette clipping.",
+      "auditSeams": "The caller supplies the viewport, geometric segment, and clip buffers. Empty column intervals are handled before writing the screen buffer. Live software renderer integration remains unverified.",
+      "auditRationale": "Six complete previously uncredited functions from r_wallsetup.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_wallsetup.cpp 50-308 before tally insertion.",
+      "auditPaddingReview": "FWallCoords::Init maps to r_wallsetup.cpp 50-170; ProjectedWallLine::Project maps to r_wallsetup.cpp 174-177; ProjectedWallLine::Project maps to r_wallsetup.cpp 179-219; ProjectedWallLine::Project maps to r_wallsetup.cpp 221-292; ProjectedWallLine::ClipTop maps to r_wallsetup.cpp 294-300; ProjectedWallLine::ClipBottom maps to r_wallsetup.cpp 302-308",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwWallProjection1486Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+          "symbol": "FWallCoords::Init",
+          "start": 50,
+          "end": 170,
+          "tests": [
+            "VmSwWallProjection1486SliceTests.EndpointsClipBothEdgesAndRemapTheReverseSideAtPixelCenters",
+            "VmSwWallProjection1486SliceTests.UnequalDepthsRemapReciprocalDepthAndMirrorsReverseTheScreenSpan"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+          "symbol": "ProjectedWallLine::Project",
+          "start": 174,
+          "end": 177,
+          "tests": [
+            "VmSwWallProjection1486SliceTests.HeightProjectionReportsCullAndClipsOnlyTheRequestedColumns"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+          "symbol": "ProjectedWallLine::Project",
+          "start": 179,
+          "end": 219,
+          "tests": [
+            "VmSwWallProjection1486SliceTests.HeightProjectionReportsCullAndClipsOnlyTheRequestedColumns",
+            "VmSwWallProjection1486SliceTests.SlopedSilhouetteUsesClippedWorldEndpointsInBothDirections"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+          "symbol": "ProjectedWallLine::Project",
+          "start": 221,
+          "end": 292,
+          "tests": [
+            "VmSwWallProjection1486SliceTests.SlopedSilhouetteUsesClippedWorldEndpointsInBothDirections",
+            "VmSwWallProjection1486SliceTests.PlaneProjectionUsesViewHeightAndReusesTheFirstHeightForOneColumn"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+          "symbol": "ProjectedWallLine::ClipTop",
+          "start": 294,
+          "end": 300,
+          "tests": [
+            "VmSwWallProjection1486SliceTests.HeightProjectionReportsCullAndClipsOnlyTheRequestedColumns"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+          "symbol": "ProjectedWallLine::ClipBottom",
+          "start": 302,
+          "end": 308,
+          "tests": [
+            "VmSwWallProjection1486SliceTests.HeightProjectionReportsCullAndClipsOnlyTheRequestedColumns"
+          ]
+        }
+      ],
+      "nativeLoc": 252,
+      "managedLoc": 204,
+      "conversionManagedCommit": "ebb81d90aeee98bca00043fc98600473975669c2"
     }
   ],
   "behaviorNativeChecksum": 508086,

@@ -73,4 +73,20 @@ public class VmSwWallProjection1486SliceTests
         Assert.Equal(Project.Cull.Visible, Project.ProjectPlane(view, plane, coords, first, second, true, output));
         Assert.Equal(new short[] { 4, 5, 6, 7 }, output);
     }
+
+    [Fact]
+    public void PlaneProjectionUsesViewHeightAndReusesTheFirstHeightForOneColumn()
+    {
+        var view = View with { Z = 1 };
+        var output = new short[3];
+        var coords = new Project.Coords(new(1, 2, 2, 4, 0, 1), default, default);
+        Assert.Equal(Project.Cull.Visible, Project.ProjectPlane(view, new Plane(new(0, 0, 1), -3),
+            coords, default, default, false, output));
+        Assert.Equal(8, output[1]);
+
+        var slope = new Plane(new(-1, 0, 1), 0);
+        Assert.Equal(Project.Cull.OutsideAbove, Project.ProjectPlane(view, slope, coords,
+            new(30, 0, 0), default, false, output));
+        Assert.Equal(0, output[1]);
+    }
 }
