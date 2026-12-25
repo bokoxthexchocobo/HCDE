@@ -56,6 +56,9 @@ public sealed class VmHardwarePortalStencil1532Slice(VmHardwarePortalStencil1532
     private int _indent;
     public int RenderDepth { get; private set; }
     public bool InSkybox { get; set; }
+    public int MirrorFlags { get; internal set; }
+    public int PlaneMirrorFlags { get; set; }
+    public bool OuterViewAllowsOutOfBounds { get; internal set; }
 
     public void RequestDiagnostics() => _logPortals = true;
 

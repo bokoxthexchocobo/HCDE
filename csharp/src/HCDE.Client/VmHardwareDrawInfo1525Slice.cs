@@ -40,7 +40,14 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
 
     public sealed record RenderSubsector(int MapSection, Fake.Sector RenderSector);
     public sealed record View(Projection.View Projection, Projection.Point CameraPosition,
-        bool OutOfBounds, Fake.Sector? Sector = null);
+        bool OutOfBounds, Fake.Sector? Sector = null)
+    {
+        public Projection.Point ActorPosition { get; init; }
+        public Projection.Point PathStart { get; init; }
+        public Projection.Point PathEnd { get; init; }
+        public bool ShowViewer { get; init; }
+        public object? ViewActor { get; init; }
+    }
     public sealed record Settings(int ViewHeight, int FogMode, bool BandedSoftwareLight, int ShadowMapFilter,
         double ViewWindow, double Visibility, int MapLightMode, int LightMode);
 
