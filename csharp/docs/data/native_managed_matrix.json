@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 353702
+    "managedCSharpLoc": 353876
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 175977,
+    "convertedThisRunNative": 176158,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 210770,
+    "convertedThisRunManaged": 210944,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 312895,
+    "remainingNative": 312714,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 194504,
+    "convertedBehaviorNative": 194685,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 195191,
-    "convertedBehaviorManaged": 220441,
+    "combinedBehaviorNative": 195372,
+    "convertedBehaviorManaged": 220615,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57658,6 +57658,88 @@
         "nativeLoc": 161,
         "managedLoc": 165,
         "conversionManagedCommit": "dca760d3ef1fae1a5866f8cb4be2b16916635cf8"
+      },
+      {
+        "name": "hardware-bsp-subsector-dispatch-chunk1522",
+        "bucket": "conversion",
+        "note": "Port hardware polyobject BSP traversal, ordinary and boundary line dispatch, and actor and portal sprite collection.",
+        "auditSeams": "Uses managed hardware BSP line clipping and map-loader node records. The host supplies polyobject rebuilding, map section visibility, and sprite drawing. Live renderer integration remains unverified.",
+        "auditRationale": "Seven complete functions in hw_bsp.cpp.",
+        "auditUncreditedRangeCheck": "Checked hw_bsp.cpp 436-659 before tally insertion.",
+        "auditPaddingReview": "HWDrawInfo::PolySubsector maps to hw_bsp.cpp 436-449; HWDrawInfo::RenderPolyBSPNode maps to hw_bsp.cpp 460-484; HWDrawInfo::AddPolyobjs maps to hw_bsp.cpp 493-507; HWDrawInfo::AddLines maps to hw_bsp.cpp 516-545; PointOnLine maps to hw_bsp.cpp 554-558; HWDrawInfo::AddSpecialPortalLines maps to hw_bsp.cpp 560-579; HWDrawInfo::RenderThings maps to hw_bsp.cpp 588-659",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareSubsectorDispatch1522Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+            "symbol": "HWDrawInfo::PolySubsector",
+            "start": 436,
+            "end": 449,
+            "tests": [
+              "VmHardwareSubsectorDispatch1522SliceTests.DirtyPolyBspRebuildsAndVisitsNearLeafBeforeFarLeaf"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+            "symbol": "HWDrawInfo::RenderPolyBSPNode",
+            "start": 460,
+            "end": 484,
+            "tests": [
+              "VmHardwareSubsectorDispatch1522SliceTests.DirtyPolyBspRebuildsAndVisitsNearLeafBeforeFarLeaf"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+            "symbol": "HWDrawInfo::AddPolyobjs",
+            "start": 493,
+            "end": 507,
+            "tests": [
+              "VmHardwareSubsectorDispatch1522SliceTests.DirtyPolyBspRebuildsAndVisitsNearLeafBeforeFarLeaf"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+            "symbol": "HWDrawInfo::AddLines",
+            "start": 516,
+            "end": 545,
+            "tests": [
+              "VmHardwareSubsectorDispatch1522SliceTests.DirtyPolyBspRebuildsAndVisitsNearLeafBeforeFarLeaf",
+              "VmHardwareSubsectorDispatch1522SliceTests.OrdinarySubsectorSkipsPolyobjectWallsAndMarksVisibleMinisegs"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+            "symbol": "PointOnLine",
+            "start": 554,
+            "end": 558,
+            "tests": [
+              "VmHardwareSubsectorDispatch1522SliceTests.PortalBoundaryRequiresPartnerAndBothEndpointsAndBypassesPortalClip"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+            "symbol": "HWDrawInfo::AddSpecialPortalLines",
+            "start": 560,
+            "end": 579,
+            "tests": [
+              "VmHardwareSubsectorDispatch1522SliceTests.PortalBoundaryRequiresPartnerAndBothEndpointsAndBypassesPortalClip"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+            "symbol": "HWDrawInfo::RenderThings",
+            "start": 588,
+            "end": 659,
+            "tests": [
+              "VmHardwareSubsectorDispatch1522SliceTests.TouchingActorsDeduplicateAndApplySecretDistanceAndSectionFilters",
+              "VmHardwareSubsectorDispatch1522SliceTests.PortalActorsIgnoreOrdinarySectionAndValidityButRetainDistanceLimit"
+            ]
+          }
+        ],
+        "nativeLoc": 181,
+        "managedLoc": 174,
+        "conversionManagedCommit": "714a3443015bbf6682eb4653aa8c2b3de0a70a53"
       }
     ],
     "behaviorNativeChecksum": 508086,
