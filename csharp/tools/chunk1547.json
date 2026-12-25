@@ -1,0 +1,109 @@
+[
+  {
+    "name": "hardware-wall-lights-submission-chunk1547",
+    "bucket": "conversion",
+    "note": "Port dynamic wall-light filtering and draw-list submission.",
+    "auditSeams": "Uses the previous wall render model and shared dynamic-light packing. The host supplies indexed light lists, upload, vertex creation, decal processing, and the queue. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete functions from hw_walls.cpp. Credit omits comment-only lines. The two native light-list branches use the same managed filtering path.",
+    "auditUncreditedRangeCheck": "Checked hw_walls.cpp 405-648 before insertion.",
+    "auditPaddingReview": "HWWall::SetupLights maps to hw_walls.cpp 405-410; HWWall::SetupLights maps to hw_walls.cpp 412-428; HWWall::SetupLights maps to hw_walls.cpp 430-467; HWWall::SetupLights maps to hw_walls.cpp 469-530; HWWall::SetupLights maps to hw_walls.cpp 532-556; HWWall::PutWall maps to hw_walls.cpp 577-598; HWWall::PutWall maps to hw_walls.cpp 600-627; HWWall::PutWall maps to hw_walls.cpp 629-643; HWWall::PutWall maps to hw_walls.cpp 645-648",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareWallSubmission1547Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::SetupLights",
+        "start": 405,
+        "end": 410,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.WallLightCullingUsesPortalOffsetsDistanceAndSide",
+          "VmHardwareWallSubmission1547SliceTests.PolyobjectUsesSectionCandidatesAndExcludedSurfacesClearScratch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::SetupLights",
+        "start": 412,
+        "end": 428,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.WallLightCullingUsesPortalOffsetsDistanceAndSide",
+          "VmHardwareWallSubmission1547SliceTests.PolyobjectUsesSectionCandidatesAndExcludedSurfacesClearScratch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::SetupLights",
+        "start": 430,
+        "end": 467,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.WallLightCullingUsesPortalOffsetsDistanceAndSide",
+          "VmHardwareWallSubmission1547SliceTests.PolyobjectUsesSectionCandidatesAndExcludedSurfacesClearScratch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::SetupLights",
+        "start": 469,
+        "end": 530,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.WallLightCullingUsesPortalOffsetsDistanceAndSide",
+          "VmHardwareWallSubmission1547SliceTests.PolyobjectUsesSectionCandidatesAndExcludedSurfacesClearScratch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::SetupLights",
+        "start": 532,
+        "end": 556,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.WallLightCullingUsesPortalOffsetsDistanceAndSide",
+          "VmHardwareWallSubmission1547SliceTests.PolyobjectUsesSectionCandidatesAndExcludedSurfacesClearScratch"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::PutWall",
+        "start": 577,
+        "end": 598,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.TranslucentWallSnapshotsVerticesAndResetsReusableState",
+          "VmHardwareWallSubmission1547SliceTests.PersistentSolidDecalsReceiveLightBeforeQueueAndFullbrightClearsTint"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::PutWall",
+        "start": 600,
+        "end": 627,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.TranslucentWallSnapshotsVerticesAndResetsReusableState",
+          "VmHardwareWallSubmission1547SliceTests.PersistentSolidDecalsReceiveLightBeforeQueueAndFullbrightClearsTint"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::PutWall",
+        "start": 629,
+        "end": 643,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.TranslucentWallSnapshotsVerticesAndResetsReusableState",
+          "VmHardwareWallSubmission1547SliceTests.PersistentSolidDecalsReceiveLightBeforeQueueAndFullbrightClearsTint"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::PutWall",
+        "start": 645,
+        "end": 648,
+        "tests": [
+          "VmHardwareWallSubmission1547SliceTests.TranslucentWallSnapshotsVerticesAndResetsReusableState",
+          "VmHardwareWallSubmission1547SliceTests.PersistentSolidDecalsReceiveLightBeforeQueueAndFullbrightClearsTint"
+        ]
+      }
+    ],
+    "nativeLoc": 217,
+    "managedLoc": 159,
+    "conversionManagedCommit": "9532c3b3dbcc34d532cb718421526d21d9d46faa"
+  }
+]
