@@ -30,6 +30,7 @@ public sealed class VmHardwareWallRender1546Slice(VmHardwareWallRender1546Slice.
         public Point End { get; init; }
         public Vector2 Top { get; init; }
         public Vector2 Bottom { get; init; }
+        public VmHardwareWallSplit1549Slice.Coordinates Coordinates { get; init; } = new(0, 1, default, default);
         public Vector3 Normal { get; init; }
         public Colormap Map { get; set; }
         public int LightLevel { get; init; }
