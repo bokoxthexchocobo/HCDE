@@ -138,15 +138,24 @@ public sealed class VmSwPlayerSprites1489Slice(VmSwPlayerSprites1489Slice.Host h
     public void RenderRemaining()
     {
         var window = host.Window;
-        foreach (var sprite in _accelerated)
+        var submitted = 0;
+        var count = _accelerated.Count;
+        try
         {
-            var x = window.Left + sprite.X;
-            var y = window.Top + window.Height / 2 - sprite.TextureMid * sprite.ScaleY - 0.5;
-            var width = unchecked(sprite.Width * sprite.ScaleX) / 65536.0;
-            var height = sprite.Height * sprite.ScaleY;
-            host.DrawAccelerated(new(sprite, window, x, y, width, height, sprite.LightColor | 0xff000000));
+            for (; submitted < count; submitted++)
+            {
+                var sprite = _accelerated[submitted];
+                var x = window.Left + sprite.X;
+                var y = window.Top + window.Height / 2 - sprite.TextureMid * sprite.ScaleY - 0.5;
+                var width = unchecked(sprite.Width * sprite.ScaleX) / 65536.0;
+                var height = sprite.Height * sprite.ScaleY;
+                host.DrawAccelerated(new(sprite, window, x, y, width, height, sprite.LightColor | 0xff000000));
+            }
         }
-        _accelerated.Clear();
+        finally
+        {
+            _accelerated.RemoveRange(0, submitted);
+        }
     }
 
     public static void RenderSoftware(SoftwareSprite sprite, Style.Host styleHost, Sprite.Host columnHost)

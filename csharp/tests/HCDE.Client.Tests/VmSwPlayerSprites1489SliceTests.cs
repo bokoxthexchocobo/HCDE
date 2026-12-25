@@ -79,6 +79,21 @@ public class VmSwPlayerSprites1489SliceTests
     }
 
     [Fact]
+    public void DeferredDrawRetryDoesNotReplayAlreadySubmittedSprites()
+    {
+        var host = new RecordingHost { FailTranslation = 2 };
+        var renderer = new Draw(host);
+        var sprite = new Draw.AcceleratedSprite(new object(), 8, 10, 3, 4, 98304, 2, 1,
+            false, 1, Normal, 0, null, 0, 0xffffff, 0);
+        renderer.Enqueue(sprite);
+        renderer.Enqueue(sprite with { Translation = 2 });
+        Assert.Throws<InvalidOperationException>(renderer.RenderRemaining);
+        host.FailTranslation = null;
+        renderer.RenderRemaining();
+        Assert.Equal(new[] { 1, 2 }, host.Accelerated.Select(draw => draw.Sprite.Translation));
+    }
+
+    [Fact]
     public void SoftwareSpriteUsesMaskedColumnPathAndRejectsInvisibleStyle()
     {
         var host = new VmSwMaskedSprite1482SliceTests.RecordingHost();
@@ -107,6 +122,7 @@ public class VmSwPlayerSprites1489SliceTests
         public List<Draw.LayerDraw> Layers { get; } = [];
         public List<double> LayerCenters { get; } = [];
         public List<Draw.AcceleratedDraw> Accelerated { get; } = [];
+        public int? FailTranslation { get; set; }
         public (Colormap Map, uint Color, bool NoColor)? ColormapRequest { get; private set; }
         public int FakeFlatCalls { get; private set; }
         public (Draw.Sector Sector, int FloorLight, int CeilingLight) FakeFlat(Draw.Sector sector)
@@ -125,6 +141,11 @@ public class VmSwPlayerSprites1489SliceTests
         public Vector2 InterpolateBob(int player, double fraction) => new(player, (float)fraction);
         public double ModifyObjectFraction(Draw.Layer layer, double fraction) => fraction / 2;
         public void RenderLayer(Draw.LayerDraw layer) { Layers.Add(layer); LayerCenters.Add(CenterY); }
-        public void DrawAccelerated(Draw.AcceleratedDraw draw) => Accelerated.Add(draw);
+        public void DrawAccelerated(Draw.AcceleratedDraw draw)
+        {
+            if (draw.Sprite.Translation == FailTranslation)
+                throw new InvalidOperationException("Test draw failure.");
+            Accelerated.Add(draw);
+        }
     }
 }

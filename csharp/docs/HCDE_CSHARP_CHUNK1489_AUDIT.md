@@ -13,3 +13,7 @@ layer projection and accelerated draw operations. Live integration
 remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+The follow-up audit fixed deferred retries so a failed accelerated draw does
+not replay previously submitted sprites. A regression test exercises the
+failure and retry.
