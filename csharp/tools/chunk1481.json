@@ -1,0 +1,60 @@
+[
+  {
+    "name": "software-sprite-style-selection-chunk1481",
+    "bucket": "conversion",
+    "note": "Port software sprite blend selection, alpha factors, translated inputs, and shaded drawer setup.",
+    "auditSeams": "The host supplies fuzz resolution, palette translations, lighting, and color tables. The port selects drawing state. Live renderer integration remains unverified.",
+    "auditRationale": "Four complete previously uncredited functions from r_spritedrawer.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_spritedrawer.cpp 290-541 before tally insertion.",
+    "auditPaddingReview": "SpriteDrawerArgs::SetBlendFunc maps to r_spritedrawer.cpp 290-412; SpriteDrawerArgs::GetAlpha maps to r_spritedrawer.cpp 414-424; SpriteDrawerArgs::SetStyle maps to r_spritedrawer.cpp 426-536; SpriteDrawerArgs::SetStyle maps to r_spritedrawer.cpp 538-541",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwSpriteStyle1481Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/viewport/r_spritedrawer.cpp",
+        "symbol": "SpriteDrawerArgs::SetBlendFunc",
+        "start": 290,
+        "end": 412,
+        "tests": [
+          "VmSwSpriteStyle1481SliceTests.NormalAndTranslucentDrawsSelectTranslationAndBlendPrecision",
+          "VmSwSpriteStyle1481SliceTests.InvertedFixedColorAndShadowSetStencilInputs"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/viewport/r_spritedrawer.cpp",
+        "symbol": "SpriteDrawerArgs::GetAlpha",
+        "start": 414,
+        "end": 424,
+        "tests": [
+          "VmSwSpriteStyle1481SliceTests.NormalAndTranslucentDrawsSelectTranslationAndBlendPrecision",
+          "VmSwSpriteStyle1481SliceTests.InvertedFixedColorAndShadowSetStencilInputs"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/viewport/r_spritedrawer.cpp",
+        "symbol": "SpriteDrawerArgs::SetStyle",
+        "start": 426,
+        "end": 536,
+        "tests": [
+          "VmSwSpriteStyle1481SliceTests.NormalAndTranslucentDrawsSelectTranslationAndBlendPrecision",
+          "VmSwSpriteStyle1481SliceTests.InvertedFixedColorAndShadowSetStencilInputs",
+          "VmSwSpriteStyle1481SliceTests.ShadedDrawerUsesQuantizedAlphaAndFixedCameraLightRules"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/viewport/r_spritedrawer.cpp",
+        "symbol": "SpriteDrawerArgs::SetStyle",
+        "start": 538,
+        "end": 541,
+        "tests": [
+          "VmSwSpriteStyle1481SliceTests.NormalAndTranslucentDrawsSelectTranslationAndBlendPrecision",
+          "VmSwSpriteStyle1481SliceTests.InvertedFixedColorAndShadowSetStencilInputs"
+        ]
+      }
+    ],
+    "nativeLoc": 249,
+    "managedLoc": 200,
+    "conversionManagedCommit": "83bfb0d1c2e6b6766a294ad8211db0fd16df3908"
+  }
+]
