@@ -5,6 +5,7 @@ using Clip = HCDE.Client.VmVisibilityClipper1463Slice;
 using Fake = HCDE.Client.VmHardwareFakeFlat1466Slice;
 using Projection = HCDE.Client.VmClipperProjection1464Slice;
 using Sky = HCDE.Client.VmSkyPortal1461Slice;
+using Hacks = HCDE.Client.VmHardwareRenderHacks1535Slice;
 
 namespace HCDE.Client;
 
@@ -103,14 +104,14 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
         public VmHardwareDrawList1529Slice[] DrawLists { get; } =
             Enum.GetValues<DrawListKind>().Select(_ => new VmHardwareDrawList1529Slice()).ToArray();
         public List<object> HudSprites { get; } = [];
-        public Dictionary<int, object> OtherFloors { get; } = [];
-        public Dictionary<int, object> OtherCeilings { get; } = [];
-        public Dictionary<int, object> FloodFloors { get; } = [];
-        public Dictionary<int, object> FloodCeilings { get; } = [];
-        public List<object> MissingUpperTextures { get; } = [];
-        public List<object> MissingLowerTextures { get; } = [];
-        public List<object> MissingUpperSegments { get; } = [];
-        public List<object> MissingLowerSegments { get; } = [];
+        public Dictionary<int, Hacks.PlaneNode> OtherFloors { get; } = [];
+        public Dictionary<int, Hacks.PlaneNode> OtherCeilings { get; } = [];
+        public Dictionary<int, Hacks.FloodNode> FloodFloors { get; } = [];
+        public Dictionary<int, Hacks.FloodNode> FloodCeilings { get; } = [];
+        public List<Hacks.MissingTexture> MissingUpperTextures { get; } = [];
+        public List<Hacks.MissingTexture> MissingLowerTextures { get; } = [];
+        public List<Hacks.MissingSegment> MissingUpperSegments { get; } = [];
+        public List<Hacks.MissingSegment> MissingLowerSegments { get; } = [];
         public List<object> SubsectorHacks { get; } = [];
         public List<object> HandledSubsectors { get; } = [];
         public List<object> Decals { get; } = [];
