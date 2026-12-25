@@ -1,0 +1,227 @@
+[
+  {
+    "name": "hardware-portal-scheduling-stencil-chunk1532",
+    "bucket": "conversion",
+    "note": "Port portal frame scheduling, early sky selection, cached stencil geometry, depth restoration and mirror view handling.",
+    "auditSeams": "The portal implements the managed scene renderer's portal interface. Frame dispatch, vertex allocation, and GPU state are renderer host operations. Live renderer integration remains unverified.",
+    "auditRationale": "Seven complete functions from hw_portal.cpp. Credited spans omit comment-only lines.",
+    "auditUncreditedRangeCheck": "Checked hw_portal.cpp 41-419 before insertion.",
+    "auditPaddingReview": "FPortalSceneState::StartFrame maps to hw_portal.cpp 41-49; FPortalSceneState::EndFrame maps to hw_portal.cpp 73-103; FPortalSceneState::RenderFirstSkyPortal maps to hw_portal.cpp 113-118; FPortalSceneState::RenderFirstSkyPortal maps to hw_portal.cpp 122-127; FPortalSceneState::RenderFirstSkyPortal maps to hw_portal.cpp 129-136; FPortalSceneState::RenderFirstSkyPortal maps to hw_portal.cpp 138-166; FPortalSceneState::RenderPortal maps to hw_portal.cpp 169-172; HWPortal::DrawPortalStencil maps to hw_portal.cpp 181-226; HWPortal::DrawPortalStencil maps to hw_portal.cpp 228-241; HWPortal::SetupStencil maps to hw_portal.cpp 250-263; HWPortal::SetupStencil maps to hw_portal.cpp 265-277; HWPortal::SetupStencil maps to hw_portal.cpp 279-284; HWPortal::SetupStencil maps to hw_portal.cpp 286-293; HWPortal::SetupStencil maps to hw_portal.cpp 296-323; HWPortal::SetupStencil maps to hw_portal.cpp 325-326; HWPortal::RemoveStencil maps to hw_portal.cpp 334-338; HWPortal::RemoveStencil maps to hw_portal.cpp 340-359; HWPortal::RemoveStencil maps to hw_portal.cpp 361-369; HWPortal::RemoveStencil maps to hw_portal.cpp 371-382; HWPortal::RemoveStencil maps to hw_portal.cpp 384-402; HWPortal::RemoveStencil maps to hw_portal.cpp 405-419",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwarePortalStencil1532Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "FPortalSceneState::StartFrame",
+        "start": 41,
+        "end": 49,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.FrameResetsStacksOnlyAtRootAndDrainsPortalsBackToFront"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "FPortalSceneState::EndFrame",
+        "start": 73,
+        "end": 103,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.FrameResetsStacksOnlyAtRootAndDrainsPortalsBackToFront"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "FPortalSceneState::RenderFirstSkyPortal",
+        "start": 113,
+        "end": 118,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.SkyContainingOffsetCameraWinsAndTemporarilyUsesPerspectiveAndScaledFog",
+          "VmHardwarePortalStencil1532SliceTests.LargestEligibleSkyIsChosenWhenCameraIsOutsideEveryPortal"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "FPortalSceneState::RenderFirstSkyPortal",
+        "start": 122,
+        "end": 127,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.SkyContainingOffsetCameraWinsAndTemporarilyUsesPerspectiveAndScaledFog",
+          "VmHardwarePortalStencil1532SliceTests.LargestEligibleSkyIsChosenWhenCameraIsOutsideEveryPortal"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "FPortalSceneState::RenderFirstSkyPortal",
+        "start": 129,
+        "end": 136,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.SkyContainingOffsetCameraWinsAndTemporarilyUsesPerspectiveAndScaledFog",
+          "VmHardwarePortalStencil1532SliceTests.LargestEligibleSkyIsChosenWhenCameraIsOutsideEveryPortal"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "FPortalSceneState::RenderFirstSkyPortal",
+        "start": 138,
+        "end": 166,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.SkyContainingOffsetCameraWinsAndTemporarilyUsesPerspectiveAndScaledFog",
+          "VmHardwarePortalStencil1532SliceTests.LargestEligibleSkyIsChosenWhenCameraIsOutsideEveryPortal"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "FPortalSceneState::RenderPortal",
+        "start": 169,
+        "end": 172,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.FrameResetsStacksOnlyAtRootAndDrainsPortalsBackToFront",
+          "VmHardwarePortalStencil1532SliceTests.SkyContainingOffsetCameraWinsAndTemporarilyUsesPerspectiveAndScaledFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::DrawPortalStencil",
+        "start": 181,
+        "end": 226,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::DrawPortalStencil",
+        "start": 228,
+        "end": 241,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::SetupStencil",
+        "start": 250,
+        "end": 263,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::SetupStencil",
+        "start": 265,
+        "end": 277,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::SetupStencil",
+        "start": 279,
+        "end": 284,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::SetupStencil",
+        "start": 286,
+        "end": 293,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::SetupStencil",
+        "start": 296,
+        "end": 323,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::SetupStencil",
+        "start": 325,
+        "end": 326,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::RemoveStencil",
+        "start": 334,
+        "end": 338,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::RemoveStencil",
+        "start": 340,
+        "end": 359,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::RemoveStencil",
+        "start": 361,
+        "end": 369,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::RemoveStencil",
+        "start": 371,
+        "end": 382,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::RemoveStencil",
+        "start": 384,
+        "end": 402,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+        "symbol": "HWPortal::RemoveStencil",
+        "start": 405,
+        "end": 419,
+        "tests": [
+          "VmHardwarePortalStencil1532SliceTests.DepthStencilClearsAndRestoresWithCachedCapsAndMirrorView",
+          "VmHardwarePortalStencil1532SliceTests.UnstenciledDepthRestoreMarksAlphaAndLeavesNormalDrawingState"
+        ]
+      }
+    ],
+    "nativeLoc": 304,
+    "managedLoc": 401,
+    "conversionManagedCommit": "f71ebdb61650a1c711e6b5e797f7ae330fb6162f"
+  }
+]
