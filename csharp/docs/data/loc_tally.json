@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 180169,
+  "convertedThisRunNative": 180482,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 215545,
+  "convertedThisRunManaged": 215805,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 308703,
+  "remainingNative": 308390,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 198696,
+  "convertedBehaviorNative": 199009,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 199383,
-  "convertedBehaviorManaged": 225216,
+  "combinedBehaviorNative": 199696,
+  "convertedBehaviorManaged": 225476,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -60932,6 +60932,152 @@
       "nativeLoc": 248,
       "managedLoc": 266,
       "conversionManagedCommit": "c1b17d633ca9f3623dff7cca9028be62ee26d148"
+    },
+    {
+      "name": "hardware-sprite-clipping-particles-chunk1541",
+      "bucket": "conversion",
+      "note": "Port sprite light-band splitting, floor and ceiling adjustment, and particle submission.",
+      "auditSeams": "Reuses managed sprite vertices and lighting. The host supplies texture animation, sector resolution and nonparticle visual thinker adjustment. Live renderer integration remains unverified.",
+      "auditRationale": "Three complete functions from hw_sprites.cpp. Credit excludes comments and the unused split flag.",
+      "auditUncreditedRangeCheck": "Checked hw_sprites.cpp 648-789 and 1463-1650 before insertion.",
+      "auditPaddingReview": "HWSprite::SplitSprite maps to hw_sprites.cpp 648-652; HWSprite::SplitSprite maps to hw_sprites.cpp 654-657; HWSprite::SplitSprite maps to hw_sprites.cpp 659-685; HWSprite::SplitSprite maps to hw_sprites.cpp 687-689; HWSprite::PerformSpriteClipAdjustment maps to hw_sprites.cpp 697-744; HWSprite::PerformSpriteClipAdjustment maps to hw_sprites.cpp 746-748; HWSprite::PerformSpriteClipAdjustment maps to hw_sprites.cpp 750-751; HWSprite::PerformSpriteClipAdjustment maps to hw_sprites.cpp 753-762; HWSprite::PerformSpriteClipAdjustment maps to hw_sprites.cpp 764-779; HWSprite::PerformSpriteClipAdjustment maps to hw_sprites.cpp 781-789; HWSprite::ProcessParticle maps to hw_sprites.cpp 1463-1558; HWSprite::ProcessParticle maps to hw_sprites.cpp 1560-1637; HWSprite::ProcessParticle maps to hw_sprites.cpp 1639-1650",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareSpritePlacement1541Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::SplitSprite",
+          "start": 648,
+          "end": 652,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.LightBandSplitPreservesFogAndInterpolatesSuccessiveUVs"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::SplitSprite",
+          "start": 654,
+          "end": 657,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.LightBandSplitPreservesFogAndInterpolatesSuccessiveUVs"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::SplitSprite",
+          "start": 659,
+          "end": 685,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.LightBandSplitPreservesFogAndInterpolatesSuccessiveUVs"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::SplitSprite",
+          "start": 687,
+          "end": 689,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.LightBandSplitPreservesFogAndInterpolatesSuccessiveUVs"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PerformSpriteClipAdjustment",
+          "start": 697,
+          "end": 744,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.SpriteClippingUsesThreeDFloorAndAllowsLargerCorrectionOnlyForLivingGroundMonster",
+            "VmHardwareSpritePlacement1541SliceTests.SmartClippingAdjustsCeilingWhenFloorIsClear"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PerformSpriteClipAdjustment",
+          "start": 746,
+          "end": 748,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.SpriteClippingUsesThreeDFloorAndAllowsLargerCorrectionOnlyForLivingGroundMonster",
+            "VmHardwareSpritePlacement1541SliceTests.SmartClippingAdjustsCeilingWhenFloorIsClear"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PerformSpriteClipAdjustment",
+          "start": 750,
+          "end": 751,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.SpriteClippingUsesThreeDFloorAndAllowsLargerCorrectionOnlyForLivingGroundMonster",
+            "VmHardwareSpritePlacement1541SliceTests.SmartClippingAdjustsCeilingWhenFloorIsClear"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PerformSpriteClipAdjustment",
+          "start": 753,
+          "end": 762,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.SpriteClippingUsesThreeDFloorAndAllowsLargerCorrectionOnlyForLivingGroundMonster",
+            "VmHardwareSpritePlacement1541SliceTests.SmartClippingAdjustsCeilingWhenFloorIsClear"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PerformSpriteClipAdjustment",
+          "start": 764,
+          "end": 779,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.SpriteClippingUsesThreeDFloorAndAllowsLargerCorrectionOnlyForLivingGroundMonster",
+            "VmHardwareSpritePlacement1541SliceTests.SmartClippingAdjustsCeilingWhenFloorIsClear"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::PerformSpriteClipAdjustment",
+          "start": 781,
+          "end": 789,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.SpriteClippingUsesThreeDFloorAndAllowsLargerCorrectionOnlyForLivingGroundMonster",
+            "VmHardwareSpritePlacement1541SliceTests.SmartClippingAdjustsCeilingWhenFloorIsClear"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::ProcessParticle",
+          "start": 1463,
+          "end": 1558,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.AnimatedParticleUsesFrozenFractionAndPreparesLitSmoothQuad",
+            "VmHardwareSpritePlacement1541SliceTests.FullbrightUntexturedParticleUsesUpdatedPositionAndRetainsFog",
+            "VmHardwareSpritePlacement1541SliceTests.VisualThinkerAdjustmentRunsOnlyForValidNonparticleVisuals"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::ProcessParticle",
+          "start": 1560,
+          "end": 1637,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.AnimatedParticleUsesFrozenFractionAndPreparesLitSmoothQuad",
+            "VmHardwareSpritePlacement1541SliceTests.FullbrightUntexturedParticleUsesUpdatedPositionAndRetainsFog",
+            "VmHardwareSpritePlacement1541SliceTests.VisualThinkerAdjustmentRunsOnlyForValidNonparticleVisuals"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+          "symbol": "HWSprite::ProcessParticle",
+          "start": 1639,
+          "end": 1650,
+          "tests": [
+            "VmHardwareSpritePlacement1541SliceTests.AnimatedParticleUsesFrozenFractionAndPreparesLitSmoothQuad",
+            "VmHardwareSpritePlacement1541SliceTests.FullbrightUntexturedParticleUsesUpdatedPositionAndRetainsFog",
+            "VmHardwareSpritePlacement1541SliceTests.VisualThinkerAdjustmentRunsOnlyForValidNonparticleVisuals"
+          ]
+        }
+      ],
+      "nativeLoc": 313,
+      "managedLoc": 260,
+      "conversionManagedCommit": "a5bf06ace0b38f8c7a1f41a91bfebc74146a3163"
     }
   ],
   "behaviorNativeChecksum": 508086,
