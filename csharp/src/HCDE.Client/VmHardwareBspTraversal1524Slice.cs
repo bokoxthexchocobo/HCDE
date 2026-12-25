@@ -22,7 +22,10 @@ public sealed class VmHardwareBspTraversal1524Slice(Sub subsectors, Dispatch spr
 
     public sealed record Leaf(Sub.Subsector Subsector, Projection.Box Bounds);
     public sealed record Scene(IReadOnlyList<Bsp.BspNode> Nodes, IReadOnlyList<Leaf> Leaves,
-        IReadOnlyList<bool> SeenNodes, IReadOnlyList<Sub.Particle> Particles);
+        IReadOnlyList<bool> SeenNodes, IReadOnlyList<Sub.Particle> Particles)
+    {
+        public VmHardwareDrawInfo1525Slice.DrawInfo? PortalCoverage { get; init; }
+    }
     public enum Timer { Bsp, Worker, WorkerWait, Wall, Flat, Sprite }
 
     public interface Host
@@ -76,7 +79,7 @@ public sealed class VmHardwareBspTraversal1524Slice(Sub subsectors, Dispatch spr
             if (projection.Orthographic && (view.NoFogOfWar || !view.RadarEnabled))
                 RenderOrthoNoFog(scene, projection, VisitLeaf);
             else if (scene.Nodes.Count == 0)
-                VisitLeaf(scene.Leaves[0]);
+                VisitLeaf(0);
             else
                 RenderBspNode(scene, root, projection, x, y, VisitLeaf);
 
@@ -108,8 +111,16 @@ public sealed class VmHardwareBspTraversal1524Slice(Sub subsectors, Dispatch spr
             host.PreparePlayerSprites(state.Area);
         return view.ValidCount;
 
-        void VisitLeaf(Leaf leaf)
+        void VisitLeaf(int index)
         {
+            var leaf = scene.Leaves[index];
+            if (scene.PortalCoverage is { } coverage)
+            {
+                if ((coverage.SubsectorFlags[index] & VmHardwarePlanePortals1534Slice.Seen) != 0)
+                    leaf.Subsector.Flags |= Sub.RenderFlags.Seen;
+                else
+                    leaf.Subsector.Flags &= ~Sub.RenderFlags.Seen;
+            }
             if (queue is not null)
                 state.SubmitWall = segment => queue.Add(new(WorkKind.Wall, null, segment));
             subsectors.DoSubsector(leaf.Subsector, view, state, options, scene.Particles, _targets,
@@ -131,7 +142,7 @@ public sealed class VmHardwareBspTraversal1524Slice(Sub subsectors, Dispatch spr
     }
 
     private void RenderBspNode(Scene scene, Bsp.BspChild child, Projection.View view, int x, int y,
-        Action<Leaf> visit)
+        Action<int> visit)
     {
         while (!child.IsSubsector)
         {
@@ -143,25 +154,27 @@ public sealed class VmHardwareBspTraversal1524Slice(Sub subsectors, Dispatch spr
             var far = near ^ 1;
             var bounds = node.Bbox[far];
             var box = new Projection.Box(bounds[0], bounds[1], bounds[2], bounds[3]);
-            if (!scene.SeenNodes[child.Index] && (!_horizontal.CheckBox(view, box) ||
+            var seen = scene.SeenNodes[child.Index] || (scene.PortalCoverage is { } coverage &&
+                (coverage.NodeFlags[child.Index] & VmHardwarePlanePortals1534Slice.Seen) != 0);
+            if (!seen && (!_horizontal.CheckBox(view, box) ||
                 (view.Orthographic && !_vertical.CheckBoxOrthoPitch(view, box))))
                 return;
             child = node.Children[far];
         }
-        visit(scene.Leaves[child.Index]);
+        visit(child.Index);
     }
 
-    private static void RenderOrthoNoFog(Scene scene, Projection.View view, Action<Leaf> visit)
+    private static void RenderOrthoNoFog(Scene scene, Projection.View view, Action<int> visit)
     {
         var extent = view.CameraOffsetLength == 0 ? 100 :
             3 * view.CameraOffsetLength * Math.Tan(view.FieldOfView * Math.PI / 360);
         var center = view.OffsetPosition;
-        foreach (var leaf in scene.Leaves)
+        for (var i = 0; i < scene.Leaves.Count; i++)
         {
-            var bounds = leaf.Bounds;
+            var bounds = scene.Leaves[i].Bounds;
             if (bounds.Left <= center.X + extent && bounds.Right >= center.X - extent &&
                 bounds.Bottom <= center.Y + extent && bounds.Top >= center.Y - extent)
-                visit(leaf);
+                visit(i);
         }
     }
 

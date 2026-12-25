@@ -59,6 +59,10 @@ public sealed class VmHardwarePortalStencil1532Slice(VmHardwarePortalStencil1532
     public int MirrorFlags { get; internal set; }
     public int PlaneMirrorFlags { get; set; }
     public bool OuterViewAllowsOutOfBounds { get; internal set; }
+    public int SkyboxRecursion { get; internal set; }
+    public int PlaneMirrorMode { get; internal set; }
+    public int FloorStackDepth { get; internal set; }
+    public int CeilingStackDepth { get; internal set; }
 
     public void RequestDiagnostics() => _logPortals = true;
 
@@ -67,6 +71,7 @@ public sealed class VmHardwarePortalStencil1532Slice(VmHardwarePortalStencil1532
         if (RenderDepth == 0)
         {
             InSkybox = false;
+            FloorStackDepth = CeilingStackDepth = 0;
             frameHost.ResetSectorStacks();
         }
         RenderDepth++;
@@ -170,7 +175,7 @@ public sealed class VmHardwarePortalStencil1532Slice(VmHardwarePortalStencil1532
 
     private void Log(string message) => frameHost.LogPortal(new string(' ', _indent) + message);
 
-    public sealed class Portal(Surface geometry, StencilHost host, Func<Draw.DrawInfo, bool> isSky,
+    public class Portal(Surface geometry, StencilHost host, Func<Draw.DrawInfo, bool> isSky,
         Action<Draw.DrawInfo> drawContents, bool allowAmbientOcclusion = true) : Render.Portal
     {
         private const uint MaybeInvisible = 0x02000000;
@@ -182,9 +187,9 @@ public sealed class VmHardwarePortalStencil1532Slice(VmHardwarePortalStencil1532
         public Surface Geometry { get; } = geometry;
         public bool AllowAmbientOcclusion { get; } = allowAmbientOcclusion;
         public bool IsSky(Draw.DrawInfo info) => isSky(info);
-        public void DrawContents(Draw.DrawInfo inner) => drawContents(inner);
+        public virtual void DrawContents(Draw.DrawInfo inner) => drawContents(inner);
 
-        public void DrawPortalStencil(StencilPass pass)
+        public virtual void DrawPortalStencil(StencilPass pass)
         {
             if (_primitives is null)
             {

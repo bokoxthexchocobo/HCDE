@@ -136,7 +136,7 @@ public class VmHardwarePortalStencil1532SliceTests
         bool depth = true, IReadOnlyList<Portals.Boundary>? lines = null)
         => new(new(name, bounds, lines ?? [new(1, 4)], depth, false, 0), host, _ => true, _ => { });
 
-    private sealed class Recorder : Portals.FrameHost, Portals.StencilHost
+    internal class Recorder : Portals.FrameHost, Portals.StencilHost
     {
         public bool PortalsEnabled { get; set; } = true;
         public bool IsVulkan { get; init; }

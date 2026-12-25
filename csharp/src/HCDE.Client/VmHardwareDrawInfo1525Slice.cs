@@ -47,6 +47,8 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
         public Projection.Point PathEnd { get; init; }
         public bool ShowViewer { get; init; }
         public object? ViewActor { get; init; }
+        public int ExtraLight { get; init; }
+        public double TicFraction { get; init; }
     }
     public sealed record Settings(int ViewHeight, int FogMode, bool BandedSoftwareLight, int ShadowMapFilter,
         double ViewWindow, double Visibility, int MapLightMode, int LightMode);

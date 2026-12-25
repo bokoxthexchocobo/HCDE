@@ -13,9 +13,10 @@ namespace HCDE.Client.Tests;
 public class VmHardwareBspTraversal1524SliceTests
 {
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void FarNodeBehindClipperIsVisitedOnlyWhenSeen(bool seen)
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void FarNodeBehindClipperIsVisitedOnlyWhenSeen(bool seen, bool portalCoverage)
     {
         var clip = new Clip();
         clip.Add(0, uint.MaxValue);
@@ -28,9 +29,20 @@ public class VmHardwareBspTraversal1524SliceTests
         node.Children[1] = new() { Index = 1, IsSubsector = true };
         node.Bbox[0] = [2, -2, 8, 12];
         Traversal.Scene scene = new([node], [new(far, default), new(near, default)], [seen], []);
+        if (portalCoverage)
+        {
+            scene = scene with
+            {
+                PortalCoverage = new()
+                {
+                    Nodes = [VmHardwarePlanePortals1534Slice.Seen],
+                    Subsectors = [VmHardwarePlanePortals1534Slice.Seen, 0]
+                }
+            };
+        }
         traversal.RenderBsp(scene, new() { Index = 0 }, Fixture.View, new(), Fixture.Options, false);
         Assert.True(near.Section.Processed);
-        Assert.Equal(seen, far.Section.Processed);
+        Assert.Equal(seen || portalCoverage, far.Section.Processed);
     }
 
     [Fact]
