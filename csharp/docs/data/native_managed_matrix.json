@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 355751
+    "managedCSharpLoc": 356016
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 177652,
+    "convertedThisRunNative": 177936,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 212819,
+    "convertedThisRunManaged": 213084,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 311220,
+    "remainingNative": 310936,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 196179,
+    "convertedBehaviorNative": 196463,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 196866,
-    "convertedBehaviorManaged": 222490,
+    "combinedBehaviorNative": 197150,
+    "convertedBehaviorManaged": 222755,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -58441,8 +58441,133 @@
           }
         ],
         "nativeLoc": 233,
-        "managedLoc": 273,
+        "managedLoc": 290,
         "conversionManagedCommit": "26c38c7fb57e09866a32c1dea869319788e36edb"
+      },
+      {
+        "name": "hardware-draw-list-wall-sorting-chunk1530",
+        "bucket": "conversion",
+        "note": "Port wall intersections, fog-boundary ordering, sprite splitting, stable sprite depth ordering and recursive sorting.",
+        "auditSeams": "Extends the managed draw-list node pool and plane partitioning. The host supplies vertex regeneration and buffer capabilities. The wall seam copies texture U to the lightmap as the native code does. Live renderer integration remains unverified.",
+        "auditRationale": "Eight complete function ports in hw_drawlist.cpp. Credited spans omit comment-only lines and the unused native lightmap intermediate.",
+        "auditUncreditedRangeCheck": "Checked hw_drawlist.cpp 382-708 before insertion.",
+        "auditPaddingReview": "CalcIntersectionVertex(HWWall) maps to hw_drawlist.cpp 382-389; HWDrawList::SortWallIntoWall maps to hw_drawlist.cpp 391-427; HWDrawList::SortWallIntoWall maps to hw_drawlist.cpp 429-461; CalcIntersectionVertex(HWSprite) maps to hw_drawlist.cpp 474-481; HWDrawList::SortSpriteIntoWall maps to hw_drawlist.cpp 483-518; HWDrawList::SortSpriteIntoWall maps to hw_drawlist.cpp 520-521; HWDrawList::SortSpriteIntoWall maps to hw_drawlist.cpp 523-574; HWDrawList::CompareSprites maps to hw_drawlist.cpp 583-591; HWDrawList::SortSpriteList maps to hw_drawlist.cpp 598-622; HWDrawList::DoSort maps to hw_drawlist.cpp 629-695; HWDrawList::Sort maps to hw_drawlist.cpp 702-708",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareDrawList1530Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "CalcIntersectionVertex(HWWall)",
+            "start": 382,
+            "end": 389,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.CrossingWallSplitsHeightsLineFractionAndTextureSeam"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::SortWallIntoWall",
+            "start": 391,
+            "end": 427,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.CrossingWallSplitsHeightsLineFractionAndTextureSeam",
+              "VmHardwareDrawList1530SliceTests.CoplanarFogBoundaryAndOrdinaryGeometryUseDifferentBranches"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::SortWallIntoWall",
+            "start": 429,
+            "end": 461,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.CrossingWallSplitsHeightsLineFractionAndTextureSeam",
+              "VmHardwareDrawList1530SliceTests.CoplanarFogBoundaryAndOrdinaryGeometryUseDifferentBranches"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "CalcIntersectionVertex(HWSprite)",
+            "start": 474,
+            "end": 481,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.CrossingSpriteSplitsUAndUpdatesVerticesForBufferMode"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::SortSpriteIntoWall",
+            "start": 483,
+            "end": 518,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.CrossingSpriteSplitsUAndUpdatesVerticesForBufferMode",
+              "VmHardwareDrawList1530SliceTests.UnsplittableSpriteUsesCenterSide"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::SortSpriteIntoWall",
+            "start": 520,
+            "end": 521,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.UnsplittableSpriteUsesCenterSide"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::SortSpriteIntoWall",
+            "start": 523,
+            "end": 574,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.CrossingSpriteSplitsUAndUpdatesVerticesForBufferMode",
+              "VmHardwareDrawList1530SliceTests.UnsplittableSpriteUsesCenterSide",
+              "VmHardwareDrawList1530SliceTests.CoplanarFogBoundaryAndOrdinaryGeometryUseDifferentBranches"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::CompareSprites",
+            "start": 583,
+            "end": 591,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.SpriteOrderingUsesDepthThenCompatibilityIndexAndStableTies"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::SortSpriteList",
+            "start": 598,
+            "end": 622,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.SpriteOrderingUsesDepthThenCompatibilityIndexAndStableTies"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::DoSort",
+            "start": 629,
+            "end": 695,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.RecursiveSortUsesPlaneFirstThenWallAndSpriteLeaves",
+              "VmHardwareDrawList1530SliceTests.CoplanarFogBoundaryAndOrdinaryGeometryUseDifferentBranches",
+              "VmHardwareDrawList1530SliceTests.SpriteOrderingUsesDepthThenCompatibilityIndexAndStableTies"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+            "symbol": "HWDrawList::Sort",
+            "start": 702,
+            "end": 708,
+            "tests": [
+              "VmHardwareDrawList1530SliceTests.RecursiveSortUsesPlaneFirstThenWallAndSpriteLeaves",
+              "VmHardwareDrawList1530SliceTests.CrossingWallSplitsHeightsLineFractionAndTextureSeam",
+              "VmHardwareDrawList1530SliceTests.SpriteOrderingUsesDepthThenCompatibilityIndexAndStableTies"
+            ]
+          }
+        ],
+        "nativeLoc": 284,
+        "managedLoc": 248,
+        "conversionManagedCommit": "d1bcc384f5b2e2f69a2110cb1d454ec80cfb88cc"
       }
     ],
     "behaviorNativeChecksum": 508086,
