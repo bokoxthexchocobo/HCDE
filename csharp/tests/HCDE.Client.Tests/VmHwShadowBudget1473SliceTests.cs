@@ -91,9 +91,26 @@ public class VmHwShadowBudget1473SliceTests
         Assert.Equal((90, 90, 0), (map.BudgetHardCap, map.BudgetRuntimeCap, map.BudgetAdaptiveEnabled));
     }
 
+    [Fact]
+    public void ProfileCallbackRunsBeforeCapabilityCapsReadLiveSettings()
+    {
+        var map = new VmShadowMap1265 { Enabled = true, Quality = 512, MaxLights = 10 };
+        var profile = new Profile
+        {
+            OnWrite = _ =>
+            {
+                map.SetQuality(4096);
+                map.SetMaxLights(900);
+            }
+        };
+        new Budget(map, profile).Apply(new() { ShadowProfile = 3 }, Supported with { MaxTextureSize = 1024 });
+        Assert.Equal((1024, 512, 512), (map.Quality, map.MaxLights, map.BudgetRuntimeCap));
+    }
+
     private sealed class Profile : Budget.ProfileSettings
     {
         private int _value;
+        public Action<int>? OnWrite { get; init; }
         public List<int> Writes { get; } = [];
         public int ShadowProfile
         {
@@ -102,6 +119,7 @@ public class VmHwShadowBudget1473SliceTests
             {
                 _value = value;
                 Writes.Add(value);
+                OnWrite?.Invoke(value);
             }
         }
     }

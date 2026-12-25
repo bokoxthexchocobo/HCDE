@@ -15,3 +15,5 @@ The host supplies device capabilities, the profile callback, and upload
 measurements. Live GPU integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit verified profile overrides run before hardware caps read the live settings, including when the profile callback rewrites shadow quality and the manual light limit. Added a regression test for that ordering.
