@@ -1,0 +1,58 @@
+[
+  {
+    "name": "software-opaque-bsp-visibility-chunk1498",
+    "bucket": "conversion",
+    "note": "Port BSP bounds visibility, near-first traversal, scene state reset and clip initialization.",
+    "auditSeams": "Uses managed map loader BSP nodes. The host supplies the horizontal clip query and subsector rendering. Live renderer integration remains unverified.",
+    "auditRationale": "Four complete previously uncredited BSP and scene functions from r_opaque_pass.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 332-869 before tally insertion.",
+    "auditPaddingReview": "CheckBBox maps to r_opaque_pass.cpp 332-433; RenderScene maps to r_opaque_pass.cpp 812-830; RenderBSPNode maps to r_opaque_pass.cpp 838-863; ClearClip maps to r_opaque_pass.cpp 865-869",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwOpaqueBsp1498Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::CheckBBox",
+        "start": 332,
+        "end": 433,
+        "tests": [
+          "VmSwOpaqueBsp1498SliceTests.BoundingBoxProjectsHalfOpenScreenRangeAndMirrorsItsCorners",
+          "VmSwOpaqueBsp1498SliceTests.ViewInsideBoxBypassesClipperAndBoxBehindViewIsRejected"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::RenderScene",
+        "start": 812,
+        "end": 830,
+        "tests": [
+          "VmSwOpaqueBsp1498SliceTests.SceneVisitsNearChildBeforeCheckingFarVisibilityAndResetsSectorTracking",
+          "VmSwOpaqueBsp1498SliceTests.NodelessSceneRendersFirstSubsectorAndClearsOnlyActiveClipColumns"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::RenderBSPNode",
+        "start": 838,
+        "end": 863,
+        "tests": [
+          "VmSwOpaqueBsp1498SliceTests.SceneVisitsNearChildBeforeCheckingFarVisibilityAndResetsSectorTracking",
+          "VmSwOpaqueBsp1498SliceTests.NodelessSceneRendersFirstSubsectorAndClearsOnlyActiveClipColumns"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::ClearClip",
+        "start": 865,
+        "end": 869,
+        "tests": [
+          "VmSwOpaqueBsp1498SliceTests.NodelessSceneRendersFirstSubsectorAndClearsOnlyActiveClipColumns"
+        ]
+      }
+    ],
+    "nativeLoc": 152,
+    "managedLoc": 151,
+    "conversionManagedCommit": "fde4b43734187af8107bd070c4066e4075e94734"
+  }
+]
