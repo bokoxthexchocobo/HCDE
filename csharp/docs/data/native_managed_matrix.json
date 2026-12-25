@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 351709
+    "managedCSharpLoc": 351834
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 172562,
+    "convertedThisRunNative": 172790,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 208777,
+    "convertedThisRunManaged": 208902,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 316310,
+    "remainingNative": 316082,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 191089,
+    "convertedBehaviorNative": 191317,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 191776,
-    "convertedBehaviorManaged": 218448,
+    "combinedBehaviorNative": 192004,
+    "convertedBehaviorManaged": 218573,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56814,6 +56814,63 @@
         "nativeLoc": 274,
         "managedLoc": 147,
         "conversionManagedCommit": "743787d0799e7a874fdea43853539ad5037c531d"
+      },
+      {
+        "name": "software-paletted-subtractive-columns-chunk1504",
+        "bucket": "conversion",
+        "note": "Port clamped subtractive wall and filled sprite column blending in both directions and both palette modes.",
+        "auditSeams": "The caller supplies framebuffer, palette, and blend tables. The wall path calls the managed dynamic light helper. Live renderer integration remains unverified.",
+        "auditRationale": "Four complete previously uncredited functions in r_draw_pal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 357-487 and 964-1062 before tally insertion.",
+        "auditPaddingReview": "DrawWallColumn<DrawWallModeSubClamp> maps to r_draw_pal.cpp 357-421; DrawWallColumn<DrawWallModeRevSubClamp> maps to r_draw_pal.cpp 423-487; FillSubClampColumn maps to r_draw_pal.cpp 964-1012; FillRevSubClampColumn maps to r_draw_pal.cpp 1014-1062",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalSubtractColumns1504Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawWallColumn<DrawWallModeSubClamp>",
+            "start": 357,
+            "end": 421,
+            "tests": [
+              "VmSwPalSubtractColumns1504SliceTests.PackedWallModesUseOppositeOperandsAndLeaveTransparentPixelsAlone",
+              "VmSwPalSubtractColumns1504SliceTests.PaletteWallSubtractUsesLitForegroundAndNativeRgbOperandOrder"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawWallColumn<DrawWallModeRevSubClamp>",
+            "start": 423,
+            "end": 487,
+            "tests": [
+              "VmSwPalSubtractColumns1504SliceTests.PackedWallModesUseOppositeOperandsAndLeaveTransparentPixelsAlone",
+              "VmSwPalSubtractColumns1504SliceTests.PaletteWallSubtractUsesLitForegroundAndNativeRgbOperandOrder"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::FillSubClampColumn",
+            "start": 964,
+            "end": 1012,
+            "tests": [
+              "VmSwPalSubtractColumns1504SliceTests.PackedFillUsesPreparedSourceWithoutAddingWallCarryBits",
+              "VmSwPalSubtractColumns1504SliceTests.RgbFillAppliesBothAlphaWeightsAndNativeGreenBlueLayout"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::FillRevSubClampColumn",
+            "start": 1014,
+            "end": 1062,
+            "tests": [
+              "VmSwPalSubtractColumns1504SliceTests.PackedFillUsesPreparedSourceWithoutAddingWallCarryBits",
+              "VmSwPalSubtractColumns1504SliceTests.RgbFillAppliesBothAlphaWeightsAndNativeGreenBlueLayout"
+            ]
+          }
+        ],
+        "nativeLoc": 228,
+        "managedLoc": 125,
+        "conversionManagedCommit": "37d7a5664e1fe9a6097177bfe0e91b344597c35f"
       }
     ],
     "behaviorNativeChecksum": 508086,
