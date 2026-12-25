@@ -1,0 +1,202 @@
+[
+  {
+    "name": "hardware-weapon-geometry-targeter-chunk1544",
+    "bucket": "conversion",
+    "note": "Port weapon quad projection and hardware targeter submission.",
+    "auditSeams": "The host supplies frame and texture lookup, vertical adjustment, network timing, and vertex-buffer submission. The earlier bob slice initializes the shared current and previous corner buffers. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete functions from hw_weapon.cpp. Credit omits comment-only lines and the disabled offscreen check.",
+    "auditUncreditedRangeCheck": "Checked hw_weapon.cpp 498-672 and 909-948 before insertion.",
+    "auditPaddingReview": "HUDSprite::GetWeaponRect maps to hw_weapon.cpp 498-505; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 507-519; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 521-526; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 529-533; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 535-536; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 538-540; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 544-563; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 566-579; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 581-596; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 598-609; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 612-622; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 624-647; HUDSprite::GetWeaponRect maps to hw_weapon.cpp 662-672; HWDrawInfo::PrepareTargeterSprites maps to hw_weapon.cpp 909-914; HWDrawInfo::PrepareTargeterSprites maps to hw_weapon.cpp 916-934; HWDrawInfo::PrepareTargeterSprites maps to hw_weapon.cpp 936-948",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareWeaponGeometry1544Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 498,
+        "end": 505,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 507,
+        "end": 519,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 521,
+        "end": 526,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 529,
+        "end": 533,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 535,
+        "end": 536,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 538,
+        "end": 540,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 544,
+        "end": 563,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 566,
+        "end": 579,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 581,
+        "end": 596,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 598,
+        "end": 609,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 612,
+        "end": 622,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 624,
+        "end": 647,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HUDSprite::GetWeaponRect",
+        "start": 662,
+        "end": 672,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.MirroredFrameAndFlipCancelUvReversalAndFlipCoordinateCorrection",
+          "VmHardwareWeaponGeometry1544SliceTests.RotationStoresCurrentCornersBeforePassingInterpolatedVerticesToHost",
+          "VmHardwareWeaponGeometry1544SliceTests.DegenerateScaleUpdatesCurrentCornersWithoutAllocatingVertices",
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PrepareTargeterSprites",
+        "start": 909,
+        "end": 914,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PrepareTargeterSprites",
+        "start": 916,
+        "end": 934,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_weapon.cpp",
+        "symbol": "HWDrawInfo::PrepareTargeterSprites",
+        "start": 936,
+        "end": 948,
+        "tests": [
+          "VmHardwareWeaponGeometry1544SliceTests.TargeterSkipsCenterWithCrosshairAndSubmitsOnlyValidVisibleLayers"
+        ]
+      }
+    ],
+    "nativeLoc": 183,
+    "managedLoc": 153,
+    "conversionManagedCommit": "19c67fa80612c8ffbd5410cda8ee4129675934d6"
+  }
+]
