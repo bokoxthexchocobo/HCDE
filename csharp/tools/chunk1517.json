@@ -1,0 +1,39 @@
+[
+  {
+    "name": "software-truecolor-fuzz-columns-chunk1517",
+    "bucket": "conversion",
+    "note": "Port scaled and unscaled truecolor fuzz, including the classic neighbor sampling path.",
+    "auditSeams": "The caller supplies framebuffer bounds, shade or neighbor offsets, and shared phase. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete previously uncredited functions in r_draw_rgba.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_rgba.cpp 240-414 before tally insertion.",
+    "auditPaddingReview": "DrawScaledFuzzColumn maps to r_draw_rgba.cpp 240-284; DrawUnscaledFuzzColumn maps to r_draw_rgba.cpp 288-413",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwTruecolorFuzz1517Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "SWTruecolorDrawers::DrawScaledFuzzColumn",
+        "start": 240,
+        "end": 284,
+        "tests": [
+          "VmSwTruecolorFuzz1517SliceTests.ScaledFuzzUsesViewHeightAndXPhaseWithOpaqueOutput"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+        "symbol": "SWTruecolorDrawers::DrawUnscaledFuzzColumn",
+        "start": 288,
+        "end": 413,
+        "tests": [
+          "VmSwTruecolorFuzz1517SliceTests.UnscaledFuzzClipsRowsAndWrapsShadeOffsetsFromTheSuppliedPhase",
+          "VmSwTruecolorFuzz1517SliceTests.ClassicFuzzUsesLiveNeighborReadsAndThreeQuarterBrightness",
+          "VmSwTruecolorFuzz1517SliceTests.EmptyClippedRangeRequiresNoPatternOrFramebuffer"
+        ]
+      }
+    ],
+    "nativeLoc": 171,
+    "managedLoc": 91,
+    "conversionManagedCommit": "810db52abc53d5da64124b12b5256e09a73fb77d"
+  }
+]

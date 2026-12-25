@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 175087,
+  "convertedThisRunNative": 175258,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 210150,
+  "convertedThisRunManaged": 210241,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 313785,
+  "remainingNative": 313614,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 193614,
+  "convertedBehaviorNative": 193785,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 194301,
-  "convertedBehaviorManaged": 219821,
+  "combinedBehaviorNative": 194472,
+  "convertedBehaviorManaged": 219912,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -57404,6 +57404,43 @@
       "nativeLoc": 258,
       "managedLoc": 156,
       "conversionManagedCommit": "a9b792a919781ef08ff18c8993093c96b7ed294a"
+    },
+    {
+      "name": "software-truecolor-fuzz-columns-chunk1517",
+      "bucket": "conversion",
+      "note": "Port scaled and unscaled truecolor fuzz, including the classic neighbor sampling path.",
+      "auditSeams": "The caller supplies framebuffer bounds, shade or neighbor offsets, and shared phase. Live renderer integration remains unverified.",
+      "auditRationale": "Two complete previously uncredited functions in r_draw_rgba.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_draw_rgba.cpp 240-414 before tally insertion.",
+      "auditPaddingReview": "DrawScaledFuzzColumn maps to r_draw_rgba.cpp 240-284; DrawUnscaledFuzzColumn maps to r_draw_rgba.cpp 288-413",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwTruecolorFuzz1517Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+          "symbol": "SWTruecolorDrawers::DrawScaledFuzzColumn",
+          "start": 240,
+          "end": 284,
+          "tests": [
+            "VmSwTruecolorFuzz1517SliceTests.ScaledFuzzUsesViewHeightAndXPhaseWithOpaqueOutput"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+          "symbol": "SWTruecolorDrawers::DrawUnscaledFuzzColumn",
+          "start": 288,
+          "end": 413,
+          "tests": [
+            "VmSwTruecolorFuzz1517SliceTests.UnscaledFuzzClipsRowsAndWrapsShadeOffsetsFromTheSuppliedPhase",
+            "VmSwTruecolorFuzz1517SliceTests.ClassicFuzzUsesLiveNeighborReadsAndThreeQuarterBrightness",
+            "VmSwTruecolorFuzz1517SliceTests.EmptyClippedRangeRequiresNoPatternOrFramebuffer"
+          ]
+        }
+      ],
+      "nativeLoc": 171,
+      "managedLoc": 91,
+      "conversionManagedCommit": "810db52abc53d5da64124b12b5256e09a73fb77d"
     }
   ],
   "behaviorNativeChecksum": 508086,
