@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 352719
+    "managedCSharpLoc": 352803
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 174441,
+    "convertedThisRunNative": 174608,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 209787,
+    "convertedThisRunManaged": 209871,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 314431,
+    "remainingNative": 314264,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 192968,
+    "convertedBehaviorNative": 193135,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 193655,
-    "convertedBehaviorManaged": 219458,
+    "combinedBehaviorNative": 193822,
+    "convertedBehaviorManaged": 219542,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57278,6 +57278,43 @@
         "nativeLoc": 167,
         "managedLoc": 84,
         "conversionManagedCommit": "888f4d453446e33e27e02314e4b301294a5d2268"
+      },
+      {
+        "name": "software-paletted-additive-and-solid-spans-chunk1514",
+        "bucket": "conversion",
+        "note": "Port unmasked additive spans and solid fills, with packed saturation and weighted RGB palette lookup.",
+        "auditSeams": "Uses managed span sampling and lighting. The caller supplies framebuffer, texture and blend tables. Live renderer integration remains unverified.",
+        "auditRationale": "Two complete previously uncredited functions from r_draw_pal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2367-2507 and 2677-2702 before tally insertion.",
+        "auditPaddingReview": "DrawSpanAddClamp maps to r_draw_pal.cpp 2367-2507; FillSpan maps to r_draw_pal.cpp 2677-2702",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalAdditiveSpans1514Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawSpanAddClamp",
+            "start": 2367,
+            "end": 2507,
+            "tests": [
+              "VmSwPalAdditiveSpans1514SliceTests.PackedAddSaturatesAndProcessesSourceIndexZero",
+              "VmSwPalAdditiveSpans1514SliceTests.RgbAddUsesWeightedPaletteChannelsForTheWholeSpan",
+              "VmSwPalAdditiveSpans1514SliceTests.PackedAddUsesDynamicallyLitPaletteEntryBeforeBlendLookup"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::FillSpan",
+            "start": 2677,
+            "end": 2702,
+            "tests": [
+              "VmSwPalAdditiveSpans1514SliceTests.SolidFillUsesInclusiveBoundsAndAllowsEmptyRanges"
+            ]
+          }
+        ],
+        "nativeLoc": 167,
+        "managedLoc": 84,
+        "conversionManagedCommit": "feb2fc9ac78121355849e76346126a8f3e31f1ac"
       }
     ],
     "behaviorNativeChecksum": 508086,

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "software-paletted-additive-and-solid-spans-chunk1514",
+    "bucket": "conversion",
+    "note": "Port unmasked additive spans and solid fills, with packed saturation and weighted RGB palette lookup.",
+    "auditSeams": "Uses managed span sampling and lighting. The caller supplies framebuffer, texture and blend tables. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete previously uncredited functions from r_draw_pal.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2367-2507 and 2677-2702 before tally insertion.",
+    "auditPaddingReview": "DrawSpanAddClamp maps to r_draw_pal.cpp 2367-2507; FillSpan maps to r_draw_pal.cpp 2677-2702",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwPalAdditiveSpans1514Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawSpanAddClamp",
+        "start": 2367,
+        "end": 2507,
+        "tests": [
+          "VmSwPalAdditiveSpans1514SliceTests.PackedAddSaturatesAndProcessesSourceIndexZero",
+          "VmSwPalAdditiveSpans1514SliceTests.RgbAddUsesWeightedPaletteChannelsForTheWholeSpan",
+          "VmSwPalAdditiveSpans1514SliceTests.PackedAddUsesDynamicallyLitPaletteEntryBeforeBlendLookup"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::FillSpan",
+        "start": 2677,
+        "end": 2702,
+        "tests": [
+          "VmSwPalAdditiveSpans1514SliceTests.SolidFillUsesInclusiveBoundsAndAllowsEmptyRanges"
+        ]
+      }
+    ],
+    "nativeLoc": 167,
+    "managedLoc": 84,
+    "conversionManagedCommit": "feb2fc9ac78121355849e76346126a8f3e31f1ac"
+  }
+]
