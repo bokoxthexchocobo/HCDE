@@ -1,0 +1,92 @@
+[
+  {
+    "name": "hardware-bsp-traversal-worker-chunk1524",
+    "bucket": "conversion",
+    "note": "Port BSP traversal, orthographic traversal, render work publication, worker dispatch and post-join sight checks.",
+    "auditSeams": "Uses managed BSP nodes, clippers, fake sectors, and subsector dispatch. Drawing, portal destinations, and sight queries use the renderer host. Live renderer integration remains unverified.",
+    "auditRationale": "Eight complete functions from one hardware BSP translation unit.",
+    "auditUncreditedRangeCheck": "Checked hw_bsp.cpp 57-62, 98-128, 133-238, and 969-1088 before insertion.",
+    "auditPaddingReview": "ClearDitherTargets maps to hw_bsp.cpp 57-62; RenderJobQueue::AddJob maps to hw_bsp.cpp 98-110; RenderJobQueue::GetJob maps to hw_bsp.cpp 112-122; RenderJobQueue::ReleaseAll maps to hw_bsp.cpp 124-128; HWDrawInfo::WorkerThread maps to hw_bsp.cpp 133-238; HWDrawInfo::RenderBSPNode maps to hw_bsp.cpp 969-1007; HWDrawInfo::RenderOrthoNoFog maps to hw_bsp.cpp 1010-1028; HWDrawInfo::RenderBSP maps to hw_bsp.cpp 1030-1088",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareBspTraversal1524Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "ClearDitherTargets",
+        "start": 57,
+        "end": 62,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.WorkerDrainsBeforeSightChecksAndReusesQueueForAnotherPass"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "RenderJobQueue::AddJob",
+        "start": 98,
+        "end": 110,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.WorkerDrainsBeforeSightChecksAndReusesQueueForAnotherPass"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "RenderJobQueue::GetJob",
+        "start": 112,
+        "end": 122,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.WorkerDrainsBeforeSightChecksAndReusesQueueForAnotherPass"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "RenderJobQueue::ReleaseAll",
+        "start": 124,
+        "end": 128,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.WorkerDrainsBeforeSightChecksAndReusesQueueForAnotherPass"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::WorkerThread",
+        "start": 133,
+        "end": 238,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.WorkerDrainsBeforeSightChecksAndReusesQueueForAnotherPass",
+          "VmHardwareBspTraversal1524SliceTests.WorkerDispatchesParticlesAndUsesFlatPortalDestinationForOneSidedWall"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::RenderBSPNode",
+        "start": 969,
+        "end": 1007,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.FarNodeBehindClipperIsVisitedOnlyWhenSeen"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::RenderOrthoNoFog",
+        "start": 1010,
+        "end": 1028,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.OrthographicNoFogIncludesTouchingBoundsAndUsesOffsetPosition"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::RenderBSP",
+        "start": 1030,
+        "end": 1088,
+        "tests": [
+          "VmHardwareBspTraversal1524SliceTests.WorkerDrainsBeforeSightChecksAndReusesQueueForAnotherPass"
+        ]
+      }
+    ],
+    "nativeLoc": 258,
+    "managedLoc": 295,
+    "conversionManagedCommit": "e95ee0a02b398b9b90d1e2cc1c6e4e9b585ef06e"
+  }
+]

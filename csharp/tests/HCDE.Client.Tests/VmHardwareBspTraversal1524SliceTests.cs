@@ -51,6 +51,28 @@ public class VmHardwareBspTraversal1524SliceTests
     }
 
     [Fact]
+    public void WorkerDispatchesParticlesAndUsesFlatPortalDestinationForOneSidedWall()
+    {
+        var fixture = new Fixture.Recorder();
+        var sub = Fixture.CreateSub();
+        var segment = sub.Walls.Segments[0].Segment;
+        var portalSegment = segment with { Line = new(true) };
+        var destination = segment.Front with { Id = 2 };
+        var host = new Recorder { PortalDestination = destination };
+        sub = sub with
+        {
+            Walls = new([new(portalSegment, true)], false),
+            ParticleHead = 0
+        };
+        var traversal = Create(fixture, host, new());
+        Traversal.Scene scene = new([], [new(sub, default)], [], [new(new(2, 0, 0))]);
+        traversal.RenderBsp(scene, default, Fixture.View with { Multithread = true }, new(), Fixture.Options, false);
+        Assert.Equal((2d, false), Assert.Single(fixture.Particles));
+        Assert.Same(destination, host.LastBack);
+        Assert.Equal(8u, sub.Sector!.Things.Touching[0].ValidCount);
+    }
+
+    [Fact]
     public void WorkerDrainsBeforeSightChecksAndReusesQueueForAnotherPass()
     {
         var host = new Recorder();
@@ -85,11 +107,14 @@ public class VmHardwareBspTraversal1524SliceTests
     private sealed class Recorder : Traversal.Host
     {
         public List<string> Events { get; } = [];
+        public Fake.Sector? PortalDestination { get; init; }
+        public Fake.Sector? LastBack { get; private set; }
         public void SetTiming(Traversal.Timer timer, bool start) { }
-        public Fake.Sector? GetFrontSidePortalDestination(Lines.Segment segment) => null;
+        public Fake.Sector? GetFrontSidePortalDestination(Lines.Segment segment) => PortalDestination;
         public void ProcessWall(Lines.Segment segment, Fake.Sector front, Fake.Sector? back)
         {
             Assert.True(Traversal.IsWorkerThread);
+            LastBack = back;
             Events.Add("wall");
         }
         public void ProcessFlat(Sub.Section section, Fake.Sector front) => Events.Add("flat");
