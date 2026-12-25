@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 350657
+    "managedCSharpLoc": 350815
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 171133,
+    "convertedThisRunNative": 171334,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 207725,
+    "convertedThisRunManaged": 207883,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 317739,
+    "remainingNative": 317538,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 189660,
+    "convertedBehaviorNative": 189861,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 190347,
-    "convertedBehaviorManaged": 217396,
+    "combinedBehaviorNative": 190548,
+    "convertedBehaviorManaged": 217554,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56509,6 +56509,34 @@
         "nativeLoc": 233,
         "managedLoc": 201,
         "conversionManagedCommit": "1b7681e1f0358078c5aefad58254d3783c5bbe69"
+      },
+      {
+        "name": "software-fake-flat-height-transfers-chunk1497",
+        "bucket": "conversion",
+        "note": "Port software fake-flat clipping, underwater window detection, and plane, texture and lighting transfer.",
+        "auditSeams": "Uses the managed sector and surface representation. The caller supplies visible window clips and owns the underwater latch lifetime. Live renderer integration remains unverified.",
+        "auditRationale": "One complete previously uncredited function from r_opaque_pass.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 126-326 before tally insertion.",
+        "auditPaddingReview": "FakeFlat maps to r_opaque_pass.cpp 126-326.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwFakeFlat1497Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+            "symbol": "RenderOpaquePass::FakeFlat",
+            "start": 126,
+            "end": 326,
+            "tests": [
+              "VmSwFakeFlat1497SliceTests.VisibleWaterWindowLatchesUnderwaterAndTransfersTexturesAndLights",
+              "VmSwFakeFlat1497SliceTests.AboveCeilingUsesFlippedControlPlaneAndPreservesLightWhenRequested",
+              "VmSwFakeFlat1497SliceTests.RejectedClippedFloorOnlyPlaneKeepsGeometryAndTransfersUnderwaterColor"
+            ]
+          }
+        ],
+        "nativeLoc": 201,
+        "managedLoc": 158,
+        "conversionManagedCommit": "bbfe2461d11396ce5e5f457943fc9211c89aee1f"
       }
     ],
     "behaviorNativeChecksum": 508086,

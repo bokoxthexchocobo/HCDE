@@ -1,0 +1,30 @@
+[
+  {
+    "name": "software-fake-flat-height-transfers-chunk1497",
+    "bucket": "conversion",
+    "note": "Port software fake-flat clipping, underwater window detection, and plane, texture and lighting transfer.",
+    "auditSeams": "Uses the managed sector and surface representation. The caller supplies visible window clips and owns the underwater latch lifetime. Live renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function from r_opaque_pass.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 126-326 before tally insertion.",
+    "auditPaddingReview": "FakeFlat maps to r_opaque_pass.cpp 126-326.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwFakeFlat1497Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::FakeFlat",
+        "start": 126,
+        "end": 326,
+        "tests": [
+          "VmSwFakeFlat1497SliceTests.VisibleWaterWindowLatchesUnderwaterAndTransfersTexturesAndLights",
+          "VmSwFakeFlat1497SliceTests.AboveCeilingUsesFlippedControlPlaneAndPreservesLightWhenRequested",
+          "VmSwFakeFlat1497SliceTests.RejectedClippedFloorOnlyPlaneKeepsGeometryAndTransfersUnderwaterColor"
+        ]
+      }
+    ],
+    "nativeLoc": 201,
+    "managedLoc": 158,
+    "conversionManagedCommit": "bbfe2461d11396ce5e5f457943fc9211c89aee1f"
+  }
+]
