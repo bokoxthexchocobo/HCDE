@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 183293,
+  "convertedThisRunNative": 183520,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 218283,
+  "convertedThisRunManaged": 218468,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 305579,
+  "remainingNative": 305352,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 201820,
+  "convertedBehaviorNative": 202047,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 202507,
-  "convertedBehaviorManaged": 227954,
+  "combinedBehaviorNative": 202734,
+  "convertedBehaviorManaged": 228139,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -63703,6 +63703,261 @@
       "nativeLoc": 367,
       "managedLoc": 308,
       "conversionManagedCommit": "f7c3353df0fad43da69df2f6db5021b871685715"
+    },
+    {
+      "name": "hardware-postprocess-bloom-blur-chunk1554",
+      "bucket": "conversion",
+      "note": "Port hardware bloom and menu blur scheduling, target sizing, and Gaussian samples.",
+      "auditSeams": "The host executes typed passes using the existing shaders and supplies the exposure descriptor. Live GPU integration remains unverified.",
+      "auditRationale": "Six complete functions from hw_postprocess.cpp. Credit omits comment-only lines and a configuration assertion.",
+      "auditUncreditedRangeCheck": "Checked hw_postprocess.cpp 50-299 before insertion.",
+      "auditPaddingReview": "PPBloom::UpdateTextures maps to hw_postprocess.cpp 50-74; PPBloom::RenderBloom maps to hw_postprocess.cpp 76-77; PPBloom::RenderBloom maps to hw_postprocess.cpp 79-93; PPBloom::RenderBloom maps to hw_postprocess.cpp 95-108; PPBloom::RenderBloom maps to hw_postprocess.cpp 110-117; PPBloom::RenderBloom maps to hw_postprocess.cpp 119-128; PPBloom::RenderBloom maps to hw_postprocess.cpp 130-137; PPBloom::RenderBloom maps to hw_postprocess.cpp 139-151; PPBloom::RenderBloom maps to hw_postprocess.cpp 153-163; PPBloom::RenderBlur maps to hw_postprocess.cpp 165-166; PPBloom::RenderBlur maps to hw_postprocess.cpp 168-172; PPBloom::RenderBlur maps to hw_postprocess.cpp 174-175; PPBloom::RenderBlur maps to hw_postprocess.cpp 177-179; PPBloom::RenderBlur maps to hw_postprocess.cpp 181-188; PPBloom::RenderBlur maps to hw_postprocess.cpp 190-192; PPBloom::RenderBlur maps to hw_postprocess.cpp 194-205; PPBloom::RenderBlur maps to hw_postprocess.cpp 207-214; PPBloom::RenderBlur maps to hw_postprocess.cpp 216-225; PPBloom::RenderBlur maps to hw_postprocess.cpp 227-234; PPBloom::RenderBlur maps to hw_postprocess.cpp 236-248; PPBloom::RenderBlur maps to hw_postprocess.cpp 250-260; PPBloom::BlurStep maps to hw_postprocess.cpp 262-272; PPBloom::ComputeBlurGaussian maps to hw_postprocess.cpp 274-277; PPBloom::ComputeBlurSamples maps to hw_postprocess.cpp 279-299",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwarePostprocessBloom1554Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::UpdateTextures",
+          "start": 50,
+          "end": 74,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 76,
+          "end": 77,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 79,
+          "end": 93,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 95,
+          "end": 108,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 110,
+          "end": 117,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 119,
+          "end": 128,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 130,
+          "end": 137,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 139,
+          "end": 151,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBloom",
+          "start": 153,
+          "end": 163,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 165,
+          "end": 166,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 168,
+          "end": 172,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 174,
+          "end": 175,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 177,
+          "end": 179,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 181,
+          "end": 188,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 190,
+          "end": 192,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 194,
+          "end": 205,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 207,
+          "end": 214,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 216,
+          "end": 225,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 227,
+          "end": 234,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 236,
+          "end": 248,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::RenderBlur",
+          "start": 250,
+          "end": 260,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport",
+            "VmHardwarePostprocessBloom1554SliceTests.EffectsSkipDisabledViewsAndResizeOnlyWhenSceneDimensionsChange"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::BlurStep",
+          "start": 262,
+          "end": 272,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.BloomExtractsExposureThenBlursFourLevelsAndAddsToScene",
+            "VmHardwarePostprocessBloom1554SliceTests.MenuBlurUsesThreeLevelsAndGameInfoFallbackWithScreenViewport"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::ComputeBlurGaussian",
+          "start": 274,
+          "end": 277,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.GaussianSamplesAreNormalizedSymmetricAndOrdered"
+          ]
+        },
+        {
+          "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+          "symbol": "PPBloom::ComputeBlurSamples",
+          "start": 279,
+          "end": 299,
+          "tests": [
+            "VmHardwarePostprocessBloom1554SliceTests.GaussianSamplesAreNormalizedSymmetricAndOrdered"
+          ]
+        }
+      ],
+      "nativeLoc": 227,
+      "managedLoc": 185,
+      "conversionManagedCommit": "99887b05e1752018e2d6dbd40ecf4a9e0016f2b9"
     }
   ],
   "behaviorNativeChecksum": 508086,
