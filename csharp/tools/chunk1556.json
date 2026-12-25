@@ -1,0 +1,165 @@
+[
+  {
+    "name": "hardware-postprocess-lighting-chunk1556",
+    "bucket": "conversion",
+    "note": "Port fixed colormaps, palette tone mapping, and screen-space ambient occlusion.",
+    "auditSeams": "Reuses managed palette matching and pass descriptors. The host executes shader passes. Ambient noise uses a seeded canonical double distribution matching libstdc++. Live GPU integration remains unverified.",
+    "auditRationale": "Seven complete functions from hw_postprocess.cpp. Credit omits comment-only lines.",
+    "auditUncreditedRangeCheck": "Checked hw_postprocess.cpp 535-853 before insertion.",
+    "auditPaddingReview": "PPColormap::Render maps to hw_postprocess.cpp 535-568; PPTonemap::UpdateTextures maps to hw_postprocess.cpp 572-573; PPTonemap::UpdateTextures maps to hw_postprocess.cpp 575-599; PPTonemap::Render maps to hw_postprocess.cpp 601-636; PPAmbientOcclusion::PPAmbientOcclusion maps to hw_postprocess.cpp 640-641; PPAmbientOcclusion::PPAmbientOcclusion maps to hw_postprocess.cpp 643-668; PPAmbientOcclusion::CreateShaders maps to hw_postprocess.cpp 670-674; PPAmbientOcclusion::CreateShaders maps to hw_postprocess.cpp 676-703; PPAmbientOcclusion::UpdateTextures maps to hw_postprocess.cpp 705-719; PPAmbientOcclusion::Render maps to hw_postprocess.cpp 721-735; PPAmbientOcclusion::Render maps to hw_postprocess.cpp 737-789; PPAmbientOcclusion::Render maps to hw_postprocess.cpp 791-800; PPAmbientOcclusion::Render maps to hw_postprocess.cpp 802-812; PPAmbientOcclusion::Render maps to hw_postprocess.cpp 814-834; PPAmbientOcclusion::Render maps to hw_postprocess.cpp 836-853",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwarePostprocessLighting1556Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPColormap::Render",
+        "start": 535,
+        "end": 568,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.ColormapSkipsIdentityFlashAndAppliesSpecialRange"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPTonemap::UpdateTextures",
+        "start": 572,
+        "end": 573,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.PaletteLutUsesNativeRgbPackingAndSurvivesLevelOverride"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPTonemap::UpdateTextures",
+        "start": 575,
+        "end": 599,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.PaletteLutUsesNativeRgbPackingAndSurvivesLevelOverride"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPTonemap::Render",
+        "start": 601,
+        "end": 636,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.PaletteLutUsesNativeRgbPackingAndSurvivesLevelOverride"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::PPAmbientOcclusion",
+        "start": 640,
+        "end": 641,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::PPAmbientOcclusion",
+        "start": 643,
+        "end": 668,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::CreateShaders",
+        "start": 670,
+        "end": 674,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::CreateShaders",
+        "start": 676,
+        "end": 703,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::UpdateTextures",
+        "start": 705,
+        "end": 719,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::Render",
+        "start": 721,
+        "end": 735,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::Render",
+        "start": 737,
+        "end": 789,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::Render",
+        "start": 791,
+        "end": 800,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::Render",
+        "start": 802,
+        "end": 812,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::Render",
+        "start": 814,
+        "end": 834,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/hwrenderer/postprocessing/hw_postprocess.cpp",
+        "symbol": "PPAmbientOcclusion::Render",
+        "start": 836,
+        "end": 853,
+        "tests": [
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientOcclusionBindsMultisampleInputsAndBlendsToSceneColor",
+          "VmHardwarePostprocessLighting1556SliceTests.AmbientDebugShowsNormalsWithoutBlurAndReusesTargets"
+        ]
+      }
+    ],
+    "nativeLoc": 301,
+    "managedLoc": 265,
+    "conversionManagedCommit": "618f3f9e21f1dd5bf1c098510c64db323481b4d1"
+  }
+]
