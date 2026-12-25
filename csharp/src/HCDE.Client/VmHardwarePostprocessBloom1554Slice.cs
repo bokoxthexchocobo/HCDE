@@ -9,7 +9,7 @@ public sealed class VmHardwarePostprocessBloom1554Slice(VmHardwarePostprocessBlo
     public enum Filter { Nearest, Linear }
     public enum Blend { Replace, Add, Alpha }
     public enum PixelFormat { Rgba16f, R32f, Rgba8, Rgba16Snorm, Rg16f }
-    public enum InputKind { Current, Texture, SceneDepth, SceneColor, SceneNormal, SceneFog }
+    public enum InputKind { Current, Texture, SceneDepth, SceneColor, SceneNormal, SceneFog, None }
 
     public sealed class Texture(int width, int height, PixelFormat format, ReadOnlyMemory<byte> data = default)
     {
@@ -21,16 +21,17 @@ public sealed class VmHardwarePostprocessBloom1554Slice(VmHardwarePostprocessBlo
 
     public readonly record struct Shader(string Path, string Defines = "", int Version = 330);
     public readonly record struct Input(InputKind Kind, Filter Filter, Texture? Texture = null, bool Repeat = false);
-    public readonly record struct Output(Texture? Texture, bool Next = false, bool SceneColor = false)
+    public readonly record struct Output(Texture? Texture, bool Next = false, bool SceneColor = false, bool ShadowMap = false)
     {
-        public bool Current => Texture is null && !Next && !SceneColor;
+        public bool Current => Texture is null && !Next && !SceneColor && !ShadowMap;
     }
 
     public abstract record Uniforms;
     public sealed record ExtractUniforms(Vector2 Scale, Vector2 Offset) : Uniforms;
     public sealed record BlurUniforms(ReadOnlyMemory<float> SampleWeights) : Uniforms;
     public sealed record Pass(Shader Shader, Viewport Viewport, Input First, Output Output,
-        Blend Blend = Blend.Replace, Uniforms? Uniforms = null, Input? Second = null, Input? Third = null);
+        Blend Blend = Blend.Replace, Uniforms? Uniforms = null, Input? Second = null, Input? Third = null,
+        IReadOnlyDictionary<int, Input>? AdditionalInputs = null, bool ShadowMapBuffers = false);
     public readonly record struct View(Vector2 SceneScale, Vector2 SceneOffset, Viewport SceneViewport, Viewport ScreenViewport);
     public readonly record struct BloomOptions(bool Enabled, bool DefaultColormap, bool SsaoDebug, float BlurAmount);
 
