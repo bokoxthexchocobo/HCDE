@@ -1,0 +1,236 @@
+[
+  {
+    "name": "hardware-floor-wall-blocks-chunk1552",
+    "bucket": "conversion",
+    "note": "Port 3D-floor side material selection, block shading, inverse sides, and clipping.",
+    "auditSeams": "Reuses managed wall texture, light-band splitting, and submission. Host resolves fog plane lighting and supplies scene flags. Live renderer integration remains unverified.",
+    "auditRationale": "Five complete functions from hw_walls.cpp. Credit omits comment-only lines.",
+    "auditUncreditedRangeCheck": "Checked hw_walls.cpp 1750-2111 before insertion.",
+    "auditPaddingReview": "HWWall::BuildFFBlock maps to hw_walls.cpp 1750-1776; HWWall::BuildFFBlock maps to hw_walls.cpp 1778-1780; HWWall::BuildFFBlock maps to hw_walls.cpp 1782-1884; HWWall::GetPlanePos maps to hw_walls.cpp 1893-1897; HWWall::InverseFloors maps to hw_walls.cpp 1904-1925; HWWall::InverseFloors maps to hw_walls.cpp 1927-1930; HWWall::InverseFloors maps to hw_walls.cpp 1932-1948; HWWall::ClipFFloors maps to hw_walls.cpp 1955-1977; HWWall::ClipFFloors maps to hw_walls.cpp 1981-1983; HWWall::ClipFFloors maps to hw_walls.cpp 1985-1986; HWWall::ClipFFloors maps to hw_walls.cpp 1988-1989; HWWall::ClipFFloors maps to hw_walls.cpp 1991-1998; HWWall::ClipFFloors maps to hw_walls.cpp 2002-2012; HWWall::ClipFFloors maps to hw_walls.cpp 2016-2019; HWWall::ClipFFloors maps to hw_walls.cpp 2021-2022; HWWall::DoFFloorBlocks maps to hw_walls.cpp 2029-2037; HWWall::DoFFloorBlocks maps to hw_walls.cpp 2040-2077; HWWall::DoFFloorBlocks maps to hw_walls.cpp 2079-2082; HWWall::DoFFloorBlocks maps to hw_walls.cpp 2084-2087; HWWall::DoFFloorBlocks maps to hw_walls.cpp 2090-2092; HWWall::DoFFloorBlocks maps to hw_walls.cpp 2094-2104; HWWall::DoFFloorBlocks maps to hw_walls.cpp 2106-2111",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareFloorWallBlocks1552Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::BuildFFBlock",
+        "start": 1750,
+        "end": 1776,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.BlockUsesSelectedMaterialAndOppositeSideLightmap",
+          "VmHardwareFloorWallBlocks1552SliceTests.FogBlockUsesPlaneLightAndIsSkippedInFullbright"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::BuildFFBlock",
+        "start": 1778,
+        "end": 1780,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.BlockUsesSelectedMaterialAndOppositeSideLightmap",
+          "VmHardwareFloorWallBlocks1552SliceTests.FogBlockUsesPlaneLightAndIsSkippedInFullbright"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::BuildFFBlock",
+        "start": 1782,
+        "end": 1884,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.BlockUsesSelectedMaterialAndOppositeSideLightmap",
+          "VmHardwareFloorWallBlocks1552SliceTests.FogBlockUsesPlaneLightAndIsSkippedInFullbright"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::GetPlanePos",
+        "start": 1893,
+        "end": 1897,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::InverseFloors",
+        "start": 1904,
+        "end": 1925,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::InverseFloors",
+        "start": 1927,
+        "end": 1930,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::InverseFloors",
+        "start": 1932,
+        "end": 1948,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 1955,
+        "end": 1977,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 1981,
+        "end": 1983,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 1985,
+        "end": 1986,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 1988,
+        "end": 1989,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 1991,
+        "end": 1998,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 2002,
+        "end": 2012,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 2016,
+        "end": 2019,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::ClipFFloors",
+        "start": 2021,
+        "end": 2022,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoFFloorBlocks",
+        "start": 2029,
+        "end": 2037,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoFFloorBlocks",
+        "start": 2040,
+        "end": 2077,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoFFloorBlocks",
+        "start": 2079,
+        "end": 2082,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoFFloorBlocks",
+        "start": 2084,
+        "end": 2087,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoFFloorBlocks",
+        "start": 2090,
+        "end": 2092,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoFFloorBlocks",
+        "start": 2094,
+        "end": 2104,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoFFloorBlocks",
+        "start": 2106,
+        "end": 2111,
+        "tests": [
+          "VmHardwareFloorWallBlocks1552SliceTests.MatchingLiquidFrontFloorRemovesOverlapLeavingTwoSpans",
+          "VmHardwareFloorWallBlocks1552SliceTests.InverseFloorsFillGapsAroundBackFloorAndIgnoreSoftwareOnlyVolume"
+        ]
+      }
+    ],
+    "nativeLoc": 311,
+    "managedLoc": 223,
+    "conversionManagedCommit": "42ec67e9727d24322177add6ff0ffe6ea972eb24"
+  }
+]
