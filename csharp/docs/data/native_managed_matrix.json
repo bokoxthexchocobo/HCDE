@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 353389
+    "managedCSharpLoc": 353537
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 175602,
+    "convertedThisRunNative": 175816,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 210457,
+    "convertedThisRunManaged": 210605,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 313270,
+    "remainingNative": 313056,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 194129,
+    "convertedBehaviorNative": 194343,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 194816,
-    "convertedBehaviorManaged": 220128,
+    "combinedBehaviorNative": 195030,
+    "convertedBehaviorManaged": 220276,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57553,6 +57553,61 @@
         "nativeLoc": 188,
         "managedLoc": 113,
         "conversionManagedCommit": "9b668c62f229a1277431de735d61a7d323dd4c89"
+      },
+      {
+        "name": "software-truecolor-particles-voxels-and-wall-columns-chunk1520",
+        "bucket": "conversion",
+        "note": "Port truecolor particle alpha blending, voxel column setup, and wall projection, mip selection and filtering.",
+        "auditSeams": "The caller supplies framebuffer and texture data. Hosts consume voxel and wall column requests and supply wall dynamic light state. Live renderer integration remains unverified.",
+        "auditRationale": "Four complete previously uncredited functions in r_draw_rgba.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_rgba.cpp 943-1164 before tally insertion.",
+        "auditPaddingReview": "DrawParticleColumn maps to r_draw_rgba.cpp 943-980; DrawVoxelBlocks maps to r_draw_rgba.cpp 984-1012; DrawWallColumns maps to r_draw_rgba.cpp 1016-1098; DrawWallColumn32 maps to r_draw_rgba.cpp 1100-1163",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwTruecolorGeometry1520Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawParticleColumn",
+            "start": 943,
+            "end": 980,
+            "tests": [
+              "VmSwTruecolorGeometry1520SliceTests.ParticleSamplesSelectedTextureColumnAndBlendsAtMidpoints"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawVoxelBlocks",
+            "start": 984,
+            "end": 1012,
+            "tests": [
+              "VmSwTruecolorGeometry1520SliceTests.VoxelBlocksNormalizeVerticalCoordinatesAndDispatchEachColumn"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawWallColumns",
+            "start": 1016,
+            "end": 1098,
+            "tests": [
+              "VmSwTruecolorGeometry1520SliceTests.MagnificationFilterWrapsTheLeftNeighborAndUsesHalfTexelWeight",
+              "VmSwTruecolorGeometry1520SliceTests.MinifiedColumnSelectsPackedMipAndKeepsFixedLightAndNormal"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_rgba.cpp",
+            "symbol": "SWTruecolorDrawers::DrawWallColumn32",
+            "start": 1100,
+            "end": 1163,
+            "tests": [
+              "VmSwTruecolorGeometry1520SliceTests.MagnificationFilterWrapsTheLeftNeighborAndUsesHalfTexelWeight",
+              "VmSwTruecolorGeometry1520SliceTests.MinifiedColumnSelectsPackedMipAndKeepsFixedLightAndNormal"
+            ]
+          }
+        ],
+        "nativeLoc": 214,
+        "managedLoc": 148,
+        "conversionManagedCommit": "e3056770dd0b0f9281b203151c2b7ee3376767be"
       }
     ],
     "behaviorNativeChecksum": 508086,
