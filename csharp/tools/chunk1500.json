@@ -1,0 +1,38 @@
+[
+  {
+    "name": "software-opaque-3d-floor-planes-and-wall-clips-chunk1500",
+    "bucket": "conversion",
+    "note": "Port fake-back wall clips and the two 3D floor plane passes, including light sampling and texture orientation.",
+    "auditSeams": "Uses the managed fake wall loop. The host supplies clip allocation, height registration, light lookup and plane storage. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete previously uncredited functions from r_opaque_pass.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 641-810 before tally insertion.",
+    "auditPaddingReview": "Add3DFloorLine maps to r_opaque_pass.cpp 641-666; Add3DFloorPlanes maps to r_opaque_pass.cpp 668-810.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwOpaque3DFloors1500Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::Add3DFloorLine",
+        "start": 641,
+        "end": 666,
+        "tests": [
+          "VmSwOpaque3DFloors1500SliceTests.BackWallReusesClipForFrameAndRestoresActiveFloor"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::Add3DFloorPlanes",
+        "start": 668,
+        "end": 810,
+        "tests": [
+          "VmSwOpaque3DFloors1500SliceTests.PlanePassesSwapTextureSidesAndSampleCeilingBelowActualHeight",
+          "VmSwOpaque3DFloors1500SliceTests.SideOnlyHeightAndInvisibleInvertDoNotProducePlanes"
+        ]
+      }
+    ],
+    "nativeLoc": 169,
+    "managedLoc": 146,
+    "conversionManagedCommit": "84715a008ea0c1795b14d3a41d9c245654306b3f"
+  }
+]

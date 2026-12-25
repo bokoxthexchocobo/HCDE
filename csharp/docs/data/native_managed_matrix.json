@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 351135
+    "managedCSharpLoc": 351281
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 171688,
+    "convertedThisRunNative": 171857,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 208203,
+    "convertedThisRunManaged": 208349,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 317184,
+    "remainingNative": 317015,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 190215,
+    "convertedBehaviorNative": 190384,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 190902,
-    "convertedBehaviorManaged": 217874,
+    "combinedBehaviorNative": 191071,
+    "convertedBehaviorManaged": 218020,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56638,6 +56638,42 @@
         "nativeLoc": 202,
         "managedLoc": 169,
         "conversionManagedCommit": "5185cd0098e067e6cf98cf3cedf600070fbae4b5"
+      },
+      {
+        "name": "software-opaque-3d-floor-planes-and-wall-clips-chunk1500",
+        "bucket": "conversion",
+        "note": "Port fake-back wall clips and the two 3D floor plane passes, including light sampling and texture orientation.",
+        "auditSeams": "Uses the managed fake wall loop. The host supplies clip allocation, height registration, light lookup and plane storage. Live renderer integration remains unverified.",
+        "auditRationale": "Two complete previously uncredited functions from r_opaque_pass.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 641-810 before tally insertion.",
+        "auditPaddingReview": "Add3DFloorLine maps to r_opaque_pass.cpp 641-666; Add3DFloorPlanes maps to r_opaque_pass.cpp 668-810.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwOpaque3DFloors1500Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+            "symbol": "RenderOpaquePass::Add3DFloorLine",
+            "start": 641,
+            "end": 666,
+            "tests": [
+              "VmSwOpaque3DFloors1500SliceTests.BackWallReusesClipForFrameAndRestoresActiveFloor"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+            "symbol": "RenderOpaquePass::Add3DFloorPlanes",
+            "start": 668,
+            "end": 810,
+            "tests": [
+              "VmSwOpaque3DFloors1500SliceTests.PlanePassesSwapTextureSidesAndSampleCeilingBelowActualHeight",
+              "VmSwOpaque3DFloors1500SliceTests.SideOnlyHeightAndInvisibleInvertDoNotProducePlanes"
+            ]
+          }
+        ],
+        "nativeLoc": 169,
+        "managedLoc": 146,
+        "conversionManagedCommit": "84715a008ea0c1795b14d3a41d9c245654306b3f"
       }
     ],
     "behaviorNativeChecksum": 508086,
