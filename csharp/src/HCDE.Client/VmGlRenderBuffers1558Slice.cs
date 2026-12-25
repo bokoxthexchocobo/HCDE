@@ -1,7 +1,7 @@
 namespace HCDE.Client;
 
 /// <summary>Owns OpenGL render targets for the scene, post-processing pipeline, and stereo eyes.</summary>
-public sealed class VmGlRenderBuffers1558Slice(VmGlRenderBuffers1558Slice.Host host) : IDisposable
+public sealed partial class VmGlRenderBuffers1558Slice(VmGlRenderBuffers1558Slice.Host host) : IDisposable
 {
     public enum ResourceKind { Texture, Renderbuffer, Framebuffer }
     public enum Format
@@ -224,7 +224,7 @@ public sealed class VmGlRenderBuffers1558Slice(VmGlRenderBuffers1558Slice.Host h
         new(host.CreateRenderbuffer(new RenderbufferRequest(name, format, width, height, Math.Max(1, samples))), ResourceKind.Renderbuffer);
 
     private Resource CreateFramebuffer(string name, Attachments attachments) =>
-        new(host.CreateFramebuffer(name, attachments), ResourceKind.Framebuffer);
+        host is FramebufferHost gl ? AttachFramebuffer(gl, name, attachments) : new(host.CreateFramebuffer(name, attachments), ResourceKind.Framebuffer);
 
     public void BindDitherTexture(int unit, VmHardwarePostprocessBloom1554Slice.Texture texture)
     {
@@ -290,7 +290,7 @@ public sealed class VmGlRenderBuffers1558Slice(VmGlRenderBuffers1558Slice.Host h
         ClearScene();
         ClearPipeline();
         ClearEyeBuffers();
-        host.ClearShadowMap();
+        ClearShadowMap();
         Delete(ref _dither);
     }
 }
