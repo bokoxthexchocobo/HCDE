@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 357250
+    "managedCSharpLoc": 357421
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 178817,
+    "convertedThisRunNative": 179018,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 214318,
+    "convertedThisRunManaged": 214489,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 310055,
+    "remainingNative": 309854,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 197344,
+    "convertedBehaviorNative": 197545,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 198031,
-    "convertedBehaviorManaged": 223989,
+    "combinedBehaviorNative": 198232,
+    "convertedBehaviorManaged": 224160,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57957,7 +57957,7 @@
           }
         ],
         "nativeLoc": 166,
-        "managedLoc": 291,
+        "managedLoc": 292,
         "conversionManagedCommit": "97ddc79f57d65aaacb385ac7359ccb7820fad013",
         "auditManagedLocJustification": "The managed slice declares the draw-info state, typed viewpoint uniforms, and host and level contracts that native code obtains from headers. It also adds stack validation, value snapshots for inherited uniforms, and pooled scene exception cleanup."
       },
@@ -59391,6 +59391,161 @@
         "nativeLoc": 233,
         "managedLoc": 391,
         "conversionManagedCommit": "e90923d5d9fd6e70f3d758cca1eae0774f62d0b0"
+      },
+      {
+        "name": "hardware-render-hack-collection-chunk1535",
+        "bucket": "conversion",
+        "note": "Port missing-texture collection, extra plane vertices and lights, and plane/flood dispatch.",
+        "auditSeams": "Reuses managed fake-sector, flat-light, vertex, and draw-pass representations. The host supplies map sector lookup, buffer allocation and sector submission. Live renderer integration remains unverified.",
+        "auditRationale": "Seven complete functions from hw_renderhacks.cpp. Credited spans omit comment-only lines.",
+        "auditUncreditedRangeCheck": "Checked hw_renderhacks.cpp 42-303 before insertion.",
+        "auditPaddingReview": "HWDrawInfo::DispatchRenderHacks maps to hw_renderhacks.cpp 42-75; HWDrawInfo::SetupLightsForOtherPlane maps to hw_renderhacks.cpp 102-135; HWDrawInfo::CreateOtherPlaneVertices maps to hw_renderhacks.cpp 143-158; HWDrawInfo::AddOtherFloorPlane maps to hw_renderhacks.cpp 166-174; HWDrawInfo::AddOtherCeilingPlane maps to hw_renderhacks.cpp 176-184; HWDrawInfo::AddUpperMissingTexture maps to hw_renderhacks.cpp 191-198; HWDrawInfo::AddUpperMissingTexture maps to hw_renderhacks.cpp 200-214; HWDrawInfo::AddUpperMissingTexture maps to hw_renderhacks.cpp 216-236; HWDrawInfo::AddLowerMissingTexture maps to hw_renderhacks.cpp 243-248; HWDrawInfo::AddLowerMissingTexture maps to hw_renderhacks.cpp 251-253; HWDrawInfo::AddLowerMissingTexture maps to hw_renderhacks.cpp 255-258; HWDrawInfo::AddLowerMissingTexture maps to hw_renderhacks.cpp 260-271; HWDrawInfo::AddLowerMissingTexture maps to hw_renderhacks.cpp 273-281; HWDrawInfo::AddLowerMissingTexture maps to hw_renderhacks.cpp 283-303",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareRenderHacks1535Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::DispatchRenderHacks",
+            "start": 42,
+            "end": 75,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.DispatchesFakePlanesAndFloodsInOrderWithTheirOwnPlaneFlags"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::SetupLightsForOtherPlane",
+            "start": 102,
+            "end": 135,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.ExtraPlanesUseDestinationGeometryAndOriginLightGroupWithNewestNodeFirst",
+              "VmHardwareRenderHacks1535SliceTests.LightSetupSkipsFullbrightAndUploadsAnEmptyDynamicSection"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::CreateOtherPlaneVertices",
+            "start": 143,
+            "end": 158,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.ExtraPlanesUseDestinationGeometryAndOriginLightGroupWithNewestNodeFirst"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddOtherFloorPlane",
+            "start": 166,
+            "end": 174,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.ExtraPlanesUseDestinationGeometryAndOriginLightGroupWithNewestNodeFirst",
+              "VmHardwareRenderHacks1535SliceTests.DispatchesFakePlanesAndFloodsInOrderWithTheirOwnPlaneFlags"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddOtherCeilingPlane",
+            "start": 176,
+            "end": 184,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.ExtraPlanesUseDestinationGeometryAndOriginLightGroupWithNewestNodeFirst",
+              "VmHardwareRenderHacks1535SliceTests.DispatchesFakePlanesAndFloodsInOrderWithTheirOwnPlaneFlags"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddUpperMissingTexture",
+            "start": 191,
+            "end": 198,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddUpperMissingTexture",
+            "start": 200,
+            "end": 214,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddUpperMissingTexture",
+            "start": 216,
+            "end": 236,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddLowerMissingTexture",
+            "start": 243,
+            "end": 248,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddLowerMissingTexture",
+            "start": 251,
+            "end": 253,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddLowerMissingTexture",
+            "start": 255,
+            "end": 258,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddLowerMissingTexture",
+            "start": 260,
+            "end": 271,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddLowerMissingTexture",
+            "start": 273,
+            "end": 281,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::AddLowerMissingTexture",
+            "start": 283,
+            "end": 303,
+            "tests": [
+              "VmHardwareRenderHacks1535SliceTests.MissingTexturesRetainHeightExtremesAndLinkEveryMatchingSegment",
+              "VmHardwareRenderHacks1535SliceTests.CollectionRejectsOneSidedAndForeignGeometryAndSkipsLowerDoorAndFixWorkarounds"
+            ]
+          }
+        ],
+        "nativeLoc": 201,
+        "managedLoc": 170,
+        "conversionManagedCommit": "b9fc54faeb1b3e8c90463dced944be83d08d9adf"
       }
     ],
     "behaviorNativeChecksum": 508086,
