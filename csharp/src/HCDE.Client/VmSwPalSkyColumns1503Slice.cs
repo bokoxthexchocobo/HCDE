@@ -37,6 +37,9 @@ public sealed class VmSwPalSkyColumns1503Slice(ReadOnlyMemory<VmPaletteEntry> pa
 
     private ref struct Cursor(Column column, Span<byte> destination, ReadOnlySpan<byte> front, ReadOnlySpan<byte> back)
     {
+        private readonly Span<byte> _destination = destination;
+        private readonly ReadOnlySpan<byte> _front = front;
+        private readonly ReadOnlySpan<byte> _back = back;
         private int _offset = column.Offset;
         public int Fraction { get; private set; } = column.Fraction;
         public int Row { get; private set; }
@@ -45,16 +48,16 @@ public sealed class VmSwPalSkyColumns1503Slice(ReadOnlyMemory<VmPaletteEntry> pa
         {
             // Keeping the shift in 32 bits repeats the texture every 24 fraction bits.
             var fraction = ((uint)Fraction << 8) >> 16;
-            var index = (int)(unchecked(fraction * (uint)front.Length) >> 16);
-            var pixel = front[index];
-            if (pixel == 0 && !back.IsEmpty)
-                pixel = back[Math.Min(index, back.Length - 1)];
+            var index = (int)(unchecked(fraction * (uint)_front.Length) >> 16);
+            var pixel = _front[index];
+            if (pixel == 0 && !_back.IsEmpty)
+                pixel = _back[Math.Min(index, _back.Length - 1)];
             return pixel;
         }
 
         public void Write(byte pixel)
         {
-            destination[_offset] = pixel;
+            _destination[_offset] = pixel;
             _offset += column.Pitch;
             Fraction = unchecked(Fraction + column.Step);
             Row++;
