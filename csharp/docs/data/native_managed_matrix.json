@@ -12,7 +12,7 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 347210
+    "managedCSharpLoc": 347211
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
@@ -20,7 +20,7 @@
     "runStartConvertedBehaviorManaged": 9671,
     "convertedThisRunNative": 166895,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 204278,
+    "convertedThisRunManaged": 204279,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
@@ -30,7 +30,7 @@
     "convertedBehaviorNative": 185422,
     "recognitionBehaviorNative": 687,
     "combinedBehaviorNative": 186109,
-    "convertedBehaviorManaged": 213949,
+    "convertedBehaviorManaged": 213950,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55283,7 +55283,7 @@
           }
         ],
         "nativeLoc": 175,
-        "managedLoc": 172,
+        "managedLoc": 173,
         "conversionManagedCommit": "4158d282659ff4e0e1d715c7e79724fbbd61be9a"
       }
     ],

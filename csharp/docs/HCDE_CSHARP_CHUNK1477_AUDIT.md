@@ -14,3 +14,5 @@ The host supplies the resource lookup. Live software renderer integration
 remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit restored the native BOOM lump length check before opening the lump. The remap regression now verifies that undersized BOOM lumps are skipped without reading their contents.

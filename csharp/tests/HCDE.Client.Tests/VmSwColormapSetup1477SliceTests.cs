@@ -41,6 +41,7 @@ public class VmSwColormapSetup1477SliceTests
         var setup = new Setup(resources, lighting, remap, [new("", -1), new("FOG", 3), new("SHORT", 4)]);
         var special = new ReadOnlyMemory<byte>(new byte[] { 12 });
         setup.Initialize([special]);
+        Assert.DoesNotContain(4, resources.OpenedLumps);
 
         var normal = lighting.Normal.Current.Maps!.Value.Span;
         Assert.Equal(3, normal[2]);
@@ -109,7 +110,13 @@ public class VmSwColormapSetup1477SliceTests
         public int FindColormap(string fullName) => Namespaced.GetValueOrDefault(fullName, -1);
         public int FindGlobal(string name) => Global.GetValueOrDefault(name, -1);
         public bool HasFullName(string name) => name == "palette.dat" && HasBuildPalette;
-        public ReadOnlyMemory<byte> ReadLump(int index) => Lumps[index];
+        public List<int> OpenedLumps { get; } = [];
+        public int GetLumpLength(int index) => Lumps[index].Length;
+        public ReadOnlyMemory<byte> ReadLump(int index)
+        {
+            OpenedLumps.Add(index);
+            return Lumps[index];
+        }
         public void NotifyGeneratedColormap() => Generated++;
     }
 }

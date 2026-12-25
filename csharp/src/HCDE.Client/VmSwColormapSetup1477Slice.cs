@@ -19,6 +19,7 @@ public sealed class VmSwColormapSetup1477Slice
         int FindColormap(string fullName);
         int FindGlobal(string name);
         bool HasFullName(string name);
+        int GetLumpLength(int index);
         ReadOnlyMemory<byte> ReadLump(int index);
         void NotifyGeneratedColormap();
     }
@@ -108,9 +109,9 @@ public sealed class VmSwColormapSetup1477Slice
             WriteDefaultColormap("COLORMAP", maps);
         for (var index = 1; index < _fakeColormaps.Count; index++)
         {
-            var source = _resources.ReadLump(_fakeColormaps[index].Lump).Span;
-            if (source.Length >= MapLength + Dynamic.PaletteSize)
-                Remap(source, maps.AsSpan(index * MapLength, MapLength), reserveZero: true);
+            var lump = _fakeColormaps[index].Lump;
+            if (_resources.GetLumpLength(lump) >= MapLength + Dynamic.PaletteSize)
+                Remap(_resources.ReadLump(lump).Span, maps.AsSpan(index * MapLength, MapLength), reserveZero: true);
         }
         return maps;
     }
