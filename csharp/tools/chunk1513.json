@@ -1,0 +1,30 @@
+[
+  {
+    "name": "software-paletted-masked-additive-spans-chunk1513",
+    "bucket": "conversion",
+    "note": "Port masked additive paletted spans, including packed carry saturation, weighted RGB addition and dynamic light stepping.",
+    "auditSeams": "Uses managed span sampling and lighting. The caller supplies framebuffer, texture and palette tables. Live renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function from r_draw_pal.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2509-2675 before tally insertion.",
+    "auditPaddingReview": "Draw maps to r_draw_pal.cpp 2509-2675.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwPalMaskedAdditiveSpans1513Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawSpanMaskedAddClamp",
+        "start": 2509,
+        "end": 2675,
+        "tests": [
+          "VmSwPalMaskedAdditiveSpans1513SliceTests.PackedAdditionSaturatesAfterWrappingAndSkipsSourceZero",
+          "VmSwPalMaskedAdditiveSpans1513SliceTests.RgbAdditionAppliesBothWeightsAndLeavesMaskedDestinationUnchanged",
+          "VmSwPalMaskedAdditiveSpans1513SliceTests.MaskedAddUsesLightingAtTheCurrentTexelRatherThanLastVisibleTexel"
+        ]
+      }
+    ],
+    "nativeLoc": 167,
+    "managedLoc": 84,
+    "conversionManagedCommit": "888f4d453446e33e27e02314e4b301294a5d2268"
+  }
+]
