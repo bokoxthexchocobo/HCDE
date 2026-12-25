@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 352223
+    "managedCSharpLoc": 352313
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 173503,
+    "convertedThisRunNative": 173667,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 209291,
+    "convertedThisRunManaged": 209381,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 315369,
+    "remainingNative": 315205,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 192030,
+    "convertedBehaviorNative": 192194,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 192717,
-    "convertedBehaviorManaged": 218962,
+    "combinedBehaviorNative": 192881,
+    "convertedBehaviorManaged": 219052,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57094,6 +57094,51 @@
         "nativeLoc": 155,
         "managedLoc": 82,
         "conversionManagedCommit": "cefddd8c6fd9a1e118b9dfab6e22b519343d1c55"
+      },
+      {
+        "name": "software-paletted-fuzz-and-fog-remapping-chunk1509",
+        "bucket": "conversion",
+        "note": "Port scaled and unscaled paletted fuzz, including the classic neighbor sampling branch, and fog-boundary remapping.",
+        "auditSeams": "The caller supplies row bounds, fuzz phase, offset tables and colormaps. Live renderer integration remains unverified.",
+        "auditRationale": "Three complete previously uncredited functions in r_draw_pal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 1600-1750 and 2968-2983 before tally insertion.",
+        "auditPaddingReview": "DrawScaledFuzzColumn maps to r_draw_pal.cpp 1600-1640; DrawUnscaledFuzzColumn maps to r_draw_pal.cpp 1644-1750; DrawFogBoundaryLine maps to r_draw_pal.cpp 2968-2983",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalFuzz1509Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawScaledFuzzColumn",
+            "start": 1600,
+            "end": 1640,
+            "tests": [
+              "VmSwPalFuzz1509SliceTests.ScaledFuzzUsesHeightAdjustedXPhaseAndFixedPointStep"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawUnscaledFuzzColumn",
+            "start": 1644,
+            "end": 1750,
+            "tests": [
+              "VmSwPalFuzz1509SliceTests.UnscaledFuzzClipsToViewAndWrapsThePatternFromSharedPosition",
+              "VmSwPalFuzz1509SliceTests.ClassicFuzzReadsAdjacentPixelsInFramebufferOrderAndUsesShadeSix"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawFogBoundaryLine",
+            "start": 2968,
+            "end": 2983,
+            "tests": [
+              "VmSwPalFuzz1509SliceTests.FogBoundaryRemapsAnInclusiveRangeWithoutTouchingAdjacentPixels"
+            ]
+          }
+        ],
+        "nativeLoc": 164,
+        "managedLoc": 90,
+        "conversionManagedCommit": "734bee4180f6abfca30b3ce297167f7975c76241"
       }
     ],
     "behaviorNativeChecksum": 508086,
