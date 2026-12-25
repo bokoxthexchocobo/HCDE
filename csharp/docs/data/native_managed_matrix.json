@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 348508
+    "managedCSharpLoc": 348692
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 168544,
+    "convertedThisRunNative": 168889,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 205576,
+    "convertedThisRunManaged": 205760,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 320328,
+    "remainingNative": 319983,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 187071,
+    "convertedBehaviorNative": 187416,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 187758,
-    "convertedBehaviorManaged": 215247,
+    "combinedBehaviorNative": 188103,
+    "convertedBehaviorManaged": 215431,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55736,6 +55736,118 @@
         "nativeLoc": 335,
         "managedLoc": 186,
         "conversionManagedCommit": "a1cf5804e5646e65be166b9a8937469c95f19db4"
+      },
+      {
+        "name": "software-wall-texture-projection-chunk1485",
+        "bucket": "conversion",
+        "note": "Port software wall texture pegging, scaling, offsets, and perspective gradients.",
+        "auditSeams": "The caller supplies projected endpoints, viewport parameters, sidedef mappings, and texture dimensions. Live software renderer integration remains unverified.",
+        "auditRationale": "Ten complete previously uncredited functions from r_wallsetup.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_wallsetup.cpp 312-667 before tally insertion.",
+        "auditPaddingReview": "ProjectedWallTexcoords::ProjectTop maps to r_wallsetup.cpp 312-348; ProjectedWallTexcoords::ProjectMid maps to r_wallsetup.cpp 350-386; ProjectedWallTexcoords::ProjectBottom maps to r_wallsetup.cpp 388-432; ProjectedWallTexcoords::ProjectTranslucent maps to r_wallsetup.cpp 434-473; ProjectedWallTexcoords::Project3DFloor maps to r_wallsetup.cpp 475-525; ProjectedWallTexcoords::Project maps to r_wallsetup.cpp 527-597; ProjectedWallTexcoords::GetRowOffset maps to r_wallsetup.cpp 599-630; ProjectedWallTexcoords::GetXOffset maps to r_wallsetup.cpp 632-653; ProjectedWallTexcoords::GetXScale maps to r_wallsetup.cpp 655-659; ProjectedWallTexcoords::GetYScale maps to r_wallsetup.cpp 661-665",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwWallTexcoords1485Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::ProjectTop",
+            "start": 312,
+            "end": 348,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.PeggingUsesTheCorrectSectorAndPairedSkyTextureHeight"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::ProjectMid",
+            "start": 350,
+            "end": 386,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.PeggingUsesTheCorrectSectorAndPairedSkyTextureHeight"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::ProjectBottom",
+            "start": 388,
+            "end": 432,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.PeggingUsesTheCorrectSectorAndPairedSkyTextureHeight"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::ProjectTranslucent",
+            "start": 434,
+            "end": 473,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.PeggingUsesTheCorrectSectorAndPairedSkyTextureHeight"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::Project3DFloor",
+            "start": 475,
+            "end": 525,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.FloorWallSelectsSideScaleButCombinesOnlyMiddleOffsets"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::Project",
+            "start": 527,
+            "end": 597,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.PerspectiveGradientsPreserveScreenOriginAndReciprocalDepth",
+              "VmSwWallTexcoords1485SliceTests.PeggingUsesTheCorrectSectorAndPairedSkyTextureHeight",
+              "VmSwWallTexcoords1485SliceTests.FloorWallSelectsSideScaleButCombinesOnlyMiddleOffsets"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::GetRowOffset",
+            "start": 599,
+            "end": 630,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.PeggingUsesTheCorrectSectorAndPairedSkyTextureHeight",
+              "VmSwWallTexcoords1485SliceTests.TextureOffsetsUseNativeWrappingSignAndRounding"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::GetXOffset",
+            "start": 632,
+            "end": 653,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.TextureOffsetsUseNativeWrappingSignAndRounding"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::GetXScale",
+            "start": 655,
+            "end": 659,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.TextureOffsetsUseNativeWrappingSignAndRounding",
+              "VmSwWallTexcoords1485SliceTests.FloorWallSelectsSideScaleButCombinesOnlyMiddleOffsets"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/line/r_wallsetup.cpp",
+            "symbol": "ProjectedWallTexcoords::GetYScale",
+            "start": 661,
+            "end": 665,
+            "tests": [
+              "VmSwWallTexcoords1485SliceTests.TextureOffsetsUseNativeWrappingSignAndRounding",
+              "VmSwWallTexcoords1485SliceTests.FloorWallSelectsSideScaleButCombinesOnlyMiddleOffsets"
+            ]
+          }
+        ],
+        "nativeLoc": 345,
+        "managedLoc": 184,
+        "conversionManagedCommit": "0d60f845d75e22f7dd95e366e4bbed34a5501852"
       }
     ],
     "behaviorNativeChecksum": 508086,
