@@ -1,0 +1,30 @@
+[
+  {
+    "name": "software-paletted-masked-translucent-spans-chunk1512",
+    "bucket": "conversion",
+    "note": "Port masked translucent spans with dynamic lighting, wrapped sampling and packed and RGB blend paths.",
+    "auditSeams": "Uses managed span sampling and lighting. The caller supplies the framebuffer, texture and palette tables. Live renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function from r_draw_pal.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 2206-2365 before tally insertion.",
+    "auditPaddingReview": "Draw maps to r_draw_pal.cpp 2206-2365.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwPalMaskedTranslucentSpans1512Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+        "symbol": "SWPalDrawers::DrawSpanMaskedTranslucent",
+        "start": 2206,
+        "end": 2365,
+        "tests": [
+          "VmSwPalMaskedTranslucentSpans1512SliceTests.PackedSpanSkipsZeroBeforeColormapAndWrapsToAVisibleTexel",
+          "VmSwPalMaskedTranslucentSpans1512SliceTests.RgbSpanCombinesWeightedForegroundAndBackgroundOnlyOnUnmaskedTexels",
+          "VmSwPalMaskedTranslucentSpans1512SliceTests.MaskedTranslucencyAdvancesLightPositionAcrossTransparentPixels"
+        ]
+      }
+    ],
+    "nativeLoc": 160,
+    "managedLoc": 84,
+    "conversionManagedCommit": "e83dd135fc4c9e8f0629062ebfef3364be71396b"
+  }
+]
