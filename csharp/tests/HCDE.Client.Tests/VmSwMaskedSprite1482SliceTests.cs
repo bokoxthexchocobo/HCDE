@@ -62,6 +62,19 @@ public class VmSwMaskedSprite1482SliceTests
         });
     }
 
+    [Fact]
+    public void ProjectedSpriteUsesPerspectiveDepthWithoutOverridingFixedLighting()
+    {
+        var host = new RecordingHost { HasFixedLight = true };
+        var sprite = new Sprite(host, new Style(host));
+        var texture = new Texture(new Pixels(2, 4) { Indexed = [1, 1, 1, 1, 2, 2, 2, 2] });
+        sprite.DrawMasked(2, 1, false, false, new(0, 4, 1, 2, 0, 1), 0, 4,
+            new(_ => 0, 0, 100, false, false), new(texture, 4, false), [0, 0, 0, 0], [8, 8, 8, 8], Normal);
+        Assert.Empty(host.Lights);
+        Assert.Equal(new[] { 0, 0, 1, 1 }, host.Columns.Select(column => column.Y));
+        Assert.Equal(new[] { 65536u, 74898u, 87381u, 104858u }, host.Columns.Select(column => column.StepY));
+    }
+
     private sealed class Pixels(int width, int height) : Texture.Source
     {
         public int TexelWidth => width;
@@ -88,7 +101,7 @@ public class VmSwMaskedSprite1482SliceTests
         public float InverseZScale => 1;
         public double ViewZ => 0;
         public bool Bgra { get; init; }
-        public bool HasFixedLight => false;
+        public bool HasFixedLight { get; init; }
         public bool HasFixedColormap => false;
         public bool Mipmaps { get; init; }
         public bool MagnificationFilter => false;

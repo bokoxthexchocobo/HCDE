@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 347916
+    "managedCSharpLoc": 348121
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 167720,
+    "convertedThisRunNative": 167970,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 204984,
+    "convertedThisRunManaged": 205189,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 321152,
+    "remainingNative": 320902,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 186247,
+    "convertedBehaviorNative": 186497,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 186934,
-    "convertedBehaviorManaged": 214655,
+    "combinedBehaviorNative": 187184,
+    "convertedBehaviorManaged": 214860,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55575,6 +55575,54 @@
         "nativeLoc": 249,
         "managedLoc": 200,
         "conversionManagedCommit": "83bfb0d1c2e6b6766a294ad8211db0fd16df3908"
+      },
+      {
+        "name": "software-masked-sprite-columns-chunk1482",
+        "bucket": "conversion",
+        "note": "Port projected and 2D sprite drawing, span clipping, and BGRA mip selection.",
+        "auditSeams": "The host supplies viewport and lighting state and rasterizes emitted columns. The port consumes the managed software texture and sprite style slices. Live software renderer integration remains unverified.",
+        "auditRationale": "Three complete previously uncredited functions from r_spritedrawer.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_spritedrawer.cpp 37-288 before tally insertion.",
+        "auditPaddingReview": "SpriteDrawerArgs::DrawMasked maps to r_spritedrawer.cpp 37-117; SpriteDrawerArgs::DrawMasked2D maps to r_spritedrawer.cpp 119-154; SpriteDrawerArgs::DrawMaskedColumn maps to r_spritedrawer.cpp 156-288",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwMaskedSprite1482Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/viewport/r_spritedrawer.cpp",
+            "symbol": "SpriteDrawerArgs::DrawMasked",
+            "start": 37,
+            "end": 117,
+            "tests": [
+              "VmSwMaskedSprite1482SliceTests.ProjectedSpriteOffsetsClippedLightingAndCarriesNegativeVerticalStep",
+              "VmSwMaskedSprite1482SliceTests.ProjectedSpriteUsesPerspectiveDepthWithoutOverridingFixedLighting"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/viewport/r_spritedrawer.cpp",
+            "symbol": "SpriteDrawerArgs::DrawMasked2D",
+            "start": 119,
+            "end": 154,
+            "tests": [
+              "VmSwMaskedSprite1482SliceTests.Paletted2DColumnsRespectTransparentSpansAndFixedPointBounds",
+              "VmSwMaskedSprite1482SliceTests.BgraColumnsUseMipPixelsButKeepBaseTransparencyAndNormalizedSteps"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/viewport/r_spritedrawer.cpp",
+            "symbol": "SpriteDrawerArgs::DrawMaskedColumn",
+            "start": 156,
+            "end": 288,
+            "tests": [
+              "VmSwMaskedSprite1482SliceTests.Paletted2DColumnsRespectTransparentSpansAndFixedPointBounds",
+              "VmSwMaskedSprite1482SliceTests.ProjectedSpriteOffsetsClippedLightingAndCarriesNegativeVerticalStep",
+              "VmSwMaskedSprite1482SliceTests.BgraColumnsUseMipPixelsButKeepBaseTransparencyAndNormalizedSteps"
+            ]
+          }
+        ],
+        "nativeLoc": 250,
+        "managedLoc": 205,
+        "conversionManagedCommit": "7515a038aa712e71b8f365669df24f105fdf0944"
       }
     ],
     "behaviorNativeChecksum": 508086,
