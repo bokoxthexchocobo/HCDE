@@ -1,0 +1,52 @@
+[
+  {
+    "name": "hardware-bsp-line-clipping-chunk1521",
+    "bucket": "conversion",
+    "note": "Port hardware BSP subsector unclipping, main and radar line culling, and wall submission.",
+    "auditSeams": "Uses managed angular clippers and projection. The host supplies portal, texture and fake-flat queries and wall processing. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete active functions in hw_bsp.cpp. The debug-only breakpoint block is excluded.",
+    "auditUncreditedRangeCheck": "Checked hw_bsp.cpp 250-425 before tally insertion.",
+    "auditPaddingReview": "UnclipSubsector maps to hw_bsp.cpp 250-269; AddLine maps to hw_bsp.cpp 279-282; AddLine maps to hw_bsp.cpp 289-425",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareBspLines1521Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::UnclipSubsector",
+        "start": 250,
+        "end": 269,
+        "tests": [
+          "VmHardwareBspLines1521SliceTests.SolidWallMarksTheSubsectorAndOccludesUntilUnclip"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::AddLine",
+        "start": 279,
+        "end": 282,
+        "tests": [
+          "VmHardwareBspLines1521SliceTests.SolidWallMarksTheSubsectorAndOccludesUntilUnclip",
+          "VmHardwareBspLines1521SliceTests.SameSectorWithoutMiddleTextureRecordsValidityAndSkipsTheWall",
+          "VmHardwareBspLines1521SliceTests.RadarAddsPaddedOcclusionWithoutBlockingMainViewAndDispatchesQueuedWalls",
+          "VmHardwareBspLines1521SliceTests.DitheredWallSubmitsOncePerFrameWithoutOccluding"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_bsp.cpp",
+        "symbol": "HWDrawInfo::AddLine",
+        "start": 289,
+        "end": 425,
+        "tests": [
+          "VmHardwareBspLines1521SliceTests.SolidWallMarksTheSubsectorAndOccludesUntilUnclip",
+          "VmHardwareBspLines1521SliceTests.SameSectorWithoutMiddleTextureRecordsValidityAndSkipsTheWall",
+          "VmHardwareBspLines1521SliceTests.RadarAddsPaddedOcclusionWithoutBlockingMainViewAndDispatchesQueuedWalls",
+          "VmHardwareBspLines1521SliceTests.DitheredWallSubmitsOncePerFrameWithoutOccluding"
+        ]
+      }
+    ],
+    "nativeLoc": 161,
+    "managedLoc": 165,
+    "conversionManagedCommit": "dca760d3ef1fae1a5866f8cb4be2b16916635cf8"
+  }
+]
