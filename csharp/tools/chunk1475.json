@@ -1,0 +1,58 @@
+[
+  {
+    "name": "hardware-frame-render-and-save-picture-chunk1475",
+    "bucket": "conversion",
+    "note": "Port main-view frame setup, shader timer rollover, and savegame picture processing.",
+    "auditSeams": "The host supplies render targets, canvas and camera texture callbacks, screen readback, and the PNG writer. Live renderer and PNG encoder integration remain unverified.",
+    "auditRationale": "Four complete uncredited functions from hw_entrypoint.cpp.",
+    "auditUncreditedRangeCheck": "Verified hw_entrypoint.cpp 501-715 before tally insertion.",
+    "auditPaddingReview": "DoWriteSavePic maps to hw_entrypoint.cpp 501-549; WriteSavePic maps to hw_entrypoint.cpp 557-602; CheckTimer maps to hw_entrypoint.cpp 610-616; RenderView maps to hw_entrypoint.cpp 619-715",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHwFrame1475Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+        "symbol": "DoWriteSavePic",
+        "start": 501,
+        "end": 549,
+        "tests": [
+          "VmHwFrame1475SliceTests.PictureAppliesModulationThenBlendAndPassesNegativePitch",
+          "VmHwFrame1475SliceTests.SaveRenderUsesIsolatedViewAndRestoresTargetsWhenEncodingFails"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+        "symbol": "WriteSavePic",
+        "start": 557,
+        "end": 602,
+        "tests": [
+          "VmHwFrame1475SliceTests.SaveRenderUsesIsolatedViewAndRestoresTargetsWhenEncodingFails",
+          "VmHwFrame1475SliceTests.ShaderTimerResetsForNewShaderOrPrecisionWindowAndSoftwareDrawerIsReused"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+        "symbol": "CheckTimer",
+        "start": 610,
+        "end": 616,
+        "tests": [
+          "VmHwFrame1475SliceTests.ShaderTimerResetsForNewShaderOrPrecisionWindowAndSoftwareDrawerIsReused"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+        "symbol": "RenderView",
+        "start": 619,
+        "end": 715,
+        "tests": [
+          "VmHwFrame1475SliceTests.MainRenderUpdatesTexturesBeforeRestoringInterpolationAndRenderingMainView",
+          "VmHwFrame1475SliceTests.ShaderTimerResetsForNewShaderOrPrecisionWindowAndSoftwareDrawerIsReused"
+        ]
+      }
+    ],
+    "nativeLoc": 199,
+    "managedLoc": 248,
+    "conversionManagedCommit": "5a894a89dc6b0b866119ed3b2950e5bba08ad0c5"
+  }
+]

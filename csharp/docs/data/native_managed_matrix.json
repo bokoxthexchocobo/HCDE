@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 346605
+    "managedCSharpLoc": 346853
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 166364,
+    "convertedThisRunNative": 166563,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 203673,
+    "convertedThisRunManaged": 203921,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 322508,
+    "remainingNative": 322309,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 184891,
+    "convertedBehaviorNative": 185090,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 185578,
-    "convertedBehaviorManaged": 213344,
+    "combinedBehaviorNative": 185777,
+    "convertedBehaviorManaged": 213592,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55073,6 +55073,62 @@
         "nativeLoc": 202,
         "managedLoc": 210,
         "conversionManagedCommit": "b527d1dec7b64e17334a69bd07a872aa39cadf54"
+      },
+      {
+        "name": "hardware-frame-render-and-save-picture-chunk1475",
+        "bucket": "conversion",
+        "note": "Port main-view frame setup, shader timer rollover, and savegame picture processing.",
+        "auditSeams": "The host supplies render targets, canvas and camera texture callbacks, screen readback, and the PNG writer. Live renderer and PNG encoder integration remain unverified.",
+        "auditRationale": "Four complete uncredited functions from hw_entrypoint.cpp.",
+        "auditUncreditedRangeCheck": "Verified hw_entrypoint.cpp 501-715 before tally insertion.",
+        "auditPaddingReview": "DoWriteSavePic maps to hw_entrypoint.cpp 501-549; WriteSavePic maps to hw_entrypoint.cpp 557-602; CheckTimer maps to hw_entrypoint.cpp 610-616; RenderView maps to hw_entrypoint.cpp 619-715",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHwFrame1475Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "DoWriteSavePic",
+            "start": 501,
+            "end": 549,
+            "tests": [
+              "VmHwFrame1475SliceTests.PictureAppliesModulationThenBlendAndPassesNegativePitch",
+              "VmHwFrame1475SliceTests.SaveRenderUsesIsolatedViewAndRestoresTargetsWhenEncodingFails"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "WriteSavePic",
+            "start": 557,
+            "end": 602,
+            "tests": [
+              "VmHwFrame1475SliceTests.SaveRenderUsesIsolatedViewAndRestoresTargetsWhenEncodingFails",
+              "VmHwFrame1475SliceTests.ShaderTimerResetsForNewShaderOrPrecisionWindowAndSoftwareDrawerIsReused"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "CheckTimer",
+            "start": 610,
+            "end": 616,
+            "tests": [
+              "VmHwFrame1475SliceTests.ShaderTimerResetsForNewShaderOrPrecisionWindowAndSoftwareDrawerIsReused"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+            "symbol": "RenderView",
+            "start": 619,
+            "end": 715,
+            "tests": [
+              "VmHwFrame1475SliceTests.MainRenderUpdatesTexturesBeforeRestoringInterpolationAndRenderingMainView",
+              "VmHwFrame1475SliceTests.ShaderTimerResetsForNewShaderOrPrecisionWindowAndSoftwareDrawerIsReused"
+            ]
+          }
+        ],
+        "nativeLoc": 199,
+        "managedLoc": 248,
+        "conversionManagedCommit": "5a894a89dc6b0b866119ed3b2950e5bba08ad0c5"
       }
     ],
     "behaviorNativeChecksum": 508086,
