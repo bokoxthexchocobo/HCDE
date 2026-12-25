@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 179018,
+  "convertedThisRunNative": 179298,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 214489,
+  "convertedThisRunManaged": 214650,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 309854,
+  "remainingNative": 309574,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 197545,
+  "convertedBehaviorNative": 197825,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 198232,
-  "convertedBehaviorManaged": 224160,
+  "combinedBehaviorNative": 198512,
+  "convertedBehaviorManaged": 224321,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -59528,8 +59528,505 @@
         }
       ],
       "nativeLoc": 201,
-      "managedLoc": 170,
+      "managedLoc": 178,
       "conversionManagedCommit": "b9fc54faeb1b3e8c90463dced944be83d08d9adf"
+    },
+    {
+      "name": "hardware-missing-texture-repair-chunk1536",
+      "bucket": "conversion",
+      "note": "Port upper and lower missing-texture repair and fake floor and ceiling bridge traversal.",
+      "auditSeams": "Reuses managed fake flats and plane registration. Explicit stack traversal preserves native visit and completion order. The renderer host supplies texture validity and sector geometry. Live renderer integration remains unverified.",
+      "auditRationale": "Five complete functions from hw_renderhacks.cpp. Credited spans omit comment-only lines.",
+      "auditUncreditedRangeCheck": "Checked hw_renderhacks.cpp 311-668 before insertion.",
+      "auditPaddingReview": "HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 311-312; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 315-325; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 327-331; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 334-336; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 338-339; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 341-342; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 344-346; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 348-349; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 351-357; HWDrawInfo::DoOneSectorUpper maps to hw_renderhacks.cpp 359-362; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 369-370; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 373-383; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 385-389; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 392-394; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 396-397; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 399-400; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 402-404; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 406-407; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 409-415; HWDrawInfo::DoOneSectorLower maps to hw_renderhacks.cpp 417-420; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 428-429; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 432-442; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 444-448; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 451-453; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 455-456; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 458-459; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 461-463; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 466-469; HWDrawInfo::DoFakeBridge maps to hw_renderhacks.cpp 471-474; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 481-482; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 485-495; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 497-501; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 504-506; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 508-509; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 511-512; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 514-516; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 519-522; HWDrawInfo::DoFakeCeilingBridge maps to hw_renderhacks.cpp 524-527; HWDrawInfo::HandleMissingTextures maps to hw_renderhacks.cpp 535-544; HWDrawInfo::HandleMissingTextures maps to hw_renderhacks.cpp 547-560; HWDrawInfo::HandleMissingTextures maps to hw_renderhacks.cpp 562-584; HWDrawInfo::HandleMissingTextures maps to hw_renderhacks.cpp 586-610; HWDrawInfo::HandleMissingTextures maps to hw_renderhacks.cpp 613-626; HWDrawInfo::HandleMissingTextures maps to hw_renderhacks.cpp 628-650; HWDrawInfo::HandleMissingTextures maps to hw_renderhacks.cpp 652-668",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwareRenderHacks1536Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 311,
+          "end": 312,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 315,
+          "end": 325,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 327,
+          "end": 331,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 334,
+          "end": 336,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 338,
+          "end": 339,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 341,
+          "end": 342,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 344,
+          "end": 346,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 348,
+          "end": 349,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 351,
+          "end": 357,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorUpper",
+          "start": 359,
+          "end": 362,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection",
+            "VmHardwareRenderHacks1536SliceTests.DeepCoverageUsesAnExplicitStackAndRetainsPostorder"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 369,
+          "end": 370,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 373,
+          "end": 383,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 385,
+          "end": 389,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 392,
+          "end": 394,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 396,
+          "end": 397,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 399,
+          "end": 400,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 402,
+          "end": 404,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 406,
+          "end": 407,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 409,
+          "end": 415,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoOneSectorLower",
+          "start": 417,
+          "end": 420,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.HoleTraversalValidatesLocalTopologyBeforeWalkingAndRejectsTexturedOrSlopedEdges",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 428,
+          "end": 429,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 432,
+          "end": 442,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 444,
+          "end": 448,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 451,
+          "end": 453,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 455,
+          "end": 456,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 458,
+          "end": 459,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 461,
+          "end": 463,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 466,
+          "end": 469,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeBridge",
+          "start": 471,
+          "end": 474,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 481,
+          "end": 482,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 485,
+          "end": 495,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 497,
+          "end": 501,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 504,
+          "end": 506,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 508,
+          "end": 509,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 511,
+          "end": 512,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 514,
+          "end": 516,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 519,
+          "end": 522,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::DoFakeCeilingBridge",
+          "start": 524,
+          "end": 527,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved",
+            "VmHardwareRenderHacks1536SliceTests.HoleAndBridgeApplyOppositeNeighborHeightRejection"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::HandleMissingTextures",
+          "start": 535,
+          "end": 544,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::HandleMissingTextures",
+          "start": 547,
+          "end": 560,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::HandleMissingTextures",
+          "start": 562,
+          "end": 584,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::HandleMissingTextures",
+          "start": 586,
+          "end": 610,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::HandleMissingTextures",
+          "start": 613,
+          "end": 626,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::HandleMissingTextures",
+          "start": 628,
+          "end": 650,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+          "symbol": "HWDrawInfo::HandleMissingTextures",
+          "start": 652,
+          "end": 668,
+          "tests": [
+            "VmHardwareRenderHacks1536SliceTests.ClosedHoleTraversesCycleAndMarksEveryRepairedEntry",
+            "VmHardwareRenderHacks1536SliceTests.BridgeFallbackUsesFrontPlaneIgnoresExactMatchTextureAndLeavesEntryUnresolved"
+          ]
+        }
+      ],
+      "nativeLoc": 280,
+      "managedLoc": 153,
+      "conversionManagedCommit": "338103b906b8cfdad26578029c2d4fa9837ee272"
     }
   ],
   "behaviorNativeChecksum": 508086,
