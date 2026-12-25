@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 173890,
+  "convertedThisRunNative": 174114,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 209498,
+  "convertedThisRunManaged": 209619,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 314982,
+  "remainingNative": 314758,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 192417,
+  "convertedBehaviorNative": 192641,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 193104,
-  "convertedBehaviorManaged": 219169,
+  "combinedBehaviorNative": 193328,
+  "convertedBehaviorManaged": 219290,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -57169,6 +57169,43 @@
       "nativeLoc": 223,
       "managedLoc": 117,
       "conversionManagedCommit": "5874157a03d1de9517b1a85397d433b40484a8c5"
+    },
+    {
+      "name": "software-paletted-masked-and-translucent-spans-chunk1511",
+      "bucket": "conversion",
+      "note": "Port masked and translucent paletted spans with wrapped sampling, dynamic lighting, and packed or RGB blending.",
+      "auditSeams": "Reuses managed span lighting. The caller supplies framebuffer, texture, colormap and blend tables. Live renderer integration remains unverified.",
+      "auditRationale": "Two complete previously uncredited functions from r_draw_pal.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 1980-2204 before tally insertion.",
+      "auditPaddingReview": "DrawSpanMasked maps to r_draw_pal.cpp 1980-2069; DrawSpanTranslucent maps to r_draw_pal.cpp 2071-2204",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwPalBlendedSpans1511Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawSpanMasked",
+          "start": 1980,
+          "end": 2069,
+          "tests": [
+            "VmSwPalBlendedSpans1511SliceTests.MaskedSpanLeavesZeroUntouchedAndSamplesWrappedColumnMajorTexels",
+            "VmSwPalBlendedSpans1511SliceTests.MaskedSpanAdvancesLightPositionWhenSkippingTransparentTexels"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawSpanTranslucent",
+          "start": 2071,
+          "end": 2204,
+          "tests": [
+            "VmSwPalBlendedSpans1511SliceTests.PackedTranslucentSpanBlendsZeroTexelAfterColormapLookup",
+            "VmSwPalBlendedSpans1511SliceTests.RgbTranslucentSpanWeightsBothPaletteColors"
+          ]
+        }
+      ],
+      "nativeLoc": 224,
+      "managedLoc": 121,
+      "conversionManagedCommit": "3616643755248d7ca4dfb2d826ab1a9deef78070"
     }
   ],
   "behaviorNativeChecksum": 508086,
