@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 173161,
+  "convertedThisRunNative": 173348,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 209115,
+  "convertedThisRunManaged": 209209,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 315711,
+  "remainingNative": 315524,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 191688,
+  "convertedBehaviorNative": 191875,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 192375,
-  "convertedBehaviorManaged": 218786,
+  "combinedBehaviorNative": 192562,
+  "convertedBehaviorManaged": 218880,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -56976,6 +56976,61 @@
       "nativeLoc": 181,
       "managedLoc": 95,
       "conversionManagedCommit": "cc5435276ceb145a2c4ee7892a640edc4007067d"
+    },
+    {
+      "name": "software-paletted-clamped-sprite-columns-chunk1507",
+      "bucket": "conversion",
+      "note": "Port clamped shaded-additive, additive, translated-additive and subtractive paletted sprite draws.",
+      "auditSeams": "The caller supplies framebuffer, textures, translation, palette and blend tables. Live renderer integration remains unverified.",
+      "auditRationale": "Four complete previously uncredited functions in r_draw_pal.cpp.",
+      "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 1249-1438 before tally insertion.",
+      "auditPaddingReview": "DrawAddClampShadedColumn maps to r_draw_pal.cpp 1249-1279; DrawAddClampColumn maps to r_draw_pal.cpp 1281-1332; DrawAddClampTranslatedColumn maps to r_draw_pal.cpp 1334-1386; DrawSubClampColumn maps to r_draw_pal.cpp 1388-1438",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmSwPalClampedSpriteColumns1507Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawAddClampShadedColumn",
+          "start": 1249,
+          "end": 1279,
+          "tests": [
+            "VmSwPalClampedSpriteColumns1507SliceTests.ShadedAddKeepsFullDestinationWeightAndQuantizesZeroCoverage"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawAddClampColumn",
+          "start": 1281,
+          "end": 1332,
+          "tests": [
+            "VmSwPalClampedSpriteColumns1507SliceTests.PackedAddClampsEachChannelAfterColormapAndOptionalTranslation",
+            "VmSwPalClampedSpriteColumns1507SliceTests.RgbAddUsesWeightsAndSaturatesPaletteCoordinates"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawAddClampTranslatedColumn",
+          "start": 1334,
+          "end": 1386,
+          "tests": [
+            "VmSwPalClampedSpriteColumns1507SliceTests.PackedAddClampsEachChannelAfterColormapAndOptionalTranslation",
+            "VmSwPalClampedSpriteColumns1507SliceTests.RgbAddUsesWeightsAndSaturatesPaletteCoordinates"
+          ]
+        },
+        {
+          "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+          "symbol": "SWPalDrawers::DrawSubClampColumn",
+          "start": 1388,
+          "end": 1438,
+          "tests": [
+            "VmSwPalClampedSpriteColumns1507SliceTests.SubtractClampsNegativesAndDoesNotTreatSpriteIndexZeroAsTransparent"
+          ]
+        }
+      ],
+      "nativeLoc": 187,
+      "managedLoc": 94,
+      "conversionManagedCommit": "de12c1321dbe1e5dbc7559f9e8248ec8209b9201"
     }
   ],
   "behaviorNativeChecksum": 508086,
