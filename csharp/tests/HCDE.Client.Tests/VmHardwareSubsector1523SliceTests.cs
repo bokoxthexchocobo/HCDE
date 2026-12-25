@@ -10,9 +10,9 @@ namespace HCDE.Client.Tests;
 
 public class VmHardwareSubsector1523SliceTests
 {
-    private static readonly Lines.View View = new(new(default, default, 0, 0, 1, 0, 1, 0),
+    internal static readonly Lines.View View = new(new(default, default, 0, 0, 1, 0, 1, 0),
         false, false, false, false, true, false, 7);
-    private static readonly Slice.Options Options = new(false, true, true, true, false, 0, 0, 1);
+    internal static readonly Slice.Options Options = new(false, true, true, true, false, 0, 0, 1);
     private static readonly Fake.Sector Geometry = new(1,
         new(new(new(0, 0, 1), 4), 0, 0, default, 0, 0, 0, 0, []),
         new(new(new(0, 0, -1), 8), 0, 0, default, 0, 0, 0, 0, []), 0, 0, 128, default, []);
@@ -84,7 +84,7 @@ public class VmHardwareSubsector1523SliceTests
         Assert.Equal(Slice.RenderFlags.Seen, sub.Flags);
     }
 
-    private static Slice.Subsector CreateSub()
+    internal static Slice.Subsector CreateSub()
     {
         var sector = new Slice.Sector(Geometry, new([new(default, 1, false, false, null)], []), false, false);
         var entry = new Dispatch.Entry(new(new(10, 5), new(10, -5), 0, Geometry, null,
@@ -100,7 +100,7 @@ public class VmHardwareSubsector1523SliceTests
         return new(lines, new(lines, horizontal, host), new(0, 0), horizontal, new(), radar, host);
     }
 
-    private sealed class Recorder : Slice.Host, Dispatch.Host, Lines.Host
+    internal sealed class Recorder : Slice.Host, Dispatch.Host, Lines.Host
     {
         public Dispatch.Boundary? PortalBoundary { get; init; }
         public int VertexUpdates { get; private set; }

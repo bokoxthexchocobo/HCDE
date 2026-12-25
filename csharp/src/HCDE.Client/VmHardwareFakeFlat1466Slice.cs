@@ -23,8 +23,15 @@ public sealed class VmHardwareFakeFlat1466Slice(int skyFlat, int pipelineCount)
     }
 
     private readonly Dictionary<int, Sector> cache = [];
+    private readonly object cacheLock = new();
 
     public Sector GetSector(Sector source, Area area, bool back = false, bool useLocalCopy = false)
+    {
+        lock (cacheLock)
+            return GetSectorCore(source, area, back, useLocalCopy);
+    }
+
+    private Sector GetSectorCore(Sector source, Area area, bool back, bool useLocalCopy)
     {
         var control = source.IgnoreHeightSector ? null : source.HeightSector;
         if (control is null || ReferenceEquals(control, source))
@@ -103,7 +110,11 @@ public sealed class VmHardwareFakeFlat1466Slice(int skyFlat, int pipelineCount)
         return Remember(result, useLocalCopy);
     }
 
-    public void Clear() => cache.Clear();
+    public void Clear()
+    {
+        lock (cacheLock)
+            cache.Clear();
+    }
 
     private Sector Remember(Sector sector, bool useLocalCopy)
     {

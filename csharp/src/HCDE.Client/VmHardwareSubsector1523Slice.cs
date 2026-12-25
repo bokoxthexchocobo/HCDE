@@ -77,7 +77,8 @@ public sealed class VmHardwareSubsector1523Slice(Lines lines, Dispatch dispatch,
     }
 
     public void DoSubsector(Subsector sub, Lines.View view, Lines.State state, Options options,
-        IReadOnlyList<Particle> particles, List<Dispatch.Actor> ditherTargets)
+        IReadOnlyList<Particle> particles, List<Dispatch.Actor> ditherTargets,
+        Action<Job, Subsector, int?>? submitJob = null)
     {
         if (sub.Sector is not { } sector || !host.IsMapSectionVisible(sub.MapSection) || sub.PolyOrigin)
             return;
@@ -109,7 +110,7 @@ public sealed class VmHardwareSubsector1523Slice(Lines lines, Dispatch dispatch,
         if (options.RenderThings && (sub.Visuals.Count != 0 || sub.ParticleHead != NoParticle))
         {
             if (view.Multithread)
-                host.Queue(Job.Particle, sub);
+                Queue(Job.Particle);
             else
                 During(Setup.Sprite, () => RenderParticles(sub, particles, front, view.PortalClip));
         }
@@ -123,7 +124,7 @@ public sealed class VmHardwareSubsector1523Slice(Lines lines, Dispatch dispatch,
             if (options.RenderThings && (sector.Things.Touching.Count != 0 || sector.Things.Portal.Count != 0))
             {
                 if (view.Multithread)
-                    host.Queue(Job.Sprite, sub);
+                    Queue(Job.Sprite);
                 else
                     During(Setup.Sprite, () => dispatch.RenderThings(sector.Things, front, view, state, options.ShadowDistance));
             }
@@ -148,7 +149,7 @@ public sealed class VmHardwareSubsector1523Slice(Lines lines, Dispatch dispatch,
         {
             sub.Section.Processed = true;
             if (view.Multithread)
-                host.Queue(Job.Flat, sub);
+                Queue(Job.Flat);
             else
                 During(Setup.Flat, () => host.ProcessFlat(sub.Section, front));
         }
@@ -166,10 +167,12 @@ public sealed class VmHardwareSubsector1523Slice(Lines lines, Dispatch dispatch,
             if (host.GetPortalGroup(front, side) is not { } group)
                 return;
             if (view.Multithread)
-                host.Queue(Job.Portal, sub, group);
+                Queue(Job.Portal, group);
             else
                 host.AddSubsectorToPortal(group, sub);
         }
+
+        void Queue(Job job, int? portal = null) => (submitJob ?? host.Queue)(job, sub, portal);
     }
 
     private bool Visible(Subsector sub, Fake.Sector sector, Lines.View view, Options options)

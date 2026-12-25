@@ -27,8 +27,10 @@ public sealed class VmHardwareBspLines1521Slice(VmHardwareBspLines1521Slice.Host
     public sealed class State
     {
         public bool Drawn { get; set; }
-        public FakeFlat.Area Area { get; set; }
+        public FakeFlat.Area Area { get => _area; set => _area = value; }
+        private volatile FakeFlat.Area _area;
         public int RenderedLines { get; set; }
+        internal Action<Segment>? SubmitWall { get; set; }
     }
 
     public interface Host
@@ -128,7 +130,7 @@ public sealed class VmHardwareBspLines1521Slice(VmHardwareBspLines1521Slice.Host
             return;
         if (view.Multithread)
         {
-            host.QueueWall(segment);
+            (state.SubmitWall ?? host.QueueWall)(segment);
             return;
         }
 
