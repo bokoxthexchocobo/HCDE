@@ -1,0 +1,38 @@
+[
+  {
+    "name": "software-opaque-sprite-collection-and-visibility-chunk1501",
+    "bucket": "conversion",
+    "note": "Port sprite collection, fake level and lighting selection, projection and shadows, and visibility filtering.",
+    "auditSeams": "Uses managed BSP collection state and 3D-floor records. The host supplies sprite lookup, actor visibility services and projection. Live renderer integration remains unverified.",
+    "auditRationale": "Two complete previously uncredited functions from r_opaque_pass.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_opaque_pass.cpp 871-1036 before tally insertion.",
+    "auditPaddingReview": "AddSprites maps to r_opaque_pass.cpp 871-983; IsPotentiallyVisible maps to r_opaque_pass.cpp 985-1036.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwOpaqueSprites1501Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::AddSprites",
+        "start": 871,
+        "end": 983,
+        "tests": [
+          "VmSwOpaqueSprites1501SliceTests.CollectionDeduplicatesActorsAndAppliesSectorLightAndShadowGeometry",
+          "VmSwOpaqueSprites1501SliceTests.DistanceLimitIsExclusiveAndWallDispatchTakesPriorityOverVoxel"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/scene/r_opaque_pass.cpp",
+        "symbol": "RenderOpaquePass::IsPotentiallyVisible",
+        "start": 985,
+        "end": 1036,
+        "tests": [
+          "VmSwOpaqueSprites1501SliceTests.VisibilityHonorsMasterCapabilitiesPortalsAndMirrorRules"
+        ]
+      }
+    ],
+    "nativeLoc": 165,
+    "managedLoc": 145,
+    "conversionManagedCommit": "2a8e409ea6775979dc884deafd31854933e321d6"
+  }
+]
