@@ -1,0 +1,190 @@
+[
+  {
+    "name": "opengl-render-buffer-lifecycle-chunk1558",
+    "bucket": "conversion",
+    "note": "Port scene, post-processing, stereo eye, and dither target allocation and lifecycle.",
+    "auditSeams": "Typed attachment and allocation requests cross the GL host boundary. Framebuffer attachment execution and shadow-map teardown are host operations. Live GPU integration remains unverified.",
+    "auditRationale": "Seventeen complete functions from gl_renderbuffers.cpp. Credit omits the duplicate dither table, which reuses the managed presenter data.",
+    "auditUncreditedRangeCheck": "Checked gl_renderbuffers.cpp 49-363 and 577-597 before insertion.",
+    "auditPaddingReview": "FGLRenderBuffers::FGLRenderBuffers maps to gl_renderbuffers.cpp 49-52; FGLRenderBuffers::~FGLRenderBuffers maps to gl_renderbuffers.cpp 60-67; FGLRenderBuffers::ClearScene maps to gl_renderbuffers.cpp 69-87; FGLRenderBuffers::ClearPipeline maps to gl_renderbuffers.cpp 89-97; FGLRenderBuffers::ClearEyeBuffers maps to gl_renderbuffers.cpp 99-109; FGLRenderBuffers::DeleteTexture maps to gl_renderbuffers.cpp 111-116; FGLRenderBuffers::DeleteRenderBuffer maps to gl_renderbuffers.cpp 118-123; FGLRenderBuffers::DeleteFrameBuffer maps to gl_renderbuffers.cpp 125-130; FGLRenderBuffers::Setup maps to gl_renderbuffers.cpp 139-183; FGLRenderBuffers::CreateScene maps to gl_renderbuffers.cpp 191-231; FGLRenderBuffers::CreatePipeline maps to gl_renderbuffers.cpp 239-250; FGLRenderBuffers::CreateEyeBuffers maps to gl_renderbuffers.cpp 258-279; FGLRenderBuffers::Create2DTexture maps to gl_renderbuffers.cpp 287-321; FGLRenderBuffers::Create2DMultisampleTexture maps to gl_renderbuffers.cpp 323-334; FGLRenderBuffers::CreateRenderBuffer maps to gl_renderbuffers.cpp 342-350; FGLRenderBuffers::CreateRenderBuffer maps to gl_renderbuffers.cpp 352-363; FGLRenderBuffers::BindDitherTexture maps to gl_renderbuffers.cpp 577-580; FGLRenderBuffers::BindDitherTexture maps to gl_renderbuffers.cpp 592-597",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmGlRenderBuffers1558Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::FGLRenderBuffers",
+        "start": 49,
+        "end": 52,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::~FGLRenderBuffers",
+        "start": 60,
+        "end": 67,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::ClearScene",
+        "start": 69,
+        "end": 87,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange",
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets",
+          "VmGlRenderBuffers1558SliceTests.FailedFramebufferCreationCleansPartialStateAndAllowsRetry"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::ClearPipeline",
+        "start": 89,
+        "end": 97,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets",
+          "VmGlRenderBuffers1558SliceTests.FailedFramebufferCreationCleansPartialStateAndAllowsRetry"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::ClearEyeBuffers",
+        "start": 99,
+        "end": 109,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::DeleteTexture",
+        "start": 111,
+        "end": 116,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::DeleteRenderBuffer",
+        "start": 118,
+        "end": 123,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::DeleteFrameBuffer",
+        "start": 125,
+        "end": 130,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::Setup",
+        "start": 139,
+        "end": 183,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange",
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets",
+          "VmGlRenderBuffers1558SliceTests.FailedFramebufferCreationCleansPartialStateAndAllowsRetry"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateScene",
+        "start": 191,
+        "end": 231,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreatePipeline",
+        "start": 239,
+        "end": 250,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange",
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateEyeBuffers",
+        "start": 258,
+        "end": 279,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::Create2DTexture",
+        "start": 287,
+        "end": 321,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange",
+          "VmGlRenderBuffers1558SliceTests.EyeBuffersGrowLazilyAndResizeDeletesOldTargets",
+          "VmGlRenderBuffers1558SliceTests.FailedFramebufferCreationCleansPartialStateAndAllowsRetry",
+          "VmGlRenderBuffers1558SliceTests.DitherUploadsFloatPixelsAndReusesTheTexture"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::Create2DMultisampleTexture",
+        "start": 323,
+        "end": 334,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateRenderBuffer",
+        "start": 342,
+        "end": 350,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::CreateRenderBuffer",
+        "start": 352,
+        "end": 363,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.SetupClampsSamplesAndReusesPipelineWhenOnlySceneFlagsChange"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindDitherTexture",
+        "start": 577,
+        "end": 580,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.DitherUploadsFloatPixelsAndReusesTheTexture"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_renderbuffers.cpp",
+        "symbol": "FGLRenderBuffers::BindDitherTexture",
+        "start": 592,
+        "end": 597,
+        "tests": [
+          "VmGlRenderBuffers1558SliceTests.DitherUploadsFloatPixelsAndReusesTheTexture"
+        ]
+      }
+    ],
+    "nativeLoc": 267,
+    "managedLoc": 296,
+    "conversionManagedCommit": "578a971687c2471f4d8fd47ffc1599de7da7f23e"
+  }
+]
