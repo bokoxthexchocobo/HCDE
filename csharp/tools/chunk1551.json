@@ -1,0 +1,461 @@
+[
+  {
+    "name": "hardware-wall-middle-textures-chunk1551",
+    "bucket": "conversion",
+    "note": "Port two-sided middle textures, fog sheets, transparency, and visible-area slicing.",
+    "auditSeams": "Reuses managed texture projection, light-band splitting, and wall submission. The shared wall model carries portal offset and slicing flags. Live renderer integration remains unverified.",
+    "auditRationale": "One complete function from hw_walls.cpp. Credit omits comment-only lines.",
+    "auditUncreditedRangeCheck": "Checked hw_walls.cpp 1412-1742 before insertion.",
+    "auditPaddingReview": "HWWall::DoMidTexture maps to hw_walls.cpp 1412-1426; HWWall::DoMidTexture maps to hw_walls.cpp 1432-1433; HWWall::DoMidTexture maps to hw_walls.cpp 1436-1457; HWWall::DoMidTexture maps to hw_walls.cpp 1464-1465; HWWall::DoMidTexture maps to hw_walls.cpp 1471-1476; HWWall::DoMidTexture maps to hw_walls.cpp 1478-1481; HWWall::DoMidTexture maps to hw_walls.cpp 1483-1488; HWWall::DoMidTexture maps to hw_walls.cpp 1490-1490; HWWall::DoMidTexture maps to hw_walls.cpp 1492-1496; HWWall::DoMidTexture maps to hw_walls.cpp 1498-1501; HWWall::DoMidTexture maps to hw_walls.cpp 1507-1509; HWWall::DoMidTexture maps to hw_walls.cpp 1511-1515; HWWall::DoMidTexture maps to hw_walls.cpp 1518-1522; HWWall::DoMidTexture maps to hw_walls.cpp 1524-1527; HWWall::DoMidTexture maps to hw_walls.cpp 1533-1540; HWWall::DoMidTexture maps to hw_walls.cpp 1549-1554; HWWall::DoMidTexture maps to hw_walls.cpp 1556-1558; HWWall::DoMidTexture maps to hw_walls.cpp 1564-1567; HWWall::DoMidTexture maps to hw_walls.cpp 1569-1582; HWWall::DoMidTexture maps to hw_walls.cpp 1586-1611; HWWall::DoMidTexture maps to hw_walls.cpp 1613-1616; HWWall::DoMidTexture maps to hw_walls.cpp 1622-1638; HWWall::DoMidTexture maps to hw_walls.cpp 1644-1663; HWWall::DoMidTexture maps to hw_walls.cpp 1672-1676; HWWall::DoMidTexture maps to hw_walls.cpp 1678-1679; HWWall::DoMidTexture maps to hw_walls.cpp 1681-1683; HWWall::DoMidTexture maps to hw_walls.cpp 1685-1686; HWWall::DoMidTexture maps to hw_walls.cpp 1689-1692; HWWall::DoMidTexture maps to hw_walls.cpp 1694-1697; HWWall::DoMidTexture maps to hw_walls.cpp 1701-1705; HWWall::DoMidTexture maps to hw_walls.cpp 1709-1713; HWWall::DoMidTexture maps to hw_walls.cpp 1719-1727; HWWall::DoMidTexture maps to hw_walls.cpp 1733-1737; HWWall::DoMidTexture maps to hw_walls.cpp 1739-1742",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareWallMidTexture1551Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1412,
+        "end": 1426,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1432,
+        "end": 1433,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1436,
+        "end": 1457,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1464,
+        "end": 1465,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1471,
+        "end": 1476,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1478,
+        "end": 1481,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1483,
+        "end": 1488,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1490,
+        "end": 1490,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1492,
+        "end": 1496,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1498,
+        "end": 1501,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1507,
+        "end": 1509,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1511,
+        "end": 1515,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1518,
+        "end": 1522,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1524,
+        "end": 1527,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1533,
+        "end": 1540,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1549,
+        "end": 1554,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1556,
+        "end": 1558,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1564,
+        "end": 1567,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1569,
+        "end": 1582,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1586,
+        "end": 1611,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1613,
+        "end": 1616,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1622,
+        "end": 1638,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1644,
+        "end": 1663,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1672,
+        "end": 1676,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1678,
+        "end": 1679,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1681,
+        "end": 1683,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1685,
+        "end": 1686,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1689,
+        "end": 1692,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1694,
+        "end": 1697,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1701,
+        "end": 1705,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1709,
+        "end": 1713,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1719,
+        "end": 1727,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1733,
+        "end": 1737,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+        "symbol": "HWWall::DoMidTexture",
+        "start": 1739,
+        "end": 1742,
+        "tests": [
+          "VmHardwareWallMidTexture1551SliceTests.SameSectorPeggingUsesOriginalHeightAndAppliesSkew",
+          "VmHardwareWallMidTexture1551SliceTests.FogSheetPrecedesTexturedWallAndKeepsOpeningBounds",
+          "VmHardwareWallMidTexture1551SliceTests.VisibleTextureAreasCreateIndependentWallSpans",
+          "VmHardwareWallMidTexture1551SliceTests.CanvasPreventsAreaSlicingAndStillRunsLightBandClipping",
+          "VmHardwareWallMidTexture1551SliceTests.AlphaZeroSkipsMiddleTextureWhileMissingImageCanStillSubmitFog"
+        ]
+      }
+    ],
+    "nativeLoc": 234,
+    "managedLoc": 203,
+    "conversionManagedCommit": "b40e6e606f994bbca2877dd0f94aa358edfc573e"
+  }
+]
