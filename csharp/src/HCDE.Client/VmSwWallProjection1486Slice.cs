@@ -118,7 +118,7 @@ public static class VmSwWallProjection1486Slice
     {
         var y1 = (float)(view.CenterY - z1 * view.InverseZScale / wall.Depth1);
         var y2 = (float)(view.CenterY - z2 * view.InverseZScale / wall.Depth2);
-        if (wall.X2 <= wall.X1)
+        if (wall.X2 < wall.X1)
             return Cull.Visible;
 
         var columns = screenY.Slice(wall.X1, wall.X2 - wall.X1);
@@ -132,6 +132,9 @@ public static class VmSwWallProjection1486Slice
             columns.Fill((short)view.Height);
             return Cull.OutsideBelow;
         }
+
+        if (columns.IsEmpty)
+            return Cull.Visible;
 
         var inverseWidth = 1f / columns.Length;
         var clamp = y1 < 0 || y2 < 0 || HalfUp(y1) > view.Height || HalfUp(y2) > view.Height;

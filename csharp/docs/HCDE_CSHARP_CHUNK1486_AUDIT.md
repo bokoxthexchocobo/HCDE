@@ -13,3 +13,5 @@ integration remains unverified.
 
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit found that empty wall intervals skipped the native offscreen classification. Equal endpoints now retain the above or below result without touching the silhouette buffer.

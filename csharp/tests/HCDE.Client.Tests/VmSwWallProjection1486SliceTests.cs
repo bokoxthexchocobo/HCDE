@@ -59,6 +59,17 @@ public class VmSwWallProjection1486SliceTests
     }
 
     [Fact]
+    public void EmptySilhouetteRetainsTheNativeOffscreenClassification()
+    {
+        var wall = new Wall(0, 0, 2, 2, 0, 1);
+        short[] output = [42];
+        Assert.Equal(Project.Cull.OutsideAbove, Project.ProjectHeight(View, 11, wall, output));
+        Assert.Equal(Project.Cull.OutsideBelow, Project.ProjectHeight(View, -11, wall, output));
+        Assert.Equal(Project.Cull.Visible, Project.ProjectHeight(View, 0, wall, output));
+        Assert.Equal(42, output[0]);
+    }
+
+    [Fact]
     public void SlopedSilhouetteUsesClippedWorldEndpointsInBothDirections()
     {
         var view = View with { Width = 4 };
