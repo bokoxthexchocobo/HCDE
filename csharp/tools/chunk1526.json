@@ -1,0 +1,94 @@
+[
+  {
+    "name": "hardware-viewpoint-scene-setup-chunk1526",
+    "bucket": "conversion",
+    "note": "Port camera fullbright modes, frustum setup, modelview upload, portal lookup, decal allocation and scene collection.",
+    "auditSeams": "Uses managed draw-info, clipper and matrix types. The renderer host supplies buffer mapping, uniform upload, BSP dispatch and render hacks. Live renderer integration remains unverified.",
+    "auditRationale": "Eight complete functions in hw_drawinfo.cpp.",
+    "auditUncreditedRangeCheck": "Checked hw_drawinfo.cpp 308-515 before insertion.",
+    "auditPaddingReview": "HWDrawInfo::SetFullbrightFlags maps to hw_drawinfo.cpp 308-353; OoBFrustumAngle maps to hw_drawinfo.cpp 361-379; HWDrawInfo::FrustumAngle maps to hw_drawinfo.cpp 381-401; HWDrawInfo::SetViewMatrix maps to hw_drawinfo.cpp 409-420; HWDrawInfo::SetupView maps to hw_drawinfo.cpp 429-437; HWDrawInfo::FindPortal maps to hw_drawinfo.cpp 445-451; HWDrawInfo::AddDecal maps to hw_drawinfo.cpp 459-464; HWDrawInfo::CreateScene maps to hw_drawinfo.cpp 474-515",
+    "auditManagedLocJustification": "Includes typed renderer and camera inputs, viewpoint trigonometry used by SetupView, column-major matrix snapshots, and resource cleanup for partially mapped buffers.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareSceneSetup1526Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::SetFullbrightFlags",
+        "start": 308,
+        "end": 353,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.FixedColormapTakesPrecedenceAndVisionFlagsFollowMode"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "OoBFrustumAngle",
+        "start": 361,
+        "end": 379,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.FrustumUsesDistinctPitchLimitsAndAspectForOutOfBounds"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::FrustumAngle",
+        "start": 381,
+        "end": 401,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.FrustumUsesDistinctPitchLimitsAndAspectForOutOfBounds",
+          "VmHardwareSceneSetup1526SliceTests.SceneCollectsBspAndHacksBeforeUnmappingInNativeOrder"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::SetViewMatrix",
+        "start": 409,
+        "end": 420,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.SetupViewUploadsSwizzledCameraAndMirroredMatrixWithTracerOffset"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::SetupView",
+        "start": 429,
+        "end": 437,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.SetupViewUploadsSwizzledCameraAndMirroredMatrixWithTracerOffset"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::FindPortal",
+        "start": 445,
+        "end": 451,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.PortalLookupUsesIdentityAndDecalsAreRoutedToSeparatePasses"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::AddDecal",
+        "start": 459,
+        "end": 464,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.PortalLookupUsesIdentityAndDecalsAreRoutedToSeparatePasses"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::CreateScene",
+        "start": 474,
+        "end": 515,
+        "tests": [
+          "VmHardwareSceneSetup1526SliceTests.SceneCollectsBspAndHacksBeforeUnmappingInNativeOrder",
+          "VmHardwareSceneSetup1526SliceTests.FailureDuringMappingReleasesOnlyMappedBuffersAndStopsTiming"
+        ]
+      }
+    ],
+    "nativeLoc": 162,
+    "managedLoc": 256,
+    "conversionManagedCommit": "8141e3f73f4af6946ef03abb39832268e3a451a5"
+  }
+]

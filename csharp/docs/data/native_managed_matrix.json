@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 354708
+    "managedCSharpLoc": 354964
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 176866,
+    "convertedThisRunNative": 177028,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 211776,
+    "convertedThisRunManaged": 212032,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 312006,
+    "remainingNative": 311844,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 195393,
+    "convertedBehaviorNative": 195555,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 196080,
-    "convertedBehaviorManaged": 221447,
+    "combinedBehaviorNative": 196242,
+    "convertedBehaviorManaged": 221703,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57960,6 +57960,98 @@
         "managedLoc": 280,
         "conversionManagedCommit": "97ddc79f57d65aaacb385ac7359ccb7820fad013",
         "auditManagedLocJustification": "The managed slice declares the draw-info state, typed viewpoint uniforms, and host and level contracts that native code obtains from headers. It also adds stack validation, value snapshots for inherited uniforms, and pooled scene exception cleanup."
+      },
+      {
+        "name": "hardware-viewpoint-scene-setup-chunk1526",
+        "bucket": "conversion",
+        "note": "Port camera fullbright modes, frustum setup, modelview upload, portal lookup, decal allocation and scene collection.",
+        "auditSeams": "Uses managed draw-info, clipper and matrix types. The renderer host supplies buffer mapping, uniform upload, BSP dispatch and render hacks. Live renderer integration remains unverified.",
+        "auditRationale": "Eight complete functions in hw_drawinfo.cpp.",
+        "auditUncreditedRangeCheck": "Checked hw_drawinfo.cpp 308-515 before insertion.",
+        "auditPaddingReview": "HWDrawInfo::SetFullbrightFlags maps to hw_drawinfo.cpp 308-353; OoBFrustumAngle maps to hw_drawinfo.cpp 361-379; HWDrawInfo::FrustumAngle maps to hw_drawinfo.cpp 381-401; HWDrawInfo::SetViewMatrix maps to hw_drawinfo.cpp 409-420; HWDrawInfo::SetupView maps to hw_drawinfo.cpp 429-437; HWDrawInfo::FindPortal maps to hw_drawinfo.cpp 445-451; HWDrawInfo::AddDecal maps to hw_drawinfo.cpp 459-464; HWDrawInfo::CreateScene maps to hw_drawinfo.cpp 474-515",
+        "auditManagedLocJustification": "Includes typed renderer and camera inputs, viewpoint trigonometry used by SetupView, column-major matrix snapshots, and resource cleanup for partially mapped buffers.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareSceneSetup1526Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "HWDrawInfo::SetFullbrightFlags",
+            "start": 308,
+            "end": 353,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.FixedColormapTakesPrecedenceAndVisionFlagsFollowMode"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "OoBFrustumAngle",
+            "start": 361,
+            "end": 379,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.FrustumUsesDistinctPitchLimitsAndAspectForOutOfBounds"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "HWDrawInfo::FrustumAngle",
+            "start": 381,
+            "end": 401,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.FrustumUsesDistinctPitchLimitsAndAspectForOutOfBounds",
+              "VmHardwareSceneSetup1526SliceTests.SceneCollectsBspAndHacksBeforeUnmappingInNativeOrder"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "HWDrawInfo::SetViewMatrix",
+            "start": 409,
+            "end": 420,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.SetupViewUploadsSwizzledCameraAndMirroredMatrixWithTracerOffset"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "HWDrawInfo::SetupView",
+            "start": 429,
+            "end": 437,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.SetupViewUploadsSwizzledCameraAndMirroredMatrixWithTracerOffset"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "HWDrawInfo::FindPortal",
+            "start": 445,
+            "end": 451,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.PortalLookupUsesIdentityAndDecalsAreRoutedToSeparatePasses"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "HWDrawInfo::AddDecal",
+            "start": 459,
+            "end": 464,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.PortalLookupUsesIdentityAndDecalsAreRoutedToSeparatePasses"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+            "symbol": "HWDrawInfo::CreateScene",
+            "start": 474,
+            "end": 515,
+            "tests": [
+              "VmHardwareSceneSetup1526SliceTests.SceneCollectsBspAndHacksBeforeUnmappingInNativeOrder",
+              "VmHardwareSceneSetup1526SliceTests.FailureDuringMappingReleasesOnlyMappedBuffersAndStopsTiming"
+            ]
+          }
+        ],
+        "nativeLoc": 162,
+        "managedLoc": 256,
+        "conversionManagedCommit": "8141e3f73f4af6946ef03abb39832268e3a451a5"
       }
     ],
     "behaviorNativeChecksum": 508086,
