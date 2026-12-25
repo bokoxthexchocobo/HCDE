@@ -104,7 +104,7 @@ public class VmSwPortalPass1487SliceTests
         new(1, 3, new short[] { 0, short.MaxValue, 4 }, new short[] { 0, 17, 18 },
             portal, new(3, 4, 5), 70, 8, 2.5, texture, 128, true);
 
-    private sealed class RecordingHost : Pass.Host
+    internal class RecordingHost : Pass.Host
     {
         public Pass.View Viewpoint { get; set; } = new(new(1, 2, 3), 15, 20, 25, 3, 0.5, new object(), 1);
         public Pass.Portal? Partner { get; set; }
@@ -146,7 +146,7 @@ public class VmSwPortalPass1487SliceTests
         public void PopSprites() => Sprites--;
         public void PushSkySilhouette(int portalUniq, int left, int right, ReadOnlySpan<short> ceiling,
             ReadOnlySpan<short> floor) => Silhouettes.Add((portalUniq, ceiling[left..right].ToArray(), floor[left..right].ToArray()));
-        public void RenderOpaqueScene()
+        public virtual void RenderOpaqueScene()
         {
             if (FailOpaque)
                 throw new InvalidOperationException("Test render failure.");
@@ -154,7 +154,7 @@ public class VmSwPortalPass1487SliceTests
         }
         public void Reset3DClip() { }
         public void RenderPlanes() { }
-        public void RenderTranslucent() => MaskedPositions.Add(Viewpoint.Position);
+        public virtual void RenderTranslucent() => MaskedPositions.Add(Viewpoint.Position);
         public void RenderPlane(Pass.Plane plane, int alpha, bool additive, bool usePortalBlend) =>
             PlaneDraws.Add((plane.Texture, alpha, additive, usePortalBlend));
         public void ClearPortalPlanes() => PortalClears++;

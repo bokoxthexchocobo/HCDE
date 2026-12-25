@@ -59,7 +59,7 @@ public sealed class VmSwPortalPass1487Slice(VmSwPortalPass1487Slice.Host host)
     private readonly List<LinePortal> _linePortals = [];
     private readonly HashSet<Portal> _inSkybox = new(ReferenceEqualityComparer.Instance);
 
-    public bool InSkybox { get; private set; }
+    public bool InSkybox { get; internal set; }
     public int SkyboxCount { get; private set; }
     public int WindowLeft { get; private set; }
     public int WindowRight { get; private set; }
@@ -69,6 +69,16 @@ public sealed class VmSwPortalPass1487Slice(VmSwPortalPass1487Slice.Host host)
     public StackedView? Stacked { get; private set; }
 
     public bool IsInSkybox(Portal portal) => _inSkybox.Contains(portal);
+
+    internal int LinePortalCount => _linePortals.Count;
+
+    internal LinePortal GetLinePortal(int index) => _linePortals[index];
+
+    internal void SetWindow(int left, int right)
+    {
+        WindowLeft = left;
+        WindowRight = right;
+    }
 
     public void RenderPlanePortals()
     {
