@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 351834
+    "managedCSharpLoc": 351952
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 172790,
+    "convertedThisRunNative": 172980,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 208902,
+    "convertedThisRunManaged": 209020,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 316082,
+    "remainingNative": 315892,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 191317,
+    "convertedBehaviorNative": 191507,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 192004,
-    "convertedBehaviorManaged": 218573,
+    "combinedBehaviorNative": 192194,
+    "convertedBehaviorManaged": 218691,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56871,6 +56871,71 @@
         "nativeLoc": 228,
         "managedLoc": 125,
         "conversionManagedCommit": "37d7a5664e1fe9a6097177bfe0e91b344597c35f"
+      },
+      {
+        "name": "software-paletted-sprite-columns-and-additive-fills-chunk1505",
+        "bucket": "conversion",
+        "note": "Port fixed-point paletted sprite columns, material lighting, solid fills and both additive fill modes.",
+        "auditSeams": "The caller supplies framebuffer, palette and prepared blend tables. Live renderer integration remains unverified.",
+        "auditRationale": "Five complete previously uncredited functions in r_draw_pal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 769-962 before tally insertion.",
+        "auditPaddingReview": "AddLights maps to r_draw_pal.cpp 769-783; DrawColumn maps to r_draw_pal.cpp 785-847; FillColumn maps to r_draw_pal.cpp 849-865; FillAddColumn maps to r_draw_pal.cpp 867-908; FillAddClampColumn maps to r_draw_pal.cpp 910-962",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalSpriteColumns1505Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::AddLights",
+            "start": 769,
+            "end": 783,
+            "tests": [
+              "VmSwPalSpriteColumns1505SliceTests.DynamicLightIsLimitedByExistingLightAndModulatedByMaterial"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawColumn",
+            "start": 785,
+            "end": 847,
+            "tests": [
+              "VmSwPalSpriteColumns1505SliceTests.NormalColumnUsesSignedFixedPointSteppingAndMapsZero",
+              "VmSwPalSpriteColumns1505SliceTests.DynamicLightIsLimitedByExistingLightAndModulatedByMaterial"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::FillColumn",
+            "start": 849,
+            "end": 865,
+            "tests": [
+              "VmSwPalSpriteColumns1505SliceTests.SolidFillWritesOnlyRequestedPixels"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::FillAddColumn",
+            "start": 867,
+            "end": 908,
+            "tests": [
+              "VmSwPalSpriteColumns1505SliceTests.PackedAddFillSaturatesOnlyWhenClampingIsSelected",
+              "VmSwPalSpriteColumns1505SliceTests.BothRgbFillModesUseFixedPointWeightsAndNativeGreenBlueOrder"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::FillAddClampColumn",
+            "start": 910,
+            "end": 962,
+            "tests": [
+              "VmSwPalSpriteColumns1505SliceTests.PackedAddFillSaturatesOnlyWhenClampingIsSelected",
+              "VmSwPalSpriteColumns1505SliceTests.BothRgbFillModesUseFixedPointWeightsAndNativeGreenBlueOrder"
+            ]
+          }
+        ],
+        "nativeLoc": 190,
+        "managedLoc": 118,
+        "conversionManagedCommit": "18acf9a7507963777c3512360f932f1cd56d425d"
       }
     ],
     "behaviorNativeChecksum": 508086,
