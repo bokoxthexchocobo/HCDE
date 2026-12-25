@@ -1,0 +1,102 @@
+[
+  {
+    "name": "hardware-scene-render-passes-chunk1527",
+    "bucket": "conversion",
+    "note": "Port hardware scene pass ordering, nested portals, viewport and HUD setup, ambient occlusion budget, and sector-stack coverage.",
+    "auditSeams": "Calls managed draw-info and scene setup. The host supplies GPU drawing, render state, individual portal implementations, and dither tracing. Live renderer integration remains unverified.",
+    "auditRationale": "Nine complete functions in hw_drawinfo.cpp, excluding corona and dither functions.",
+    "auditUncreditedRangeCheck": "Checked hw_drawinfo.cpp 525-627 and 912-1087 before insertion.",
+    "auditPaddingReview": "HWDrawInfo::RenderScene maps to hw_drawinfo.cpp 525-577; HWDrawInfo::RenderTranslucent maps to hw_drawinfo.cpp 585-605; HWDrawInfo::RenderPortal maps to hw_drawinfo.cpp 614-627; HWDrawInfo::EndDrawScene maps to hw_drawinfo.cpp 912-938; HWDrawInfo::DrawEndScene2D maps to hw_drawinfo.cpp 940-961; HWDrawInfo::Set3DViewport maps to hw_drawinfo.cpp 969-984; HWDrawInfo::DrawScene maps to hw_drawinfo.cpp 995-1050; HWDrawInfo::ProcessScene maps to hw_drawinfo.cpp 1059-1069; HWDrawInfo::AddSubsectorToPortal maps to hw_drawinfo.cpp 1077-1087",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareSceneRender1527Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::RenderScene",
+        "start": 525,
+        "end": 577,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.MainSceneRunsSkyOpaqueAmbientOcclusionPortalsThenTranslucency"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::RenderTranslucent",
+        "start": 585,
+        "end": 605,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.MainSceneRunsSkyOpaqueAmbientOcclusionPortalsThenTranslucency"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::RenderPortal",
+        "start": 614,
+        "end": 627,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.PortalFailureUnwindsDrawInfoAndRebindsOuterStateBeforeStencilRemoval",
+          "VmHardwareSceneRender1527SliceTests.PortalAmbientOcclusionBudgetIsConsumedEvenWhenPortalDeclines"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::EndDrawScene",
+        "start": 912,
+        "end": 938,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.ViewportHudAndSectorStackCoverageUseTheirOwnPasses"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::DrawEndScene2D",
+        "start": 940,
+        "end": 961,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.ViewportHudAndSectorStackCoverageUseTheirOwnPasses"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::Set3DViewport",
+        "start": 969,
+        "end": 984,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.ViewportHudAndSectorStackCoverageUseTheirOwnPasses"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::DrawScene",
+        "start": 995,
+        "end": 1050,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.MainSceneRunsSkyOpaqueAmbientOcclusionPortalsThenTranslucency",
+          "VmHardwareSceneRender1527SliceTests.PortalAmbientOcclusionBudgetIsConsumedEvenWhenPortalDeclines"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::ProcessScene",
+        "start": 1059,
+        "end": 1069,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.MainSceneRunsSkyOpaqueAmbientOcclusionPortalsThenTranslucency"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::AddSubsectorToPortal",
+        "start": 1077,
+        "end": 1087,
+        "tests": [
+          "VmHardwareSceneRender1527SliceTests.ViewportHudAndSectorStackCoverageUseTheirOwnPasses"
+        ]
+      }
+    ],
+    "nativeLoc": 231,
+    "managedLoc": 319,
+    "conversionManagedCommit": "b9bb58eea8fb4386a80112245045fff69b281f24"
+  }
+]
