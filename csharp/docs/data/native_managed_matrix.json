@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 352313
+    "managedCSharpLoc": 352430
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 173667,
+    "convertedThisRunNative": 173890,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 209381,
+    "convertedThisRunManaged": 209498,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 315205,
+    "remainingNative": 314982,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 192194,
+    "convertedBehaviorNative": 192417,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 192881,
-    "convertedBehaviorManaged": 219052,
+    "combinedBehaviorNative": 193104,
+    "convertedBehaviorManaged": 219169,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -57139,6 +57139,52 @@
         "nativeLoc": 164,
         "managedLoc": 90,
         "conversionManagedCommit": "734bee4180f6abfca30b3ce297167f7975c76241"
+      },
+      {
+        "name": "software-paletted-opaque-spans-and-lighting-chunk1510",
+        "bucket": "conversion",
+        "note": "Port opaque paletted flat spans and the dynamic light sampling for flat and tilted spans.",
+        "auditSeams": "The caller supplies framebuffer, texture and light data. Live renderer integration remains unverified.",
+        "auditRationale": "Three complete previously uncredited functions in r_draw_pal.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_draw_pal.cpp 1754-1978 before tally insertion.",
+        "auditPaddingReview": "AddLightsSpan maps to r_draw_pal.cpp 1754-1805; AddLightsTilted maps to r_draw_pal.cpp 1807-1872; DrawSpan maps to r_draw_pal.cpp 1874-1978",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwPalOpaqueSpans1510Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::AddLightsSpan",
+            "start": 1754,
+            "end": 1805,
+            "tests": [
+              "VmSwPalOpaqueSpans1510SliceTests.SpanLightingUsesMaterialColorAndViewPositionStep"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::AddLightsTilted",
+            "start": 1807,
+            "end": 1872,
+            "tests": [
+              "VmSwPalOpaqueSpans1510SliceTests.TiltedLightingTransformsPositionAndDistinguishesPointAndSimpleLight",
+              "VmSwPalOpaqueSpans1510SliceTests.TiltedLightOutsideRadiusKeepsTheExistingPaletteIndex"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/drawers/r_draw_pal.cpp",
+            "symbol": "SWPalDrawers::DrawSpan",
+            "start": 1874,
+            "end": 1978,
+            "tests": [
+              "VmSwPalOpaqueSpans1510SliceTests.SpanSamplesColumnMajorTextureAndWrapsBothAxes",
+              "VmSwPalOpaqueSpans1510SliceTests.SpanLightingUsesMaterialColorAndViewPositionStep"
+            ]
+          }
+        ],
+        "nativeLoc": 223,
+        "managedLoc": 117,
+        "conversionManagedCommit": "5874157a03d1de9517b1a85397d433b40484a8c5"
       }
     ],
     "behaviorNativeChecksum": 508086,

@@ -49,6 +49,14 @@ public class VmSwPalOpaqueSpans1510SliceTests
         Assert.Equal(2, draw.AddLightsTilted([new(0xff0000, light, radius)], coordinate, -Vector3.UnitX, 2, 1));
     }
 
+    [Fact]
+    public void TiltedLightOutsideRadiusKeepsTheExistingPaletteIndex()
+    {
+        var (draw, _, _) = Setup();
+        var light = new Draw.TiltedLight(0xffffff, new(1000, 0, 1), -16);
+        Assert.Equal(19, draw.AddLightsTilted([light], new(0, 0, 1), Vector3.UnitX, 19, 1));
+    }
+
     private static (Draw Drawer, VmPaletteEntry[] Palette, VmColorBlendTableSet Tables) Setup()
     {
         var colors = new VmPaletteEntry[256];

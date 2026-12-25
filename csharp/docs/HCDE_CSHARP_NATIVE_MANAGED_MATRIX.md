@@ -6,15 +6,15 @@ Generated: 2026-12-25. Machine-readable: [`data/native_managed_matrix.json`](dat
 
 - Native engine scope: `src/` `*.cpp` / `*.c` only → **508,086** lines.
 - Excluded from engine scope: libraries/ (vendored deps), tools/ (build utilities), protocol/ (shared constants; mirrored in HCDE.Protocol).
-- Managed implementation: `csharp/src/**/*.cs` → **352,313** lines.
+- Managed implementation: `csharp/src/**/*.cs` → **352,430** lines.
 
 ### Run tally
 
-- Converted this run (native behavior, tested): **173,667** native lines.
+- Converted this run (native behavior, tested): **173,890** native lines.
 - Recognition this run (already ported, tested): **-4,753** native lines.
-- Added this run (managed): **209,381** C# lines.
-- Cumulative conversion (native): **192,194**; recognition: **687**; combined: **192,881**.
-- Native engine remaining (scope): **315,205** lines.
+- Added this run (managed): **209,498** C# lines.
+- Cumulative conversion (native): **192,417**; recognition: **687**; combined: **193,104**.
+- Native engine remaining (scope): **314,982** lines.
 
 Native lines count toward conversion only when matching behavior is implemented and covered by regression tests.
 
