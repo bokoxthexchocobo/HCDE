@@ -1,0 +1,95 @@
+[
+  {
+    "name": "hardware-draw-info-lifecycle-chunk1525",
+    "bucket": "conversion",
+    "note": "Port draw-info pooling, scene and uniforms initialization, teardown, map sections and camera area.",
+    "auditSeams": "Reuses managed clippers, light-mode resolution and fake sector geometry. Map queries, renderer buffer payloads and allocator reset are host supplied. Fullbright flags inherit from the current parent at scene entry. Live renderer integration remains unverified.",
+    "auditRationale": "Eight complete functions in hw_drawinfo.cpp.",
+    "auditUncreditedRangeCheck": "Checked hw_drawinfo.cpp 84-300 before insertion.",
+    "auditPaddingReview": "FDrawInfoList::GetNew maps to hw_drawinfo.cpp 84-94; FDrawInfoList::Release maps to hw_drawinfo.cpp 96-102; HWDrawInfo::StartDrawInfo maps to hw_drawinfo.cpp 110-116; HWDrawInfo::StartScene maps to hw_drawinfo.cpp 130-191; HWDrawInfo::EndDrawInfo maps to hw_drawinfo.cpp 199-208; HWDrawInfo::ClearBuffers maps to hw_drawinfo.cpp 217-258; HWDrawInfo::UpdateCurrentMapSection maps to hw_drawinfo.cpp 266-272; HWDrawInfo::SetViewArea maps to hw_drawinfo.cpp 281-300",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareDrawInfo1525Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "FDrawInfoList::GetNew",
+        "start": 84,
+        "end": 94,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.NestedSceneSnapshotsUniformsAndRecycledDrawInfoClearsTransientBuffers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "FDrawInfoList::Release",
+        "start": 96,
+        "end": 102,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.NestedSceneSnapshotsUniformsAndRecycledDrawInfoClearsTransientBuffers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::StartDrawInfo",
+        "start": 110,
+        "end": 116,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.RootSceneInitializesLightingAndIndependentBspFlagDimensions",
+          "VmHardwareDrawInfo1525SliceTests.NestedSceneSnapshotsUniformsAndRecycledDrawInfoClearsTransientBuffers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::StartScene",
+        "start": 130,
+        "end": 191,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.RootSceneInitializesLightingAndIndependentBspFlagDimensions",
+          "VmHardwareDrawInfo1525SliceTests.NestedSceneSnapshotsUniformsAndRecycledDrawInfoClearsTransientBuffers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::EndDrawInfo",
+        "start": 199,
+        "end": 208,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.NestedSceneSnapshotsUniformsAndRecycledDrawInfoClearsTransientBuffers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::ClearBuffers",
+        "start": 217,
+        "end": 258,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.RootSceneInitializesLightingAndIndependentBspFlagDimensions",
+          "VmHardwareDrawInfo1525SliceTests.NestedSceneSnapshotsUniformsAndRecycledDrawInfoClearsTransientBuffers"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::UpdateCurrentMapSection",
+        "start": 266,
+        "end": 272,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.OffsetMarksMapSectionWhileCameraSectorControlsHeightTransfer"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawinfo.cpp",
+        "symbol": "HWDrawInfo::SetViewArea",
+        "start": 281,
+        "end": 300,
+        "tests": [
+          "VmHardwareDrawInfo1525SliceTests.OffsetMarksMapSectionWhileCameraSectorControlsHeightTransfer"
+        ]
+      }
+    ],
+    "nativeLoc": 166,
+    "managedLoc": 280,
+    "conversionManagedCommit": "97ddc79f57d65aaacb385ac7359ccb7820fad013",
+    "auditManagedLocJustification": "The managed slice declares the draw-info state, typed viewpoint uniforms, and host and level contracts that native code obtains from headers. It also adds stack validation, value snapshots for inherited uniforms, and pooled scene exception cleanup."
+  }
+]
