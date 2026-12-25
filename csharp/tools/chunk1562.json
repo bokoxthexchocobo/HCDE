@@ -1,0 +1,271 @@
+[
+  {
+    "name": "opengl-framebuffer-frame-operations-chunk1562",
+    "bucket": "conversion",
+    "note": "Port OpenGL framebuffer material caching, lightmaps, scene operations, screenshots, shadow updates, and wipe captures.",
+    "auditSeams": "Connects the managed framebuffer lifecycle, render targets, and GL post-processing. The host provides GPU readback and upload operations, shadow resources, and renderer commands. Live GPU integration remains unverified.",
+    "auditRationale": "Twenty-four complete functions from gl_framebuffer.cpp. Credit omits comment-only lines.",
+    "auditUncreditedRangeCheck": "Checked gl_framebuffer.cpp 314-615 excluding previously credited 383-391.",
+    "auditPaddingReview": "OpenGLFrameBuffer::CreateHardwareTexture maps to gl_framebuffer.cpp 314-317; OpenGLFrameBuffer::PrecacheMaterial maps to gl_framebuffer.cpp 319-334; OpenGLFrameBuffer::PrecacheMaterial maps to gl_framebuffer.cpp 336-338; OpenGLFrameBuffer::CreateVertexBuffer maps to gl_framebuffer.cpp 340-343; OpenGLFrameBuffer::CreateIndexBuffer maps to gl_framebuffer.cpp 345-348; OpenGLFrameBuffer::CreateDataBuffer maps to gl_framebuffer.cpp 350-353; OpenGLFrameBuffer::BlurScene maps to gl_framebuffer.cpp 355-358; OpenGLFrameBuffer::InitLightmap maps to gl_framebuffer.cpp 360-381; OpenGLFrameBuffer::UpdatePalette maps to gl_framebuffer.cpp 393-397; OpenGLFrameBuffer::RenderState maps to gl_framebuffer.cpp 399-402; OpenGLFrameBuffer::AmbientOccludeScene maps to gl_framebuffer.cpp 404-412; OpenGLFrameBuffer::FirstEye maps to gl_framebuffer.cpp 414-417; OpenGLFrameBuffer::NextEye maps to gl_framebuffer.cpp 419-422; OpenGLFrameBuffer::SetSceneRenderTarget maps to gl_framebuffer.cpp 424-427; OpenGLFrameBuffer::UpdateShadowMap maps to gl_framebuffer.cpp 429-459; OpenGLFrameBuffer::WaitForCommands maps to gl_framebuffer.cpp 461-464; OpenGLFrameBuffer::SetSaveBuffers maps to gl_framebuffer.cpp 466-471; OpenGLFrameBuffer::BeginFrame maps to gl_framebuffer.cpp 479-485; OpenGLFrameBuffer::GetScreenshotBuffer maps to gl_framebuffer.cpp 493-496; OpenGLFrameBuffer::GetScreenshotBuffer maps to gl_framebuffer.cpp 499-504; OpenGLFrameBuffer::GetScreenshotBuffer maps to gl_framebuffer.cpp 506-531; OpenGLFrameBuffer::GetScreenshotBuffer maps to gl_framebuffer.cpp 533-537; OpenGLFrameBuffer::Draw2D maps to gl_framebuffer.cpp 545-552; OpenGLFrameBuffer::PostProcessScene maps to gl_framebuffer.cpp 554-558; OpenGLFrameBuffer::CompileNextShader maps to gl_framebuffer.cpp 560-563; OpenGLFrameBuffer::SupportsHardwareShadowmaps maps to gl_framebuffer.cpp 565-570; OpenGLFrameBuffer::WipeStartScreen maps to gl_framebuffer.cpp 582-594; OpenGLFrameBuffer::WipeEndScreen maps to gl_framebuffer.cpp 604-615",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmGlFramebufferFrame1562Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::CreateHardwareTexture",
+        "start": 314,
+        "end": 317,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.MaterialPrecacheAndLightmapUploadUseNativeUnitAndCleanup"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::PrecacheMaterial",
+        "start": 319,
+        "end": 334,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.MaterialPrecacheAndLightmapUploadUseNativeUnitAndCleanup"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::PrecacheMaterial",
+        "start": 336,
+        "end": 338,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.MaterialPrecacheAndLightmapUploadUseNativeUnitAndCleanup"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::CreateVertexBuffer",
+        "start": 340,
+        "end": 343,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.MaterialPrecacheAndLightmapUploadUseNativeUnitAndCleanup"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::CreateIndexBuffer",
+        "start": 345,
+        "end": 348,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.MaterialPrecacheAndLightmapUploadUseNativeUnitAndCleanup"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::CreateDataBuffer",
+        "start": 350,
+        "end": 353,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.MaterialPrecacheAndLightmapUploadUseNativeUnitAndCleanup"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::BlurScene",
+        "start": 355,
+        "end": 358,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::InitLightmap",
+        "start": 360,
+        "end": 381,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.MaterialPrecacheAndLightmapUploadUseNativeUnitAndCleanup"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::UpdatePalette",
+        "start": 393,
+        "end": 397,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::RenderState",
+        "start": 399,
+        "end": 402,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::AmbientOccludeScene",
+        "start": 404,
+        "end": 412,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::FirstEye",
+        "start": 414,
+        "end": 417,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::NextEye",
+        "start": 419,
+        "end": 422,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::SetSceneRenderTarget",
+        "start": 424,
+        "end": 427,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::UpdateShadowMap",
+        "start": 429,
+        "end": 459,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.ShadowUpdateBindsStorageAndRestoresViewportBeforePublishing"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::WaitForCommands",
+        "start": 461,
+        "end": 464,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::SetSaveBuffers",
+        "start": 466,
+        "end": 471,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::BeginFrame",
+        "start": 479,
+        "end": 485,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::GetScreenshotBuffer",
+        "start": 493,
+        "end": 496,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.ScreenshotReadsLetterboxScalesAtPixelCentersAndFlipsRows"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::GetScreenshotBuffer",
+        "start": 499,
+        "end": 504,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.ScreenshotReadsLetterboxScalesAtPixelCentersAndFlipsRows"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::GetScreenshotBuffer",
+        "start": 506,
+        "end": 531,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.ScreenshotReadsLetterboxScalesAtPixelCentersAndFlipsRows"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::GetScreenshotBuffer",
+        "start": 533,
+        "end": 537,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.ScreenshotReadsLetterboxScalesAtPixelCentersAndFlipsRows"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::Draw2D",
+        "start": 545,
+        "end": 552,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::PostProcessScene",
+        "start": 554,
+        "end": 558,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::CompileNextShader",
+        "start": 560,
+        "end": 563,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::SupportsHardwareShadowmaps",
+        "start": 565,
+        "end": 570,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.ShadowUpdateBindsStorageAndRestoresViewportBeforePublishing"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::WipeStartScreen",
+        "start": 582,
+        "end": 594,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      },
+      {
+        "file": "src/common/rendering/gl/gl_framebuffer.cpp",
+        "symbol": "OpenGLFrameBuffer::WipeEndScreen",
+        "start": 604,
+        "end": 615,
+        "tests": [
+          "VmGlFramebufferFrame1562SliceTests.WipeEndFlushesAndSaveBufferSwitchKeepsSceneTargetsDistinct"
+        ]
+      }
+    ],
+    "nativeLoc": 228,
+    "managedLoc": 312,
+    "conversionManagedCommit": "002f95c5d4e390233364efd56542d892eb725117"
+  }
+]
