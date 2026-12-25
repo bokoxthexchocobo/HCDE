@@ -167,7 +167,6 @@ public sealed class VmHwViewpoint1474Slice(VmShadowMap1265 shadowMap, Budget bud
             }
 
             var scene = host.StartScene(view);
-            var eyeView = scene.Viewpoint;
             scene.Set3DViewport();
             scene.SetViewArea();
             var colormap = scene.SetFullbrightFlags(mainView ? scene.CameraPlayer : null);
@@ -178,6 +177,7 @@ public sealed class VmHwViewpoint1474Slice(VmShadowMap1265 shadowMap, Budget bud
             var inverseDistance = camera.Orthographic && cameraOffset > 0 ? (float)(1 / cameraOffset) : 1f;
             scene.SetProjection(eye.Projection(fov, ratio, fovRatio * inverseDistance, camera.Orthographic),
                 eye.Projection(fov, ratio, fovRatio, false));
+            var eyeView = scene.Viewpoint;
             scene.SetupView(Add(eyeView.Position, eye.Shift(eyeView.YawDegrees)));
             scene.Process(toScreen);
 

@@ -57,7 +57,7 @@ public class VmHwViewpoint1474SliceTests
         Assert.Same(mesh, host.Mesh);
         Assert.Equal(0, light.ShadowIndex);
         Assert.Equal(new[] { (0.5f, true), (2f, false), (0.5f, true), (2f, false) }, host.Projections);
-        Assert.Equal(new[] { new Point(2, 2, 3), new Point(3, 2, 3) }, host.Positions);
+        Assert.Equal(new[] { new Point(2, 12, 3), new Point(3, 12, 3) }, host.Positions);
         Assert.Equal(new[] { "frame", "tree", "upload", "mesh", "attenuate:True", "eyes:True", "first",
             "viewport", "target:True", "gbuffer:True", "buffers:3", "start", "3d", "area", "fullbright:True",
             "map:4", "fov:90", "projection", "view", "scene:True", "post:begin", "drawend:5", "gbuffer:False",
@@ -138,7 +138,12 @@ public class VmHwViewpoint1474SliceTests
         public void PostProcessScene(int colormap, float flash, Action draw2D) { Calls.Add("post"); draw2D(); }
         public void EndPostProcess() => Calls.Add("post:end");
         public void Set3DViewport() => Calls.Add("3d");
-        public void SetViewArea() => Calls.Add("area");
+        public void SetViewArea()
+        {
+            var position = Viewpoint.Position;
+            Viewpoint = Viewpoint with { Position = position with { Y = position.Y + 10 } };
+            Calls.Add("area");
+        }
         public int SetFullbrightFlags(object? player) { Calls.Add($"fullbright:{player is not null}"); return 4; }
         public void SetFieldOfView(float degrees) => Calls.Add($"fov:{degrees}");
         public void SetProjection(VmVsMatrix primary, VmVsMatrix secondary) => Calls.Add("projection");
