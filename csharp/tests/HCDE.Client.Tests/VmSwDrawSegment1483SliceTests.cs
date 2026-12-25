@@ -113,7 +113,7 @@ public class VmSwDrawSegment1483SliceTests
         }
     }
 
-    private sealed class Source : Texture.Source
+    internal sealed class Source : Texture.Source
     {
         public int TexelWidth => 1;
         public int TexelHeight => 1;

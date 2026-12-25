@@ -13,7 +13,7 @@ public sealed class VmSwDrawSegment1483Slice(VmSwDrawSegment1483Slice.Host host)
     public enum Tier { Middle, Top }
 
     public sealed record Sector(Plane Ceiling, Plane Floor, double CeilingTextureZ, double FloorTextureZ);
-    public sealed record Line(Point First, Point Second, Sector Front, Sector Back, int MiddleTexture,
+    public sealed record Line(Point First, Point Second, Sector Front, Sector? Back, int MiddleTexture,
         double YScale, double YOffset, bool BottomPegged, bool WrapMiddle, bool ClipMiddle,
         bool MaskedTextureCompatibility, bool Additive, double Alpha, double? SideAlpha);
     public sealed record Segment(Line Line, Projection Projection, ReadOnlyMemory<short> CeilingClip,
@@ -184,10 +184,11 @@ public sealed class VmSwDrawSegment1483Slice(VmSwDrawSegment1483Slice.Host host)
 
     public static (double Top, double Bottom) GetNoWrapMidTextureZ(Line line, WallTexture texture, double viewZ)
     {
+        var back = line.Back ?? throw new InvalidOperationException("A masked middle texture requires a back sector.");
         var height = texture.ScaledHeight / Math.Abs(line.YScale);
         var middle = line.BottomPegged
-            ? Math.Max(line.Front.FloorTextureZ, line.Back.FloorTextureZ) + height
-            : Math.Min(line.Front.CeilingTextureZ, line.Back.CeilingTextureZ);
+            ? Math.Max(line.Front.FloorTextureZ, back.FloorTextureZ) + height
+            : Math.Min(line.Front.CeilingTextureZ, back.CeilingTextureZ);
         var offset = line.YOffset;
         if (texture.WorldPanning)
             offset /= Math.Abs(texture.ScaleY * line.YScale);
