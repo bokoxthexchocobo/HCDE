@@ -9,14 +9,22 @@ public sealed partial class VmHardwareDrawList1529Slice
     private readonly List<Node> _nodes = [];
     private int _usedNodes;
 
-    public abstract record Item;
-    public sealed record Flat(float Height, bool Ceiling) : Item;
+    public abstract record Item
+    {
+        public object? RenderData { get; init; }
+    }
+    public sealed record Flat(float Height, bool Ceiling) : Item
+    {
+        public int TextureSortKey { get; init; }
+    }
     public sealed record Wall(Vector2 First, Vector2 Second, Vector2 Top, Vector2 Bottom, Quad Texture,
         Quad Lightmap, float ViewDistance, int VertexCount) : Item
     {
         public bool FogBoundary { get; init; }
         public float LeftFraction { get; init; }
         public float RightFraction { get; init; } = 1;
+        public int TextureSortKey { get; init; }
+        public int Flags { get; init; }
     }
     public sealed record Sprite(Vector2 First, Vector2 Second, float Z1, float Z2, float VTop, float VBottom,
         bool Model) : Item

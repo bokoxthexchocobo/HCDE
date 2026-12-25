@@ -12,7 +12,7 @@ public sealed partial class VmHardwareDrawList1529Slice
         ForceY = 1, ForceXY = 2, NoFaceCamera = 4, FaceCamera = 8, Roll = 16, Wall = 32, Flat = 64
     }
 
-    public sealed record SortOptions(float ViewHeight, bool ReverseSpriteTies, int BillboardMode = 0,
+    public sealed record SortOptions(double ViewHeight, bool ReverseSpriteTies, int BillboardMode = 0,
         bool BillboardParticles = false, bool BillboardFacesCamera = false, bool ForceCameraBillboardPreference = false);
 
     public interface SortHost : Host
@@ -47,8 +47,8 @@ public sealed partial class VmHardwareDrawList1529Slice
                 switch (_items[candidate.ItemIndex])
                 {
                     case Flat: SortPlaneIntoPlane(pivot, candidate); break;
-                    case Wall: SortWallIntoPlane(pivot, candidate, options.ViewHeight, host); break;
-                    case Sprite: SortSpriteIntoPlane(pivot, candidate, options.ViewHeight, host.HasClipPlanes); break;
+                    case Wall: SortWallIntoPlane(pivot, candidate, (float)options.ViewHeight, host); break;
+                    case Sprite: SortSpriteIntoPlane(pivot, candidate, (float)options.ViewHeight, host.HasClipPlanes); break;
                 }
             }
             else

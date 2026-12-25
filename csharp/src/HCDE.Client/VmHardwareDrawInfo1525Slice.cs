@@ -91,7 +91,8 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
         public Span<byte> SectionFlags => Sections;
         public Span<byte> SubsectorFlags => Subsectors;
         public Span<byte> NodeFlags => Nodes;
-        public List<object>[] DrawLists { get; } = Enum.GetValues<DrawListKind>().Select(_ => new List<object>()).ToArray();
+        public VmHardwareDrawList1529Slice[] DrawLists { get; } =
+            Enum.GetValues<DrawListKind>().Select(_ => new VmHardwareDrawList1529Slice()).ToArray();
         public List<object> HudSprites { get; } = [];
         public Dictionary<int, object> OtherFloors { get; } = [];
         public Dictionary<int, object> OtherCeilings { get; } = [];
@@ -128,7 +129,7 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
         if (!ReferenceEquals(info, Current))
             throw new InvalidOperationException("Draw info must be ended in scene stack order.");
         foreach (var list in info.DrawLists)
-            list.Clear();
+            list.Reset();
         Current = info.Outer;
         Release(info);
         if (Current is null)
@@ -231,7 +232,7 @@ public sealed class VmHardwareDrawInfo1525Slice(VmHardwareDrawInfo1525Slice.Host
 
         ClearBuffers(info);
         foreach (var list in info.DrawLists)
-            list.Clear();
+            list.Reset();
         info.HudSprites.Clear();
         info.ViewpointIndex = 0;
         info.Outer = Current;

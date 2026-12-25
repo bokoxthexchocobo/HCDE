@@ -60,7 +60,7 @@ public class VmHardwareDrawInfo1525SliceTests
         Assert.Equal(0, portal.ViewUniforms.ClipHeight);
         Assert.Equal(24, root.ViewUniforms.ClipHeight);
         Assert.Throws<InvalidOperationException>(() => pool.EndDrawInfo(root));
-        portal.DrawLists[0].Add(new());
+        portal.DrawLists[0].Add(new VmHardwareDrawList1529Slice.Flat(0, false));
         portal.HudSprites.Add(new());
         portal.NodeFlags[^1] = 16;
         portal.CurrentMapSections[2] = true;
@@ -72,7 +72,7 @@ public class VmHardwareDrawInfo1525SliceTests
 
         var recycled = pool.StartDrawInfo(level, View, Settings, root.ViewUniforms);
         Assert.Same(portal, recycled);
-        Assert.Empty(recycled.DrawLists[0]);
+        Assert.Empty(recycled.DrawLists[0].Items);
         Assert.Empty(recycled.HudSprites);
         Assert.Empty(recycled.MirrorDecals);
         Assert.Null(recycled.CurrentPortal);

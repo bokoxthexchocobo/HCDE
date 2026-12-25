@@ -5,6 +5,7 @@ using Setup = HCDE.Client.VmHardwareSceneSetup1526Slice;
 using Sub = HCDE.Client.VmHardwareSubsector1523Slice;
 using Projection = HCDE.Client.VmClipperProjection1464Slice;
 using Bounds = HCDE.Client.VmHwViewpoint1474Slice.Bounds;
+using DrawList = HCDE.Client.VmHardwareDrawList1529Slice;
 
 namespace HCDE.Client.Tests;
 
@@ -20,18 +21,27 @@ public class VmHardwareSceneRender1527SliceTests
         var host = new Recorder();
         var (pool, info, renderer) = Create(host);
         info.ViewUniforms = info.ViewUniforms with { Projection = Matrix4x4.CreateScale(1, 2, 1) };
-        info.DrawLists[(int)Draw.DrawListKind.OffsetMaskedWalls].Add(new());
+        foreach (var kind in Enum.GetValues<Draw.DrawListKind>())
+        {
+            DrawList.Item item = kind switch
+            {
+                Draw.DrawListKind.PlainFlats or Draw.DrawListKind.MaskedFlats => new DrawList.Flat(0, false),
+                Draw.DrawListKind.PlainWalls or Draw.DrawListKind.MaskedWalls or Draw.DrawListKind.OffsetMaskedWalls
+                    => new DrawList.Wall(default, default, default, default, default, default, 0, 0),
+                _ => new DrawList.Sprite(default, default, 0, 0, 0, 0, false)
+            };
+            info.DrawLists[(int)kind].Add(item with { RenderData = kind });
+        }
         var camera = new Render.Camera { RenderFlags = 7, Tracer = new() };
         host.OnBsp = () => camera.RenderFlags = 0;
         renderer.ProcessScene(info, true, Options, camera);
         Assert.True(info.CurrentMapSections[1]);
         Assert.Equal(7u, camera.RenderFlags);
         Assert.Same(camera.Tracer, host.DitherTarget);
-        Assert.Equal(new[] { "begin", "dither", "bsp True", "sky 0", "sort PlainWalls", "sort PlainFlats",
-            "sort MaskedWalls", "sort MaskedFlats", "sort OffsetMaskedWalls", "draw PlainWalls Opaque",
-            "draw PlainFlats Opaque", "draw MaskedWalls Opaque", "draw MaskedFlats Opaque", "bias -1 -128",
-            "draw OffsetMaskedWalls Opaque", "draw Models Opaque", "decals", "ao 2", "bind 0", "portals",
-            "draw TranslucentBorder TranslucentBorder", "draw Translucent SortedTranslucent" }, host.Events);
+        Assert.Equal(new[] { "begin", "dither", "bsp True", "sky 0", "draw PlainWalls False",
+            "draw PlainFlats False", "draw MaskedWalls False", "draw MaskedFlats False", "bias -1 -128",
+            "draw OffsetMaskedWalls False", "draw Models False", "decals", "ao 2", "bind 0", "portals",
+            "draw TranslucentBorder True", "draw Translucent True" }, host.Events);
         Assert.True(host.DepthMask);
         Assert.False(host.Brightmap);
         Assert.Equal(.5f, host.AlphaThreshold);
@@ -171,8 +181,22 @@ public class VmHardwareSceneRender1527SliceTests
         public void SetDepthBias(float factor, float units) => Events.Add($"bias {factor} {units}");
         public void EnableTexture(bool enabled) { }
         public void EnableBrightmap(bool enabled) => Brightmap = enabled;
-        public void Sort(Draw.DrawListKind kind, List<object> items) => Events.Add($"sort {kind}");
-        public void DrawList(Draw.DrawInfo info, Draw.DrawListKind kind, Render.DrawOrder order) => Events.Add($"draw {kind} {order}");
+        public bool HasClipPlanes => true;
+        public bool BuffersArePersistent => true;
+        public DrawList.SortOptions GetTranslucentSortOptions(Draw.DrawInfo info) => new(0, false);
+        public DrawList.Wall MakeWallVertices(DrawList.Wall wall, bool noSplit) => wall;
+        public DrawList.Sprite CreateSpriteVertices(DrawList.Sprite sprite) => sprite;
+        public void SetGeometryTiming(DrawList.GeometryKind kind, bool start) { }
+        public void DrawFlat(Draw.DrawInfo info, DrawList.Flat flat, bool translucent) => RecordDraw(flat, translucent);
+        public void DrawWall(Draw.DrawInfo info, DrawList.Wall wall, bool translucent) => RecordDraw(wall, translucent);
+        public void DrawSprite(Draw.DrawInfo info, DrawList.Sprite sprite, bool translucent) => RecordDraw(sprite, translucent);
+        public void MapVertexBuffer() { }
+        public void UnmapVertexBuffer() { }
+        public DrawList.ClipSplit GetClipSplit() => new(-1000000, 1000000);
+        public void SetClipSplit(DrawList.ClipSplit split) { }
+        public void ClearClipSplit() { }
+        public void EnableClipDistance(int index, bool enabled) { }
+        private void RecordDraw(DrawList.Item item, bool translucent) => Events.Add($"draw {item.RenderData} {translucent}");
         public void DrawDecals(IReadOnlyList<object> decals) => Events.Add("decals");
         public void SetLightIndex(int index) => Events.Add($"light {index}");
         public void BindSceneVertexBuffer() => Events.Add("vertex buffer");

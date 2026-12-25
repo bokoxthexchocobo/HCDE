@@ -3,6 +3,7 @@ using Draw = HCDE.Client.VmHardwareDrawInfo1525Slice;
 using Setup = HCDE.Client.VmHardwareSceneSetup1526Slice;
 using Sub = HCDE.Client.VmHardwareSubsector1523Slice;
 using Bounds = HCDE.Client.VmHwViewpoint1474Slice.Bounds;
+using DrawList = HCDE.Client.VmHardwareDrawList1529Slice;
 
 namespace HCDE.Client;
 
@@ -14,7 +15,6 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
     private int _ambientOcclusionPortals;
 
     public enum Mode { MainView, Offscreen, Portal }
-    public enum DrawOrder { Opaque, TranslucentBorder, SortedTranslucent }
     public enum Style { Source, Translucent }
     public enum DepthFunction { Less, LessOrEqual }
     [Flags]
@@ -43,7 +43,7 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
         void AddSubsector(Sub.Subsector subsector);
     }
 
-    public interface Host
+    public interface Host : DrawList.DrawHost
     {
         Bounds ScreenViewport { get; }
         Bounds SceneViewport { get; }
@@ -61,8 +61,7 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
         void SetDepthBias(float factor, float units);
         void EnableTexture(bool enabled);
         void EnableBrightmap(bool enabled);
-        void Sort(Draw.DrawListKind kind, List<object> items);
-        void DrawList(Draw.DrawInfo info, Draw.DrawListKind kind, DrawOrder order);
+        DrawList.SortOptions GetTranslucentSortOptions(Draw.DrawInfo info);
         void DrawDecals(IReadOnlyList<object> decals);
         void SetLightIndex(int index);
         void BindSceneVertexBuffer();
@@ -96,11 +95,11 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
             host.SetStyle(Style.Source);
             if (options.SortTextures)
             {
-                Sort(Draw.DrawListKind.PlainWalls);
-                Sort(Draw.DrawListKind.PlainFlats);
-                Sort(Draw.DrawListKind.MaskedWalls);
-                Sort(Draw.DrawListKind.MaskedFlats);
-                Sort(Draw.DrawListKind.OffsetMaskedWalls);
+                List(Draw.DrawListKind.PlainWalls).SortWalls();
+                List(Draw.DrawListKind.PlainFlats).SortFlats();
+                List(Draw.DrawListKind.MaskedWalls).SortWalls();
+                List(Draw.DrawListKind.MaskedFlats).SortFlats();
+                List(Draw.DrawListKind.OffsetMaskedWalls).SortWalls();
             }
 
             host.SetDepthFunction(DepthFunction.Less);
@@ -108,17 +107,17 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
             host.ClearDepthBias();
             host.EnableTexture(options.Textures);
             host.EnableBrightmap(true);
-            DrawOpaque(Draw.DrawListKind.PlainWalls);
-            DrawOpaque(Draw.DrawListKind.PlainFlats);
+            List(Draw.DrawListKind.PlainWalls).DrawWalls(info, host, translucent: false);
+            List(Draw.DrawListKind.PlainFlats).DrawFlats(info, host, translucent: false);
             host.SetAlphaThreshold(options.MaskThreshold);
-            DrawOpaque(Draw.DrawListKind.MaskedWalls);
-            DrawOpaque(Draw.DrawListKind.MaskedFlats);
-            if (info.DrawLists[(int)Draw.DrawListKind.OffsetMaskedWalls].Count != 0)
+            List(Draw.DrawListKind.MaskedWalls).DrawWalls(info, host, translucent: false);
+            List(Draw.DrawListKind.MaskedFlats).DrawFlats(info, host, translucent: false);
+            if (List(Draw.DrawListKind.OffsetMaskedWalls).Items.Count != 0)
             {
                 host.SetDepthBias(-1, -128);
                 try
                 {
-                    DrawOpaque(Draw.DrawListKind.OffsetMaskedWalls);
+                    List(Draw.DrawListKind.OffsetMaskedWalls).DrawWalls(info, host, translucent: false);
                 }
                 finally
                 {
@@ -126,7 +125,7 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
                 }
             }
 
-            DrawOpaque(Draw.DrawListKind.Models);
+            List(Draw.DrawListKind.Models).Draw(info, host, translucent: false);
             host.SetStyle(Style.Translucent);
             host.SetDepthFunction(DepthFunction.LessOrEqual);
             host.DrawDecals(info.Decals);
@@ -136,8 +135,7 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
             host.SetRenderTiming(false);
         }
 
-        void Sort(Draw.DrawListKind kind) => host.Sort(kind, info.DrawLists[(int)kind]);
-        void DrawOpaque(Draw.DrawListKind kind) => host.DrawList(info, kind, DrawOrder.Opaque);
+        DrawList List(Draw.DrawListKind kind) => info.DrawLists[(int)kind];
     }
 
     public void RenderTranslucent(Draw.DrawInfo info, Options options)
@@ -148,9 +146,10 @@ public sealed class VmHardwareSceneRender1527Slice(Draw pool, Setup setup, VmHar
             host.SetAlphaThreshold(options.SpriteMaskThreshold);
             host.SetStyle(Style.Translucent);
             host.EnableBrightmap(true);
-            host.DrawList(info, Draw.DrawListKind.TranslucentBorder, DrawOrder.TranslucentBorder);
+            info.DrawLists[(int)Draw.DrawListKind.TranslucentBorder].Draw(info, host, translucent: true);
             host.SetDepthMask(false);
-            host.DrawList(info, Draw.DrawListKind.Translucent, DrawOrder.SortedTranslucent);
+            var optionsForSort = host.GetTranslucentSortOptions(info) with { ViewHeight = info.Viewpoint.Projection.Position.Z };
+            info.DrawLists[(int)Draw.DrawListKind.Translucent].DrawSorted(info, host, optionsForSort);
         }
         finally
         {
