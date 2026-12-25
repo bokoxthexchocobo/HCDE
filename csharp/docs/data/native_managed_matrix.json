@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 360110
+    "managedCSharpLoc": 360281
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 181935,
+    "convertedThisRunNative": 182118,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 217178,
+    "convertedThisRunManaged": 217349,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 306937,
+    "remainingNative": 306754,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 200462,
+    "convertedBehaviorNative": 200645,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 201149,
-    "convertedBehaviorManaged": 226849,
+    "combinedBehaviorNative": 201332,
+    "convertedBehaviorManaged": 227020,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -61820,7 +61820,7 @@
           }
         ],
         "nativeLoc": 280,
-        "managedLoc": 309,
+        "managedLoc": 310,
         "conversionManagedCommit": "897c7f1fb86004005ebc0681ca38ce34b556fe0e"
       },
       {
@@ -62024,6 +62024,264 @@
         "nativeLoc": 193,
         "managedLoc": 202,
         "conversionManagedCommit": "9e77c94669071975ef67da506a27bc3584c2c951"
+      },
+      {
+        "name": "hardware-wall-light-band-splitting-chunk1549",
+        "bucket": "conversion",
+        "note": "Port 3D-floor wall light-band splitting and texture and lightmap interpolation.",
+        "auditSeams": "Uses managed wall submission and adds shared wall coordinates for fractions, texture UVs, lightmap UVs, and seam flags. Live renderer integration remains unverified.",
+        "auditRationale": "Three complete functions from hw_walls.cpp. Credit omits comment-only lines, a debug no-op and an unreachable condition.",
+        "auditUncreditedRangeCheck": "Checked hw_walls.cpp 783-1004 before insertion.",
+        "auditPaddingReview": "HWWall::Put3DWall maps to hw_walls.cpp 783-784; HWWall::Put3DWall maps to hw_walls.cpp 786-789; HWWall::Put3DWall maps to hw_walls.cpp 791-794; HWWall::SplitWallComplex maps to hw_walls.cpp 803-804; HWWall::SplitWallComplex maps to hw_walls.cpp 806-814; HWWall::SplitWallComplex maps to hw_walls.cpp 816-825; HWWall::SplitWallComplex maps to hw_walls.cpp 827-848; HWWall::SplitWallComplex maps to hw_walls.cpp 850-858; HWWall::SplitWallComplex maps to hw_walls.cpp 861-870; HWWall::SplitWallComplex maps to hw_walls.cpp 872-895; HWWall::SplitWall maps to hw_walls.cpp 897-910; HWWall::SplitWall maps to hw_walls.cpp 912-912; HWWall::SplitWall maps to hw_walls.cpp 919-923; HWWall::SplitWall maps to hw_walls.cpp 926-928; HWWall::SplitWall maps to hw_walls.cpp 934-934; HWWall::SplitWall maps to hw_walls.cpp 936-940; HWWall::SplitWall maps to hw_walls.cpp 942-948; HWWall::SplitWall maps to hw_walls.cpp 950-954; HWWall::SplitWall maps to hw_walls.cpp 956-961; HWWall::SplitWall maps to hw_walls.cpp 963-989; HWWall::SplitWall maps to hw_walls.cpp 991-1002; HWWall::SplitWall maps to hw_walls.cpp 1004-1004",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareWallSplit1549Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::Put3DWall",
+            "start": 783,
+            "end": 784,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::Put3DWall",
+            "start": 786,
+            "end": 789,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::Put3DWall",
+            "start": 791,
+            "end": 794,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWallComplex",
+            "start": 803,
+            "end": 804,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWallComplex",
+            "start": 806,
+            "end": 814,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWallComplex",
+            "start": 816,
+            "end": 825,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWallComplex",
+            "start": 827,
+            "end": 848,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWallComplex",
+            "start": 850,
+            "end": 858,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWallComplex",
+            "start": 861,
+            "end": 870,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWallComplex",
+            "start": 872,
+            "end": 895,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 897,
+            "end": 910,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 912,
+            "end": 912,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 919,
+            "end": 923,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 926,
+            "end": 928,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 934,
+            "end": 934,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 936,
+            "end": 940,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 942,
+            "end": 948,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 950,
+            "end": 954,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 956,
+            "end": 961,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 963,
+            "end": 989,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 991,
+            "end": 1002,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SplitWall",
+            "start": 1004,
+            "end": 1004,
+            "tests": [
+              "VmHardwareWallSplit1549SliceTests.HorizontalBoundarySplitsVCoordinatesAndAppliesBandColors",
+              "VmHardwareWallSplit1549SliceTests.CrossingUsesClipPlanesWhenAvailable",
+              "VmHardwareWallSplit1549SliceTests.CrossingWithoutClipPlanesInterpolatesBothSeamUvsAndLineFractions",
+              "VmHardwareWallSplit1549SliceTests.NearEndpointCrossingSnapsAndCollapsedUvEdgeStaysFinite"
+            ]
+          }
+        ],
+        "nativeLoc": 183,
+        "managedLoc": 170,
+        "conversionManagedCommit": "aa1df12fb24ef51eb83ab8ab3f82aeb877a6ce86"
       }
     ],
     "behaviorNativeChecksum": 508086,
