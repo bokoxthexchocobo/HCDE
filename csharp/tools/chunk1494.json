@@ -1,0 +1,30 @@
+[
+  {
+    "name": "software-wall-segment-dispatch-chunk1494",
+    "bucket": "conversion",
+    "note": "Port wall segment silhouettes, translucent clip snapshots, plane marking and opaque draw dispatch.",
+    "auditSeams": "The host supplies wall setup, clipping surfaces, plane updates, and draw operations. The port calls the managed translucent texture-coordinate projector. Live renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function from r_line.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_line.cpp 283-447 before tally insertion.",
+    "auditPaddingReview": "RenderWallSegment maps to r_line.cpp 283-447.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwWallSegment1494Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/line/r_line.cpp",
+        "symbol": "SWRenderLine::RenderWallSegment",
+        "start": 283,
+        "end": 447,
+        "tests": [
+          "VmSwWallSegment1494SliceTests.TranslucentSegmentSnapshotsClipsBeforeAndAfterOpaqueMarking",
+          "VmSwWallSegment1494SliceTests.OneSidedWallKeepsConstantSilhouetteAndPortalUsesViewClips",
+          "VmSwWallSegment1494SliceTests.FakeFloorPassUpdatesPlanesAndSkipsDrawSubmission"
+        ]
+      }
+    ],
+    "nativeLoc": 165,
+    "managedLoc": 168,
+    "conversionManagedCommit": "819861b4c4259c6329af3b38584a1b4d94048b2b"
+  }
+]

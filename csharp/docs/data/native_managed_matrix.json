@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 350126
+    "managedCSharpLoc": 350294
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 170533,
+    "convertedThisRunNative": 170698,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 207194,
+    "convertedThisRunManaged": 207362,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 318339,
+    "remainingNative": 318174,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 189060,
+    "convertedBehaviorNative": 189225,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 189747,
-    "convertedBehaviorManaged": 216865,
+    "combinedBehaviorNative": 189912,
+    "convertedBehaviorManaged": 217033,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -56288,6 +56288,34 @@
         "nativeLoc": 210,
         "managedLoc": 156,
         "conversionManagedCommit": "c597b4239166bc64ad708ccd3593bf1d20a12c1c"
+      },
+      {
+        "name": "software-wall-segment-dispatch-chunk1494",
+        "bucket": "conversion",
+        "note": "Port wall segment silhouettes, translucent clip snapshots, plane marking and opaque draw dispatch.",
+        "auditSeams": "The host supplies wall setup, clipping surfaces, plane updates, and draw operations. The port calls the managed translucent texture-coordinate projector. Live renderer integration remains unverified.",
+        "auditRationale": "One complete previously uncredited function from r_line.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_line.cpp 283-447 before tally insertion.",
+        "auditPaddingReview": "RenderWallSegment maps to r_line.cpp 283-447.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwWallSegment1494Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/line/r_line.cpp",
+            "symbol": "SWRenderLine::RenderWallSegment",
+            "start": 283,
+            "end": 447,
+            "tests": [
+              "VmSwWallSegment1494SliceTests.TranslucentSegmentSnapshotsClipsBeforeAndAfterOpaqueMarking",
+              "VmSwWallSegment1494SliceTests.OneSidedWallKeepsConstantSilhouetteAndPortalUsesViewClips",
+              "VmSwWallSegment1494SliceTests.FakeFloorPassUpdatesPlanesAndSkipsDrawSubmission"
+            ]
+          }
+        ],
+        "nativeLoc": 165,
+        "managedLoc": 168,
+        "conversionManagedCommit": "819861b4c4259c6329af3b38584a1b4d94048b2b"
       }
     ],
     "behaviorNativeChecksum": 508086,
