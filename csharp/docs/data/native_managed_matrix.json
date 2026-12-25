@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 360281
+    "managedCSharpLoc": 360478
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 182118,
+    "convertedThisRunNative": 182381,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 217349,
+    "convertedThisRunManaged": 217546,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 306754,
+    "remainingNative": 306491,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 200645,
+    "convertedBehaviorNative": 200908,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 201332,
-    "convertedBehaviorManaged": 227020,
+    "combinedBehaviorNative": 201595,
+    "convertedBehaviorManaged": 227217,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -61820,7 +61820,7 @@
           }
         ],
         "nativeLoc": 280,
-        "managedLoc": 310,
+        "managedLoc": 311,
         "conversionManagedCommit": "897c7f1fb86004005ebc0681ca38ce34b556fe0e"
       },
       {
@@ -62282,6 +62282,196 @@
         "nativeLoc": 183,
         "managedLoc": 170,
         "conversionManagedCommit": "aa1df12fb24ef51eb83ab8ab3f82aeb877a6ce86"
+      },
+      {
+        "name": "hardware-wall-texture-coordinates-chunk1550",
+        "bucket": "conversion",
+        "note": "Port wall texture coordinates, pegging, texture clamp normalization, and surface routing.",
+        "auditSeams": "Uses managed wall submission, light-band clipping, and wall portals. The shared wall model now carries the lightmap index. Live renderer integration remains unverified.",
+        "auditRationale": "Four complete functions from hw_walls.cpp. Credit omits comment-only lines.",
+        "auditUncreditedRangeCheck": "Checked hw_walls.cpp 1099-1403 before insertion.",
+        "auditPaddingReview": "HWWall::SetWallCoordinates maps to hw_walls.cpp 1099-1101; HWWall::SetWallCoordinates maps to hw_walls.cpp 1107-1135; HWWall::SetWallCoordinates maps to hw_walls.cpp 1141-1142; HWWall::SetWallCoordinates maps to hw_walls.cpp 1144-1157; HWWall::SetWallCoordinates maps to hw_walls.cpp 1159-1179; HWWall::SetWallCoordinates maps to hw_walls.cpp 1185-1186; HWWall::SetWallCoordinates maps to hw_walls.cpp 1188-1201; HWWall::SetWallCoordinates maps to hw_walls.cpp 1203-1236; HWWall::SetWallCoordinates maps to hw_walls.cpp 1238-1241; HWWall::SetWallCoordinates maps to hw_walls.cpp 1243-1251; HWWall::CheckTexturePosition maps to hw_walls.cpp 1259-1264; HWWall::CheckTexturePosition maps to hw_walls.cpp 1267-1309; HWWall::CheckTexturePosition maps to hw_walls.cpp 1312-1325; GetTexCoordInfo maps to hw_walls.cpp 1328-1331; HWWall::DoTexture maps to hw_walls.cpp 1338-1345; HWWall::DoTexture maps to hw_walls.cpp 1347-1394; HWWall::DoTexture maps to hw_walls.cpp 1396-1403",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareWallTexture1550Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1099,
+            "end": 1101,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1107,
+            "end": 1135,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1141,
+            "end": 1142,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1144,
+            "end": 1157,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1159,
+            "end": 1179,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1185,
+            "end": 1186,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1188,
+            "end": 1201,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1203,
+            "end": 1236,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1238,
+            "end": 1241,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::SetWallCoordinates",
+            "start": 1243,
+            "end": 1251,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::CheckTexturePosition",
+            "start": 1259,
+            "end": 1264,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions",
+              "VmHardwareWallTexture1550SliceTests.SkyboxAndNegativeScaleClampUsingTheCorrectEdges"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::CheckTexturePosition",
+            "start": 1267,
+            "end": 1309,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions",
+              "VmHardwareWallTexture1550SliceTests.SkyboxAndNegativeScaleClampUsingTheCorrectEdges"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::CheckTexturePosition",
+            "start": 1312,
+            "end": 1325,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.ClippedWallEdgesPreserveTextureAndLightmapFractions",
+              "VmHardwareWallTexture1550SliceTests.SkyboxAndNegativeScaleClampUsingTheCorrectEdges"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "GetTexCoordInfo",
+            "start": 1328,
+            "end": 1331,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.ScaleAndPanningMatchTextureDimensionsAndHardwareCanvasFlip",
+              "VmHardwareWallTexture1550SliceTests.DoTextureUsesPeggedReferenceSelectedLightmapAndSectionBands"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::DoTexture",
+            "start": 1338,
+            "end": 1345,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.DoTextureUsesPeggedReferenceSelectedLightmapAndSectionBands",
+              "VmHardwareWallTexture1550SliceTests.DoTextureRoutesOneSidedMirrorToPortalBeforeUvNormalization"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::DoTexture",
+            "start": 1347,
+            "end": 1394,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.DoTextureUsesPeggedReferenceSelectedLightmapAndSectionBands",
+              "VmHardwareWallTexture1550SliceTests.DoTextureRoutesOneSidedMirrorToPortalBeforeUvNormalization"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_walls.cpp",
+            "symbol": "HWWall::DoTexture",
+            "start": 1396,
+            "end": 1403,
+            "tests": [
+              "VmHardwareWallTexture1550SliceTests.DoTextureUsesPeggedReferenceSelectedLightmapAndSectionBands",
+              "VmHardwareWallTexture1550SliceTests.DoTextureRoutesOneSidedMirrorToPortalBeforeUvNormalization"
+            ]
+          }
+        ],
+        "nativeLoc": 263,
+        "managedLoc": 196,
+        "conversionManagedCommit": "0b8c61e880e93bd09abe3af6564e24eafdba7ab9"
       }
     ],
     "behaviorNativeChecksum": 508086,
