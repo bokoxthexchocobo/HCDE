@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 357885
+    "managedCSharpLoc": 358193
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 179684,
+    "convertedThisRunNative": 179921,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 214953,
+    "convertedThisRunManaged": 215261,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 309188,
+    "remainingNative": 308951,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 198211,
+    "convertedBehaviorNative": 198448,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 198898,
-    "convertedBehaviorManaged": 224624,
+    "combinedBehaviorNative": 199135,
+    "convertedBehaviorManaged": 224932,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -60475,6 +60475,206 @@
         "nativeLoc": 211,
         "managedLoc": 171,
         "conversionManagedCommit": "f6c486054c80f5a73fdf989b6226c563b2c3301a"
+      },
+      {
+        "name": "hardware-sprite-draw-state-chunk1539",
+        "bucket": "conversion",
+        "note": "Port hardware sprite and model drawing, including blend styles, fog layers, dynamic lighting, and light-band splits.",
+        "auditSeams": "Reuses managed actor render styles, colormap helpers, and flat light level conversion. The host supplies GPU state, vertex creation, model rendering, and engine lighting queries. Live renderer integration remains unverified.",
+        "auditRationale": "Complete HWSprite::DrawSprite function from hw_sprites.cpp. Credit omits comment-only lines and the unused shadow minimum-alpha intermediate.",
+        "auditUncreditedRangeCheck": "Checked hw_sprites.cpp 96-345 before insertion.",
+        "auditPaddingReview": "HWSprite::DrawSprite maps to hw_sprites.cpp 96-104; HWSprite::DrawSprite maps to hw_sprites.cpp 106-106; HWSprite::DrawSprite maps to hw_sprites.cpp 108-112; HWSprite::DrawSprite maps to hw_sprites.cpp 114-133; HWSprite::DrawSprite maps to hw_sprites.cpp 135-135; HWSprite::DrawSprite maps to hw_sprites.cpp 137-141; HWSprite::DrawSprite maps to hw_sprites.cpp 143-144; HWSprite::DrawSprite maps to hw_sprites.cpp 146-159; HWSprite::DrawSprite maps to hw_sprites.cpp 161-200; HWSprite::DrawSprite maps to hw_sprites.cpp 202-204; HWSprite::DrawSprite maps to hw_sprites.cpp 206-229; HWSprite::DrawSprite maps to hw_sprites.cpp 231-245; HWSprite::DrawSprite maps to hw_sprites.cpp 247-289; HWSprite::DrawSprite maps to hw_sprites.cpp 291-345",
+        "auditManagedLocJustification": "The managed draw path provides typed sprite state, render host contracts, and shared draw helpers for light bands, quads, and models.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareSpriteRender1539Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 96,
+            "end": 104,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 106,
+            "end": 106,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 108,
+            "end": 112,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 114,
+            "end": 133,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 135,
+            "end": 135,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 137,
+            "end": 141,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 143,
+            "end": 144,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 146,
+            "end": 159,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 161,
+            "end": 200,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 202,
+            "end": 204,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 206,
+            "end": 229,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 231,
+            "end": 245,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 247,
+            "end": 289,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_sprites.cpp",
+            "symbol": "HWSprite::DrawSprite",
+            "start": 291,
+            "end": 345,
+            "tests": [
+              "VmHardwareSpriteRender1539SliceTests.FullbrightAdditiveActorUsesColorAddAndRestoresTransientState",
+              "VmHardwareSpriteRender1539SliceTests.ShadowUsesFogAttenuationAndDiscardsSectorLightBands",
+              "VmHardwareSpriteRender1539SliceTests.ColoredFogOnSubtractiveQuadDrawsSeparateLayerAndClosesSplitState",
+              "VmHardwareSpriteRender1539SliceTests.LightBandsSetSplitPlanesAndApplyCasterLightGlowAndDecolorization",
+              "VmHardwareSpriteRender1539SliceTests.SubtractiveModelUsesFuzzProbeAndAdjustedAnimationFraction"
+            ]
+          }
+        ],
+        "nativeLoc": 237,
+        "managedLoc": 308,
+        "conversionManagedCommit": "011c1e2d3bd4ac510fabcc4def3ad09597060d56"
       }
     ],
     "behaviorNativeChecksum": 508086,
