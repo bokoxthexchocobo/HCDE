@@ -27,7 +27,8 @@ public sealed class VmSwTexture1479Slice
         ReadOnlyMemory<uint> GetBgraBitmap();
         bool CheckModified(Style style);
         byte MapToPalette(uint pixel);
-        ReadOnlyMemory<uint> AddBgraMipmaps(uint[] basePixels, int width, int height);
+        ReadOnlyMemory<uint> AddBgraMipmaps(uint[] basePixels, int width, int height) =>
+            VmSwBgraMipmaps1480Slice.Generate(basePixels, width, height);
     }
 
     private static readonly object LoadGate = new();
@@ -132,12 +133,7 @@ public sealed class VmSwTexture1479Slice
             ? _source.GetBgraBitmap()
             : _source.CreateTextureBuffer(Flags).Pixels;
         RequireBasePixels(source.Length);
-        var pixels = new uint[checked(Width * Height)];
-        for (var x = 0; x < Width; x++)
-        {
-            for (var y = 0; y < Height; y++)
-                pixels[y + x * Height] = source.Span[x + y * Width];
-        }
+        var pixels = VmSwBgraMipmaps1480Slice.TransposeBitmap(source.Span, Width, Height);
         var mipmaps = _source.AddBgraMipmaps(pixels, Width, Height);
         RequireBasePixels(mipmaps.Length);
         _bgra = mipmaps;
