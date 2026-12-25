@@ -1,0 +1,114 @@
+[
+  {
+    "name": "hardware-draw-list-rendering-chunk1531",
+    "bucket": "conversion",
+    "note": "Port opaque batch ordering, typed draw dispatch, and clipped traversal of the translucent draw tree.",
+    "auditSeams": "Wires managed hardware scene passes to typed draw lists. The renderer supplies texture sort keys, actual draws, and GPU state. Live renderer integration remains unverified.",
+    "auditRationale": "Eight complete function ports in hw_drawlist.cpp. Credited spans omit comment-only lines. Managed construction and existing Add cover the native allocation helpers without separate credit.",
+    "auditUncreditedRangeCheck": "Checked hw_drawlist.cpp 716-948 before insertion.",
+    "auditPaddingReview": "HWDrawList::SortWalls maps to hw_drawlist.cpp 716-730; HWDrawList::SortFlats maps to hw_drawlist.cpp 732-743; HWDrawList::DoDraw maps to hw_drawlist.cpp 788-820; HWDrawList::Draw maps to hw_drawlist.cpp 827-833; HWDrawList::DrawWalls maps to hw_drawlist.cpp 840-849; HWDrawList::DrawFlats maps to hw_drawlist.cpp 856-864; HWDrawList::DrawSorted (tree traversal) maps to hw_drawlist.cpp 871-885; HWDrawList::DrawSorted (tree traversal) maps to hw_drawlist.cpp 887-909; HWDrawList::DrawSorted (tree traversal) maps to hw_drawlist.cpp 911-924; HWDrawList::DrawSorted (entry point) maps to hw_drawlist.cpp 931-948",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmHardwareDrawList1531Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::SortWalls",
+        "start": 716,
+        "end": 730,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.OpaqueBatchesSortTextureAndLowWallFlagsBeforeDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::SortFlats",
+        "start": 732,
+        "end": 743,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.OpaqueBatchesSortTextureAndLowWallFlagsBeforeDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::DoDraw",
+        "start": 788,
+        "end": 820,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.MixedDrawPreservesSubmissionOrderAndTimesEachGeometryKind",
+          "VmHardwareDrawList1531SliceTests.SortedDrawClipsFarAndNearCopiesAndReusesTree"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::Draw",
+        "start": 827,
+        "end": 833,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.MixedDrawPreservesSubmissionOrderAndTimesEachGeometryKind"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::DrawWalls",
+        "start": 840,
+        "end": 849,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.OpaqueBatchesSortTextureAndLowWallFlagsBeforeDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::DrawFlats",
+        "start": 856,
+        "end": 864,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.OpaqueBatchesSortTextureAndLowWallFlagsBeforeDrawing"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::DrawSorted (tree traversal)",
+        "start": 871,
+        "end": 885,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.SortedDrawClipsFarAndNearCopiesAndReusesTree",
+          "VmHardwareDrawList1531SliceTests.EmptyDrawLeavesStateAloneAndFailedDrawRestoresClipDistances"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::DrawSorted (tree traversal)",
+        "start": 887,
+        "end": 909,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.SortedDrawClipsFarAndNearCopiesAndReusesTree",
+          "VmHardwareDrawList1531SliceTests.EmptyDrawLeavesStateAloneAndFailedDrawRestoresClipDistances"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::DrawSorted (tree traversal)",
+        "start": 911,
+        "end": 924,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.SortedDrawClipsFarAndNearCopiesAndReusesTree",
+          "VmHardwareDrawList1531SliceTests.EmptyDrawLeavesStateAloneAndFailedDrawRestoresClipDistances"
+        ]
+      },
+      {
+        "file": "src/rendering/hwrenderer/scene/hw_drawlist.cpp",
+        "symbol": "HWDrawList::DrawSorted (entry point)",
+        "start": 931,
+        "end": 948,
+        "tests": [
+          "VmHardwareDrawList1531SliceTests.SortedDrawClipsFarAndNearCopiesAndReusesTree",
+          "VmHardwareDrawList1531SliceTests.EmptyDrawLeavesStateAloneAndFailedDrawRestoresClipDistances"
+        ]
+      }
+    ],
+    "nativeLoc": 156,
+    "managedLoc": 165,
+    "conversionManagedCommit": "f4a087f4b6ab19785cf5e8bd32cade3231092443"
+  }
+]
