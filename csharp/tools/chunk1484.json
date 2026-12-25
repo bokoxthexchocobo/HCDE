@@ -1,0 +1,31 @@
+[
+  {
+    "name": "software-3d-floor-wall-range-chunk1484",
+    "bucket": "conversion",
+    "note": "Port software 3D-floor range traversal, occlusion, shared water suppression, and texture selection.",
+    "auditSeams": "The host supplies sector floor lists and texture lookup. The selected wall is sent to the caller's wall draw callback. Live software renderer integration remains unverified.",
+    "auditRationale": "One complete previously uncredited function from r_renderdrawsegment.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_renderdrawsegment.cpp 221-555 before tally insertion.",
+    "auditPaddingReview": "RenderDrawSegment::Render3DFloorWallRange maps to r_renderdrawsegment.cpp 221-555.",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwFloorWallRange1484Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::Render3DFloorWallRange",
+        "start": 221,
+        "end": 555,
+        "tests": [
+          "VmSwFloorWallRange1484SliceTests.TraversalDirectionSelectsOppositeEndsAndFrontOnlySwapsTheSectorLists",
+          "VmSwFloorWallRange1484SliceTests.AscendingContinuesPastSolidOcclusionWhileDescendingStops",
+          "VmSwFloorWallRange1484SliceTests.InsideWallChoosesItsOwnTextureAndCanFallBackToTheBackFloor",
+          "VmSwFloorWallRange1484SliceTests.SharedWaterAndOneSidedRangesNeverLookUpATexture"
+        ]
+      }
+    ],
+    "nativeLoc": 335,
+    "managedLoc": 186,
+    "conversionManagedCommit": "a1cf5804e5646e65be166b9a8937469c95f19db4"
+  }
+]

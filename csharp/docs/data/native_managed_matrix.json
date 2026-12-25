@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 348321
+    "managedCSharpLoc": 348508
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 168209,
+    "convertedThisRunNative": 168544,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 205389,
+    "convertedThisRunManaged": 205576,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 320663,
+    "remainingNative": 320328,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 186736,
+    "convertedBehaviorNative": 187071,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 187423,
-    "convertedBehaviorManaged": 215060,
+    "combinedBehaviorNative": 187758,
+    "convertedBehaviorManaged": 215247,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55705,8 +55705,37 @@
           }
         ],
         "nativeLoc": 239,
-        "managedLoc": 200,
+        "managedLoc": 201,
         "conversionManagedCommit": "377f1305d8e5f6f1f876f879c8456831aed6cf6d"
+      },
+      {
+        "name": "software-3d-floor-wall-range-chunk1484",
+        "bucket": "conversion",
+        "note": "Port software 3D-floor range traversal, occlusion, shared water suppression, and texture selection.",
+        "auditSeams": "The host supplies sector floor lists and texture lookup. The selected wall is sent to the caller's wall draw callback. Live software renderer integration remains unverified.",
+        "auditRationale": "One complete previously uncredited function from r_renderdrawsegment.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_renderdrawsegment.cpp 221-555 before tally insertion.",
+        "auditPaddingReview": "RenderDrawSegment::Render3DFloorWallRange maps to r_renderdrawsegment.cpp 221-555.",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwFloorWallRange1484Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+            "symbol": "RenderDrawSegment::Render3DFloorWallRange",
+            "start": 221,
+            "end": 555,
+            "tests": [
+              "VmSwFloorWallRange1484SliceTests.TraversalDirectionSelectsOppositeEndsAndFrontOnlySwapsTheSectorLists",
+              "VmSwFloorWallRange1484SliceTests.AscendingContinuesPastSolidOcclusionWhileDescendingStops",
+              "VmSwFloorWallRange1484SliceTests.InsideWallChoosesItsOwnTextureAndCanFallBackToTheBackFloor",
+              "VmSwFloorWallRange1484SliceTests.SharedWaterAndOneSidedRangesNeverLookUpATexture"
+            ]
+          }
+        ],
+        "nativeLoc": 335,
+        "managedLoc": 186,
+        "conversionManagedCommit": "a1cf5804e5646e65be166b9a8937469c95f19db4"
       }
     ],
     "behaviorNativeChecksum": 508086,
