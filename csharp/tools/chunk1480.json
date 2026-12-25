@@ -1,0 +1,58 @@
+[
+  {
+    "name": "software-bgra-mipmap-generation-chunk1480",
+    "bucket": "conversion",
+    "note": "Port column-major BGRA conversion, mipmap sizing, and linear-space filtering.",
+    "auditSeams": "The managed implementation is the default BGRA mipmap path; texture sources can still provide their own mipmaps. Live software renderer integration remains unverified.",
+    "auditRationale": "Four complete previously uncredited functions from r_swtexture.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_swtexture.cpp 331-498 before tally insertion.",
+    "auditPaddingReview": "FSoftwareTexture::GenerateBgraFromBitmap maps to r_swtexture.cpp 331-347; FSoftwareTexture::CreatePixelsBgraWithMipmaps maps to r_swtexture.cpp 349-360; FSoftwareTexture::MipmapLevels maps to r_swtexture.cpp 362-371; FSoftwareTexture::GenerateBgraMipmaps maps to r_swtexture.cpp 379-498",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwBgraMipmaps1480Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::GenerateBgraFromBitmap",
+        "start": 331,
+        "end": 347,
+        "tests": [
+          "VmSwBgraMipmaps1480SliceTests.TransposeAndLevelSizingPreserveOddAndNonSquareDimensions",
+          "VmSwBgraMipmaps1480SliceTests.TextureDefaultUsesWrappedSharpeningAndKeepsLinearValuesBetweenLevels"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::CreatePixelsBgraWithMipmaps",
+        "start": 349,
+        "end": 360,
+        "tests": [
+          "VmSwBgraMipmaps1480SliceTests.TransposeAndLevelSizingPreserveOddAndNonSquareDimensions",
+          "VmSwBgraMipmaps1480SliceTests.TextureDefaultUsesWrappedSharpeningAndKeepsLinearValuesBetweenLevels"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::MipmapLevels",
+        "start": 362,
+        "end": 371,
+        "tests": [
+          "VmSwBgraMipmaps1480SliceTests.TransposeAndLevelSizingPreserveOddAndNonSquareDimensions"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+        "symbol": "FSoftwareTexture::GenerateBgraMipmaps",
+        "start": 379,
+        "end": 498,
+        "tests": [
+          "VmSwBgraMipmaps1480SliceTests.OddWidthSamplesTheClampedFarTapAndFiltersAlphaInLinearSpace",
+          "VmSwBgraMipmaps1480SliceTests.TextureDefaultUsesWrappedSharpeningAndKeepsLinearValuesBetweenLevels"
+        ]
+      }
+    ],
+    "nativeLoc": 159,
+    "managedLoc": 124,
+    "conversionManagedCommit": "d1f031446ce4ef3c252be934958858fc02e33194"
+  }
+]

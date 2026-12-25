@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 347596
+    "managedCSharpLoc": 347716
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 167312,
+    "convertedThisRunNative": 167471,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 204664,
+    "convertedThisRunManaged": 204784,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 321560,
+    "remainingNative": 321401,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 185839,
+    "convertedBehaviorNative": 185998,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 186526,
-    "convertedBehaviorManaged": 214335,
+    "combinedBehaviorNative": 186685,
+    "convertedBehaviorManaged": 214455,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -55459,8 +55459,64 @@
           }
         ],
         "nativeLoc": 232,
-        "managedLoc": 195,
+        "managedLoc": 191,
         "conversionManagedCommit": "8137d421c38792f2d2ca1ae8cee906e4ed023f31"
+      },
+      {
+        "name": "software-bgra-mipmap-generation-chunk1480",
+        "bucket": "conversion",
+        "note": "Port column-major BGRA conversion, mipmap sizing, and linear-space filtering.",
+        "auditSeams": "The managed implementation is the default BGRA mipmap path; texture sources can still provide their own mipmaps. Live software renderer integration remains unverified.",
+        "auditRationale": "Four complete previously uncredited functions from r_swtexture.cpp.",
+        "auditUncreditedRangeCheck": "Checked r_swtexture.cpp 331-498 before tally insertion.",
+        "auditPaddingReview": "FSoftwareTexture::GenerateBgraFromBitmap maps to r_swtexture.cpp 331-347; FSoftwareTexture::CreatePixelsBgraWithMipmaps maps to r_swtexture.cpp 349-360; FSoftwareTexture::MipmapLevels maps to r_swtexture.cpp 362-371; FSoftwareTexture::GenerateBgraMipmaps maps to r_swtexture.cpp 379-498",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmSwBgraMipmaps1480Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+            "symbol": "FSoftwareTexture::GenerateBgraFromBitmap",
+            "start": 331,
+            "end": 347,
+            "tests": [
+              "VmSwBgraMipmaps1480SliceTests.TransposeAndLevelSizingPreserveOddAndNonSquareDimensions",
+              "VmSwBgraMipmaps1480SliceTests.TextureDefaultUsesWrappedSharpeningAndKeepsLinearValuesBetweenLevels"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+            "symbol": "FSoftwareTexture::CreatePixelsBgraWithMipmaps",
+            "start": 349,
+            "end": 360,
+            "tests": [
+              "VmSwBgraMipmaps1480SliceTests.TransposeAndLevelSizingPreserveOddAndNonSquareDimensions",
+              "VmSwBgraMipmaps1480SliceTests.TextureDefaultUsesWrappedSharpeningAndKeepsLinearValuesBetweenLevels"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+            "symbol": "FSoftwareTexture::MipmapLevels",
+            "start": 362,
+            "end": 371,
+            "tests": [
+              "VmSwBgraMipmaps1480SliceTests.TransposeAndLevelSizingPreserveOddAndNonSquareDimensions"
+            ]
+          },
+          {
+            "file": "src/rendering/swrenderer/textures/r_swtexture.cpp",
+            "symbol": "FSoftwareTexture::GenerateBgraMipmaps",
+            "start": 379,
+            "end": 498,
+            "tests": [
+              "VmSwBgraMipmaps1480SliceTests.OddWidthSamplesTheClampedFarTapAndFiltersAlphaInLinearSpace",
+              "VmSwBgraMipmaps1480SliceTests.TextureDefaultUsesWrappedSharpeningAndKeepsLinearValuesBetweenLevels"
+            ]
+          }
+        ],
+        "nativeLoc": 159,
+        "managedLoc": 124,
+        "conversionManagedCommit": "d1f031446ce4ef3c252be934958858fc02e33194"
       }
     ],
     "behaviorNativeChecksum": 508086,
