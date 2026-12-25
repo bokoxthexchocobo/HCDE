@@ -2,19 +2,19 @@
   "runStartConvertedBehaviorNative": 18527,
   "runStartRecognitionBehaviorNative": 5440,
   "runStartConvertedBehaviorManaged": 9671,
-  "convertedThisRunNative": 178584,
+  "convertedThisRunNative": 178817,
   "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-  "convertedThisRunManaged": 213907,
+  "convertedThisRunManaged": 214318,
   "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
   "recognitionThisRunNative": -4753,
   "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
   "recognitionThisRunManaged": 0,
-  "remainingNative": 310288,
+  "remainingNative": 310055,
   "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-  "convertedBehaviorNative": 197111,
+  "convertedBehaviorNative": 197344,
   "recognitionBehaviorNative": 687,
-  "combinedBehaviorNative": 197798,
-  "convertedBehaviorManaged": 223578,
+  "combinedBehaviorNative": 198031,
+  "convertedBehaviorManaged": 223989,
   "baselineNative": 508086,
   "chunks": [
     {
@@ -57849,7 +57849,7 @@
         }
       ],
       "nativeLoc": 258,
-      "managedLoc": 295,
+      "managedLoc": 308,
       "conversionManagedCommit": "e95ee0a02b398b9b90d1e2cc1c6e4e9b585ef06e"
     },
     {
@@ -57941,7 +57941,7 @@
         }
       ],
       "nativeLoc": 166,
-      "managedLoc": 289,
+      "managedLoc": 291,
       "conversionManagedCommit": "97ddc79f57d65aaacb385ac7359ccb7820fad013",
       "auditManagedLocJustification": "The managed slice declares the draw-info state, typed viewpoint uniforms, and host and level contracts that native code obtains from headers. It also adds stack validation, value snapshots for inherited uniforms, and pooled scene exception cleanup."
     },
@@ -58887,7 +58887,7 @@
         }
       ],
       "nativeLoc": 304,
-      "managedLoc": 404,
+      "managedLoc": 409,
       "conversionManagedCommit": "f71ebdb61650a1c711e6b5e797f7ae330fb6162f"
     },
     {
@@ -59129,6 +59129,252 @@
       "nativeLoc": 188,
       "managedLoc": 239,
       "conversionManagedCommit": "2abd2022f19e4c56eae83d1bb341f84eae2fd142"
+    },
+    {
+      "name": "hardware-skybox-stack-plane-mirrors-chunk1534",
+      "bucket": "conversion",
+      "note": "Port skybox, sector-stack, and plane-mirror setup, coverage propagation, and indexed stencil draws.",
+      "auditSeams": "Reuses managed scene portals and clipper setup. The BSP traverser can consume the draw-info coverage flags. The host supplies subsector surfaces, vertex allocation, and GPU operations. Live renderer integration remains unverified.",
+      "auditRationale": "Fourteen complete functions from hw_portal.cpp. Credited spans omit comment-only lines, overwritten direction state, and the unreachable stencil branch.",
+      "auditUncreditedRangeCheck": "Checked hw_portal.cpp 704-1013 before insertion.",
+      "auditPaddingReview": "HWSkyboxPortal::Setup maps to hw_portal.cpp 704-728; HWSkyboxPortal::Setup maps to hw_portal.cpp 730-743; HWSkyboxPortal::Shutdown maps to hw_portal.cpp 746-755; HWSkyboxPortal::AllowSSAO maps to hw_portal.cpp 758-758; SetCoverage maps to hw_portal.cpp 776-794; HWSectorStackPortal::SetupCoverage maps to hw_portal.cpp 796-810; HWSectorStackPortal::IsSky maps to hw_portal.cpp 812-815; HWSectorStackPortal::Setup maps to hw_portal.cpp 822-838; HWSectorStackPortal::Setup maps to hw_portal.cpp 840-851; HWSectorStackPortal::Setup maps to hw_portal.cpp 854-862; HWSectorStackPortal::DrawPortalStencil maps to hw_portal.cpp 865-875; HWSectorStackPortal::DrawPortalStencil maps to hw_portal.cpp 877-886; HWSectorStackPortal::Shutdown maps to hw_portal.cpp 889-892; HWPlaneMirrorPortal::SetupCoverage maps to hw_portal.cpp 912-921; HWPlaneMirrorPortal::Setup maps to hw_portal.cpp 923-929; HWPlaneMirrorPortal::Setup maps to hw_portal.cpp 931-936; HWPlaneMirrorPortal::Setup maps to hw_portal.cpp 938-942; HWPlaneMirrorPortal::Setup maps to hw_portal.cpp 944-955; HWPlaneMirrorPortal::DrawPortalStencil maps to hw_portal.cpp 958-959; HWPlaneMirrorPortal::DrawPortalStencil maps to hw_portal.cpp 962-967; HWPlaneMirrorPortal::DrawPortalStencil maps to hw_portal.cpp 969-972; HWPlaneMirrorPortal::DrawPortalStencil maps to hw_portal.cpp 974-994; HWPlaneMirrorPortal::DrawPortalStencil maps to hw_portal.cpp 1000-1000; HWPlaneMirrorPortal::Shutdown maps to hw_portal.cpp 1003-1009; HWPlaneMirrorPortal::GetMirrorSide maps to hw_portal.cpp 1013-1013",
+      "auditManagedLocJustification": "The managed code includes portal context, coverage and geometry types, renderer host contracts, and setup rollback and vertex-buffer cleanup. It shares the stencil and scene machinery among portal types.",
+      "managedSourceFiles": [
+        "csharp/src/HCDE.Client/VmHardwarePlanePortals1534Slice.cs"
+      ],
+      "nativeRanges": [
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSkyboxPortal::Setup",
+          "start": 704,
+          "end": 728,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SkyboxClampsInterpolatedViewAndRestoresRecursionFlagsAndDepthClamp",
+            "VmHardwarePlanePortals1534SliceTests.FourthSkyboxClearsScreenAndLeavesStackStateIntact"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSkyboxPortal::Setup",
+          "start": 730,
+          "end": 743,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SkyboxClampsInterpolatedViewAndRestoresRecursionFlagsAndDepthClamp",
+            "VmHardwarePlanePortals1534SliceTests.FourthSkyboxClearsScreenAndLeavesStackStateIntact"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSkyboxPortal::Shutdown",
+          "start": 746,
+          "end": 755,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SkyboxClampsInterpolatedViewAndRestoresRecursionFlagsAndDepthClamp"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSkyboxPortal::AllowSSAO",
+          "start": 758,
+          "end": 758,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SkyboxClampsInterpolatedViewAndRestoresRecursionFlagsAndDepthClamp"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "SetCoverage",
+          "start": 776,
+          "end": 794,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint",
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::SetupCoverage",
+          "start": 796,
+          "end": 810,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::IsSky",
+          "start": 812,
+          "end": 815,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::Setup",
+          "start": 822,
+          "end": 838,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::Setup",
+          "start": 840,
+          "end": 851,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::Setup",
+          "start": 854,
+          "end": 862,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::DrawPortalStencil",
+          "start": 865,
+          "end": 875,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::DrawPortalStencil",
+          "start": 877,
+          "end": 886,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWSectorStackPortal::Shutdown",
+          "start": 889,
+          "end": 892,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.SectorStackPropagatesCoverageAndBlocksOnlyAnUnseenViewpoint"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::SetupCoverage",
+          "start": 912,
+          "end": 921,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::Setup",
+          "start": 923,
+          "end": 929,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::Setup",
+          "start": 931,
+          "end": 936,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::Setup",
+          "start": 938,
+          "end": 942,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::Setup",
+          "start": 944,
+          "end": 955,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::DrawPortalStencil",
+          "start": 958,
+          "end": 959,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::DrawPortalStencil",
+          "start": 962,
+          "end": 967,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::DrawPortalStencil",
+          "start": 969,
+          "end": 972,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::DrawPortalStencil",
+          "start": 974,
+          "end": 994,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::DrawPortalStencil",
+          "start": 1000,
+          "end": 1000,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::Shutdown",
+          "start": 1003,
+          "end": 1009,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        },
+        {
+          "file": "src/rendering/hwrenderer/scene/hw_portal.cpp",
+          "symbol": "HWPlaneMirrorPortal::GetMirrorSide",
+          "start": 1013,
+          "end": 1013,
+          "tests": [
+            "VmHardwarePlanePortals1534SliceTests.PlaneMirrorSwapsStackDepthReflectsZAndDrawsIndexedPlanesBeforeSealingEdges"
+          ]
+        }
+      ],
+      "nativeLoc": 233,
+      "managedLoc": 391,
+      "conversionManagedCommit": "e90923d5d9fd6e70f3d758cca1eae0774f62d0b0"
     }
   ],
   "behaviorNativeChecksum": 508086,
