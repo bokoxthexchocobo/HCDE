@@ -12,25 +12,25 @@
       "protocol/ (shared constants; mirrored in HCDE.Protocol)"
     ],
     "nativeEngineLoc": 508086,
-    "managedCSharpLoc": 357582
+    "managedCSharpLoc": 357715
   },
   "locTally": {
     "runStartConvertedBehaviorNative": 18527,
     "runStartRecognitionBehaviorNative": 5440,
     "runStartConvertedBehaviorManaged": 9671,
-    "convertedThisRunNative": 179298,
+    "convertedThisRunNative": 179473,
     "convertedThisRunNativeFormula": "convertedBehaviorNative - runStartConvertedBehaviorNative",
-    "convertedThisRunManaged": 214650,
+    "convertedThisRunManaged": 214783,
     "convertedThisRunManagedFormula": "convertedBehaviorManaged - runStartConvertedBehaviorManaged",
     "recognitionThisRunNative": -4753,
     "recognitionThisRunNativeFormula": "recognitionBehaviorNative - runStartRecognitionBehaviorNative",
     "recognitionThisRunManaged": 0,
-    "remainingNative": 309574,
+    "remainingNative": 309399,
     "remainingNativeFormula": "baselineNative - convertedBehaviorNative - recognitionBehaviorNative",
-    "convertedBehaviorNative": 197825,
+    "convertedBehaviorNative": 198000,
     "recognitionBehaviorNative": 687,
-    "combinedBehaviorNative": 198512,
-    "convertedBehaviorManaged": 224321,
+    "combinedBehaviorNative": 198687,
+    "convertedBehaviorManaged": 224454,
     "baselineNative": 508086,
     "chunks": [
       {
@@ -59544,7 +59544,7 @@
           }
         ],
         "nativeLoc": 201,
-        "managedLoc": 178,
+        "managedLoc": 187,
         "conversionManagedCommit": "b9fc54faeb1b3e8c90463dced944be83d08d9adf"
       },
       {
@@ -60043,6 +60043,111 @@
         "nativeLoc": 280,
         "managedLoc": 153,
         "conversionManagedCommit": "338103b906b8cfdad26578029c2d4fa9837ee272"
+      },
+      {
+        "name": "hardware-unresolved-gap-floods-chunk1537",
+        "bucket": "conversion",
+        "note": "Port projected flood quads, upper and lower gap filtering, and unresolved missing-texture preparation.",
+        "auditSeams": "Reuses managed fake sectors and flood registration. The renderer host supplies vertex allocation and level metadata provides validated portal state. Live renderer integration remains unverified.",
+        "auditRationale": "Five complete functions from hw_renderhacks.cpp. Credited spans omit comment-only lines.",
+        "auditUncreditedRangeCheck": "Checked hw_renderhacks.cpp 676-885 before insertion.",
+        "auditPaddingReview": "HWDrawInfo::CreateFloodStencilPoly maps to hw_renderhacks.cpp 676-682; HWDrawInfo::CreateFloodPoly maps to hw_renderhacks.cpp 690-715; HWDrawInfo::PrepareUpperGap maps to hw_renderhacks.cpp 723-730; HWDrawInfo::PrepareUpperGap maps to hw_renderhacks.cpp 733-770; HWDrawInfo::PrepareLowerGap maps to hw_renderhacks.cpp 779-786; HWDrawInfo::PrepareLowerGap maps to hw_renderhacks.cpp 789-828; HWDrawInfo::PrepareUnhandledMissingTextures maps to hw_renderhacks.cpp 836-847; HWDrawInfo::PrepareUnhandledMissingTextures maps to hw_renderhacks.cpp 849-852; HWDrawInfo::PrepareUnhandledMissingTextures maps to hw_renderhacks.cpp 854-885",
+        "managedSourceFiles": [
+          "csharp/src/HCDE.Client/VmHardwareRenderHacks1537Slice.cs"
+        ],
+        "nativeRanges": [
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::CreateFloodStencilPoly",
+            "start": 676,
+            "end": 682,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.StencilAndProjectedQuadsKeepStripOrderAndWorldAlignedUvs"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::CreateFloodPoly",
+            "start": 690,
+            "end": 715,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.StencilAndProjectedQuadsKeepStripOrderAndWorldAlignedUvs"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::PrepareUpperGap",
+            "start": 723,
+            "end": 730,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.UpperGapReversesLinedefForBackSideAndSamplesAtSegmentStart",
+              "VmHardwareRenderHacks1537SliceTests.UnhandledGapsDeduplicateEachSideAndSkipRepairedPortalDoorSkyAndDegenerateUpperEntries"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::PrepareUpperGap",
+            "start": 733,
+            "end": 770,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.UpperGapReversesLinedefForBackSideAndSamplesAtSegmentStart",
+              "VmHardwareRenderHacks1537SliceTests.UnhandledGapsDeduplicateEachSideAndSkipRepairedPortalDoorSkyAndDegenerateUpperEntries"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::PrepareLowerGap",
+            "start": 779,
+            "end": 786,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.LowerGapUsesResolvedTextureHeightForCullingAndRegistersNewestFirst",
+              "VmHardwareRenderHacks1537SliceTests.UnhandledGapsDeduplicateEachSideAndSkipRepairedPortalDoorSkyAndDegenerateUpperEntries"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::PrepareLowerGap",
+            "start": 789,
+            "end": 828,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.LowerGapUsesResolvedTextureHeightForCullingAndRegistersNewestFirst",
+              "VmHardwareRenderHacks1537SliceTests.UnhandledGapsDeduplicateEachSideAndSkipRepairedPortalDoorSkyAndDegenerateUpperEntries"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::PrepareUnhandledMissingTextures",
+            "start": 836,
+            "end": 847,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.UnhandledGapsDeduplicateEachSideAndSkipRepairedPortalDoorSkyAndDegenerateUpperEntries",
+              "VmHardwareRenderHacks1537SliceTests.DisabledTextureFillClearsListsWithoutAllocatingOrAdvancingValidCount"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::PrepareUnhandledMissingTextures",
+            "start": 849,
+            "end": 852,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.UnhandledGapsDeduplicateEachSideAndSkipRepairedPortalDoorSkyAndDegenerateUpperEntries",
+              "VmHardwareRenderHacks1537SliceTests.DisabledTextureFillClearsListsWithoutAllocatingOrAdvancingValidCount"
+            ]
+          },
+          {
+            "file": "src/rendering/hwrenderer/scene/hw_renderhacks.cpp",
+            "symbol": "HWDrawInfo::PrepareUnhandledMissingTextures",
+            "start": 854,
+            "end": 885,
+            "tests": [
+              "VmHardwareRenderHacks1537SliceTests.UnhandledGapsDeduplicateEachSideAndSkipRepairedPortalDoorSkyAndDegenerateUpperEntries",
+              "VmHardwareRenderHacks1537SliceTests.DisabledTextureFillClearsListsWithoutAllocatingOrAdvancingValidCount"
+            ]
+          }
+        ],
+        "nativeLoc": 175,
+        "managedLoc": 124,
+        "conversionManagedCommit": "43ec25d629b63215adaa86b62385fba2b4e52910"
       }
     ],
     "behaviorNativeChecksum": 508086,
