@@ -28,6 +28,16 @@ public class VmSwScene1478SliceTests
     }
 
     [Fact]
+    public void ScreenRenderSkipsCopyWhenBufferViewsShareTheSameStart()
+    {
+        var host = new RecordingHost { Multithreaded = false };
+        var bytes = new byte[8];
+        var target = new Scene.Canvas(bytes, 2, 2, 4, false);
+        new Scene(host).RenderView(host.Actor, host.Actor, target, bytes.AsMemory(0, 2), 4);
+        Assert.Contains("sprites", host.Calls);
+    }
+
+    [Fact]
     public void CanvasRenderRestoresViewportAndFlagsIfAWorkerTimesOut()
     {
         var host = new RecordingHost { SceneThreadSetting = 2, WorkersFinish = false, SpecialBlend = true };

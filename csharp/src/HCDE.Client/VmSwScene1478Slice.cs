@@ -84,7 +84,7 @@ public sealed class VmSwScene1478Slice(VmSwScene1478Slice.Host host)
 
         RenderActorView(player, renderPlayerSprites: true, dontMapLines: false);
 
-        if (!videoBuffer.Equals(target.Pixels))
+        if (!videoBuffer.Span.Overlaps(target.Pixels.Span, out var offset) || offset != 0)
         {
             var size = target.Bgra ? 4 : 1;
             var rowBytes = checked(target.Width * size);

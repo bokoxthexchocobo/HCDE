@@ -13,3 +13,5 @@ the actual worker pool, scene drawing, and viewport operations.
 Live software renderer integration remains unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit found that native screen copy compares buffer addresses. The managed path now skips copying when both views start at the same address, even when their lengths differ.
