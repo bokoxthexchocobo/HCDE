@@ -1,0 +1,67 @@
+[
+  {
+    "name": "software-colormap-loading-and-installation-chunk1477",
+    "bucket": "conversion",
+    "note": "Port fixed-light detection, default and BOOM colormap loading, and software colormap lifecycle.",
+    "auditSeams": "The resource host supplies lump lookups and contents. Short default lumps raise InvalidDataException without publishing the replacement. Live renderer integration remains unverified.",
+    "auditRationale": "Five complete previously uncredited functions from r_swcolormaps.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_swcolormaps.cpp 271-473 before tally insertion.",
+    "auditPaddingReview": "R_CheckForFixedLights maps to r_swcolormaps.cpp 271-308; SetDefaultColormap maps to r_swcolormaps.cpp 316-368; InitBoomColormaps maps to r_swcolormaps.cpp 376-421; DeinitSWColorMaps maps to r_swcolormaps.cpp 429-442; InitSWColorMaps maps to r_swcolormaps.cpp 450-473",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwColormapSetup1477Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "R_CheckForFixedLights",
+        "start": 271,
+        "end": 308,
+        "tests": [
+          "VmSwColormapSetup1477SliceTests.FixedLightsRequiresARareColorThatSurvivesEveryShade",
+          "VmSwColormapSetup1477SliceTests.InitializeRemapsDefaultAndBoomRowsAndKeepsAnIndependentFullbrightCopy"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "SetDefaultColormap",
+        "start": 316,
+        "end": 368,
+        "tests": [
+          "VmSwColormapSetup1477SliceTests.InitializeRemapsDefaultAndBoomRowsAndKeepsAnIndependentFullbrightCopy",
+          "VmSwColormapSetup1477SliceTests.BuildPaletteForcesGenerationAndFailedReplacementKeepsThePreviousTable"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "InitBoomColormaps",
+        "start": 376,
+        "end": 421,
+        "tests": [
+          "VmSwColormapSetup1477SliceTests.InitializeRemapsDefaultAndBoomRowsAndKeepsAnIndependentFullbrightCopy"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "DeinitSWColorMaps",
+        "start": 429,
+        "end": 442,
+        "tests": [
+          "VmSwColormapSetup1477SliceTests.InitializeRemapsDefaultAndBoomRowsAndKeepsAnIndependentFullbrightCopy"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/r_swcolormaps.cpp",
+        "symbol": "InitSWColorMaps",
+        "start": 450,
+        "end": 473,
+        "tests": [
+          "VmSwColormapSetup1477SliceTests.InitializeRemapsDefaultAndBoomRowsAndKeepsAnIndependentFullbrightCopy",
+          "VmSwColormapSetup1477SliceTests.BuildPaletteForcesGenerationAndFailedReplacementKeepsThePreviousTable"
+        ]
+      }
+    ],
+    "nativeLoc": 175,
+    "managedLoc": 172,
+    "conversionManagedCommit": "4158d282659ff4e0e1d715c7e79724fbbd61be9a"
+  }
+]
