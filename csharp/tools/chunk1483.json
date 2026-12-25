@@ -1,0 +1,86 @@
+[
+  {
+    "name": "software-draw-segment-walls-and-fog-chunk1483",
+    "bucket": "conversion",
+    "note": "Port software draw segment dispatch, wall clipping and pegging, fog, and individual 3D-floor walls.",
+    "auditSeams": "The host supplies projection, rasterization, and the separate 3D-floor wall range traversal. Live renderer integration remains unverified.",
+    "auditRationale": "Seven complete previously uncredited functions from r_renderdrawsegment.cpp.",
+    "auditUncreditedRangeCheck": "Checked r_renderdrawsegment.cpp 62-643 before tally insertion.",
+    "auditPaddingReview": "RenderDrawSegment::Render maps to r_renderdrawsegment.cpp 62-83; RenderDrawSegment::RenderWall maps to r_renderdrawsegment.cpp 85-196; RenderDrawSegment::Render3DFloorWall maps to r_renderdrawsegment.cpp 198-219; RenderDrawSegment::RenderFog maps to r_renderdrawsegment.cpp 557-585; RenderDrawSegment::ClipMidtex maps to r_renderdrawsegment.cpp 588-606; RenderDrawSegment::GetMaskedWallTopBottom maps to r_renderdrawsegment.cpp 608-625; RenderDrawSegment::GetNoWrapMidTextureZ maps to r_renderdrawsegment.cpp 627-643",
+    "managedSourceFiles": [
+      "csharp/src/HCDE.Client/VmSwDrawSegment1483Slice.cs"
+    ],
+    "nativeRanges": [
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::Render",
+        "start": 62,
+        "end": 83,
+        "tests": [
+          "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::RenderWall",
+        "start": 85,
+        "end": 196,
+        "tests": [
+          "VmSwDrawSegment1483SliceTests.NonWrappingWallAppliesPeggingWorldPanningAndSkyboxClips",
+          "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting",
+          "VmSwDrawSegment1483SliceTests.HiddenNonWrappingTextureAndZeroAlphaFloorDoNotReachTheDrawer"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::Render3DFloorWall",
+        "start": 198,
+        "end": 219,
+        "tests": [
+          "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting",
+          "VmSwDrawSegment1483SliceTests.HiddenNonWrappingTextureAndZeroAlphaFloorDoNotReachTheDrawer"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::RenderFog",
+        "start": 557,
+        "end": 585,
+        "tests": [
+          "VmSwDrawSegment1483SliceTests.DispatchOrdersFogMiddleAndFloorWallsBeforeMarkingAndUsesBackLighting"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::ClipMidtex",
+        "start": 588,
+        "end": 606,
+        "tests": [
+          "VmSwDrawSegment1483SliceTests.NonWrappingWallAppliesPeggingWorldPanningAndSkyboxClips"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::GetMaskedWallTopBottom",
+        "start": 608,
+        "end": 625,
+        "tests": [
+          "VmSwDrawSegment1483SliceTests.NonWrappingWallAppliesPeggingWorldPanningAndSkyboxClips"
+        ]
+      },
+      {
+        "file": "src/rendering/swrenderer/line/r_renderdrawsegment.cpp",
+        "symbol": "RenderDrawSegment::GetNoWrapMidTextureZ",
+        "start": 627,
+        "end": 643,
+        "tests": [
+          "VmSwDrawSegment1483SliceTests.NonWrappingWallAppliesPeggingWorldPanningAndSkyboxClips",
+          "VmSwDrawSegment1483SliceTests.HiddenNonWrappingTextureAndZeroAlphaFloorDoNotReachTheDrawer"
+        ]
+      }
+    ],
+    "nativeLoc": 239,
+    "managedLoc": 199,
+    "conversionManagedCommit": "377f1305d8e5f6f1f876f879c8456831aed6cf6d"
+  }
+]
