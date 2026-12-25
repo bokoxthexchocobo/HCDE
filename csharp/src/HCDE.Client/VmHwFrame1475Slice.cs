@@ -160,8 +160,8 @@ public sealed class VmHwFrame1475Slice(VmHwFrame1475Slice.Host host)
         }
         finally
         {
-            host.SetViewport(null);
-            host.UseSaveBuffers(false);
+            try { host.SetViewport(null); }
+            finally { host.UseSaveBuffers(false); }
         }
     }
 

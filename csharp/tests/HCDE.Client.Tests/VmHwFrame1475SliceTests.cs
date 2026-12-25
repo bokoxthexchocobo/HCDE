@@ -38,6 +38,14 @@ public class VmHwFrame1475SliceTests
     }
 
     [Fact]
+    public void SaveBuffersAreReleasedEvenIfViewportRestoreFails()
+    {
+        var host = new RecordingHost { FailViewportRestore = true };
+        Assert.Throws<IOException>(() => new Frame(host).WriteSavePicture(null, Stream.Null, 1, 1));
+        Assert.Equal("save:False", host.Calls[^1]);
+    }
+
+    [Fact]
     public void MainRenderUpdatesTexturesBeforeRestoringInterpolationAndRenderingMainView()
     {
         var host = new RecordingHost { NoInterpolateView = true };
@@ -97,6 +105,7 @@ public class VmHwFrame1475SliceTests
         public ReadOnlyMemory<uint> BasePalette { get; } = new uint[256];
         public bool FlipSavePicture => true;
         public bool FailEncode { get; init; }
+        public bool FailViewportRestore { get; init; }
         public Frame.ScreenBlend Blend { get; set; } = new(default, uint.MaxValue);
         public List<string> Calls { get; } = [];
         public List<((bool MainView, bool ToScreen, bool Isolated) Flags, (float Ratio, float FovRatio) Ratios,
@@ -122,7 +131,12 @@ public class VmHwFrame1475SliceTests
         public void ClearBones() => Calls.Add("bones");
         public void ClearViewpoints() => Calls.Add("viewpoints");
         public void RenderTextureView(object target, Action<Viewport.Bounds> render) => render(new(0, 0, 8, 4));
-        public void SetViewport(Viewport.Bounds? bounds) => Calls.Add($"viewport:{bounds.HasValue}");
+        public void SetViewport(Viewport.Bounds? bounds)
+        {
+            Calls.Add($"viewport:{bounds.HasValue}");
+            if (bounds is null && FailViewportRestore)
+                throw new IOException("Test viewport failure.");
+        }
         public void TransitionScene(bool render) => Calls.Add("transition");
         public int? RenderViewpoint(Viewport.Camera camera, Viewport.Bounds? bounds, float fov, float ratio,
             float fovRatio, bool mainView, bool toScreen, bool isolated)

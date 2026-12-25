@@ -16,3 +16,5 @@ screen readback, and PNG writer. Live renderer and PNG encoder integration
 remain unverified.
 
 Port coverage and strict re-audit passed with zero hard failures and zero soft warnings. All 14 solution test projects passed.
+
+Follow-up audit found that a viewport-restore failure could leave save buffers active. Buffer release now runs even when viewport restoration throws, with regression coverage for that cleanup path.
