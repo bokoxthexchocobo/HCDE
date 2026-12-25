@@ -18,7 +18,7 @@ public sealed class VmHardwareWallRender1546Slice(VmHardwareWallRender1546Slice.
     public sealed record Surface(Plane Ceiling, Plane Floor);
     public sealed record Tint(uint Top, uint Bottom, uint Additive, bool ClampGradient, object? Manipulation);
     public readonly record struct Geometry(int Index, int Count);
-    public sealed class Wall
+    public sealed record Wall
     {
         public Kind Type { get; init; }
         public Texture? Texture { get; init; }
@@ -31,7 +31,7 @@ public sealed class VmHardwareWallRender1546Slice(VmHardwareWallRender1546Slice.
         public Vector2 Top { get; init; }
         public Vector2 Bottom { get; init; }
         public Vector3 Normal { get; init; }
-        public Colormap Map { get; init; }
+        public Colormap Map { get; set; }
         public int LightLevel { get; init; }
         public int RelativeLight { get; init; }
         public int LightIndex { get; set; } = -1;
@@ -41,10 +41,10 @@ public sealed class VmHardwareWallRender1546Slice(VmHardwareWallRender1546Slice.
         public Vector4 BottomGlow { get; init; }
         public int MaterialClamp { get; init; }
         public bool ClampY { get; init; }
-        public bool TranslucentGeometry { get; init; }
+        public bool TranslucentGeometry { get; set; }
         public float Alpha { get; init; } = 1;
         public ActorRenderStyle Style { get; init; } = ActorRenderStyle.Normal;
-        public IReadOnlyList<LightBand>? Lights { get; init; }
+        public IReadOnlyList<LightBand>? Lights { get; set; }
     }
 
     public interface Host
